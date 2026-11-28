@@ -1,0 +1,230 @@
+The conditional average treatment effect (CATE)
+$\theta_0(x)=\mathbb{E}[Y(1)-Y(0)\mid X=x]$ describes how the effect of a
+binary treatment varies with covariates $X$. It is the basic object behind
+personalized decision-making. Its most direct use is in learning treatment
+rules, which map covariates to treatment assignments to maximize expected
+outcomes
+\citep{manski2004statistical,qian2011performance,zhao2012estimating,kitagawa2018should,athey2021policy}.
+It is also used to target interventions under budget or resource constraints,
+for example in marketing
+\citep{bhattacharya2012inferring,luedtke2016optimal,ascarza2018retention,hitsch2024heterogeneous},
+and to rank units by expected treatment benefit, as in subgroup selection and
+the evaluation of prioritization rules
+\citep{zhao2013effectively,imai2023experimental,chernozhukov2025generic,yadlowsky2025evaluating}.
+From observational data $(X_i,D_i,Y_i)_{i=1}^n$ under unconfoundedness and
+overlap, the CATE is identified through two nuisance functions, the
+propensity score $m_0(x)=\mathbb{E}[D\mid X=x]$ and the outcome regression
+$g_0(a,x)=\mathbb{E}[Y\mid D=a,X=x]$. A widely used strategy, the DR-learner,
+builds a doubly robust pseudo-outcome from estimates of $m_0$ and $g_0$ and
+regresses it on $X$ over a target class $\gH$, such as the span of a few
+features or a reproducing kernel Hilbert space (RKHS) ball
+\citep{semenova2021debiased,kennedy2023towards,foster2023orthogonal}.
+
+Orthogonal statistical learning \citep{foster2023orthogonal} explains why this
+works: the doubly robust loss is Neyman orthogonal, so the nuisance errors
+enter the excess risk only through second-order terms, here the product of the errors in estimating $m_0$ and $g_0$. Their guarantee for the doubly robust loss
+assumes $L_4$ bounds on these errors, because H\"older's inequality bounds the $L_2$
+norm of a product by the product of $L_4$ norms. Squared-loss regression,
+however, typically guarantees accuracy only in $L_2$, and matching an $L_2$
+rate in $L_4$ requires stronger assumptions. \citet{foster2023orthogonal}
+note that guarantees in the weaker $L_2$ norm are possible for specific target
+classes. Their Example~1 gives one for a constrained R-learner over an RKHS,
+at the price of a worse exponent. Whether sharper guarantees hold for specific
+losses, such as the doubly robust loss, remains open. This leaves a basic
+question:
+\begin{quote}
+\emph{Given nuisance estimates with $L_r(P_X)$ error bounds, how does the
+$L_2(P_X)$ error of CATE estimation depend on $r$ and on the target class $\gH$?}
+\end{quote}
+
+We answer this question in a structure-agnostic framework
+\citep{balakrishnan2023fundamental,jin2024structure}. In this framework, we assume the learner receives nuisance predictions whose errors are bounded in $L_r$ by
+$\varepsilon_g$ and $\varepsilon_m$, a condition we call $L_r$ nuisance control, and the nuisance functions are otherwise
+arbitrary. This is in contrast with the classical literature that imposes
+structural assumptions on the underlying regression and propensity functions,
+such as H\"older smoothness
+\citep{robins2008higher,robins2017minimax,gao2020minimax,kennedy2022minimax},
+high-dimensional sparsity
+\citep{belloni2014inference,farrell2015robust,athey2018approximate,wang2024debiased},
+or membership in an RKHS or other convex function class
+\citep{hirshberg2021augmented,singh2024kernel}. 
+
+We measure error relative to $\theta_0^\gH$, the best approximation of the
+CATE in $\gH$. Our main result is the minimax rate for every $r\ge2$, with
+covariates uniform on $[0,1]^d$, for two families of target classes. The first
+consists of $d_\eta$-dimensional linear classes. The second consists of RKHS
+balls, whose kernel either has a polynomial spectrum
+$\lambda_j\asymp j^{-1/p}$ ($p\in(0,1)$), as for Sobolev and Mat\'ern spaces,
+or is the Gaussian kernel. The polynomial case also requires the interpolation
+and localization conditions of Section~\ref{subsec:rkhs-poly}. In all cases
+the rate has the form $\min\{\varepsilon_g,S+N\}$. The first term,
+$\varepsilon_g$, is the accuracy achieved by projecting the supplied outcome
+difference directly onto $\gH$, without using the observational data. The
+sampling term $S$ is the rate of regression over $\gH$ from $n$ observations. The nuisance term $N$
+is the contribution of the nuisance errors, and it is the only term whose
+order depends on $r$. Table~\ref{tab:rates}
+summarizes $S$ and $N$ for a fixed target class. The cross-fitted DR-learner
+attains $S+N$, and is therefore minimax optimal whenever $\varepsilon_g$ is at
+least of the order of $S$.
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\hline
+target class & $S$ & $r=2$ & $2<r<4$ & $r\ge4$\\
+\hline
+linear, bounded $Z_\eta$ & $\sqrt{d_\eta/n}$ & $q$ & $q$ & $q$\\
+linear, sub-Gaussian $Z_\eta$ & $\sqrt{d_\eta/n}$ & $\mathfrak P_{\eta,2}$ & $q$ & $q$\\
+RKHS ball, polynomial spectrum & $n^{-\frac1{2(1+p)}}$ &
+ $\min\{\varepsilon_-,q^{\frac1{1+p}}\}$ &
+ $\min\{\varepsilon_-\varepsilon_+^{\frac r2-1},q^{\frac1{1+p\alpha_r}}\}$ & $q$\\
+Gaussian RKHS ball & $\frac{\ell(n)^{d/2}}{\sqrt n}$ &
+ $\min\{\varepsilon_-,q\,\ell(\frac1q)^d\}$ &
+ $\min\{\varepsilon_-\varepsilon_+^{\frac r2-1},q\,\ell(\frac1q)^{d\alpha_r}\}$ & $q$\\
+\hline
+\end{tabular}
+\caption{Order of the sampling term $S$ and of the nuisance term $N$ in the
+minimax rate $\min\{\varepsilon_g,S+N\}$ under $L_r$ nuisance control, with the
+target class (including the ball radius $R$ and kernel parameters) held fixed. Here
+$q=\varepsilon_g\varepsilon_m$, $\varepsilon_+$ and $\varepsilon_-$ are the
+larger and the smaller of the two error radii, $\alpha_r=4/r-1$, and
+$\ell(t)\approx\log t/\log\log t$ is defined in~\eqref{eq:gauss-scale}. For
+linear classes, $Z_\eta$ denotes the whitened feature vector of Section~\ref{subsec:blp-classes}
+and $N$ is the worst-case projected nuisance product
+$\mathfrak P_{\eta,r}$ of~\eqref{eq:lr-blp-product}. The entries $q$ give its
+order up to feature-dependent constants (Corollary~\ref{cor:lr-blp-product}),
+while at $r=2$ with unbounded whitened features
+$\mathfrak P_{\eta,2}$ depends on their tails. The
+sampling lower bound at $r=\infty$ also requires
+$\max_{\omega\in\{-1,1\}^{d_\eta}}\|\omega^\top Z_\eta\|_\infty\lesssim\sqrt{d_\eta}$
+(Theorem~\ref{thm:lr-blp-minimax}). The
+polynomial-spectrum row assumes the interpolation and localization conditions of
+Section~\ref{subsec:rkhs-poly}, which hold for Sobolev and Mat\'ern spaces
+(Proposition~\ref{prop:sobolev-cube}).}
+\label{tab:rates}
+\end{table}
+
+Two conclusions follow from Table~\ref{tab:rates}. First, for both kinds of RKHS
+balls, $L_4$ is the weakest $L_r$ norm that yields the product rate
+$\varepsilon_g\varepsilon_m$, which is the standard doubly robust error rate.
+Indeed, for every $r<4$ and equal error radii
+$\varepsilon_g=\varepsilon_m=\varepsilon$, the nuisance term is of strictly
+larger order than $\varepsilon^2$ (Corollary~\ref{cor:l4-weakest}). In the
+other direction, nuisance control in norms stronger than $L_4$ does not improve
+on $\varepsilon_g\varepsilon_m$. Second, linear classes behave differently
+from the RKHS balls: the product rate holds for every $r> 2$ when the whitened features
+are sub-Gaussian, and persists down to $r=2$ when they are bounded.
+
+This contrast comes from the pairing between the product of nuisance errors
+left after orthogonalization and the estimation error
+$f=\hat\theta-\theta_0^\gH$. For $r\ge4$, $L_4$ nuisance control bounds the product in
+$L_2$, so Cauchy--Schwarz controls the pairing through $\|f\|_2$ regardless of
+$\gH$. For $2\le r<4$, H\"older's inequality controls the pairing through
+$\|f\|_{r/(r-2)}$ with $r/(r-2)>2$ (reaching $\infty$ at $r=2$). For $f$ of
+unit $L_2$ norm, this norm is large when $f$ is sharply localized.
+The two families differ in how large the ratio $\|f\|_{r/(r-2)}/\|f\|_2$ can
+be. Over the RKHS balls, functions can be localized at small scales, which
+inflates this ratio. Over a linear class, sub-Gaussian tails keep it bounded
+for every $r>2$, and bounded whitened features also control it at $r=2$. The
+lower bounds show that this worst-case pairing is attained. We perturb the
+propensity score and both outcome regressions by localized functions,
+multiplied by random signs across a fine partition of $[0,1]^d$. The CATE then
+shifts by the same function for every sign pattern, while the law of one
+observation, averaged over the signs, is unchanged.
+
+Our results at $r=2$ relate to Example~1 of \citet{foster2023orthogonal} as
+follows. Their bound has exponent $2/(1+p)$ and rests on an $L_\infty$--$L_2$
+interpolation inequality \citep{mendelson2010regularization}. Our RKHS upper
+bound uses the same inequality and shows that the cross-fitted DR-learner
+attains the same exponent. The main contribution at $r=2$ is therefore the
+matching structure-agnostic lower bound, which shows that this exponent cannot
+be improved.
+
+The paper is organized as follows. Section~\ref{sec:setup} introduces the
+setup, including the DR-learner and the structure-agnostic minimax risk.
+Sections~\ref{sec:rkhs} and~\ref{sec:linear} state our main results, the
+minimax rates for every $r\ge2$, first for RKHS balls and then for linear
+classes. Section~\ref{sec:special-cases} then examines the cases $r=2$
+and $r\ge4$ that motivate the paper, and the range $2<r<4$ between them.
+Section~\ref{sec:upper-bound} proves the upper bounds. The lower bounds are
+proved in Appendix~\ref{sec:proofs}, and Appendix~\ref{app:tools} collects the
+technical tools used in the proofs. Appendices~\ref{app:poly-rkhs}
+and~\ref{app:gauss-rkhs} verify the RKHS assumptions for Sobolev, Mat\'ern and
+Gaussian kernels. Finally, Appendix~\ref{app:additional-experiments}
+illustrates the $L_2$ results numerically.
+
+\subsection{Related work}
+\label{subsec:related-work}
+
+\medskip\noindent\textbf{Doubly robust and orthogonal estimation.}
+Doubly robust pseudo-outcomes for average and heterogeneous treatment effects
+have a long history in semiparametric inference, going back to
+\citet{bang2005doubly, tan2010bounded} and the broader Neyman-orthogonal
+moment literature surveyed in \citet{chernozhukov2017double,
+chernozhukov2018double}. The cross-fitted DR-learner studied here was
+developed by \citet{semenova2021debiased, kennedy2023towards}, with the closely
+related R-learner introduced by \citet{nie2021quasi}, and analyzed in the
+framework of orthogonal statistical learning by \citet{foster2023orthogonal}.
+\citet{kennedy2023towards} bounds the error of the DR-learner through
+products of nuisance errors in local, weighted $L_2$ norms around the target
+point, and contrasts this with the $L_4$ errors of
+\citet{foster2023orthogonal}. In contrast, our error radii are global, and our lower bounds show
+what global $L_r$ error radii alone can guarantee. Our cross-fitting builds on
+\citet{newey2018cross}, and \citet{chernozhukov2022locally,
+chernozhukov2022automatic} extend orthogonalization to functionals of the
+regression adjustments.
+
+\medskip\noindent\textbf{Heterogeneous treatment effect estimation.}
+Beyond DR-learners, a substantial literature proposes other estimators of the
+CATE. These include causal forests and generalized random forests
+\citep{wager2018estimation, athey2019generalized}, Bayesian causal forests
+\citep{hahn2020bayesian}, meta-learners
+\citep{kunzel2019metalearners,curth2021nonparametric}, and neural-network
+methods based on representation learning \citep{shalit2017estimating} or deep
+learning \citep{farrell2021deep}. Our goal is different. Rather than proposing
+a new learner, we characterize the optimal error attainable from black-box
+nuisance estimates.
+
+\medskip\noindent\textbf{Minimax rates for nonparametric causal estimation.}
+\citet{kennedy2022minimax} establish pointwise minimax rates for CATE under
+H\"older-smooth nuisances. \citet{balakrishnan2023fundamental} introduce the
+structure-agnostic framework for functional estimation, and earlier work of
+\citet{robins2008higher, robins2017minimax, liu2017semiparametric,
+van2014higher} treats higher-order influence functions and minimax rates for
+average causal effects. Most directly related, \citet{jin2024structure}
+establish structure-agnostic optimality of doubly robust learning for the
+ATE and ATT, \citet{jin2025normal} characterize the role of the noise
+distribution in structure-agnostic estimation, and \citet{jin2025sharp}
+sharpen structure-agnostic lower bounds for general linear functionals,
+including the BLP coefficient considered here. Our lower bounds constrain the
+nuisance errors through their $L_r(P_X)$ error radii, following
+\citet{balakrishnan2023fundamental, mackey2018orthogonal, foster2023orthogonal,
+jin2024structure}, and the standard nonparametric lower-bound techniques go back
+to \citet{stone1982optimal}.
+
+\medskip\noindent\textbf{Local Rademacher complexity and RKHS regression.}
+The sampling part of our upper bounds is controlled by local Rademacher
+complexity and the associated critical radius
+\citep{bartlett2005local,mendelson2010regularization,yang2017randomized},
+with polynomial-spectrum applications in
+\citet{caponnetto2007optimal,steinwart2009optimal,fischer2020sobolev}. For the
+Gaussian kernel under uniform design on a cube we derive the spectrum and the
+resulting logarithmic factors in Appendix~\ref{app:gauss-rkhs}.
+
+\subsection{Notation}
+\label{subsec:notations}
+
+For $v\in\R^k$, $\|v\|$ and $\|v\|_2$ denote the Euclidean norm. For a
+measurable $f:\R^{k_1}\to\R^{k_2}$ and a distribution $P$ on
+$\R^{k_1}$, $\|f\|_{P,r}=(\int\|f\|^r\,\mathrm dP)^{1/r}$ for $r\in(0,\infty)$
+and $\|f\|_{P,\infty}=\operatorname*{ess\,sup}_{P}\|f\|$. We write $\|f\|_r$
+when $P=P_X$ is clear from context. We write $a_n\lesssim b_n$ (or
+$a_n=\gO(b_n)$) if $|a_n|\le C|b_n|$ for a constant $C$, $a_n\gtrsim b_n$ (or
+$a_n=\Omega(b_n)$) for the reverse bound, and $a_n\asymp b_n$ when both hold.
+Constants may depend on the fixed problem parameters stated in each result,
+including the norm index $r$, and do not depend on $n$, on the error
+radii or on the estimator. For a real random variable $V$ and $a\in\{1,2\}$,
+$\|V\|_{\psi_a}=\inf\{t>0:\E\exp(|V|^a/t^a)\le2\}$ denotes the
+sub-exponential norm ($a=1$) and the sub-Gaussian norm ($a=2$).

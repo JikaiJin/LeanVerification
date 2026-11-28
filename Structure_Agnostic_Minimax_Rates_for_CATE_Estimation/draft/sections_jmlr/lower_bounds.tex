@@ -1,0 +1,166 @@
+\section{Notable special cases}\label{sec:special-cases}
+
+In this section, we specialize the minimax rates of
+Sections~\ref{sec:rkhs} and~\ref{sec:linear} to the norms that motivate the paper. We begin
+with $L_2$ nuisance control, which is what squared-loss regression provides.
+We then turn to $L_4$ nuisance control, which is what the standard
+orthogonal-learning analysis of the DR loss assumes. Lastly, we examine the
+intermediate range $2<r<4$, and show that $L_4$ is the weakest $L_r$ norm that
+yields the product rate over the RKHS balls.
+Corollaries~\ref{cor:l2-nuisance-lb}--\ref{cor:l4-rates} follow directly from
+the results of Section~\ref{sec:rkhs}.
+
+\subsection{\texorpdfstring{$L_2$}{L2} nuisance control}\label{subsec:l2-control}
+
+We begin with $L_2$ nuisance control. The main implication is that the product
+rate fails for both kinds of RKHS balls. We first state the nuisance lower
+bound, which is the new ingredient, and then the resulting minimax rate. At $r=2$ we write $\gF_\circ(\varepsilon_g,\varepsilon_m)$ and
+$\mathfrak M^{\rm sa}_{n,\gamma}$ for the local class and the global risk.
+
+\begin{corollary}[Nuisance lower bounds under $L_2$ nuisance control]
+\label{cor:l2-nuisance-lb}
+Under the hypotheses of Theorem~\ref{thm:lr-rkhs-lower} with $r=2$, for every
+$n\ge1$ and all sufficiently small $\varepsilon_g,\varepsilon_m>0$,
+\begin{align}
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ(\varepsilon_g,\varepsilon_m)\bigr)
+ &\gtrsim\min\left\{\varepsilon_g,\varepsilon_m,R^{p/(1+p)}(\varepsilon_g\varepsilon_m)^{1/(1+p)}\right\},
+ &&\text{polynomial spectrum},\label{eq:poly-lb-final}\\
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ(\varepsilon_g,\varepsilon_m)\bigr)
+ &\gtrsim\min\left\{\varepsilon_g,\varepsilon_m,
+ \varepsilon_g\varepsilon_m\ell\!\left(\frac{R}{\varepsilon_g\varepsilon_m}\right)^d\right\},
+ &&\text{Gaussian}.\label{eq:gauss-lb-final}
+\end{align}
+\end{corollary}
+
+Each of the three terms in Corollary~\ref{cor:l2-nuisance-lb} comes from a
+different constraint on the functions $u$ and $v$ in the construction behind
+Theorem~\ref{thm:lr-rkhs-lower}. When the error radii are comparable, the
+requirement that the CATE shift $-2uv$ lie in the ball $H_R$ sets the scale of
+localization, which gives the last term
+in~\eqref{eq:poly-lb-final}--\eqref{eq:gauss-lb-final}. When one error radius
+is much smaller than the other, the limiting constraint is instead a sup-norm
+bound on $u$ or $v$, which keeps the perturbed nuisances in $[c,1-c]$. The
+lower bound is then of the order of the smaller radius, $\varepsilon_g$ or
+$\varepsilon_m$.
+
+Figure~\ref{fig:phase-diagram} evaluates this lower-bound construction numerically for
+the periodic Sobolev space $H^1$ on $[0,1]$
+(Appendix~\ref{subsec:numerical-evidence} describes the computation). For small
+error radii the three regimes of~\eqref{eq:poly-lb-final} appear, and the fitted
+boundaries have the predicted slopes $2$ and $1/2$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/v2_phase_diagram.pdf}
+  \caption{Separation $B(\varepsilon_m,\varepsilon_g)$ of the lower-bound construction
+    under $L_2$ nuisance control in $H^1_{\rm per}[0,1]$ ($p=1/2$, $R=1$, $c=0.2$) on
+    a $61\times61$ grid of $(\log_{10}\varepsilon_m,\log_{10}\varepsilon_g)\in[-8,-1]^2$.
+    \textbf{(a)}~$\log_{10}\{B/\min(\varepsilon_m,\varepsilon_g)\}$. The
+    dashed line is $\varepsilon_g=\varepsilon_m$.
+    \textbf{(b)}~Local slope $\partial\log B/\partial\log\varepsilon_g$ by
+    central differences. It is $1$ where the limiting constraint is the
+    sup-norm bound on the propensity perturbation, $2/3$ where it is the ball
+    radius and $0$ where it is the sup-norm bound on the outcome
+    perturbation, matching the three terms of
+    $\min\{\varepsilon_g,\varepsilon_m,(\varepsilon_g\varepsilon_m)^{2/3}\}$.
+    The dotted lines are the fitted boundaries
+    $\log_{10}\varepsilon_g=2.000\log_{10}\varepsilon_m+3.02$ and
+    $\log_{10}\varepsilon_g=0.500\log_{10}\varepsilon_m-1.96$.}
+  \label{fig:phase-diagram}
+\end{figure}
+
+At $r=2$, Theorem~\ref{thm:lr-minimax} reads as follows.
+
+\begin{corollary}[Minimax rates under $L_2$ nuisance control]
+\label{cor:matching-rates-rkhs}
+Under the hypotheses of Theorem~\ref{thm:lr-minimax} with $r=2$, for all
+sufficiently large $n$ and all sufficiently small
+$\varepsilon_g,\varepsilon_m\ge0$,
+\begin{align}
+ \mathfrak M^{\rm sa}_{n,\gamma}(\varepsilon_g,\varepsilon_m)
+ &\asymp\min\{\varepsilon_g,S_{\rm poly}+N_{{\rm poly},2}\},
+ &&\text{polynomial spectrum},\label{eq:matching-rkhs-poly}\\
+ \mathfrak M^{\rm sa}_{n,\gamma}(\varepsilon_g,\varepsilon_m)
+ &\asymp\min\{\varepsilon_g,S_{\rm gau}+N_{{\rm gau},2}\},
+ &&\text{Gaussian}.\label{eq:matching-rkhs-gauss}
+\end{align}
+\end{corollary}
+
+With equal
+error radii $\varepsilon_g=\varepsilon_m=\varepsilon$, the polynomial-spectrum nuisance term
+is of order $\varepsilon^{2/(1+p)}$ rather than $\varepsilon^2$, and the
+Gaussian nuisance term exceeds $\varepsilon^2$ by the factor
+$\ell(R/\varepsilon^2)^d$. Corollary~\ref{cor:l2-nuisance-lb} shows that the
+exponent $2/(1+p)$ of \citet[Example~1]{foster2023orthogonal} cannot be
+improved by any estimator.
+
+For linear classes the product rate can hold at $r=2$.
+Theorem~\ref{thm:lr-blp-minimax} with $r=2$ gives the rate
+$\min\{\varepsilon_g,\sqrt{d_\eta/n}+\mathfrak P^\circ_{\eta,2}\}$, and by
+Corollary~\ref{cor:lr-blp-product} the nuisance term $\mathfrak P^\circ_{\eta,2}$
+is of order $\varepsilon_g\varepsilon_m$ when the whitened features are
+bounded.
+
+\subsection{\texorpdfstring{$L_4$}{L4} nuisance control and stronger norms}
+\label{subsec:l4-control}
+
+We next consider $r\ge4$. Here both entries of each nuisance term reduce to
+$q=\varepsilon_g\varepsilon_m$, so Theorem~\ref{thm:lr-minimax} gives the
+product rate for both kinds of RKHS balls.
+
+\begin{corollary}[Minimax rates under $L_4$ nuisance control]\label{cor:l4-rates}
+Under the hypotheses of Theorem~\ref{thm:lr-minimax} with $r\in[4,\infty]$,
+for all sufficiently large $n$ and all sufficiently small
+$\varepsilon_g,\varepsilon_m\ge0$,
+\[
+ \mathfrak M^{{\rm sa},(r)}_{n,\gamma}(\varepsilon_g,\varepsilon_m)
+ \asymp\min\{\varepsilon_g,\,S_n+\varepsilon_g\varepsilon_m\}.
+\]
+\end{corollary}
+
+Thus, as in the standard orthogonal-learning analysis, the target class enters
+only through the sampling term. Norms stronger than $L_4$ give the same rate.
+
+\subsection{Intermediate norms}\label{subsec:intermediate-norms}
+
+Lastly, we consider the range $2<r<4$, where $0<\alpha_r<1$. The rates
+interpolate between the two cases above. Consider first equal error radii
+$\varepsilon_g=\varepsilon_m=\varepsilon$ and fixed $R$. In the
+polynomial-spectrum case the nuisance term has order
+$\varepsilon^{2/(1+p\alpha_r)}$, because the second entry of the minimum is the
+smaller one for small $\varepsilon$ ($2/(1+p\alpha_r)\ge r/2$ when $p\le1$).
+The exponent rises continuously from $2/(1+p)$ at $r=2$ to $2$ at $r=4$. In the
+Gaussian case the nuisance term has order
+$\varepsilon^2\ell(R/\varepsilon^2)^{d\alpha_r}$, and its logarithmic factor
+weakens to a constant as $r$ increases to $4$.
+
+For unequal error radii, stronger nuisance control helps in a second way.
+Recall that $\varepsilon_-=\min\{\varepsilon_g,\varepsilon_m\}$ and
+$\varepsilon_+=\max\{\varepsilon_g,\varepsilon_m\}$. The first entry
+$\varepsilon_-\varepsilon_+^{r/2-1}$ of the minimum is smaller than
+$\varepsilon_-$, so it lowers the bound that applies when
+one nuisance is estimated much more accurately than the other.
+
+\begin{corollary}[$L_4$ is the weakest norm giving the product rate]
+\label{cor:l4-weakest}
+Under the hypotheses of Theorem~\ref{thm:lr-rkhs-lower}, fix $r\in[1,4)$ and
+$n\ge1$, where for $r<2$ the local class $\gF^{(r)}_\circ$ is defined
+by~\eqref{local-set-2} with this $r$. Then
+\[
+ \lim_{\varepsilon\downarrow0}\ \varepsilon^{-2}\,
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ^{(r)}(\varepsilon,\varepsilon)\bigr)
+ =\infty .
+\]
+\end{corollary}
+
+\begin{proof}
+For $r\in[2,4)$, Theorem~\ref{thm:lr-rkhs-lower} bounds the risk below by
+$c_rN_r$. At equal error radii $N_r$ has the orders computed above (and, for $r=2$,
+after Corollary~\ref{cor:matching-rates-rkhs}): $\varepsilon^{2/(1+p\alpha_r)}$
+in the polynomial-spectrum case, whose exponent is below two, and
+$\varepsilon^2\ell(R/\varepsilon^2)^{d\alpha_r}$ in the Gaussian case, whose
+logarithmic factor diverges because $\alpha_r>0$. Hence
+$N_r/\varepsilon^2\to\infty$. For $r<2$, $\|\cdot\|_r\le\|\cdot\|_2$, so the
+$L_r$ local class contains the $L_2$ local class with the same error radii, and its
+risk is at least the case $r=2$.
+\end{proof}

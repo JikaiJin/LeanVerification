@@ -1,0 +1,508 @@
+\section{Proof of the upper bounds}\label{sec:upper-bound}
+
+In this section, we prove the upper bounds for the cross-fitted DR-learner:
+Proposition~\ref{prop:lr-blp-upper} for linear classes and
+Theorem~\ref{thm:lr-rkhs-upper} for RKHS balls. Both proofs follow the same
+plan. They separate a sampling term from the conditional
+bias~\eqref{eq:exact-bias} of the pseudo-outcome, and bound the two separately.
+The difference lies in where the bias appears. For linear classes it is an
+additive term in the normal equations. For RKHS balls it appears through its
+inner product with the estimation error.
+
+\medskip\noindent\textbf{Cross-fitting.} Both proofs handle cross-fitting in
+the same way. Fix an evaluation fold $I_k$, and condition on the partition and
+on the training sample outside $I_k$. The fitted nuisances of this fold are
+then deterministic functions, and the observations in $I_k$ are i.i.d.\ and
+independent of them. We apply a concentration inequality on the fold under
+this conditioning, and then integrate over the training sample. A union bound
+over the $L$ folds gives the unconditional statement. The contribution of
+fold $k$ enters with weight $w_k:=|I_k|/n$, and $|I_k|\ge n/(2L)$ when
+$n\ge2L$.
+
+We use the following notation and bounds for fold $k$. Write
+$\nu_{g,k}=\hat g^{(-k)}-g_0$ and $\nu_{a,k}=\hat a^{(-k)}-a_0$ for the nuisance
+errors, and $b_k$ for the conditional bias~\eqref{eq:exact-bias} of its
+pseudo-outcome. On the event $\mathcal E_{\rm nuis}$, for every $s\in[1,r]$
+and every fold,
+\begin{equation}\label{eq:fold-nuisance-norms}
+ \|\nu_{a,k}\|_{P_{DX},s}\le c_o^{-2}\varepsilon_m,\quad
+ \|\nu_{g,k}\|_{P_{DX},s}\le2^{1/s}\varepsilon_g,\quad
+ \|\nu_{a,k}\|_\infty\le 1/c_o,\quad
+ \|\nu_{g,k}\|_\infty\le M_Y,
+\end{equation}
+with the convention $2^{1/\infty}:=1$. We verify the four bounds in turn. By
+clipping and by overlap, $\hat m^{(-k)}$ and $m_0$ both take values in
+$[c_o,1-c_o]$, which gives
+$|\nu_{a,k}(D,X)|\le c_o^{-2}|\hat m^{(-k)}(X)-m_0(X)|$. The first bound
+follows because $\|\cdot\|_s\le\|\cdot\|_r$ for $s\le r$. For the second,
+averaging over $D$ gives
+$\E|\nu_{g,k}(D,X)|^s\le\sum_{a\in\{0,1\}}\|\nu_{g,k}(a,\cdot)\|_s^s\le2\varepsilon_g^s$.
+The third holds because, for each value of $D$, $\hat a^{(-k)}$ and $a_0$ have
+the same sign and absolute value at most $1/c_o$. The fourth holds because
+$\hat g^{(-k)}$ and $g_0$ both take values in $[Y_{\min},Y_{\max}]$. Lastly,
+clipping also bounds the pseudo-outcome of every fold:
+\begin{equation}\label{eq:pseudo-outcome-bound}
+ |Y_{\dr}(Z;\hat g^{(-k)},\hat a^{(-k)})|\le M_Y(1+1/c_o).
+\end{equation}
+
+\subsection{Linear classes}\label{subsec:blp}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lr-blp-upper}]
+The proof has four steps. We first use the normal equations to write the
+error of the least-squares coefficient as the inverse Gram matrix applied to
+the sum of a noise vector and a bias vector. This calculation follows
+\citet{semenova2021debiased}. We then bound the inverse Gram matrix, the bias
+vector, and the fluctuations of the two vectors in turn.
+
+\emph{Step 1: Normal equations.} Let
+$\eps_{\mathrm{proj}}(X):=\theta_0(X)-(v^\star)^\top\eta(X)$ be the
+approximation error of the BLP. By the definition of $v^\star$,
+$\E[\eta(X)\eps_{\mathrm{proj}}(X)]=0$. For $i\in I_k$ write
+$\tilde Y_i-\theta_0(X_i)=U_i+b_k(X_i)$, where $U_i$ is centered given $X_i$
+and the training sample of fold $k$. With $\eta_i=\eta(X_i)$, define the noise
+and bias vectors
+\[
+ U_n:=\frac1n\sum_{i=1}^n\eta_i\{U_i+\eps_{\mathrm{proj}}(X_i)\},\qquad
+ B_n:=\frac1n\sum_{k=1}^L\sum_{i\in I_k}\eta_i\,b_k(X_i).
+\]
+Since $\theta_0(X_i)=(v^\star)^\top\eta_i+\eps_{\mathrm{proj}}(X_i)$, the
+normal equations give, on the event that $\hat\Sigma_\eta$ is invertible,
+$\hat v-v^\star=\hat\Sigma_\eta^{-1}(U_n+B_n)$. Measuring this error in the
+norm $\|\cdot\|_{\Sigma_\eta}$ gives
+\begin{equation}
+    \label{eq:blp-error-explicit}
+    \|\hat v-v^\star\|_{\Sigma_\eta}
+    \le
+    \|\Sigma_\eta^{1/2}\hat\Sigma_\eta^{-1}\Sigma_\eta^{1/2}\|_{*}\,
+    \big\|\Sigma_\eta^{-1/2}(U_n+B_n)\big\|_2,
+\end{equation}
+where $\|\cdot\|_*$ is the operator norm. Step~2 bounds the first factor, and
+Steps~3 and~4 bound the second.
+
+\emph{Step 2: Gram matrix.} We show that the first factor
+in~\eqref{eq:blp-error-explicit} is at most $2$ with probability at least
+$1-\delta/2$. Let $Z_{\eta,i}=\Sigma_\eta^{-1/2}\eta_i$ and
+$\hat B:=n^{-1}\sum_iZ_{\eta,i}Z_{\eta,i}^\top$, so that
+$\Sigma_\eta^{1/2}\hat\Sigma_\eta^{-1}\Sigma_\eta^{1/2}=\hat B^{-1}$. It
+suffices to show that the symmetric matrix $\Delta:=\hat B-I$ has operator
+norm at most $1/2$.
+
+Fix a unit vector $\omega$. By Assumption~\ref{asmp:eta-tails}, the variable
+$(\omega^\top Z_{\eta,i})^2-1$ is centered and satisfies
+$\|(\omega^\top Z_{\eta,i})^2-1\|_{\psi_1}\le CK_2^2$. Bernstein's inequality
+for sub-exponential variables \citep[Chapter~2]{wainwright2019high} then
+gives, with probability at least $1-2e^{-\tau}$,
+\[
+ |\omega^\top\Delta\omega|
+ =\Bigl|\frac1n\sum_i\{(\omega^\top Z_{\eta,i})^2-1\}\Bigr|
+ \le CK_2^2\Bigl(\sqrt{\frac\tau n}+\frac\tau n\Bigr).
+\]
+To make this bound uniform in $\omega$, take a $1/4$-net $\mathcal N$ of the
+unit sphere with $|\mathcal N|\le9^{d_\eta}$
+\citep[Chapter~5]{wainwright2019high}. Let $\omega$ be a unit vector with
+$|\omega^\top\Delta\omega|=\|\Delta\|_*$, and let $\omega'$ be a net point with
+$\|\omega-\omega'\|_2\le1/4$. Then
+\[
+ |\omega^\top\Delta\omega-\omega'^\top\Delta\omega'|
+ \le2\|\omega-\omega'\|_2\|\Delta\|_*\le\frac{\|\Delta\|_*}2,
+\]
+so $\|\Delta\|_*\le2\max_{\omega'\in\mathcal N}|\omega'^\top\Delta\omega'|$. We
+now apply the Bernstein bound to every net point, with
+$\tau=d_\eta\log9+\log(4/\delta)$. By a union bound, it holds for all net
+points simultaneously with probability at least $1-\delta/2$. For
+$n\ge C\{d_\eta+\log(4/\delta)\}$ its right side is at most $1/4$, and
+therefore $\|\Delta\|_*\le1/2$. On this event $\hat\Sigma_\eta$ is invertible
+and $\|\hat B^{-1}\|_*\le2$.
+
+\emph{Step 3: Bias.} We next bound the population part of the bias vector. By
+Lemma~\ref{lem:mixed-bias}, $b_k=u_k\bar\nu_k$ with
+$u_k=\hat m^{(-k)}-m_0$ and
+$\bar\nu_k=\nu_{g,k}(1,\cdot)/\hat m^{(-k)}+\nu_{g,k}(0,\cdot)/(1-\hat m^{(-k)})$.
+On $\mathcal E_{\rm nuis}$, clipping gives $\|u_k\|_r\le\varepsilon_m$,
+$\|u_k\|_\infty\le1$, $\|\bar\nu_k\|_r\le2\varepsilon_g/c_o$ and
+$\|\bar\nu_k\|_\infty\le2M_Y/c_o$. The pair $(u_k,\bar\nu_k)$ is therefore
+feasible for the supremum~\eqref{eq:lr-blp-product} that defines
+$\mathfrak P_{\eta,r}(\varepsilon_m,2\varepsilon_g/c_o;1,2M_Y/c_o)$. Taking
+the expectation over a fresh $X$, with the training sample of fold $k$ held
+fixed, we obtain
+\[
+ \|\Sigma_\eta^{-1/2}\E[\eta(X)b_k(X)]\|_2=T_\eta(u_k\bar\nu_k)
+ \le\mathfrak P_{\eta,r}\Bigl(\varepsilon_m,\frac{2\varepsilon_g}{c_o};1,\frac{2M_Y}{c_o}\Bigr).
+\]
+
+\emph{Step 4: Fluctuations.} It remains to bound the deviation of
+$\Sigma_\eta^{-1/2}(U_n+B_n)$ from the population bias of Step~3. For
+$i\in I_k$ we have
+$U_i+\eps_{\mathrm{proj}}(X_i)+b_k(X_i)=\tilde Y_i-\theta_{\rm BLP}(X_i)$, so
+\[
+ \Sigma_\eta^{-1/2}(U_n+B_n)
+ =\frac1n\sum_{k=1}^L\sum_{i\in I_k}
+ Z_{\eta,i}\{\tilde Y_i-\theta_{\rm BLP}(X_i)\}.
+\]
+Conditionally on the training sample of fold $k$, the summands of that fold
+are i.i.d.\ with mean $\E[Z_\eta b_k(X)]$, because $U_i$ is centered given
+$X_i$ and $\E[Z_\eta\eps_{\mathrm{proj}}(X)]=0$. Hence
+\[
+ \Sigma_\eta^{-1/2}(U_n+B_n)=\sum_{k=1}^Lw_k\bigl\{\E[Z_\eta b_k(X)]+F_k\bigr\},
+\]
+where $F_k$ is the average over $i\in I_k$ of the centered vectors
+$Z_{\eta,i}\{\tilde Y_i-\theta_{\rm BLP}(X_i)\}-\E[Z_\eta\{\tilde Y-\theta_{\rm BLP}(X)\}]$.
+
+To bound $F_k$, we check that these vectors are sub-exponential. The
+pseudo-outcome is bounded by~\eqref{eq:pseudo-outcome-bound}. The BLP satisfies
+$\theta_{\rm BLP}(X)=\langle\Sigma_\eta^{1/2}v^\star,Z_\eta\rangle$, which is
+sub-Gaussian by Assumption~\ref{asmp:eta-tails}, with
+$\|\Sigma_\eta^{1/2}v^\star\|_2=\|\theta_{\rm BLP}\|_2\le\|\theta_0\|_2\le M_Y$.
+For every unit vector $\omega$, the variable
+$\langle\omega,Z_\eta\rangle\{\tilde Y-\theta_{\rm BLP}(X)\}$ is therefore a
+product of two sub-Gaussian variables, and its $\psi_1$ norm is bounded in
+terms of $K_2,c_o,M_Y$. Lemma~\ref{cor:vector-bernstein-iid}, applied on each
+fold with failure probability $\delta/(2L)$, gives
+$\|F_k\|_2\le C\sqrt{\{d_\eta+\log(8L/\delta)\}/n}$ under the sample-size
+condition of the proposition.
+
+\emph{Conclusion.} The events of Steps~2 and~4 and $\mathcal E_{\rm nuis}$
+hold together with probability at least $1-\delta-\delta_{\rm nuis}$. On their
+intersection, Steps~3 and~4 and $\sum_kw_k=1$ give
+\[
+ \big\|\Sigma_\eta^{-1/2}(U_n+B_n)\big\|_2
+ \le\mathfrak P_{\eta,r}\Bigl(\varepsilon_m,\frac{2\varepsilon_g}{c_o};1,\frac{2M_Y}{c_o}\Bigr)
+ +C\sqrt{\frac{d_\eta+\log(8L/\delta)}n}.
+\]
+Together with~\eqref{eq:blp-error-explicit} and Step~2, this
+proves~\eqref{eq:lr-blp-upper}.
+\end{proof}
+
+\subsection{RKHS balls}\label{subsec:rkhs-upper}
+
+The proof for RKHS balls has three steps. We first bound the local Rademacher
+complexity of the class through its spectrum (Lemma~\ref{lem:crit-spectral}),
+and compute the resulting critical radius (Lemma~\ref{lem:critical-radii}). We
+then prove a master inequality, which bounds the estimation error by the
+critical radius plus the pairing between the nuisance bias and the estimation
+error (Lemma~\ref{lem:master}). Lastly, we bound this pairing in two ways,
+which give the two entries of the nuisance term.
+
+Throughout this subsection $\gH=H_R$, $\theta_*=\theta_0^\gH$, and the
+constants may depend on $R,L,\kappa,c_o,M_Y$ and the fixed kernel. Let
+$\mathfrak R_N(\mathcal V)=\E\sup_{f\in\mathcal V}|N^{-1}\sum_{i=1}^N\epsilon_i f(X_i)|$
+be the expected absolute Rademacher average, with independent Rademacher
+signs $\epsilon_i$, and for $\rho>0$ put
+$\mathcal V_\rho=\{\theta-\theta_*:\theta\in H_R,\ \|\theta-\theta_*\|_2\le\rho\}$.
+
+\begin{lemma}[Spectral local complexity]\label{lem:crit-spectral}
+For every $\rho>0$,
+\[
+ \mathfrak R_N(\mathcal V_\rho)
+ \le\sqrt2\,\Bigl\{\frac1N\sum_j\min(\rho^2,4R^2\lambda_j)\Bigr\}^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+We expand the functions of $\mathcal V_\rho$ in the eigenbasis, and apply the
+Cauchy--Schwarz inequality with weights that combine the two constraints on
+their coefficients. Since $\theta$ and $\theta_*$ both lie in $H_R$, the class
+$\mathcal V_\rho$ is contained in $H_{2R}\cap\{\|f\|_2\le\rho\}$. A function
+$f=\sum_j\beta_j\phi_j$ in this set therefore satisfies
+$\sum_j\beta_j^2\le\rho^2$ and $\sum_j\beta_j^2/\lambda_j\le4R^2$. Put
+$a_j=\min(\rho^2,4R^2\lambda_j)$. Then
+\[
+ \sum_j\frac{\beta_j^2}{a_j}
+ \le\sum_j\frac{\beta_j^2}{\rho^2}+\sum_j\frac{\beta_j^2}{4R^2\lambda_j}\le2.
+\]
+Write $G_j=N^{-1}\sum_i\epsilon_i\phi_j(X_i)$. The Cauchy--Schwarz inequality
+gives
+\[
+ \Bigl|\frac1N\sum_i\epsilon_if(X_i)\Bigr|=\Bigl|\sum_j\beta_jG_j\Bigr|
+ \le\Bigl(\sum_j\frac{\beta_j^2}{a_j}\Bigr)^{1/2}\Bigl(\sum_ja_jG_j^2\Bigr)^{1/2}
+ \le\sqrt2\,\Bigl(\sum_ja_jG_j^2\Bigr)^{1/2}.
+\]
+The right side does not depend on $f$, so it also bounds the supremum over
+$\mathcal V_\rho$. We now take expectations. Jensen's inequality gives
+$\E(\sum_ja_jG_j^2)^{1/2}\le(\sum_ja_j\E G_j^2)^{1/2}$, and $\E G_j^2=1/N$
+because the signs are independent and $\|\phi_j\|_2=1$. This is the claim.
+\end{proof}
+
+Fix a constant $C_0>0$ depending only on $L,R,\kappa,c_o,M_Y$. Its value is
+specified in the proof of Lemma~\ref{lem:master} below. We define the critical
+radius $\rho_n$ as the smallest $\rho>0$ satisfying the first inequality
+below, and the confidence radius $\rho_{n,\delta}$ by the second relation:
+\begin{equation}\label{eq:critical-radius}
+ C_0\left\{\frac1n\sum_j\min(\rho^2,4R^2\lambda_j)\right\}^{1/2}
+ \le\rho^2,
+ \qquad
+ \rho_{n,\delta}=\rho_n+\sqrt{\frac{C_0\log(8L/\delta)}n}.
+\end{equation}
+The map $\rho\mapsto\rho^{-1}\{\sum_j\min(\rho^2,4R^2\lambda_j)\}^{1/2}$ is
+nonincreasing. Hence the smallest such $\rho$ exists, and every
+$\rho\ge\rho_n$ satisfies the inequality.
+
+\begin{lemma}[Critical radii]\label{lem:critical-radii}
+For $0<\delta<1$ and all $n\ge n_0$, the following bounds hold.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Under Assumption~\ref{asmp:capacity-cond},
+\begin{equation}\label{eq:poly-critical}
+ \rho_{n,\delta}^2\le C\left\{
+ R^{2p/(1+p)}n^{-1/(1+p)}+\frac{\log(8L/\delta)}n\right\}.
+\end{equation}
+\item For the Gaussian kernel on $[0,1]^d$ under uniform design,
+\begin{equation}\label{eq:gauss-critical}
+ \rho_{n,\delta}^2\le C\left\{
+ \frac{\ell(nR^2)^d}{n}+\frac{\log(8L/\delta)}n\right\}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In both cases it suffices to exhibit a radius $\bar\rho$ that satisfies the
+first inequality in~\eqref{eq:critical-radius}. Then $\rho_n\le\bar\rho$ by
+the definition of $\rho_n$, and $(a+b)^2\le2a^2+2b^2$ gives
+$\rho_{n,\delta}^2\le2\bar\rho^2+2C_0\log(8L/\delta)/n$. In each case we
+therefore first bound the sum $\sum_j\min(\rho^2,4R^2\lambda_j)$ for a general
+$\rho$, and then choose $\bar\rho$.
+
+(i) Under Assumption~\ref{asmp:capacity-cond},
+$4R^2\lambda_j\le4C_\lambda R^2j^{-1/p}$, and this bound is below $\rho^2$
+exactly when $j\ge x_*:=(4C_\lambda R^2/\rho^2)^p$. We split the sum at
+$x_*$. The summands with $j\le x_*$ are at most $\rho^2$ each, and there are
+at most $x_*$ of them. The summands with $j>x_*$ are at most
+$4C_\lambda R^2j^{-1/p}$, which is decreasing in $j$ and below $\rho^2$. We
+bound the first of them by $\rho^2$ and the others by an integral:
+\[
+\begin{aligned}
+ \sum_j\min(\rho^2,4R^2\lambda_j)
+ &\le x_*\rho^2+\rho^2+4C_\lambda R^2\int_{x_*}^\infty y^{-1/p}\,\mathrm dy\\
+ &=\frac{(4C_\lambda R^2)^p\rho^{2-2p}}{1-p}+\rho^2
+ =C_pR^{2p}\rho^{2-2p}+\rho^2,
+\end{aligned}
+\]
+with $C_p=(4C_\lambda)^p/(1-p)$. Now take
+$\bar\rho=C_\rho R^{p/(1+p)}n^{-1/(2(1+p))}$. Using
+$\sqrt{a+b}\le\sqrt a+\sqrt b$,
+\[
+ \frac{C_0}{\bar\rho^2}\left\{\frac{C_pR^{2p}\bar\rho^{2-2p}+\bar\rho^2}{n}\right\}^{1/2}
+ \le C_0C_p^{1/2}C_\rho^{-1-p}+\frac{C_0}{C_\rho R^{p/(1+p)}n^{p/(2(1+p))}}.
+\]
+The first term on the right is at most $1/2$ once $C_\rho$ is chosen with
+$C_0C_p^{1/2}C_\rho^{-1-p}\le1/2$, and the second is at most $1/2$ for
+$n\ge n_0$. Hence $\bar\rho$ satisfies the first inequality
+in~\eqref{eq:critical-radius}, and
+$\bar\rho^2=C_\rho^2R^{2p/(1+p)}n^{-1/(1+p)}$ gives~\eqref{eq:poly-critical}.
+
+(ii) We first bound the tail of the spectrum. By
+Proposition~\ref{prop:gauss-spectrum},
+$\lambda_j\le C_2\exp\{-c_2j^{1/d}\log(e+j)\}$. This bound is decreasing in
+$j$, so for $J\ge1$ the tail sum is at most the corresponding integral, and
+the substitution $y=u^d$ gives
+\[
+ \sum_{j>J}\lambda_j
+ \le C_2d\int_{J^{1/d}}^\infty
+ u^{d-1}e^{-c_2u\log(e+u^d)}\,\mathrm du
+ \le C\int_{J^{1/d}}^\infty e^{-c'u\log(e+J)}\,\mathrm du
+ \le C'e^{-c'J^{1/d}\log(e+J)},
+\]
+with $c'=c_2/2$. The second inequality uses
+$u^{d-1}e^{-c'u\log(e+u^d)}\le C$ for $u\ge1$, and
+$\log(e+u^d)\ge\log(e+J)$ on the range of integration.
+
+We next choose $J$ so that this tail is of order $\rho^2/R^2$. Put
+$z=R/\rho$. As $z\to\infty$, $\ell(z)\log(e+\ell(z))\asymp\log z$ by
+Lemma~\ref{lem:ell-properties}(ii). Take
+$J=\lceil C_J\ell(z)^d\rceil$ with $C_J\ge1$. Then
+$J^{1/d}\ge C_J^{1/d}\ell(z)$ and $\log(e+J)\ge\log(e+\ell(z))$, so
+\[
+ c'J^{1/d}\log(e+J)\ge c''C_J^{1/d}\log z
+\]
+for large $z$, with $c''$ independent of $C_J$. Choosing $C_J$ with
+$c''C_J^{1/d}\ge2$ makes the tail at most $C'z^{-2}$, that is,
+$R^2\sum_{j>J}\lambda_j\le C\rho^2$. Bounding the first $J$ summands by
+$\rho^2$ each, we obtain
+\[
+ \sum_j\min(\rho^2,4R^2\lambda_j)\le J\rho^2+4R^2\sum_{j>J}\lambda_j
+ \le C\rho^2\ell(R/\rho)^d .
+\]
+Now take $\bar\rho=C_\rho n^{-1/2}\ell(nR^2)^{d/2}$ with $C_\rho\ge1$. For
+large $n$, the ratio $R/\bar\rho$ is large enough for the last display to
+apply, and $R/\bar\rho\le nR^2$. Since $\ell$ is nondecreasing,
+$\ell(R/\bar\rho)\le\ell(nR^2)$, and the last display gives
+\[
+ C_0\Bigl\{\frac1n\sum_j\min(\bar\rho^2,4R^2\lambda_j)\Bigr\}^{1/2}
+ \le C_0C^{1/2}\bar\rho\,n^{-1/2}\ell(nR^2)^{d/2}
+ =\frac{C_0C^{1/2}}{C_\rho}\bar\rho^2,
+\]
+which is at most $\bar\rho^2$ for $C_\rho\ge C_0C^{1/2}$. Hence $\bar\rho$
+satisfies the first inequality in~\eqref{eq:critical-radius}, which
+proves~\eqref{eq:gauss-critical}.
+\end{proof}
+
+\begin{lemma}[Master inequality]\label{lem:master}
+There is a constant $C_0$ in~\eqref{eq:critical-radius} such that, for
+$n\ge2L$ and $0<\delta<1$, with probability at least $1-\delta$, the
+cross-fitted DR-learner satisfies, with $f=\hat\theta-\theta_*$,
+\begin{equation}\label{eq:master-bound}
+ \|f\|_2^2\le C\rho_{n,\delta}^2
+       +C\sum_k w_k|\E[\nu_{a,k}\nu_{g,k}f]|,
+\end{equation}
+where the expectation integrates a fresh $(D,X)$ with the fitted nuisances
+and $f$ held fixed.
+\end{lemma}
+
+\begin{proof}
+The proof compares the empirical loss of $\hat\theta$ with that of
+$\theta_*$, and controls the difference between empirical and population
+losses uniformly over the class. It has four steps.
+
+\emph{Step 1: Loss increments.} Write
+$\tilde Y=Y_{\dr}(Z;\hat g^{(-k)},\hat a^{(-k)})$ for the pseudo-outcome of
+an observation in fold $k$. For $f\in H_R-\theta_*$, moving from $\theta_*$ to
+$\theta_*+f$ changes the squared loss of this observation by
+\[
+ \{\tilde Y-\theta_*(X)-f(X)\}^2-\{\tilde Y-\theta_*(X)\}^2
+ =f(X)^2+2\xi_kf(X),\qquad \xi_k:=\theta_*(X)-\tilde Y .
+\]
+The bound~\eqref{eq:pseudo-outcome-bound} and $|\theta_*|\le\kappa R$ give
+$|\xi_k|\le A:=\kappa R+M_Y(1+1/c_o)$.
+
+\emph{Step 2: Uniform concentration on one fold.} We apply
+Lemma~\ref{lem:local-loss-process} to the class $H_R-\theta_*$, on fold $k$
+and conditionally on its training sample. This class is star-shaped about
+zero, because $H_R$ is convex and contains $\theta_*$, and it has envelope
+$2\kappa R$. The suprema in Lemma~\ref{lem:local-loss-process} are measurable
+by Lemma~\ref{lem:measurability}. Put $\rho=\rho_{n,\delta}$ and
+$n_k:=|I_k|\ge n/(2L)$. The lemma imposes two conditions on $\rho$. For the
+first, Lemma~\ref{lem:crit-spectral} and $n_k\ge n/(2L)$ give
+\[
+ \mathfrak R_{n_k}(\mathcal V_\rho)
+ \le\sqrt{4L}\,\Bigl\{\frac1n\sum_j\min(\rho^2,4R^2\lambda_j)\Bigr\}^{1/2}
+ \le\frac{\sqrt{4L}}{C_0}\rho^2,
+\]
+where the second inequality is~\eqref{eq:critical-radius}, which holds
+because $\rho\ge\rho_n$. For the second, the definition of $\rho_{n,\delta}$
+gives $\rho^2\ge C_0\log(8L/\delta)/n\ge(C_0/(2L))\log(8L/\delta)/n_k$. We now
+choose $C_0$ so that $\sqrt{4L}/C_0\le c_{A,2\kappa R}$ and
+$C_0/(2L)\ge C_{A,2\kappa R}$. Both conditions of
+Lemma~\ref{lem:local-loss-process} then hold with sample size $n_k$ and
+failure probability $\delta/L$. Write $P$ for the expectation over a fresh
+observation and $P_{I_k}$ for the average over fold $k$. With probability at
+least $1-\delta/L$, uniformly in $f\in H_R-\theta_*$,
+\[
+ |(P-P_{I_k})(f^2+2\xi_kf)|\le\tfrac14\|f\|_2^2+C\rho^2 .
+\]
+
+\emph{Step 3: Empirical optimality.} By a union bound, the last display holds
+for all folds simultaneously with probability at least $1-\delta$. From now
+on $f=\hat\theta-\theta_*$. Since $\hat\theta$ minimizes the empirical
+loss~\eqref{eq:general-dr} over $H_R$ and $\theta_*\in H_R$, Step~1 gives
+$\sum_kw_kP_{I_k}(f^2+2\xi_kf)\le0$. Combined with Step~2, weighted by $w_k$,
+this gives
+\[
+ \sum_kw_kP(f^2+2\xi_kf)\le\tfrac14\|f\|_2^2+C\rho^2 .
+\]
+
+\emph{Step 4: Population loss.} It remains to evaluate the left side. Given
+$X$, the pseudo-outcome of fold $k$ has mean $\theta_0+b_k$, so
+\[
+ P\xi_kf=\langle\theta_*-\theta_0-b_k,f\rangle
+ =-\langle\theta_0-\theta_*,f\rangle-\langle b_k,f\rangle .
+\]
+The first term on the right is nonnegative by the variational
+inequality~\eqref{eq:proj-variational}, applied with $\theta=\hat\theta$.
+Hence
+\[
+ \sum_kw_kP(f^2+2\xi_kf)\ge\|f\|_2^2-2\sum_kw_k\langle b_k,f\rangle .
+\]
+Lastly, $\langle b_k,f\rangle=-\E[\nu_{a,k}\nu_{g,k}f]$ by
+Lemma~\ref{lem:mixed-bias}. Combining the last two displays with Step~3 gives
+$\tfrac34\|f\|_2^2\le C\rho^2+2\sum_kw_k|\E[\nu_{a,k}\nu_{g,k}f]|$, which
+is~\eqref{eq:master-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lr-rkhs-upper}]
+We work on the intersection of $\mathcal E_{\rm nuis}$ with the event of
+Lemma~\ref{lem:master}, which has probability at least
+$1-\delta-\delta_{\rm nuis}$. Let $f=\hat\theta-\theta_*$ and $t=\|f\|_2$.
+If $t=0$ there is nothing to prove. By the master
+inequality~\eqref{eq:master-bound}, it remains to bound the interaction terms
+$|\E[\nu_{a,k}\nu_{g,k}f]|$. We bound each of them in two ways. The first
+bound uses the sup-norm bounds on the nuisance errors, and gives the first
+entry of the nuisance term. The second uses an interpolation inequality for
+the class, and gives the second entry.
+
+\emph{Sup-norm bound.} We first bound the $L_2$ norm of the product
+$\nu_{a,k}\nu_{g,k}$. Suppose $\bar r>2$ and put $r'=2\bar r/(\bar r-2)$, so
+that $1/\bar r+1/r'=1/2$ and $r'\ge\bar r$. A bounded function $v$ satisfies
+\[
+ \|v\|_{r'}\le\|v\|_\infty^{1-\bar r/r'}\|v\|_{\bar r}^{\bar r/r'},
+ \qquad \frac{\bar r}{r'}=\frac{\bar r}2-1 .
+\]
+H\"older's inequality $\|uv\|_2\le\|u\|_{\bar r}\|v\|_{r'}$, the display
+above, and the bounds~\eqref{eq:fold-nuisance-norms} with $s=\bar r$ give,
+with either nuisance error in the role of $v$,
+\[
+ \|\nu_{a,k}\nu_{g,k}\|_{P_{DX},2}\le
+ C\min\{\varepsilon_m\varepsilon_g^{\bar r/2-1},\varepsilon_g\varepsilon_m^{\bar r/2-1}\}
+ =C\varepsilon_-\varepsilon_+^{\bar r/2-1}.
+\]
+The same bound holds at $\bar r=2$, by
+$\|uv\|_2\le\min\{\|u\|_2\|v\|_\infty,\|u\|_\infty\|v\|_2\}$. By the
+Cauchy--Schwarz inequality, each interaction term is therefore at most
+$C\varepsilon_-\varepsilon_+^{\bar r/2-1}t$. Inserting this
+into~\eqref{eq:master-bound} gives
+$t^2\le C\rho_{n,\delta}^2+C\varepsilon_-\varepsilon_+^{\bar r/2-1}t$.
+Solving this quadratic inequality, we obtain
+\[
+ t\le C\bigl(\rho_{n,\delta}+\varepsilon_-\varepsilon_+^{\bar r/2-1}\bigr).
+\]
+
+\emph{Interpolation bound.} Put $r^\ast=\bar r/(\bar r-2)$, with
+$r^\ast=\infty$ at $\bar r=2$, so that $2/\bar r+1/r^\ast=1$. H\"older's
+inequality with exponents $\bar r,\bar r,r^\ast$ and the
+bounds~\eqref{eq:fold-nuisance-norms} with $s=\bar r$ bound each interaction
+term by $Cq\|f\|_{r^\ast}$. Since $r^\ast\ge2$ and $2/r^\ast=1-\alpha_r$, we
+also have $\|f\|_{r^\ast}\le\|f\|_\infty^{\alpha_r}t^{1-\alpha_r}$. Hence
+\begin{equation}\label{eq:lr-holder-interpolation}
+ |\E[\nu_{a,k}\nu_{g,k}f]|
+ \le Cq\|f\|_{r^\ast}
+ \le Cq\|f\|_\infty^{\alpha_r}t^{1-\alpha_r}.
+\end{equation}
+The two cases of the theorem differ in how they bound $\|f\|_\infty$ in terms
+of $t$.
+
+\emph{Polynomial-spectrum case.} Since $f\in H_{2R}$,
+Assumption~\ref{asmp:l-infty} gives $\|f\|_\infty\le C_\infty(2R)^pt^{1-p}$.
+Inserting this into~\eqref{eq:lr-holder-interpolation} bounds each interaction
+term by $CqR^{p\alpha_r}t^{1-p\alpha_r}$, and the master
+inequality~\eqref{eq:master-bound} becomes
+\[
+ t^2\le C\rho_{n,\delta}^2+CqR^{p\alpha_r}t^{1-p\alpha_r}.
+\]
+If $p\alpha_r=0$, this is again a quadratic inequality, and it gives
+$t\le C(\rho_{n,\delta}+q)$. Otherwise we apply Young's inequality with
+exponents $2/(1-p\alpha_r)$ and $2/(1+p\alpha_r)$ to the last term, which
+bounds it by $\tfrac12t^2+C(qR^{p\alpha_r})^{2/(1+p\alpha_r)}$. Absorbing
+$\tfrac12t^2$ into the left side gives
+\[
+ t\le C\bigl\{\rho_{n,\delta}+R^{p\alpha_r/(1+p\alpha_r)}q^{1/(1+p\alpha_r)}\bigr\}.
+\]
+
+\emph{Gaussian case.} For the Gaussian kernel,
+Proposition~\ref{prop:gauss-interpolation} plays the role of
+Assumption~\ref{asmp:l-infty}. Applied in $H_{2R}$, together with
+$\ell(2R/t)\le C\ell(R/t)$ (Lemma~\ref{lem:ell-properties}), it gives $\|f\|_\infty\le Ct\ell(R/t)^d$.
+Inserting this into~\eqref{eq:lr-holder-interpolation} bounds each interaction
+term by $Cqt\ell(R/t)^{d\alpha_r}$, and the master inequality becomes
+\[
+ t^2\le C\rho_{n,\delta}^2+Cqt\,\ell(R/t)^{d\alpha_r}.
+\]
+The factor $\ell(R/t)$ still depends on $t$, so we distinguish three cases.
+If $q=0$, the interaction terms vanish and $t\le C\rho_{n,\delta}$. If
+$0<t\le q$, then $t\le q\ell(R/q)^{d\alpha_r}$ because $\ell\ge1$. If $t>q$,
+then $\ell(R/t)\le\ell(R/q)$ because $\ell$ is nondecreasing, and the
+quadratic inequality gives
+$t\le C\{\rho_{n,\delta}+q\ell(R/q)^{d\alpha_r}\}$.
+
+\emph{Conclusion.} In both cases $t$ is at most the smaller of the two
+bounds, that is, $t\le C(\rho_{n,\delta}+N_r)$.
+Lemma~\ref{lem:critical-radii} bounds $\rho_{n,\delta}$ by
+$C\{S_n+\sqrt{\log(8L/\delta)/n}\}$, which proves~\eqref{eq:lr-final-rate}.
+\end{proof}

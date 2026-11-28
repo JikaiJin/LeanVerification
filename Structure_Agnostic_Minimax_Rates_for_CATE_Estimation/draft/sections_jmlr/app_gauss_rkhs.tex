@@ -1,0 +1,496 @@
+\section{The Gaussian kernel on the cube}\label{app:gauss-rkhs}
+
+Throughout this appendix, $P_X$ is uniform on $[0,1]^d$,
+$K_\sigma(x,y)=\exp\{-\|x-y\|^2/(2\sigma^2)\}$ with $\sigma>0$, and
+$H_\sigma$ is the RKHS of the restriction of $K_\sigma$ to the cube.
+Constants in this appendix may depend on the fixed $d$ and $\sigma$.
+
+For Gaussian kernels, eigenvalue upper bounds of the form
+$\exp(-cj^{1/d})$ hold for any probability measure on a bounded set
+\citep[Theorem~5]{belkin2018approximation}. Under the uniform design on the
+cube, however, we need the sharper two-sided bound with the factor
+$\log(e+j)$, which produces the logarithmic scale $\ell$
+of~\eqref{eq:gauss-scale}. We first record the properties of $\ell$ that are
+used throughout the paper. The first two subsections then prove the
+eigenvalue bounds and the interpolation inequality used by the upper bounds,
+and the last two construct the localized functions used by the lower bounds.
+
+\begin{lemma}[Properties of $\ell$]\label{lem:ell-properties}
+The function $\ell$ of~\eqref{eq:gauss-scale} is nondecreasing and satisfies
+$\ell\ge1$. Moreover, for every $z\ge0$,
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\ell(z)\le\ell(bz)\le(1+\log b)\,\ell(z)$ for every $b\ge1$, and
+\item $\tfrac12\log(e+z)\le\ell(z)\log(e+\ell(z))\le6\log(e+z)$.
+\end{enumerate}
+In particular, $\ell(bz)\asymp\ell(z)$ for each fixed $b>0$.
+\end{lemma}
+
+\begin{proof}
+Write $L=\log(e+z)\ge1$, so that $\ell(z)=1+L/\log(e+L)$. The map
+$y\mapsto y/\log(e+y)$ is nondecreasing on $[0,\infty)$, which shows that
+$\ell$ is nondecreasing, and $\ell\ge1$ is clear.
+
+(i) The lower bound holds because $\ell$ is nondecreasing. For the upper
+bound put $c=1+\log b\ge1$. Since $e+bz\le b(e+z)$ and $L\ge1$, we have
+$\log(e+bz)\le\log b+L\le cL$. Monotonicity of $y\mapsto y/\log(e+y)$ then
+gives
+\[
+ \ell(bz)\le1+\frac{cL}{\log(e+cL)}\le1+\frac{cL}{\log(e+L)}\le c\,\ell(z).
+\]
+
+(ii) For the upper bound, $\ell(z)\le1+L$ gives
+$\log(e+\ell(z))\le\log\{2(e+L)\}\le2\log(e+L)$. Hence
+\[
+ \ell(z)\log(e+\ell(z))\le2\log(e+L)+2L\le6L,
+\]
+where the last step uses $\log(e+L)\le1+L\le2L$. For the lower bound,
+$\log(e+L)\le(e+L)^{1/2}$ gives $\ell(z)\ge L/(e+L)^{1/2}$, and therefore
+$e+\ell(z)\ge(e+L)^{1/2}$. Thus $\log(e+\ell(z))\ge\tfrac12\log(e+L)$, and
+\[
+ \ell(z)\log(e+\ell(z))\ge\frac L{\log(e+L)}\cdot\frac{\log(e+L)}2=\frac L2 .
+\]
+
+The last claim follows from (i) when $b\ge1$. When $0<b<1$, we apply (i) to
+the point $bz$ and the factor $1/b$.
+\end{proof}
+
+\subsection{Feature approximation and eigenvalues}
+
+We work with an explicit feature expansion of the kernel. For a multi-index
+$\alpha\in\mathbb N_0^d$, put $w_\sigma(x)=e^{-\|x\|^2/(2\sigma^2)}$ and
+$b_\alpha(x)=w_\sigma(x)x^\alpha/(\sigma^{|\alpha|}\sqrt{\alpha!})$. The
+Taylor expansion of $\exp(x\cdot y/\sigma^2)$ gives the identity
+$K_\sigma(x,y)=\sum_\alpha b_\alpha(x)b_\alpha(y)$, which is a feature
+representation of the kernel. By the description of an RKHS through a feature
+map \citep[Theorem~4.21]{steinwart2008support}, $H_\sigma$ consists of the
+functions $f=\sum_\alpha a_\alpha b_\alpha$ with
+$\sum_\alpha a_\alpha^2<\infty$, and $\|f\|_{H_\sigma}^2$ is the infimum of
+$\sum_\alpha a_\alpha^2$ over all such representations of $f$. The infimum is
+attained, because the coefficient sequences that represent a given $f$ form a
+closed affine subspace of the space of square-summable sequences. Every
+$f\in H_\sigma$ therefore has a representation
+$f=\sum_\alpha a_\alpha b_\alpha$ with
+$\sum_\alpha a_\alpha^2=\|f\|_{H_\sigma}^2$, and every function of this form
+satisfies $\|f\|_{H_\sigma}^2\le\sum_\alpha a_\alpha^2$. This is also the
+Gaussian basis representation of \citet[Theorem~1]{minh2012further}, with the
+bandwidth translated to our convention. We use it in two ways. Truncating the
+expansion approximates a function of $H_\sigma$ by a weighted polynomial, and
+a weighted polynomial has an explicit bound on its RKHS norm:
+\begin{equation}\label{eq:gauss-poly-norm}
+ \Bigl\|w_\sigma\sum_\alpha c_\alpha x^\alpha\Bigr\|_{H_\sigma}^2
+ \le\sum_\alpha c_\alpha^2\,\sigma^{2|\alpha|}\alpha!
+\end{equation}
+for every finite family of coefficients $c_\alpha$, because
+$w_\sigma x^\alpha=\sigma^{|\alpha|}\sqrt{\alpha!}\,b_\alpha$.
+
+\begin{lemma}[Feature truncation]
+\label{lem:gauss-feature-tail}
+Let $f\in H_\sigma$ have norm at most $R$, and let $f_m$ be its feature
+expansion restricted to the multi-indices with $0\le\alpha_j\le m$ for every
+$j$. Then $f_m=w_\sigma P_m$, where $P_m$ is a polynomial of degree at most
+$m$ in each coordinate, and
+\begin{equation}\label{eq:gauss-feature-tail}
+\|f-f_m\|_\infty\le C R e^{-c m\log(e+m)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The form of $f_m$ is clear from the definition of the features. For the
+bound, the Cauchy--Schwarz inequality gives, for every $x\in[0,1]^d$,
+\[
+ |f(x)-f_m(x)|^2\le R^2\sum_{\alpha\notin\{0,\ldots,m\}^d}b_\alpha(x)^2 .
+\]
+We bound the sum on the right uniformly in $x$. Since $w_\sigma\le1$ and
+$0\le x_j\le1$, each term is at most
+$\prod_j\sigma^{-2\alpha_j}/\alpha_j!$. A multi-index outside
+$\{0,\ldots,m\}^d$ has at least one coordinate larger than $m$. Summing over
+the position of such a coordinate, and over all values of the other
+coordinates, gives
+\begin{equation}\label{eq:gauss-tail-sum}
+\sup_{x\in[0,1]^d}\sum_{\alpha\notin\{0,\ldots,m\}^d}b_\alpha(x)^2
+\le d\,e^{(d-1)/\sigma^2}\sum_{k>m}\frac{\sigma^{-2k}}{k!}.
+\end{equation}
+For $m+1\ge2\sigma^{-2}$, consecutive terms of the last sum decrease by a
+factor of at least two, so the sum is at most
+$2\sigma^{-2(m+1)}/(m+1)!$. The bound $(m+1)!\ge((m+1)/e)^{m+1}$ then shows
+that the right side of~\eqref{eq:gauss-tail-sum} is at most
+$Ce^{-cm\log(e+m)}$. This proves~\eqref{eq:gauss-feature-tail} for these
+$m$, and increasing $C$ covers the finitely many smaller $m$.
+\end{proof}
+
+\begin{proposition}[Spectrum of the restricted Gaussian kernel]
+\label{prop:gauss-spectrum}
+The ordered Mercer eigenvalues under uniform measure on the cube satisfy
+\begin{equation}\label{eq:gauss-eig}
+ c_1 e^{-C_1 j^{1/d}\log(e+j)}
+ \le\lambda_j\le C_2 e^{-c_2 j^{1/d}\log(e+j)},\qquad j\ge1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Both bounds compare the integral operator $T_K$ of $K_\sigma$ with the
+operator of a truncated feature expansion. The upper bound uses the fact that
+the truncation has small rank and a small remainder. The lower bound uses the
+fact that the truncation is dominated by $T_K$ and has an explicit Gram
+matrix.
+
+\emph{Upper bound.} Fix $m\ge1$ and split the feature expansion of
+$K_\sigma$ into the terms with $\alpha\in\{0,\ldots,m\}^d$ and the remainder.
+The first part is the kernel of an operator of rank at most $(m+1)^d$. The
+remainder is a positive semidefinite kernel, and the trace of its integral
+operator is the integral of its diagonal, which is at most
+$Ce^{-cm\log(e+m)}$ by~\eqref{eq:gauss-tail-sum} and the argument following
+it. The min-max principle therefore gives
+\[
+ \lambda_{(m+1)^d+1}\le Ce^{-cm\log(e+m)}.
+\]
+For $j>2^d$, let $m$ be the largest integer with $(m+1)^d<j$. Then $m\ge1$,
+$m\ge cj^{1/d}$ and $\lambda_j\le\lambda_{(m+1)^d+1}$, which gives the upper
+bound in~\eqref{eq:gauss-eig}. The finitely many remaining indices are
+covered by $\lambda_j\le\lambda_1\le1$ and a larger constant $C_2$.
+
+\emph{Lower bound in dimension one.} Let $d=1$, fix $m\ge1$, and consider
+the first $m$ features $b_0,\ldots,b_{m-1}$. Let $M$ be their Gram matrix in
+$L_2[0,1]$. The kernel $\sum_{i<m}b_i(x)b_i(y)$ defines an integral operator
+whose nonzero eigenvalues are those of $M$, and $T_K$ dominates this
+operator because the remaining part of the feature expansion is positive
+semidefinite. Hence $\lambda_m\ge\lambda_{\min}(M)$, and it remains to bound
+$\lambda_{\min}(M)$ from below.
+
+Let $(H_m)_{ij}=1/(i+j+1)$ and $(D_m)_{ii}=\sigma^{-i}/\sqrt{i!}$ for
+$0\le i,j<m$. The Hilbert matrix $H_m$ is the Gram matrix of the monomials
+$1,x,\ldots,x^{m-1}$ in $L_2[0,1]$, and is therefore positive definite. Since
+$w_\sigma^2\ge e^{-1/\sigma^2}$ on $[0,1]$, the difference
+$M-e^{-1/\sigma^2}D_mH_mD_m$ is the Gram matrix of the functions
+$x^i/(\sigma^i\sqrt{i!})$ with respect to a nonnegative weight, and is
+therefore positive semidefinite. Consequently,
+\[
+ \lambda_{\min}(M)\ge e^{-1/\sigma^2}\,\min_{0\le i<m}(D_m)_{ii}^2\;
+ \lambda_{\min}(H_m).
+\]
+The second factor is at least $\min\{1,\sigma^{-2(m-1)}\}/(m-1)!$. For the
+third, we use $\lambda_{\min}(H_m)\ge1/\operatorname{tr}(H_m^{-1})$ and the
+explicit diagonal of the inverse Hilbert matrix. If $H_m^{(i)}$ denotes
+$H_m$ with row and column $i$ deleted, then
+$(H_m^{-1})_{ii}=\det H_m^{(i)}/\det H_m$, and Cauchy's determinant formula
+\citep{choi1983tricks} evaluates this ratio:
+\[
+(H_m^{-1})_{ii}
+=(2i+1)\prod_{\substack{0\le k<m\\k\ne i}}
+\left(\frac{i+k+1}{i-k}\right)^2
+=(2i+1)\binom{m+i}{m-i-1}^{\!2}\binom{2i}{i}^{\!2}.
+\]
+The last equality holds because the numerators have product
+$(m+i)!/\{i!\,(2i+1)\}$ and the absolute values of the denominators have
+product $i!\,(m-1-i)!$. Each of the two binomial coefficients is at most
+$4^m$, and $2i+1\le2m$, so every diagonal entry is at most $2m\,256^m$.
+Summing the $m$ entries gives $\operatorname{tr}(H_m^{-1})\le2m^2\,256^m$.
+Combining the three factors,
+\[
+ \lambda_m\ge\lambda_{\min}(M)\ge c\,e^{-Cm\log(e+m)}.
+\]
+
+\emph{Lower bound in dimension $d$.} On the cube, the kernel and the measure
+are products of their one-dimensional versions, so the eigenvalues of $T_K$
+are the products of $d$ one-dimensional eigenvalues. The $m^d$ products in
+which every index is at most $m$ are all at least $c\,e^{-Cdm\log(e+m)}$, by
+the one-dimensional bound. Thus $\lambda_{m^d}\ge c\,e^{-Cdm\log(e+m)}$.
+Taking $m=\lceil j^{1/d}\rceil$ proves the lower bound
+in~\eqref{eq:gauss-eig}.
+\end{proof}
+
+\subsection{Interpolation on the cube}
+
+We next prove the interpolation inequality that plays the role of
+Assumption~\ref{asmp:l-infty} for the Gaussian kernel. The idea is that a
+function of $H_\sigma$ is close to a weighted polynomial of moderate degree
+(Lemma~\ref{lem:gauss-feature-tail}), and that the supremum norm of such a
+polynomial is controlled by its $L_2$ norm.
+
+\begin{lemma}[Weighted polynomial inequality]\label{lem:weighted-poly}
+If $P$ is a polynomial of degree at most $m$ in each coordinate, then
+$\|w_\sigma P\|_\infty\le C(m+1)^d\|w_\sigma P\|_2$.
+\end{lemma}
+
+\begin{proof}
+We first prove the inequality without the weight. Let
+$L_j(x)=\sqrt{2j+1}\,\mathrm P_j(2x-1)$ be the normalized shifted Legendre
+polynomials, where the Legendre polynomial $\mathrm P_j$ satisfies
+$|\mathrm P_j(t)|\le1$ for $-1\le t\le1$. The products
+$L_{j_1}(x_1)\cdots L_{j_d}(x_d)$ with $0\le j_k\le m$ form an orthonormal
+basis, in $L_2([0,1]^d)$, of the polynomials of degree at most $m$ in each
+coordinate. Expanding $P$ in this basis and applying the Cauchy--Schwarz
+inequality gives, for $x\in[0,1]^d$,
+\[
+ |P(x)|\le\|P\|_2
+ \prod_{k=1}^d\Bigl(\sum_{j=0}^m(2j+1)\Bigr)^{1/2}
+ =(m+1)^d\|P\|_2.
+\]
+The weighted version follows because
+$e^{-d/(2\sigma^2)}\le w_\sigma\le1$ on the cube.
+\end{proof}
+
+\begin{proposition}[Gaussian interpolation]\label{prop:gauss-interpolation}
+Every $f\in H_\sigma$ with $\|f\|_{H_\sigma}\le R$ and $f\ne0$ satisfies
+$\|f\|_\infty\le C\|f\|_2\ell(R/\|f\|_2)^d$.
+\end{proposition}
+
+\begin{proof}
+Write $t=\|f\|_2$. Since $K_\sigma(x,x)=1$, we have
+$t\le\|f\|_\infty\le\|f\|_{H_\sigma}\le R$. For $m\ge1$, let $f_m$ be the
+truncation of Lemma~\ref{lem:gauss-feature-tail}. We bound $f_m$ with
+Lemma~\ref{lem:weighted-poly} and the remainder $f-f_m$ with
+Lemma~\ref{lem:gauss-feature-tail}. Since
+$\|f_m\|_2\le t+\|f-f_m\|_\infty$, this gives
+\[
+ \|f\|_\infty\le\|f_m\|_\infty+\|f-f_m\|_\infty
+ \le C(m+1)^d t+C R(m+1)^d e^{-c m\log(e+m)}.
+\]
+It remains to choose $m$ so that the second term is of the order of the
+first. Put $z=R/t\ge1$ and take $m=\lceil A\ell(z)\rceil$ with $A\ge1$. Then
+$m\log(e+m)\ge A\,\ell(z)\log(e+\ell(z))\ge\tfrac A2\log(e+z)$ by
+Lemma~\ref{lem:ell-properties}(ii), and therefore
+\[
+(m+1)^d e^{-c m\log(e+m)}
+\le C e^{-(c/2)m\log(e+m)}
+\le C(e+z)^{-cA/4}.
+\]
+Choose $A$ with $cA/4\ge2$. The second term is then at most
+$CRz^{-2}\le Ct$, while $(m+1)^d\le C_A\ell(z)^d$. This proves the claim.
+\end{proof}
+
+\subsection{Localized positive polynomials}
+
+We now construct the localized functions used in the lower bounds for the
+Gaussian kernel. They are weighted polynomials, obtained from a localized
+trigonometric kernel by the substitution $x=(1+\cos t)/2$. The next lemma
+collects the properties of this kernel. Here $T_j$ denotes the Chebyshev
+polynomial of degree $j$, defined by $T_j(\cos t)=\cos(jt)$.
+
+\begin{lemma}[A localized trigonometric kernel]\label{lem:fejer-kernel}
+For an integer $m\ge2$ put
+\[
+ \Phi_m(t)=\Bigl\{\frac{\sin(mt/2)}{m\sin(t/2)}\Bigr\}^4,\qquad t\in\R,
+\]
+with the value $1$ where $t\in2\pi\mathbb Z$. This function is even and
+$2\pi$-periodic, and it has the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item There are coefficients $\beta_j\ge0$ with $\sum_j\beta_j=1$ such that
+$\Phi_m(t)=\sum_{j=0}^{2m-2}\beta_j\cos(jt)$.
+\item $0\le\Phi_m\le1$. Moreover, $\Phi_m(t)\le\{\pi/(m|t|)\}^4$ for
+$0<|t|\le\pi$, and $\Phi_m(t)\ge(2/\pi)^4$ for $|t|\le1/m$.
+\item The absolute values of the monomial coefficients of $T_j(2x-1)$ sum to
+at most $7^j$. Consequently, $q_m(x):=\sum_{j=0}^{2m-2}\beta_jT_j(2x-1)$ is a
+polynomial of degree at most $2m-2$, the absolute values of its monomial
+coefficients sum to at most $7^{2m-2}$, and
+$q_m((1+\cos t)/2)=\Phi_m(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The square root of $\Phi_m$ is the Fej\'er kernel, up to
+normalization:
+\[
+ \Bigl\{\frac{\sin(mt/2)}{m\sin(t/2)}\Bigr\}^2
+ =\frac1m+\frac2{m^2}\sum_{k=1}^{m-1}(m-k)\cos(kt).
+\]
+The coefficients on the right are nonnegative and sum to one. Squaring this
+identity and using $2\cos a\cos b=\cos(a+b)+\cos(a-b)$ expresses $\Phi_m$
+as a cosine polynomial of degree $2m-2$ with nonnegative coefficients
+$\beta_j$. They sum to $\Phi_m(0)=1$.
+
+(ii) The bounds $0\le\Phi_m\le1$ follow from the definition and from (i). For
+$0<|t|\le\pi$ we have $|\sin(t/2)|\ge|t|/\pi$, which gives the upper bound.
+For $|t|\le1/m$ we have $\sin(m|t|/2)\ge m|t|/\pi$ and
+$\sin(|t|/2)\le|t|/2$, which gives the lower bound.
+
+(iii) Let $s_j$ be the sum of the absolute values of the monomial
+coefficients of $T_j(2x-1)$. Then $s_0=1$ and $s_1=3$, and the recurrence
+$T_{j+1}(2x-1)=(4x-2)T_j(2x-1)-T_{j-1}(2x-1)$ gives
+$s_{j+1}\le6s_j+s_{j-1}$. By induction, $s_j\le7^j$. The claims on $q_m$
+follow from (i), because $T_j(2x-1)=\cos(jt)$ when $x=(1+\cos t)/2$.
+\end{proof}
+
+\begin{proposition}[Localized functions for the Gaussian RKHS]
+\label{prop:gaussian-packet}
+For each integer $m\ge2$ there is a nonnegative function $F_m\in H_\sigma$
+with
+\[
+ \|F_m\|_{H_\sigma}\le e^{C m\log(e+m)},\qquad
+ \|F_m\|_1\asymp m^{-2d},\qquad
+ \|F_m\|_2\asymp m^{-d},\qquad
+ \|F_m\|_\infty\asymp1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $q_m$ be the polynomial of Lemma~\ref{lem:fejer-kernel}(iii), and put
+\[
+ Q_m(x)=\prod_{k=1}^dq_m(x_k),\qquad F_m=w_\sigma Q_m .
+\]
+Under the substitution $x_k=(1+\cos t_k)/2$, the factor $q_m(x_k)$ equals
+$\Phi_m(t_k)$, which is concentrated near $t_k=0$. The function $F_m$ is
+therefore nonnegative and concentrated near the corner $(1,\ldots,1)$ of the
+cube.
+
+\emph{Integral and supremum norms.} We first treat one coordinate. For
+$k\in\{1,2\}$, the substitution $x=(1+\cos t)/2$ and
+Lemma~\ref{lem:fejer-kernel}(ii) give
+\[
+\int_0^1q_m(x)^k\,\mathrm dx
+=\frac12\int_0^\pi\Phi_m(t)^k\sin t\,\mathrm dt
+\le C\Bigl\{\int_0^{1/m}t\,\mathrm dt
+  +m^{-4k}\int_{1/m}^\pi t^{1-4k}\,\mathrm dt\Bigr\}
+\le C'm^{-2}.
+\]
+On $0\le t\le1/m$ we have $\Phi_m(t)\ge(2/\pi)^4$ and $\sin t\ge2t/\pi$, so
+the integral over this interval alone is at least $cm^{-2}$. Hence
+$\|q_m\|_1\asymp m^{-2}$ and $\|q_m\|_2\asymp m^{-1}$, and
+$\|q_m\|_\infty=1$ because $q_m(1)=\Phi_m(0)=1$. The norms of the product
+$Q_m$ are the $d$th powers of these, and $e^{-d/(2\sigma^2)}\le w_\sigma\le1$
+on the cube. This gives the three claims on $\|F_m\|_1$, $\|F_m\|_2$ and
+$\|F_m\|_\infty$.
+
+\emph{RKHS norm.} Write $Q_m(x)=\sum_\alpha c_\alpha x^\alpha$. Every
+exponent satisfies $\alpha_k\le2m-2$, and
+$\sum_\alpha|c_\alpha|\le7^{2d(m-1)}$ by Lemma~\ref{lem:fejer-kernel}(iii).
+The norm bound~\eqref{eq:gauss-poly-norm} therefore gives
+\[
+ \|F_m\|_{H_\sigma}^2
+ \le\sum_\alpha c_\alpha^2\sigma^{2|\alpha|}\alpha!
+ \le7^{4d(m-1)}\max\{1,\sigma\}^{4d(m-1)}\{(2m)!\}^{d},
+\]
+and the right side is at most $e^{2Cm\log(e+m)}$ for a suitable constant
+$C$.
+\end{proof}
+
+\subsection{Flat families of separated localized polynomials}
+
+For Lemma~\ref{lem:sampling-families}(c) we need many functions whose signed
+sums are small in supremum norm relative to their number. We obtain them by
+placing copies of the localized polynomial of
+Proposition~\ref{prop:gaussian-packet} at separated interior points of the
+cube.
+
+\begin{proposition}[Flat families for the Gaussian RKHS]
+\label{prop:gauss-flat-family}
+There are constants $A_1\ge2$, $m_0\ge1$ and $c_R,C_R,\Gamma,C>0$ with the
+following property. For every integer $m\ge m_0$, put
+$J_1=\lfloor m/A_1\rfloor$ and $J=J_1^d$. Then $J\ge(m/(2A_1))^d$, and there
+are functions $\psi_{\mathbf k}\in H_\sigma$,
+$\mathbf k\in\{1,\ldots,J_1\}^d$, and a number $\Lambda_m$ with
+$J\Lambda_m\le e^{Cm\log(e+m)}$, such that for all $b\in\R^J$ and
+$\omega\in\{-1,1\}^J$,
+\[
+ c_R\|b\|_2^2\le\Bigl\|\sum_{\mathbf k} b_{\mathbf k}\psi_{\mathbf k}\Bigr\|_2^2
+ \le C_R\|b\|_2^2,\qquad
+ \Bigl\|\sum_{\mathbf k}\omega_{\mathbf k}\psi_{\mathbf k}\Bigr\|_\infty\le\Gamma\sqrt J,\qquad
+ \Bigl\|\sum_{\mathbf k}\omega_{\mathbf k}\psi_{\mathbf k}\Bigr\|_{H_\sigma}^2\le J\Lambda_m .
+\]
+\end{proposition}
+
+\begin{proof}
+We first define the functions, and then verify the three bounds in turn. Let
+$\Phi=\Phi_m$ and $\beta_j$ be as in Lemma~\ref{lem:fejer-kernel}. We use two
+integrals of the upper bound in part (ii) of that lemma:
+\begin{equation}\label{eq:fejer-integrals}
+ \int_{\R}\min\Bigl\{1,\Bigl(\frac\pi{m|s|}\Bigr)^4\Bigr\}\,\mathrm ds
+ =\frac{8\pi}{3m},
+ \qquad
+ \int_{\R}\min\Bigl\{1,\Bigl(\frac\pi{m|s|}\Bigr)^8\Bigr\}\,\mathrm ds
+ =\frac{16\pi}{7m}.
+\end{equation}
+
+\emph{Construction.} Put $t_k=\pi/4+(k-\tfrac12)\pi/(2J_1)$ for
+$k=1,\ldots,J_1$. These points lie in $(\pi/4,3\pi/4)$, and consecutive
+points are at distance $\delta_t=\pi/(2J_1)\ge\pi A_1/(2m)$. For $x\in[0,1]$
+write $x=(1+\cos t)/2$ with $t\in[0,\pi]$, and define
+\[
+ \tilde\psi_k(x)=\Phi(t-t_k)+\Phi(t+t_k)
+ =2\sum_{j=0}^{2m-2}\beta_j\cos(jt_k)\,T_j(2x-1).
+\]
+This is a nonnegative polynomial of degree at most $2m-2$, and by
+Lemma~\ref{lem:fejer-kernel}(iii) the absolute values of its monomial
+coefficients sum to at most $2\cdot7^{2m-2}$. Set
+$\varphi_k(x)=\sqrt m\,e^{-x^2/(2\sigma^2)}\tilde\psi_k(x)$ and
+$\psi_{\mathbf k}(x)=\prod_{i=1}^d\varphi_{k_i}(x_i)$. We take
+$m_0\ge\max\{7,2A_1\}$, so that $J_1\ge m/(2A_1)$. The constant $A_1$ is
+chosen below.
+
+\emph{Supremum norm.} Fix $t\in[0,\pi]$. The point $t+t_k$ lies in
+$(\pi/4,7\pi/4)$, at distance more than $\pi/4$ from $2\pi\mathbb Z$, so
+$\Phi(t+t_k)\le(4/m)^4$ by periodicity, evenness and
+Lemma~\ref{lem:fejer-kernel}(ii). Moreover, $|t-t_k|<3\pi/4$. On each side
+of $t$, the centers beyond the nearest one are at distances at least
+$\delta_t,2\delta_t,\ldots$ from $t$. Hence
+\[
+ \sum_k\tilde\psi_k(x)
+ \le2\Bigl\{1+\sum_{j\ge1}\Bigl(\frac{2}{A_1j}\Bigr)^4\Bigr\}
+ +J_1\Bigl(\frac4m\Bigr)^4
+ \le2+2\zeta(4)+\frac{4^4}{m^3}\le6.
+\]
+Since every $\psi_{\mathbf k}$ is nonnegative and
+$e^{-x^2/(2\sigma^2)}\le1$, we obtain, for every sign vector $\omega$,
+\[
+ \Bigl|\sum_{\mathbf k}\omega_{\mathbf k}\psi_{\mathbf k}(x)\Bigr|
+ \le\prod_{i=1}^d\sum_k\varphi_k(x_i)
+ \le(6\sqrt m)^d\le(6\sqrt{2A_1})^d\sqrt J .
+\]
+
+\emph{$L_2$ norms.} We show that the Gram matrix of the functions
+$\psi_{\mathbf k}$ has eigenvalues bounded above and below. Consider first
+the one-dimensional Gram matrix
+\[
+ G_{kl}=\int_0^1\varphi_k\varphi_l\,\mathrm dx
+ =\frac m2\int_0^\pi e^{-x^2/\sigma^2}\tilde\psi_k\tilde\psi_l\sin t\,\mathrm dt,
+\]
+whose entries are nonnegative. We bound its diagonal from both sides and its
+off-diagonal row sums from above. For $|t-t_k|\le1/m$ we have
+$t\in[\pi/8,7\pi/8]$, $\tilde\psi_k\ge(2/\pi)^4$ and
+$e^{-x^2/\sigma^2}\ge e^{-1/\sigma^2}$, so
+\[
+ G_{kk}\ge c_1:=e^{-1/\sigma^2}\sin(\pi/8)\,(2/\pi)^8 .
+\]
+In the other direction, by~\eqref{eq:fejer-integrals},
+\[
+ G_{kk}\le m\int_0^\pi\{\Phi(t-t_k)^2+\Phi(t+t_k)^2\}\,\mathrm dt
+ \le\frac{16\pi}7+\frac{\pi4^8}{m^7}\le8 .
+\]
+For $k\ne l$ put $\Delta_{kl}=|t_k-t_l|\ge|k-l|\delta_t$. Every $t$ satisfies
+$|t-t_k|\ge\Delta_{kl}/2$ or $|t-t_l|\ge\Delta_{kl}/2$, and in either case
+the corresponding factor is at most $(2\pi/(m\Delta_{kl}))^4$. Hence,
+by~\eqref{eq:fejer-integrals},
+\[
+ \int_0^\pi\Phi(t-t_k)\Phi(t-t_l)\,\mathrm dt
+ \le\frac{16\pi}{3m}\Bigl(\frac4{A_1|k-l|}\Bigr)^4 .
+\]
+The products that involve $\Phi(t+t_k)$ or $\Phi(t+t_l)$ are bounded with
+$(4/m)^4$ in the same way. Summing over the at most $m$ indices $l\ne k$,
+\[
+ \sum_{l\ne k}G_{kl}
+ \le\frac{16\pi\zeta(4)}3\Bigl(\frac4{A_1}\Bigr)^4
+ +\frac{8\pi}3\frac{4^4}{m^3}+\frac{\pi4^8}{2m^6}.
+\]
+We now choose $A_1\ge2$ so that the first term is at most $c_1/4$, and then
+$m_0$ so that the other two are at most $c_1/4$ in total. By Gershgorin's
+theorem, the eigenvalues of $G$ then lie in $[c_1/2,9]$. Under uniform design
+the Gram matrix of the functions $\psi_{\mathbf k}$ is the Kronecker power
+$G^{\otimes d}$, whose eigenvalues lie in $[(c_1/2)^d,9^d]$. This proves the
+first bound of the proposition.
+
+\emph{RKHS norm.} Fix a sign vector $\omega$. Then
+$\sum_{\mathbf k}\omega_{\mathbf k}\psi_{\mathbf k}=w_\sigma P$, where
+\[
+ P(x)=m^{d/2}\sum_{\mathbf k}\omega_{\mathbf k}\prod_{i=1}^d\tilde\psi_{k_i}(x_i)
+\]
+is a polynomial of degree at most $2m-2$ in each coordinate. The absolute
+values of its monomial coefficients sum to at most
+$m^{d/2}J(2\cdot7^{2m})^d$. The norm bound~\eqref{eq:gauss-poly-norm}
+therefore gives
+\[
+ \|w_\sigma P\|_{H_\sigma}^2
+ \le m^dJ^2(2\cdot7^{2m})^{2d}\max\{1,\sigma\}^{4dm}\{(2m)!\}^d.
+\]
+We define $\Lambda_m$ as the right side divided by $J$. Since $J\le m^d$,
+this gives $J\Lambda_m\le e^{Cm\log(e+m)}$.
+\end{proof}

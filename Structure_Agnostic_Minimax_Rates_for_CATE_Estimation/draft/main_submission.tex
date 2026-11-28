@@ -1,0 +1,110 @@
+\documentclass[twoside,11pt]{article}
+
+% Official JMLR formatting file from
+% https://github.com/JmlrOrg/jmlr-style-file
+\usepackage[preprint]{jmlr2e}
+\usepackage{lastpage}
+\usepackage{times}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\lefthyphenmin=2
+\righthyphenmin=3
+
+\newcommand{\indc}[1]{\mathbf{1}\!\left\{#1\right\}}
+\newcommand{\Proj}{\mathrm{Proj}}
+\newlength{\dhatheight}
+
+% Safe fallbacks for common operators used by math_commands.tex.
+\providecommand{\E}{\mathbb{E}}
+\providecommand{\TV}{\mathrm{TV}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\input{math_commands}
+
+\newcommand\normx[1]{\left\Vert#1\right\Vert}
+\newcommand\absx[1]{\left\vert#1\right\vert}
+\newcommand{\doublehat}[1]{%
+    \settoheight{\dhatheight}{\ensuremath{\hat{#1}}}%
+    \addtolength{\dhatheight}{-0.35ex}%
+    \hat{\vphantom{\rule{1pt}{\dhatheight}}%
+    \smash{\hat{#1}}}}
+
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{fact}[theorem]{Fact}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+
+\newcommand{\dr}{\mathrm{DR}}
+\newcommand{\ep}{\textsc{EP}}
+
+\jmlrheading{}{2026}{}{}{}{}{Jikai Jin and Vasilis Syrgkanis}
+\ShortHeadings{Structure-Agnostic Minimax Rates for CATE Estimation}{Jin and Syrgkanis}
+\firstpageno{1}
+
+\hypersetup{pdftitle={Structure-Agnostic Minimax Rates for CATE Estimation},pdfauthor={Jikai Jin and Vasilis Syrgkanis}}
+
+\begin{document}
+
+\title{Structure-Agnostic Minimax Rates for CATE Estimation}
+
+\author{\name Jikai Jin \email jkjin@stanford.edu\\
+\addr Institute for Computational and Mathematical Engineering\\
+Stanford University\\
+Stanford, CA, USA
+\AND
+\name Vasilis Syrgkanis \email vsyrgk@stanford.edu\\
+\addr Department of Management Science and Engineering\\
+Stanford University\\
+Stanford, CA, USA}
+
+\maketitle
+
+\begin{abstract}%
+    \input{sections_jmlr/abstract}
+\end{abstract}
+
+\begin{keywords}
+Conditional average treatment effect, doubly robust learning, orthogonal
+statistical learning, structure-agnostic lower bounds, reproducing kernel
+Hilbert spaces
+\end{keywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\input{sections_jmlr/introduction}
+
+\input{sections_jmlr/setup}
+
+\input{sections_jmlr/rkhs_balls}
+
+\input{sections_jmlr/linear_classes}
+
+\input{sections_jmlr/lower_bounds}
+
+\input{sections_jmlr/dr_learner}
+
+\input{sections_jmlr/conclusion}
+
+
+\appendix
+
+\input{sections_jmlr/app_lower}
+
+\input{sections_jmlr/app_poly_rkhs}
+
+\input{sections_jmlr/app_gauss_rkhs}
+
+\input{sections_jmlr/app_preliminaries}
+
+\clearpage
+\input{sections_jmlr/app_numerical}
+
+\clearpage
+\bibliography{example}
+
+\end{document}

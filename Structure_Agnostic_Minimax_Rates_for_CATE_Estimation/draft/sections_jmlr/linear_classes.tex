@@ -1,0 +1,238 @@
+\section{Minimax rates for linear classes}\label{sec:linear}
+
+We now turn to our second family of target classes, which consists of
+finite-dimensional linear classes. Projecting the CATE onto such a class gives
+its best linear predictor (BLP), as studied by \citet{semenova2021debiased}.
+We first define the class and state our condition on the features. We then
+state the minimax theorem and the upper and lower bounds from which it
+follows.
+
+\subsection{Linear target classes}\label{subsec:blp-classes}
+
+Let $\eta:\gX\to\R^{d_\eta}$ be a feature map chosen by the analyst. We
+assume that its second-moment matrix
+$\Sigma_\eta:=\E[\eta(X)\eta(X)^\top]$ is finite and positive definite, and
+take $\gH=\operatorname{span}\{\eta_1,\ldots,\eta_{d_\eta}\}$. The BLP
+of the CATE is $\theta_{\rm BLP}=(v^\star)^\top\eta$ with
+$v^\star:=\Sigma_\eta^{-1}\E[\eta(X)\theta_0(X)]$, and error is measured in
+$\|\beta\|_{\Sigma_\eta}=(\beta^\top\Sigma_\eta\beta)^{1/2}$, so that
+$\|\beta^\top\eta\|_{P_X,2}=\|\beta\|_{\Sigma_\eta}$. For this class the
+DR-learner~\eqref{eq:general-dr} is $\hat\theta=\hat v^\top\eta$, where $\hat v$
+is a least-squares coefficient of the pseudo-outcomes
+$\tilde Y_i:=Y_{\rm DR}(Z_i;\hat g^{(-k)},\hat a^{(-k)})$, $i\in I_k$, on
+$\eta(X_i)$. When
+$\hat\Sigma_\eta:=n^{-1}\sum_{i}\eta(X_i)\eta(X_i)^\top$ is invertible,
+$\hat v=\hat\Sigma_\eta^{-1}n^{-1}\sum_i\tilde Y_i\eta(X_i)$.
+
+Our conditions on the features are stated for the whitened feature
+$Z_\eta:=\Sigma_\eta^{-1/2}\eta(X)$, which satisfies
+$\E[Z_\eta Z_\eta^\top]=I_{d_\eta}$.
+
+\begin{assumption}[Sub-Gaussian whitened features]\label{asmp:eta-tails}
+There is a constant $K_2\ge1$ such that the whitened feature $Z_\eta$
+satisfies
+$\sup_{\|u\|_2=1}\|\langle u,Z_\eta\rangle\|_{\psi_2}\le K_2$.
+\end{assumption}
+
+Perturbing the CATE by a function $f\in L_2(P_X)$ moves the BLP coefficient by
+$\Sigma_\eta^{-1}\E[\eta f]$, whose prediction norm is
+$T_\eta(f):=\|\E[Z_\eta f(X)]\|_2=\|\Pi_\gH f\|_{P_X,2}$. By
+Lemma~\ref{lem:mixed-bias}, the nuisance errors perturb the conditional mean
+of the pseudo-outcome by a product of two errors, so they affect the BLP
+coefficient through $T_\eta$ applied to such a product. For $r\ge2$, error radii $\varepsilon_m,\varepsilon_g\ge0$
+and sup-norm bounds $M_m,M_g>0$, define the worst-case projected nuisance
+product
+\begin{equation}\label{eq:lr-blp-product}
+ \mathfrak P_{\eta,r}(\varepsilon_m,\varepsilon_g;M_m,M_g)
+ =\sup_{\substack{\|u\|_r\le\varepsilon_m,\ \|u\|_\infty\le M_m\\
+                   \|v\|_r\le\varepsilon_g,\ \|v\|_\infty\le M_g}}
+ T_\eta(uv),
+\end{equation}
+and write $\mathfrak P_\eta:=\mathfrak P_{\eta,2}$. This product formulation
+follows \citet{jin2025sharp}. Corollary~\ref{cor:lr-blp-product} shows that under
+Assumption~\ref{asmp:eta-tails}, $\mathfrak P_{\eta,r}$ is of order
+$\varepsilon_g\varepsilon_m$ for every $r>2$. At $r=2$ this need not hold.
+Cauchy--Schwarz bounds $uv$ only in $L_1(P_X)$, so the size of
+$\mathfrak P_\eta$ is governed by two leverage constants,
+$\Lambda_{\mathrm{BLP}}:=\sup\{T_\eta(\psi):\|\psi\|_{P_X,1}\le1\}$ and
+$\Lambda_{\mathrm{BLP}}^{+}(t):=\sup\{T_\eta(\psi):\|\psi\|_{P_X,1}\le1,\ \|\psi\|_{P_X,\infty}\le t\}$.
+Specifically, for $\varepsilon_m,\varepsilon_g>0$,
+\begin{equation}\label{eq:product-modulus-leverage-comparison}
+\varepsilon_m\varepsilon_g\,
+\Lambda_{\mathrm{BLP}}^{+}\!\Bigl(\min\Bigl\{\frac{M_m^2}{\varepsilon_m^2},\frac{M_g^2}{\varepsilon_g^2}\Bigr\}\Bigr)
+\le
+\mathfrak P_\eta(\varepsilon_m,\varepsilon_g;M_m,M_g)
+\le
+\varepsilon_m\varepsilon_g\,
+\Lambda_{\mathrm{BLP}}^{+}\!\Bigl(\frac{M_mM_g}{\varepsilon_m\varepsilon_g}\Bigr)
+\le \varepsilon_m\varepsilon_g\,\Lambda_{\mathrm{BLP}}.
+\end{equation}
+The upper inequalities follow from $\|uv\|_{1}\le\|u\|_{2}\|v\|_{2}$ and
+$\|uv\|_{\infty}\le M_mM_g$, and the lower one follows from the factorization
+$u=\varepsilon_m\sqrt{|\psi|}$, $v=\varepsilon_g\operatorname{sign}(\psi)\sqrt{|\psi|}$.
+By duality between $L_1(P_X)$ and $L_\infty(P_X)$,
+$\Lambda_{\rm BLP}=\sup_{\|a\|_2=1}\|a^\top Z_\eta\|_\infty=\operatorname*{ess\,sup}_x\|Z_\eta(x)\|_2$,
+the square root of the largest population leverage
+$\eta(x)^\top\Sigma_\eta^{-1}\eta(x)$. Hence $\Lambda_{\rm BLP}$ is finite exactly when the whitened
+features are bounded.
+
+\subsection{Main results}\label{subsec:blp-results}
+
+For the linear class of Section~\ref{subsec:blp-classes}, let
+$\mathfrak M^{{\rm sa,BLP},(r)}_{n,\gamma}$ denote the global
+risk~\eqref{eq:sa-global-risk} with this $\gH$.
+
+\begin{theorem}[Minimax rates for linear classes]
+\label{thm:lr-blp-minimax}
+Suppose the features satisfy
+Assumption~\ref{asmp:eta-tails}, and if $r=\infty$ assume also
+$\max_{\omega\in\{-1,1\}^{d_\eta}}\|\omega^\top Z_\eta\|_\infty
+\le\bar K_\infty\sqrt{d_\eta}$ for a constant $\bar K_\infty$. Let
+$\mathcal C$ be as in Theorem~\ref{thm:lr-minimax} and put
+$\mathfrak P^\circ_{\eta,r}:=\mathfrak P_{\eta,r}(\varepsilon_m/2,\varepsilon_g/2;c/4,c/8)$.
+For fixed $r\in[2,\infty]$ and $\gamma\in(0,1/2)$, sufficiently small
+error radii, and $n\ge C_\gamma d_\eta$,
+\[
+ \mathfrak M^{{\rm sa,BLP},(r)}_{n,\gamma}(\varepsilon_g,\varepsilon_m)
+ \asymp\min\Bigl\{\varepsilon_g,\sqrt{d_\eta/n}+\mathfrak P^\circ_{\eta,r}\Bigr\}.
+\]
+The upper bound is attained by returning $\theta_{\rm ref}$ when
+$\varepsilon_g\le\sqrt{d_\eta/n}+\mathfrak P^\circ_{\eta,r}$ and the DR-learner
+otherwise. The DR-learner alone attains this rate whenever
+$\varepsilon_g\ge c_0\sqrt{d_\eta/n}$ for a fixed $c_0>0$. The constants depend
+on $c,\gamma,r,c_0$ and the constants in the feature assumptions.
+\end{theorem}
+
+The upper bound in Theorem~\ref{thm:lr-blp-minimax} follows from the
+guarantee for the DR-learner in Proposition~\ref{prop:lr-blp-upper} below,
+together with the bound~\eqref{eq:reference-upper} for $\theta_{\rm ref}$. The
+lower bound follows from separate lower bounds for the nuisance term
+(Proposition~\ref{prop:lr-blp-nuisance-lb}) and for the sampling term
+(Proposition~\ref{prop:lr-blp-sampling-lb}).
+Appendix~\ref{subsec:minimax-proofs} combines them. We begin with the upper
+bound.
+
+\begin{proposition}[DR-learner for linear classes]\label{prop:lr-blp-upper}
+Fix $r\in[2,\infty]$ and let $\gH$ be the linear class of
+Section~\ref{subsec:blp-classes}. Under Assumptions~\ref{asmp:unconfoundedness},
+\ref{asmp:constant-overlap}, \ref{asmp:nuisance-error}
+and~\ref{asmp:eta-tails}, with outcomes in an interval of length $M_Y$, for
+$n\ge C\{d_\eta+\log(8L/\delta)\}$, with probability at least
+$1-\delta-\delta_{\rm nuis}$,
+\begin{equation}\label{eq:lr-blp-upper}
+ \|\hat v-v^\star\|_{\Sigma_\eta}
+ \le C\left\{\sqrt{\frac{d_\eta+\log(8L/\delta)}n}
+ +\mathfrak P_{\eta,r}
+   \left(\varepsilon_m,\frac{2\varepsilon_g}{c_o};
+                      1,\frac{2M_Y}{c_o}\right)\right\},
+\end{equation}
+with constants depending only on $L,K_2,c_o,M_Y$.
+\end{proposition}
+
+The proof is given in Section~\ref{subsec:blp}. By Lemma~\ref{lem:mixed-bias},
+the conditional bias of the pseudo-outcome is the product of the propensity
+error and a weighted sum of the outcome errors. The arguments of
+$\mathfrak P_{\eta,r}$ in~\eqref{eq:lr-blp-upper} are the bounds on the $L_r$
+norms and on the supremum norms of these two factors.
+
+We next turn to the lower bounds, starting with the nuisance term.
+
+\begin{proposition}[Nuisance lower bound for linear classes]
+\label{prop:lr-blp-nuisance-lb}
+Fix $r\in[2,\infty]$ and let $\gH$ be the linear class of
+Section~\ref{subsec:blp-classes}. If the features have finite second moments
+and $P_X$ is uniform on $[0,1]^d$, then for every $n\ge1$,
+\begin{equation}\label{eq:lr-blp-lower}
+ \mathfrak M_{n,\gamma}
+   \bigl(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)\bigr)
+ \ge\frac14\mathfrak P_{\eta,r}
+   \left(\frac{\varepsilon_m}{2},\frac{\varepsilon_g}{2};
+                              \frac c4,\frac c8\right).
+\end{equation}
+\end{proposition}
+
+The proof is given in Appendix~\ref{subsec:lb-blp}. It uses the same
+construction as Theorem~\ref{thm:lr-rkhs-lower}, with general functions $u$
+and $v$ in place of localized ones. The arguments of $\mathfrak P_{\eta,r}$
+in~\eqref{eq:lr-blp-lower} are the conditions on $u$ and $v$ that keep the
+perturbed nuisances in the local class.
+
+The next proposition gives the lower bound for the sampling term
+$\sqrt{d_\eta/n}$.
+
+\begin{proposition}[Sampling lower bound for linear classes]
+\label{prop:lr-blp-sampling-lb}
+Fix $r\in[2,\infty]$ and let $\gH$ be the linear class of
+Section~\ref{subsec:blp-classes}. Under the feature assumptions of
+Theorem~\ref{thm:lr-blp-minimax}, there are $c_\gamma,\varepsilon_0,n_0>0$
+such that
+$\mathfrak M_{n,\gamma}(\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m))
+\ge c_\gamma\min\{\varepsilon_g,\sqrt{d_\eta/n}\}$ for
+$0<\varepsilon_g\le\varepsilon_0$, $\varepsilon_m\ge0$ and $n\ge n_0d_\eta$.
+\end{proposition}
+
+The proof is given in Appendix~\ref{app:localized-rkhs-packing-pf}. It uses a
+parametric submodel in which only the treated-arm regression is perturbed, by
+a bounded function of $Z_\eta^\top\beta$ with $\beta$ ranging over the
+vertices of a hypercube.
+Proposition~\ref{prop:lr-blp-sampling-lb} needs the additional condition on
+$\|\omega^\top Z_\eta\|_\infty$ only at $r=\infty$. For $r<\infty$,
+Assumption~\ref{asmp:eta-tails} already implies the moment bound
+$\|\omega^\top Z_\eta\|_r\lesssim\sqrt r\,K_2\sqrt{d_\eta}$, and the condition
+at $r=\infty$ is the corresponding bound in the supremum norm, required only
+for sign vectors $\omega$. It holds
+automatically whenever unit linear combinations of $Z_\eta$ are bounded.
+
+The nuisance term in these bounds is the worst-case projected nuisance
+product~\eqref{eq:lr-blp-product}. The next proposition compares it with
+$\varepsilon_g\varepsilon_m$.
+
+\begin{proposition}[Comparison with the product]
+\label{prop:lr-blp-comparison}
+Let $\gH$ be the linear class of Section~\ref{subsec:blp-classes}. For
+$2<r\le\infty$, with $r/(r-2):=1$ at $r=\infty$,
+\begin{equation}\label{eq:lr-blp-holder}
+ \mathfrak P_{\eta,r}(\varepsilon_m,\varepsilon_g;M_m,M_g)
+ \le\varepsilon_g\varepsilon_m
+       \sup_{\|a\|_2=1}\|a^\top Z_\eta\|_{r/(r-2)}.
+\end{equation}
+\end{proposition}
+
+The proof is an application of H\"older's inequality
+(Appendix~\ref{subsec:lb-blp}).
+
+Together with~\eqref{eq:product-modulus-leverage-comparison},
+Proposition~\ref{prop:lr-blp-comparison} determines the order of the nuisance
+term $\mathfrak P^\circ_{\eta,r}$ of Theorem~\ref{thm:lr-blp-minimax}.
+
+\begin{corollary}[Order of the nuisance term]\label{cor:lr-blp-product}
+Suppose the features satisfy Assumption~\ref{asmp:eta-tails}, and let
+$\mathfrak P^\circ_{\eta,r}$ be as in Theorem~\ref{thm:lr-blp-minimax}. If
+$r\in(2,\infty]$, or if $r=2$ and the whitened features are bounded, then for
+all sufficiently small error radii $\varepsilon_g,\varepsilon_m\ge0$,
+\[
+ \mathfrak P^\circ_{\eta,r}\asymp\varepsilon_g\varepsilon_m .
+\]
+The constants depend on $K_2$ and $r$, and at $r=2$ also on
+$\Lambda_{\rm BLP}$. The bound on the error radii depends on $K_2$ and $c$.
+\end{corollary}
+
+The proof is given in Appendix~\ref{subsec:lb-blp}. The upper bound combines
+Proposition~\ref{prop:lr-blp-comparison} with the moment bounds for
+sub-Gaussian variables when $r>2$, and
+uses~\eqref{eq:product-modulus-leverage-comparison} at $r=2$. The lower bound
+evaluates $T_\eta(uv)$ at an explicit pair $(u,v)$ built from a truncated
+coordinate of $Z_\eta$.
+
+\begin{remark}[Nuisance control below $L_2$]\label{rem:low-r}
+The upper bounds of Theorem~\ref{thm:lr-rkhs-upper} and
+Proposition~\ref{prop:lr-blp-upper} extend to $1\le r<2$. Since the clipped errors are bounded and
+$\E|h|^2\le\|h\|_\infty^{2-r}\E|h|^r$, $L_r$ nuisance control implies
+\begin{equation}\label{eq:low-r-conversion}
+ \max_{k,a}\|\hat g^{(-k)}(a,\cdot)-g_0(a,\cdot)\|_2
+ \le M_Y^{1-r/2}\varepsilon_g^{r/2},\qquad
+ \max_{k}\|\hat m^{(-k)}-m_0\|_2\le\varepsilon_m^{r/2},
+\end{equation}
+and substituting these $L_2$ error radii into the $r=2$ bounds gives the
+corresponding guarantees.
+\end{remark}

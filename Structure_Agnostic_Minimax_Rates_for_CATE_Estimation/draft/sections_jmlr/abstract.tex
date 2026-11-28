@@ -1,0 +1,13 @@
+Doubly robust (DR) learners estimate the conditional average treatment effect (CATE)
+by regressing a pseudo-outcome, built from propensity and outcome estimates,
+onto a target class of functions. \citet{foster2023orthogonal} shows that nuisance errors enter the final error only
+through their product, but it assumes that these errors are bounded in $L_4$, whereas
+standard regression methods typically guarantee accuracy only in $L_2$.
+In this paper, we study minimax rates for the $L_2$ error of estimating the projection of the CATE onto a target class $\gH$, either a finite-dimensional linear class or a reproducing kernel Hilbert space (RKHS) ball, when the outcome and propensity estimates are known only to
+have $L_r$ errors $\varepsilon_g$ and $\varepsilon_m$, $r\ge2$. This is the structure-agnostic setting. We establish matching upper and
+lower bounds and show that the minimax rate is attained by the cross-fitted DR-learner.
+In particular, under $L_4$ nuisance control, the nuisance errors contribute, for both classes, the product rate $\varepsilon_g\varepsilon_m$, which is the standard doubly robust error rate, while under $L_2$ nuisance control, the contribution depends on $\gH$:
+it remains $\varepsilon_g\varepsilon_m$ for linear classes with bounded whitened features, but is of strictly larger order for RKHS balls, such as Sobolev balls and Gaussian RKHS balls. For
+these balls, $L_4$ is the weakest $L_r$ norm that yields the product rate. The upper bound is derived by connecting the nuisance product with the assumed estimation errors through H\"older's inequality, extending the arguments in \citet{foster2023orthogonal}. The main challenge in proving the matching lower bound is that projection onto an RKHS
+ball is nonlinear and can shrink a perturbation of the CATE. We instead construct nuisance errors whose product
+is a localized function inside the ball, and how sharply it can be localized is limited by its RKHS norm.

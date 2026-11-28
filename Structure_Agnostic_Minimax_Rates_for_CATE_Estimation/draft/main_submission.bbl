@@ -1,0 +1,467 @@
+\begin{thebibliography}{69}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ascarza(2018)]{ascarza2018retention}
+Eva Ascarza.
+\newblock Retention futility: Targeting high-risk customers might be
+  ineffective.
+\newblock \emph{Journal of Marketing Research}, 55\penalty0 (1):\penalty0
+  80--98, 2018.
+
+\bibitem[Athey and Wager(2021)]{athey2021policy}
+Susan Athey and Stefan Wager.
+\newblock Policy learning with observational data.
+\newblock \emph{Econometrica}, 89\penalty0 (1):\penalty0 133--161, 2021.
+
+\bibitem[Athey et~al.(2018)Athey, Imbens, and Wager]{athey2018approximate}
+Susan Athey, Guido~W Imbens, and Stefan Wager.
+\newblock Approximate residual balancing: debiased inference of average
+  treatment effects in high dimensions.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 80\penalty0 (4):\penalty0 597--623, 2018.
+
+\bibitem[Athey et~al.(2019)Athey, Tibshirani, and Wager]{athey2019generalized}
+Susan Athey, Julie Tibshirani, and Stefan Wager.
+\newblock Generalized random forests.
+\newblock \emph{The Annals of Statistics}, 47\penalty0 (2):\penalty0
+  1148--1178, 2019.
+
+\bibitem[Balakrishnan et~al.(2023)Balakrishnan, Kennedy, and
+  Wasserman]{balakrishnan2023fundamental}
+Sivaraman Balakrishnan, Edward~H Kennedy, and Larry Wasserman.
+\newblock The fundamental limits of structure-agnostic functional estimation.
+\newblock \emph{arXiv preprint arXiv:2305.04116}, 2023.
+
+\bibitem[Bang and Robins(2005)]{bang2005doubly}
+Heejung Bang and James~M. Robins.
+\newblock Doubly robust estimation in missing data and causal inference models.
+\newblock \emph{Biometrics}, 61\penalty0 (4):\penalty0 962--973, 2005.
+\newblock \doi{10.1111/j.1541-0420.2005.00377.x}.
+
+\bibitem[Bartlett et~al.(2005)Bartlett, Bousquet, and
+  Mendelson]{bartlett2005local}
+Peter~L Bartlett, Olivier Bousquet, and Shahar Mendelson.
+\newblock Local rademacher complexities.
+\newblock \emph{The Annals of Statistics}, 33\penalty0 (4):\penalty0
+  1497--1537, 2005.
+
+\bibitem[Belkin(2018)]{belkin2018approximation}
+Mikhail Belkin.
+\newblock Approximation beats concentration? {A}n approximation view on
+  inference with smooth radial kernels.
+\newblock In \emph{Proceedings of the 31st Conference on Learning Theory},
+  volume~75 of \emph{Proceedings of Machine Learning Research}, pages
+  1348--1361, 2018.
+
+\bibitem[Belloni et~al.(2014)Belloni, Chernozhukov, and
+  Hansen]{belloni2014inference}
+Alexandre Belloni, Victor Chernozhukov, and Christian Hansen.
+\newblock Inference on treatment effects after selection among high-dimensional
+  controls.
+\newblock \emph{Review of Economic Studies}, 81\penalty0 (2):\penalty0
+  608--650, 2014.
+
+\bibitem[Bergh and L{\"o}fstr{\"o}m(1976)]{bergh1976interpolation}
+J{\"o}ran Bergh and J{\"o}rgen L{\"o}fstr{\"o}m.
+\newblock \emph{Interpolation Spaces: An Introduction}, volume 223 of
+  \emph{Grundlehren der mathematischen Wissenschaften}.
+\newblock Springer, Berlin, 1976.
+
+\bibitem[Bhattacharya and Dupas(2012)]{bhattacharya2012inferring}
+Debopam Bhattacharya and Pascaline Dupas.
+\newblock Inferring welfare maximizing treatment assignment under budget
+  constraints.
+\newblock \emph{Journal of Econometrics}, 167\penalty0 (1):\penalty0 168--196,
+  2012.
+
+\bibitem[Bretagnolle and Huber(1979)]{bretagnolle1979estimation}
+Jean Bretagnolle and Catherine Huber.
+\newblock Estimation des densit{\'e}s: risque minimax.
+\newblock \emph{Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und verwandte
+  Gebiete}, 47:\penalty0 119--137, 1979.
+
+\bibitem[Caponnetto and De~Vito(2007)]{caponnetto2007optimal}
+Andrea Caponnetto and Ernesto De~Vito.
+\newblock Optimal rates for the regularized least-squares algorithm.
+\newblock \emph{Foundations of Computational Mathematics}, 7\penalty0
+  (3):\penalty0 331--368, 2007.
+
+\bibitem[Chernozhukov et~al.(2017)Chernozhukov, Chetverikov, Demirer, Duflo,
+  Hansen, and Newey]{chernozhukov2017double}
+Victor Chernozhukov, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian
+  Hansen, and Whitney Newey.
+\newblock Double/debiased/{N}eyman machine learning of treatment effects.
+\newblock \emph{American Economic Review}, 107\penalty0 (5):\penalty0 261--265,
+  2017.
+\newblock \doi{10.1257/aer.p20171038}.
+
+\bibitem[Chernozhukov et~al.(2018)Chernozhukov, Chetverikov, Demirer, Duflo,
+  Hansen, Newey, and Robins]{chernozhukov2018double}
+Victor Chernozhukov, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian
+  Hansen, Whitney Newey, and James Robins.
+\newblock Double/debiased machine learning for treatment and structural
+  parameters.
+\newblock \emph{The Econometrics Journal}, 21\penalty0 (1):\penalty0 C1--C68,
+  2018.
+
+\bibitem[Chernozhukov et~al.(2022{\natexlab{a}})Chernozhukov, Escanciano,
+  Ichimura, Newey, and Robins]{chernozhukov2022locally}
+Victor Chernozhukov, Juan~Carlos Escanciano, Hidehiko Ichimura, Whitney~K
+  Newey, and James~M Robins.
+\newblock Locally robust semiparametric estimation.
+\newblock \emph{Econometrica}, 90\penalty0 (4):\penalty0 1501--1535,
+  2022{\natexlab{a}}.
+
+\bibitem[Chernozhukov et~al.(2022{\natexlab{b}})Chernozhukov, Newey, and
+  Singh]{chernozhukov2022automatic}
+Victor Chernozhukov, Whitney~K Newey, and Rahul Singh.
+\newblock Automatic debiased machine learning of causal and structural effects.
+\newblock \emph{Econometrica}, 90\penalty0 (3):\penalty0 967--1027,
+  2022{\natexlab{b}}.
+
+\bibitem[Chernozhukov et~al.(2025)Chernozhukov, Demirer, Duflo, and
+  Fern{\'a}ndez-Val]{chernozhukov2025generic}
+Victor Chernozhukov, Mert Demirer, Esther Duflo, and Iv{\'a}n
+  Fern{\'a}ndez-Val.
+\newblock {F}isher--{S}chultz lecture: Generic machine learning inference on
+  heterogeneous treatment effects in randomized experiments, with an
+  application to immunization in {I}ndia.
+\newblock \emph{Econometrica}, 93\penalty0 (4):\penalty0 1121--1164, 2025.
+
+\bibitem[Choi(1983)]{choi1983tricks}
+Man-Duen Choi.
+\newblock Tricks or treats with the {H}ilbert matrix.
+\newblock \emph{The American Mathematical Monthly}, 90\penalty0 (5):\penalty0
+  301--312, 1983.
+
+\bibitem[Curth and van~der Schaar(2021)]{curth2021nonparametric}
+Alicia Curth and Mihaela van~der Schaar.
+\newblock Nonparametric estimation of heterogeneous treatment effects: From
+  theory to learning algorithms.
+\newblock In \emph{Proceedings of the 24th International Conference on
+  Artificial Intelligence and Statistics (AISTATS)}, volume 130 of
+  \emph{Proceedings of Machine Learning Research}, pages 1810--1818, 2021.
+
+\bibitem[Farrell(2015)]{farrell2015robust}
+Max~H Farrell.
+\newblock Robust inference on average treatment effects with possibly more
+  covariates than observations.
+\newblock \emph{Journal of Econometrics}, 189\penalty0 (1):\penalty0 1--23,
+  2015.
+
+\bibitem[Farrell et~al.(2021)Farrell, Liang, and Misra]{farrell2021deep}
+Max~H Farrell, Tengyuan Liang, and Sanjog Misra.
+\newblock Deep neural networks for estimation and inference.
+\newblock \emph{Econometrica}, 89\penalty0 (1):\penalty0 181--213, 2021.
+
+\bibitem[Fischer and Steinwart(2020)]{fischer2020sobolev}
+Simon Fischer and Ingo Steinwart.
+\newblock Sobolev norm learning rates for regularized least-squares algorithms.
+\newblock \emph{Journal of Machine Learning Research}, 21\penalty0
+  (205):\penalty0 1--38, 2020.
+
+\bibitem[Foster and Syrgkanis(2023)]{foster2023orthogonal}
+Dylan~J Foster and Vasilis Syrgkanis.
+\newblock Orthogonal statistical learning.
+\newblock \emph{The Annals of Statistics}, 51\penalty0 (3):\penalty0 879--908,
+  2023.
+
+\bibitem[Gao and Han(2020)]{gao2020minimax}
+Zijun Gao and Yanjun Han.
+\newblock Minimax optimal nonparametric estimation of heterogeneous treatment
+  effects.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  33:\penalty0 21751--21762, 2020.
+
+\bibitem[Hahn et~al.(2020)Hahn, Murray, and Carvalho]{hahn2020bayesian}
+P.~Richard Hahn, Jared~S. Murray, and Carlos~M. Carvalho.
+\newblock Bayesian regression tree models for causal inference: Regularization,
+  confounding, and heterogeneous effects (with discussion).
+\newblock \emph{Bayesian Analysis}, 15\penalty0 (3):\penalty0 965--1056, 2020.
+
+\bibitem[Hirshberg and Wager(2021)]{hirshberg2021augmented}
+David~A. Hirshberg and Stefan Wager.
+\newblock Augmented minimax linear estimation.
+\newblock \emph{The Annals of Statistics}, 49\penalty0 (6):\penalty0
+  3206--3227, 2021.
+
+\bibitem[Hitsch et~al.(2024)Hitsch, Misra, and Zhang]{hitsch2024heterogeneous}
+G{\"u}nter~J. Hitsch, Sanjog Misra, and Walter~W. Zhang.
+\newblock Heterogeneous treatment effects and optimal targeting policy
+  evaluation.
+\newblock \emph{Quantitative Marketing and Economics}, 22\penalty0
+  (2):\penalty0 115--168, 2024.
+
+\bibitem[Imai and Li(2023)]{imai2023experimental}
+Kosuke Imai and Michael~Lingzhi Li.
+\newblock Experimental evaluation of individualized treatment rules.
+\newblock \emph{Journal of the American Statistical Association}, 118\penalty0
+  (541):\penalty0 242--256, 2023.
+
+\bibitem[Jin and Syrgkanis(2024)]{jin2024structure}
+Jikai Jin and Vasilis Syrgkanis.
+\newblock Structure-agnostic optimality of doubly robust learning for treatment
+  effect estimation.
+\newblock \emph{arXiv preprint arXiv:2402.14264}, 2024.
+\newblock Extended abstract appeared at COLT 2025 (PMLR 291).
+
+\bibitem[Jin and Syrgkanis(2025)]{jin2025sharp}
+Jikai Jin and Vasilis Syrgkanis.
+\newblock Sharp structure-agnostic lower bounds for general linear functional
+  estimation.
+\newblock \emph{arXiv preprint arXiv:2512.17341}, 2025.
+
+\bibitem[Jin et~al.(2025)Jin, Mackey, and Syrgkanis]{jin2025normal}
+Jikai Jin, Lester Mackey, and Vasilis Syrgkanis.
+\newblock It's hard to be normal: The impact of noise on structure-agnostic
+  estimation.
+\newblock \emph{arXiv preprint arXiv:2507.02275}, 2025.
+\newblock Appeared at NeurIPS 2025.
+
+\bibitem[Kennedy(2023)]{kennedy2023towards}
+Edward~H Kennedy.
+\newblock Towards optimal doubly robust estimation of heterogeneous causal
+  effects.
+\newblock \emph{Electronic Journal of Statistics}, 17\penalty0 (2):\penalty0
+  3008--3049, 2023.
+
+\bibitem[Kennedy et~al.(2024)Kennedy, Balakrishnan, Robins, and
+  Wasserman]{kennedy2022minimax}
+Edward~H. Kennedy, Sivaraman Balakrishnan, James~M. Robins, and Larry
+  Wasserman.
+\newblock Minimax rates for heterogeneous causal effect estimation.
+\newblock \emph{The Annals of Statistics}, 52\penalty0 (2):\penalty0 793--816,
+  2024.
+
+\bibitem[Kitagawa and Tetenov(2018)]{kitagawa2018should}
+Toru Kitagawa and Aleksey Tetenov.
+\newblock Who should be treated? {E}mpirical welfare maximization methods for
+  treatment choice.
+\newblock \emph{Econometrica}, 86\penalty0 (2):\penalty0 591--616, 2018.
+
+\bibitem[K{\"u}nzel et~al.(2019)K{\"u}nzel, Sekhon, Bickel, and
+  Yu]{kunzel2019metalearners}
+S{\"o}ren~R. K{\"u}nzel, Jasjeet~S. Sekhon, Peter~J. Bickel, and Bin Yu.
+\newblock Metalearners for estimating heterogeneous treatment effects using
+  machine learning.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0
+  (10):\penalty0 4156--4165, 2019.
+
+\bibitem[Liu et~al.(2017)Liu, Mukherjee, Newey, and
+  Robins]{liu2017semiparametric}
+Lin Liu, Rajarshi Mukherjee, Whitney~K Newey, and James~M Robins.
+\newblock Semiparametric efficient empirical higher order influence function
+  estimators.
+\newblock \emph{arXiv preprint arXiv:1705.07577}, 2017.
+
+\bibitem[Luedtke and van~der Laan(2016)]{luedtke2016optimal}
+Alexander~R. Luedtke and Mark~J. van~der Laan.
+\newblock Optimal individualized treatments in resource-limited settings.
+\newblock \emph{The International Journal of Biostatistics}, 12\penalty0
+  (1):\penalty0 283--303, 2016.
+
+\bibitem[Ma et~al.(2024)Ma, Verchand, and Samworth]{ma2024high}
+Tianyi Ma, Kabir~A. Verchand, and Richard~J. Samworth.
+\newblock High-probability minimax lower bounds.
+\newblock \emph{arXiv preprint arXiv:2406.13447}, 2024.
+
+\bibitem[Mackey et~al.(2018)Mackey, Syrgkanis, and Zadik]{mackey2018orthogonal}
+Lester Mackey, Vasilis Syrgkanis, and Ilias Zadik.
+\newblock Orthogonal machine learning: Power and limitations.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning (ICML)}, volume~80 of \emph{Proceedings of Machine Learning
+  Research}, pages 3375--3383, 2018.
+
+\bibitem[Manski(2004)]{manski2004statistical}
+Charles~F. Manski.
+\newblock Statistical treatment rules for heterogeneous populations.
+\newblock \emph{Econometrica}, 72\penalty0 (4):\penalty0 1221--1246, 2004.
+
+\bibitem[Mendelson and Neeman(2010)]{mendelson2010regularization}
+Shahar Mendelson and Joseph Neeman.
+\newblock Regularization in kernel learning.
+\newblock \emph{Annals of statistics}, 38\penalty0 (1):\penalty0 526--565,
+  2010.
+
+\bibitem[Minh(2012)]{minh2012further}
+Ha~Quang Minh.
+\newblock Further properties of gaussian reproducing kernel hilbert spaces.
+\newblock \emph{arXiv preprint arXiv:1210.6170}, 2012.
+
+\bibitem[Newey and Robins(2018)]{newey2018cross}
+Whitney~K. Newey and James~M. Robins.
+\newblock Cross-fitting and fast remainder rates for semiparametric estimation.
+\newblock \emph{arXiv preprint arXiv:1801.09138}, 2018.
+
+\bibitem[Nie and Wager(2021)]{nie2021quasi}
+Xinkun Nie and Stefan Wager.
+\newblock Quasi-oracle estimation of heterogeneous treatment effects.
+\newblock \emph{Biometrika}, 108\penalty0 (2):\penalty0 299--319, 2021.
+
+\bibitem[Qian and Murphy(2011)]{qian2011performance}
+Min Qian and Susan~A. Murphy.
+\newblock Performance guarantees for individualized treatment rules.
+\newblock \emph{The Annals of Statistics}, 39\penalty0 (2):\penalty0
+  1180--1210, 2011.
+
+\bibitem[Robins et~al.(2008)Robins, Li, Tchetgen~Tchetgen, and van~der
+  Vaart]{robins2008higher}
+James Robins, Lingling Li, Eric Tchetgen~Tchetgen, and Aad van~der Vaart.
+\newblock Higher order influence functions and minimax estimation of nonlinear
+  functionals.
+\newblock In \emph{Probability and Statistics: Essays in Honor of David A.
+  Freedman}, volume~2, pages 335--422. Institute of Mathematical Statistics,
+  2008.
+\newblock \doi{10.1214/193940307000000527}.
+
+\bibitem[Robins et~al.(2017)Robins, Li, Mukherjee, Tchetgen~Tchetgen, and
+  van~der Vaart]{robins2017minimax}
+James~M. Robins, Lingling Li, Rajarshi Mukherjee, Eric Tchetgen~Tchetgen, and
+  Aad van~der Vaart.
+\newblock Minimax estimation of a functional on a structured high-dimensional
+  model.
+\newblock \emph{The Annals of Statistics}, 45\penalty0 (5):\penalty0
+  1951--1987, 2017.
+\newblock \doi{10.1214/16-AOS1515}.
+
+\bibitem[Rosenbaum and Rubin(1983)]{rosenbaum1983central}
+Paul~R Rosenbaum and Donald~B Rubin.
+\newblock The central role of the propensity score in observational studies for
+  causal effects.
+\newblock \emph{Biometrika}, 70\penalty0 (1):\penalty0 41--55, 1983.
+
+\bibitem[Rotnitzky et~al.(2021)Rotnitzky, Smucler, and
+  Robins]{rotnitzky2021characterization}
+Andrea Rotnitzky, Ezequiel Smucler, and James~M Robins.
+\newblock Characterization of parameters with a mixed bias property.
+\newblock \emph{Biometrika}, 108\penalty0 (1):\penalty0 231--238, 2021.
+
+\bibitem[Semenova and Chernozhukov(2021)]{semenova2021debiased}
+Vira Semenova and Victor Chernozhukov.
+\newblock Debiased machine learning of conditional average treatment effects
+  and other causal functions.
+\newblock \emph{The Econometrics Journal}, 24\penalty0 (2):\penalty0 264--289,
+  2021.
+
+\bibitem[Shalit et~al.(2017)Shalit, Johansson, and
+  Sontag]{shalit2017estimating}
+Uri Shalit, Fredrik~D. Johansson, and David Sontag.
+\newblock Estimating individual treatment effect: generalization bounds and
+  algorithms.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning (ICML)}, volume~70 of \emph{Proceedings of Machine Learning
+  Research}, pages 3076--3085, 2017.
+
+\bibitem[Singh et~al.(2024)Singh, Xu, and Gretton]{singh2024kernel}
+Rahul Singh, Liyuan Xu, and Arthur Gretton.
+\newblock Kernel methods for causal functions: dose, heterogeneous and
+  incremental response curves.
+\newblock \emph{Biometrika}, 111\penalty0 (2):\penalty0 497--516, 2024.
+
+\bibitem[Stein(1970)]{stein1970singular}
+Elias~M. Stein.
+\newblock \emph{Singular Integrals and Differentiability Properties of
+  Functions}, volume~30 of \emph{Princeton Mathematical Series}.
+\newblock Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem[Steinwart and Christmann(2008)]{steinwart2008support}
+Ingo Steinwart and Andreas Christmann.
+\newblock \emph{Support Vector Machines}.
+\newblock Information Science and Statistics. Springer, 2008.
+
+\bibitem[Steinwart et~al.(2009)Steinwart, Hush, and
+  Scovel]{steinwart2009optimal}
+Ingo Steinwart, Don~R. Hush, and Clint Scovel.
+\newblock Optimal rates for regularized least squares regression.
+\newblock In \emph{Proceedings of the 22nd Conference on Learning Theory
+  (COLT)}, pages 79--93, 2009.
+
+\bibitem[Stone(1982)]{stone1982optimal}
+Charles~J. Stone.
+\newblock Optimal global rates of convergence for nonparametric regression.
+\newblock \emph{The Annals of Statistics}, 10\penalty0 (4):\penalty0
+  1040--1053, 1982.
+
+\bibitem[Tan(2010)]{tan2010bounded}
+Zhiqiang Tan.
+\newblock Bounded, efficient and doubly robust estimation with inverse
+  weighting.
+\newblock \emph{Biometrika}, 97\penalty0 (3):\penalty0 661--682, 2010.
+
+\bibitem[Tsybakov(2009)]{tsybakov2008introduction}
+Alexandre~B. Tsybakov.
+\newblock \emph{Introduction to Nonparametric Estimation}.
+\newblock Springer, 2009.
+\newblock \doi{10.1007/b13794}.
+
+\bibitem[van~der Vaart(2014)]{van2014higher}
+Aad van~der Vaart.
+\newblock Higher order tangent spaces and influence functions.
+\newblock \emph{Statistical science}, 29\penalty0 (4):\penalty0 679--686, 2014.
+
+\bibitem[Wager and Athey(2018)]{wager2018estimation}
+Stefan Wager and Susan Athey.
+\newblock Estimation and inference of heterogeneous treatment effects using
+  random forests.
+\newblock \emph{Journal of the American Statistical Association}, 113\penalty0
+  (523):\penalty0 1228--1242, 2018.
+
+\bibitem[Wainwright(2019)]{wainwright2019high}
+Martin~J Wainwright.
+\newblock \emph{High-Dimensional Statistics: A Non-Asymptotic Viewpoint}.
+\newblock Cambridge University Press, 2019.
+
+\bibitem[Wang and Shah(2024)]{wang2024debiased}
+Yuhao Wang and Rajen~D. Shah.
+\newblock Debiased inverse propensity score weighting for estimation of average
+  treatment effects with high-dimensional confounders.
+\newblock \emph{The Annals of Statistics}, 52\penalty0 (5):\penalty0
+  1978--2003, 2024.
+
+\bibitem[Wendland(2005)]{wendland2005scattered}
+Holger Wendland.
+\newblock \emph{Scattered Data Approximation}, volume~17 of \emph{Cambridge
+  Monographs on Applied and Computational Mathematics}.
+\newblock Cambridge University Press, 2005.
+
+\bibitem[Yadlowsky et~al.(2025)Yadlowsky, Fleming, Shah, Brunskill, and
+  Wager]{yadlowsky2025evaluating}
+Steve Yadlowsky, Scott Fleming, Nigam Shah, Emma Brunskill, and Stefan Wager.
+\newblock Evaluating treatment prioritization rules via rank-weighted average
+  treatment effects.
+\newblock \emph{Journal of the American Statistical Association}, 120\penalty0
+  (549):\penalty0 38--51, 2025.
+
+\bibitem[Yang et~al.(2017)Yang, Pilanci, and Wainwright]{yang2017randomized}
+Yun Yang, Mert Pilanci, and Martin~J. Wainwright.
+\newblock Randomized sketches for kernels: Fast and optimal nonparametric
+  regression.
+\newblock \emph{The Annals of Statistics}, 45\penalty0 (3):\penalty0 991--1023,
+  2017.
+
+\bibitem[Yu(1997)]{yu1997assouad}
+Bin Yu.
+\newblock Assouad, fano, and le cam.
+\newblock In \emph{Festschrift for Lucien Le Cam: research papers in
+  probability and statistics}, pages 423--435. Springer, 1997.
+
+\bibitem[Zhao et~al.(2013)Zhao, Tian, Cai, Claggett, and
+  Wei]{zhao2013effectively}
+Lihui Zhao, Lu~Tian, Tianxi Cai, Brian Claggett, and L.~J. Wei.
+\newblock Effectively selecting a target population for a future comparative
+  study.
+\newblock \emph{Journal of the American Statistical Association}, 108\penalty0
+  (502):\penalty0 527--539, 2013.
+
+\bibitem[Zhao et~al.(2012)Zhao, Zeng, Rush, and Kosorok]{zhao2012estimating}
+Yingqi Zhao, Donglin Zeng, A.~John Rush, and Michael~R. Kosorok.
+\newblock Estimating individualized treatment rules using outcome weighted
+  learning.
+\newblock \emph{Journal of the American Statistical Association}, 107\penalty0
+  (499):\penalty0 1106--1118, 2012.
+
+\end{thebibliography}
