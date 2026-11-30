@@ -1,0 +1,538 @@
+\begin{thebibliography}{83}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abadie and Imbens(2006)]{abadie2006large}
+Alberto Abadie and Guido~W Imbens.
+\newblock Large sample properties of matching estimators for average treatment
+  effects.
+\newblock \emph{econometrica}, 74\penalty0 (1):\penalty0 235--267, 2006.
+
+\bibitem[Arias-Castro et~al.(2018)Arias-Castro, Pelletier, and
+  Saligrama]{arias2018remember}
+Ery Arias-Castro, Bruno Pelletier, and Venkatesh Saligrama.
+\newblock Remember the curse of dimensionality: The case of goodness-of-fit
+  testing in arbitrary dimension.
+\newblock \emph{Journal of Nonparametric Statistics}, 30\penalty0 (2):\penalty0
+  448--471, 2018.
+
+\bibitem[Arlot and Celisse(2010)]{Arlot2010}
+Sylvain Arlot and Alain Celisse.
+\newblock {A survey of cross-validation procedures for model selection}.
+\newblock \emph{Statistics Surveys}, 4\penalty0 (none):\penalty0 40 -- 79,
+  2010.
+\newblock \doi{10.1214/09-SS054}.
+\newblock URL \url{https://doi.org/10.1214/09-SS054}.
+
+\bibitem[Athey and Wager(2021)]{athey2021policy}
+Susan Athey and Stefan Wager.
+\newblock Policy learning with observational data.
+\newblock \emph{Econometrica}, 89\penalty0 (1):\penalty0 133--161, 2021.
+
+\bibitem[Athey et~al.(2019)Athey, Tibshirani, and Wager]{athey2019generalized}
+Susan Athey, Julie Tibshirani, and Stefan Wager.
+\newblock Generalized random forests.
+\newblock \emph{The Annals of Statistics}, 47\penalty0 (2):\penalty0 1148,
+  2019.
+
+\bibitem[Bach et~al.(2024)Bach, Schacht, Chernozhukov, Klaassen, and
+  Spindler]{bach2024hyperparameter}
+Philipp Bach, Oliver Schacht, Victor Chernozhukov, Sven Klaassen, and Martin
+  Spindler.
+\newblock Hyperparameter tuning for causal inference with double machine
+  learning: A simulation study.
+\newblock \emph{arXiv preprint arXiv:2402.04674}, 2024.
+
+\bibitem[Balakrishnan and Wasserman(2019)]{balakrishnan2019hypothesis}
+S~Balakrishnan and L~Wasserman.
+\newblock Hypothesis testing for densities and high-dimensional multinomials:
+  Sharp local minimax rates.
+\newblock \emph{Annals of Statistics}, 47\penalty0 (4):\penalty0 1893--1927,
+  2019.
+
+\bibitem[Balakrishnan et~al.(2023)Balakrishnan, Kennedy, and
+  Wasserman]{balakrishnan2023fundamental}
+Sivaraman Balakrishnan, Edward~H Kennedy, and Larry Wasserman.
+\newblock The fundamental limits of structure-agnostic functional estimation.
+\newblock \emph{arXiv preprint arXiv:2305.04116}, 2023.
+
+\bibitem[Belloni and Chernozhukov(2011)]{belloni2011l1}
+Alexandre Belloni and Victor Chernozhukov.
+\newblock l1-penalized quantile regression in high-dimensional sparse models.
+\newblock \emph{The Annals of Statistics}, 39\penalty0 (1):\penalty0 82, 2011.
+
+\bibitem[Belloni and Chernozhukov(2013)]{belloni2013least}
+Alexandre Belloni and Victor Chernozhukov.
+\newblock Least squares after model selection in high-dimensional sparse
+  models.
+\newblock \emph{Bernoulli}, 19\penalty0 (2):\penalty0 521--547, 2013.
+
+\bibitem[Belloni et~al.(2014)Belloni, Chernozhukov, and
+  Wang]{belloni2014pivotal}
+Alexandre Belloni, Victor Chernozhukov, and Lie Wang.
+\newblock Pivotal estimation via square-root lasso in nonparametric regression.
+\newblock \emph{The Annals of Statistics}, 42\penalty0 (2):\penalty0 757, 2014.
+
+\bibitem[Biau et~al.(2008)Biau, Devroye, and Lugosi]{biau2008consistency}
+G{\'e}rard Biau, Luc Devroye, and G{\"a}bor Lugosi.
+\newblock Consistency of random forests and other averaging classifiers.
+\newblock \emph{Journal of Machine Learning Research}, 9\penalty0 (9), 2008.
+
+\bibitem[Bickel and Ritov(1988)]{bickel1988estimating}
+Peter~J Bickel and Yaacov Ritov.
+\newblock Estimating integrated squared density derivatives: sharp best order
+  of convergence estimates.
+\newblock \emph{Sankhy{\=a}: The Indian Journal of Statistics, Series A}, pages
+  381--393, 1988.
+
+\bibitem[Bickel et~al.(2009)Bickel, Ritov, and
+  Tsybakov]{bickel2009simultaneous}
+Peter~J Bickel, Ya'acov Ritov, and Alexandre~B Tsybakov.
+\newblock Simultaneous analysis of lasso and dantzig selector.
+\newblock \emph{The Annals of Statistics}, pages 1705--1732, 2009.
+
+\bibitem[Birg{\'e} and Massart(1995)]{birge1995estimation}
+Lucien Birg{\'e} and Pascal Massart.
+\newblock Estimation of integral functionals of a density.
+\newblock \emph{The Annals of Statistics}, 23\penalty0 (1):\penalty0 11--29,
+  1995.
+
+\bibitem[Bradic et~al.(2019)Bradic, Chernozhukov, Newey, and
+  Zhu]{bradic2019minimax}
+Jelena Bradic, Victor Chernozhukov, Whitney~K Newey, and Yinchu Zhu.
+\newblock Minimax semiparametric learning with approximate sparsity.
+\newblock \emph{arXiv preprint arXiv:1912.12213}, 2019.
+
+\bibitem[Breiman(2001)]{breiman2001random}
+Leo Breiman.
+\newblock Random forests.
+\newblock \emph{Machine learning}, 45:\penalty0 5--32, 2001.
+
+\bibitem[B{\"u}hlmann and Yu(2003)]{buhlmann2003boosting}
+Peter B{\"u}hlmann and Bin Yu.
+\newblock Boosting with the l 2 loss: regression and classification.
+\newblock \emph{Journal of the American Statistical Association}, 98\penalty0
+  (462):\penalty0 324--339, 2003.
+
+\bibitem[Chen and White(1999)]{chen1999improved}
+Xiaohong Chen and Halbert White.
+\newblock Improved rates and asymptotic normality for nonparametric neural
+  network estimators.
+\newblock \emph{IEEE Transactions on Information Theory}, 45\penalty0
+  (2):\penalty0 682--691, 1999.
+
+\bibitem[Chernozhukov et~al.(2017)Chernozhukov, Chetverikov, Demirer, Duflo,
+  Hansen, and Newey]{chernozhukov2017double}
+Victor Chernozhukov, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian
+  Hansen, and Whitney Newey.
+\newblock Double/debiased/neyman machine learning of treatment effects.
+\newblock \emph{American Economic Review}, 107\penalty0 (5):\penalty0 261--265,
+  2017.
+
+\bibitem[Chernozhukov et~al.(2018)Chernozhukov, Chetverikov, Demirer, Duflo,
+  Hansen, Newey, and Robins]{chernozhukov2018double}
+Victor Chernozhukov, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian
+  Hansen, Whitney Newey, and James Robins.
+\newblock Double/debiased machine learning for treatment and structural
+  parameters: Double/debiased machine learning.
+\newblock \emph{The Econometrics Journal}, 21\penalty0 (1), 2018.
+
+\bibitem[Chernozhukov et~al.(2021)Chernozhukov, Newey, Quintas-Martinez, and
+  Syrgkanis]{chernozhukov2021automatic}
+Victor Chernozhukov, Whitney~K Newey, Victor Quintas-Martinez, and Vasilis
+  Syrgkanis.
+\newblock Automatic debiased machine learning via riesz regression.
+\newblock \emph{arXiv preprint arXiv:2104.14737}, 2021.
+
+\bibitem[Chernozhukov et~al.(2022)Chernozhukov, Newey, and
+  Singh]{chernozhukov2022automatic}
+Victor Chernozhukov, Whitney~K Newey, and Rahul Singh.
+\newblock Automatic debiased machine learning of causal and structural effects.
+\newblock \emph{Econometrica}, 90\penalty0 (3):\penalty0 967--1027, 2022.
+
+\bibitem[Chernozhukov et~al.(2023)Chernozhukov, Newey, Newey, Singh, and
+  Syrgkanis]{chernozhukov2023automatic}
+Victor Chernozhukov, Michael Newey, Whitney~K Newey, Rahul Singh, and Vasilis
+  Syrgkanis.
+\newblock Automatic debiased machine learning for covariate shifts.
+\newblock \emph{arXiv preprint arXiv:2307.04527}, 2023.
+
+\bibitem[Chetverikov et~al.(2021)Chetverikov, Liao, and
+  Chernozhukov]{chetverikov2021cross}
+Denis Chetverikov, Zhipeng Liao, and Victor Chernozhukov.
+\newblock On cross-validated lasso in high dimensions.
+\newblock \emph{The Annals of Statistics}, 49\penalty0 (3):\penalty0
+  1300--1317, 2021.
+
+\bibitem[Dudley(2014)]{dudley2014uniform}
+Richard~M Dudley.
+\newblock \emph{Uniform central limit theorems}, volume 142.
+\newblock Cambridge university press, 2014.
+
+\bibitem[D{\v{z}}eroski and {\v{Z}}enko(2004)]{dvzeroski2004combining}
+Saso D{\v{z}}eroski and Bernard {\v{Z}}enko.
+\newblock Is combining classifiers with stacking better than selecting the best
+  one?
+\newblock \emph{Machine learning}, 54:\penalty0 255--273, 2004.
+
+\bibitem[Farrell et~al.(2021)Farrell, Liang, and Misra]{farrell2021deep}
+Max~H Farrell, Tengyuan Liang, and Sanjog Misra.
+\newblock Deep neural networks for estimation and inference.
+\newblock \emph{Econometrica}, 89\penalty0 (1):\penalty0 181--213, 2021.
+
+\bibitem[Foster and Syrgkanis(2023)]{foster2023orthogonal}
+Dylan~J Foster and Vasilis Syrgkanis.
+\newblock Orthogonal statistical learning.
+\newblock \emph{The Annals of Statistics}, 51\penalty0 (3):\penalty0 879--908,
+  2023.
+
+\bibitem[Freund and Schapire(1997)]{freund1997decision}
+Yoav Freund and Robert~E Schapire.
+\newblock A decision-theoretic generalization of on-line learning and an
+  application to boosting.
+\newblock \emph{Journal of computer and system sciences}, 55\penalty0
+  (1):\penalty0 119--139, 1997.
+
+\bibitem[Friedman(2001)]{friedman2001greedy}
+Jerome~H Friedman.
+\newblock Greedy function approximation: a gradient boosting machine.
+\newblock \emph{Annals of statistics}, pages 1189--1232, 2001.
+
+\bibitem[Gu(2025)]{pmlr-v291-gu25b}
+Yihong Gu.
+\newblock Open problem: Structure-agnostic minimax risk for partial linear
+  model.
+\newblock In Nika Haghtalab and Ankur Moitra, editors, \emph{Proceedings of
+  Thirty Eighth Conference on Learning Theory}, volume 291 of \emph{Proceedings
+  of Machine Learning Research}, pages 6220--6224. PMLR, 30 Jun--04 Jul 2025.
+
+\bibitem[H{\"a}rdle et~al.(1991)H{\"a}rdle, Hildenbrand, and
+  Jerison]{hardle1991empirical}
+Wolfgang H{\"a}rdle, Werner Hildenbrand, and Michael Jerison.
+\newblock Empirical evidence on the law of demand.
+\newblock \emph{Econometrica: Journal of the Econometric Society}, pages
+  1525--1549, 1991.
+
+\bibitem[Hastie et~al.(2009)Hastie, Tibshirani, Friedman, Hastie, Tibshirani,
+  and Friedman]{hastie2009random}
+Trevor Hastie, Robert Tibshirani, Jerome Friedman, Trevor Hastie, Robert
+  Tibshirani, and Jerome Friedman.
+\newblock Random forests.
+\newblock \emph{The elements of statistical learning: Data mining, inference,
+  and prediction}, pages 587--604, 2009.
+
+\bibitem[Heckman et~al.(1998)Heckman, Ichimura, and Todd]{heckman1998matching}
+James~J Heckman, Hidehiko Ichimura, and Petra Todd.
+\newblock Matching as an econometric evaluation estimator.
+\newblock \emph{The review of economic studies}, 65\penalty0 (2):\penalty0
+  261--294, 1998.
+
+\bibitem[Hirano et~al.(2003)Hirano, Imbens, and Ridder]{hirano2003efficient}
+Keisuke Hirano, Guido~W Imbens, and Geert Ridder.
+\newblock Efficient estimation of average treatment effects using the estimated
+  propensity score.
+\newblock \emph{Econometrica}, 71\penalty0 (4):\penalty0 1161--1189, 2003.
+
+\bibitem[Imbens(2004)]{imbens2004nonparametric}
+Guido~W Imbens.
+\newblock Nonparametric estimation of average treatment effects under
+  exogeneity: A review.
+\newblock \emph{Review of Economics and statistics}, 86\penalty0 (1):\penalty0
+  4--29, 2004.
+
+\bibitem[Imbens and Newey(2009)]{imbens2009identification}
+Guido~W Imbens and Whitney~K Newey.
+\newblock Identification and estimation of triangular simultaneous equations
+  models without additivity.
+\newblock \emph{Econometrica}, 77\penalty0 (5):\penalty0 1481--1512, 2009.
+
+\bibitem[Imbens et~al.(2003)Imbens, Newey, and Ridder]{imbens2003mean}
+GW~Imbens, W~Newey, and G~Ridder.
+\newblock Mean-squared-error calculations for average treatment effects.
+  department of economics, uc berkeley, 2003.
+
+\bibitem[Ingster(1994)]{ingster1994minimax}
+Yu~I Ingster.
+\newblock Minimax detection of a signal in $\ell_p$ metrics.
+\newblock \emph{Journal of Mathematical Sciences}, 68:\penalty0 503--515, 1994.
+
+\bibitem[Jin and Syrgkanis(2024)]{jin2024structure}
+Jikai Jin and Vasilis Syrgkanis.
+\newblock Structure-agnostic optimality of doubly robust learning for treatment
+  effect estimation.
+\newblock \emph{arXiv preprint arXiv:2402.14264}, 2024.
+
+\bibitem[Jin et~al.(2025)Jin, Mackey, and Syrgkanis]{jin2025its}
+Jikai Jin, Lester Mackey, and Vasilis Syrgkanis.
+\newblock It{\textquoteright}s hard to be normal: The impact of noise on
+  structure-agnostic estimation.
+\newblock In \emph{The Thirty-ninth Annual Conference on Neural Information
+  Processing Systems}, 2025.
+
+\bibitem[Karmaker et~al.(2021)Karmaker, Hassan, Smith, Xu, Zhai, and
+  Veeramachaneni]{karmaker2021automl}
+Shubhra~Kanti Karmaker, Md~Mahadi Hassan, Micah~J Smith, Lei Xu, Chengxiang
+  Zhai, and Kalyan Veeramachaneni.
+\newblock Automl to date and beyond: Challenges and opportunities.
+\newblock \emph{ACM Computing Surveys (CSUR)}, 54\penalty0 (8):\penalty0 1--36,
+  2021.
+
+\bibitem[Kennedy et~al.(2022)Kennedy, Balakrishnan, Robins, and
+  Wasserman]{kennedy2022minimax}
+Edward~H Kennedy, Sivaraman Balakrishnan, James~M Robins, and Larry Wasserman.
+\newblock Minimax rates for heterogeneous causal effect estimation.
+\newblock \emph{arXiv preprint arXiv:2203.00837}, 2022.
+
+\bibitem[Krantz and Parks(2002)]{krantz2002implicit}
+Steven~G. Krantz and Harold~R. Parks.
+\newblock \emph{The Implicit Function Theorem: History, Theory, and
+  Applications}.
+\newblock Birkh{\"a}user, Boston, MA, 2002.
+
+\bibitem[LeDell and Poirier(2020)]{ledell2020h2o}
+Erin LeDell and Sebastien Poirier.
+\newblock H2o automl: Scalable automatic machine learning.
+\newblock In \emph{Proceedings of the AutoML Workshop at ICML}, volume 2020.
+  ICML, 2020.
+
+\bibitem[Little and Rubin(2000)]{little2000causal}
+Roderick~J Little and Donald~B Rubin.
+\newblock Causal effects in clinical and epidemiological studies via potential
+  outcomes: concepts and analytical approaches.
+\newblock \emph{Annual review of public health}, 21\penalty0 (1):\penalty0
+  121--145, 2000.
+
+\bibitem[Liu et~al.(2017)Liu, Mukherjee, Newey, and
+  Robins]{liu2017semiparametric}
+Lin Liu, Rajarshi Mukherjee, Whitney~K Newey, and James~M Robins.
+\newblock Semiparametric efficient empirical higher order influence function
+  estimators.
+\newblock \emph{arXiv preprint arXiv:1705.07577}, 2017.
+
+\bibitem[Mayer(2011)]{mayer2011does}
+Alexander~K Mayer.
+\newblock Does education increase political participation?
+\newblock \emph{The Journal of Politics}, 73\penalty0 (3):\penalty0 633--645,
+  2011.
+
+\bibitem[Newey(1994)]{newey1994asymptotic}
+Whitney~K Newey.
+\newblock The asymptotic variance of semiparametric estimators.
+\newblock \emph{Econometrica: Journal of the Econometric Society}, pages
+  1349--1382, 1994.
+
+\bibitem[Newey and Stoker(1993)]{newey1993efficiency}
+Whitney~K Newey and Thomas~M Stoker.
+\newblock Efficiency of weighted average derivative estimators and index
+  models.
+\newblock \emph{Econometrica: Journal of the Econometric Society}, pages
+  1199--1223, 1993.
+
+\bibitem[Oreopoulos(2006)]{oreopoulos2006estimating}
+Philip Oreopoulos.
+\newblock Estimating average and local average treatment effects of education
+  when compulsory schooling laws really matter.
+\newblock \emph{American Economic Review}, 96\penalty0 (1):\penalty0 152--175,
+  2006.
+
+\bibitem[Polley et~al.(2019)Polley, LeDell, Kennedy, Lendle, and van~der
+  Laan]{polley2019package}
+Eric Polley, Erin LeDell, Chris Kennedy, Sam Lendle, and Mark van~der Laan.
+\newblock Package ‘superlearner’.
+\newblock \emph{CRAN}, 2019.
+
+\bibitem[Powell et~al.(1989)Powell, Stock, and
+  Stoker]{powell1989semiparametric}
+James~L Powell, James~H Stock, and Thomas~M Stoker.
+\newblock Semiparametric estimation of index coefficients.
+\newblock \emph{Econometrica: Journal of the Econometric Society}, pages
+  1403--1430, 1989.
+
+\bibitem[Reddi et~al.(2015)Reddi, Poczos, and Smola]{reddi2015doubly}
+Sashank Reddi, Barnabas Poczos, and Alex Smola.
+\newblock Doubly robust covariate shift correction.
+\newblock In \emph{Proceedings of the AAAI conference on artificial
+  intelligence}, volume~29, 2015.
+
+\bibitem[Robins et~al.(2008)Robins, Li, Tchetgen, van~der Vaart,
+  et~al.]{robins2008higher}
+James Robins, Lingling Li, Eric Tchetgen, Aad van~der Vaart, et~al.
+\newblock Higher order influence functions and minimax estimation of nonlinear
+  functionals.
+\newblock In \emph{Probability and statistics: essays in honor of David A.
+  Freedman}, volume~2, pages 335--422. Institute of Mathematical Statistics,
+  2008.
+
+\bibitem[Robins et~al.(2009)Robins, Tchetgen, Li, and van~der
+  Vaart]{robins2009semiparametric}
+James Robins, Eric~Tchetgen Tchetgen, Lingling Li, and Aad van~der Vaart.
+\newblock Semiparametric minimax rates.
+\newblock \emph{Electronic journal of statistics}, 3:\penalty0 1305, 2009.
+
+\bibitem[Robins and Rotnitzky(1995)]{robins1995semiparametric}
+James~M Robins and Andrea Rotnitzky.
+\newblock Semiparametric efficiency in multivariate regression models with
+  missing data.
+\newblock \emph{Journal of the American Statistical Association}, 90\penalty0
+  (429):\penalty0 122--129, 1995.
+
+\bibitem[Robins et~al.(1994)Robins, Rotnitzky, and Zhao]{robins1994estimation}
+James~M Robins, Andrea Rotnitzky, and Lue~Ping Zhao.
+\newblock Estimation of regression coefficients when some regressors are not
+  always observed.
+\newblock \emph{Journal of the American statistical Association}, 89\penalty0
+  (427):\penalty0 846--866, 1994.
+
+\bibitem[Robins et~al.(1995)Robins, Rotnitzky, and Zhao]{robins1995analysis}
+James~M Robins, Andrea Rotnitzky, and Lue~Ping Zhao.
+\newblock Analysis of semiparametric regression models for repeated outcomes in
+  the presence of missing data.
+\newblock \emph{Journal of the american statistical association}, 90\penalty0
+  (429):\penalty0 106--121, 1995.
+
+\bibitem[Robins et~al.(2017)Robins, Li, and Mukherjee]{robins2017minimax}
+James~M Robins, Lingling Li, and Rajarshi Mukherjee.
+\newblock Minimax estimation of a functional on a structured high-dimensional
+  model.
+\newblock \emph{The Annals of Statistics}, 45\penalty0 (5):\penalty0
+  1951--1987, 2017.
+
+\bibitem[Rosenbaum(1989)]{rosenbaum1989optimal}
+Paul~R Rosenbaum.
+\newblock Optimal matching for observational studies.
+\newblock \emph{Journal of the American Statistical Association}, 84\penalty0
+  (408):\penalty0 1024--1032, 1989.
+
+\bibitem[Rosenbaum and Rubin(1983)]{rosenbaum1983central}
+Paul~R Rosenbaum and Donald~B Rubin.
+\newblock The central role of the propensity score in observational studies for
+  causal effects.
+\newblock \emph{Biometrika}, 70\penalty0 (1):\penalty0 41--55, 1983.
+
+\bibitem[Rotnitzky et~al.(2021)Rotnitzky, Smucler, and
+  Robins]{rotnitzky2021characterization}
+Andrea Rotnitzky, Ezequiel Smucler, and James~M Robins.
+\newblock Characterization of parameters with a mixed bias property.
+\newblock \emph{Biometrika}, 108\penalty0 (1):\penalty0 231--238, 2021.
+
+\bibitem[Sasaki et~al.(2022)Sasaki, Ura, and Zhang]{sasaki2022unconditional}
+Yuya Sasaki, Takuya Ura, and Yichong Zhang.
+\newblock Unconditional quantile regression with high-dimensional data.
+\newblock \emph{Quantitative Economics}, 13\penalty0 (3):\penalty0 955--978,
+  2022.
+
+\bibitem[Schmidt-Hieber(2020)]{schmidt2020nonparametric}
+Anselm~Johannes Schmidt-Hieber.
+\newblock Nonparametric regression using deep neural networks with relu
+  activation function.
+\newblock \emph{Annals of statistics}, 48\penalty0 (4):\penalty0 1875--1897,
+  2020.
+
+\bibitem[Sill et~al.(2009)Sill, Tak{\'a}cs, Mackey, and Lin]{sill2009feature}
+Joseph Sill, G{\'a}bor Tak{\'a}cs, Lester Mackey, and David Lin.
+\newblock Feature-weighted linear stacking.
+\newblock \emph{arXiv preprint arXiv:0911.0460}, 2009.
+
+\bibitem[Stock(1989)]{stock1989nonparametric}
+James~H Stock.
+\newblock Nonparametric policy analysis.
+\newblock \emph{Journal of the American Statistical Association}, 84\penalty0
+  (406):\penalty0 567--575, 1989.
+
+\bibitem[Sugiyama et~al.(2007)Sugiyama, Krauledat, and
+  M{\"u}ller]{sugiyama2007covariate}
+Masashi Sugiyama, Matthias Krauledat, and Klaus-Robert M{\"u}ller.
+\newblock Covariate shift adaptation by importance weighted cross validation.
+\newblock \emph{Journal of Machine Learning Research}, 8\penalty0 (5), 2007.
+
+\bibitem[Syrgkanis and Zampetakis(2020)]{syrgkanis2020estimation}
+Vasilis Syrgkanis and Manolis Zampetakis.
+\newblock Estimation and inference with trees and forests in high dimensions.
+\newblock In \emph{Conference on learning theory}, pages 3453--3454. PMLR,
+  2020.
+
+\bibitem[Tsybakov(2008)]{tsybakov2008introduction}
+Alexandre~B Tsybakov.
+\newblock \emph{Introduction to nonparametric estimation}.
+\newblock Springer Science \& Business Media, 2008.
+
+\bibitem[van~de Geer et~al.(2014)van~de Geer, B{\"u}hlmann, Ritov, and
+  Dezeure]{van2014asymptotically}
+Sara van~de Geer, Peter B{\"u}hlmann, Ya’acov Ritov, and Ruben Dezeure.
+\newblock On asymptotically optimal confidence regions and tests for
+  high-dimensional models.
+\newblock \emph{The Annals of Statistics}, 42\penalty0 (3), 2014.
+
+\bibitem[Van~der Laan et~al.(2007)Van~der Laan, Polley, and
+  Hubbard]{van2007super}
+Mark~J Van~der Laan, Eric~C Polley, and Alan~E Hubbard.
+\newblock Super learner.
+\newblock \emph{Statistical applications in genetics and molecular biology},
+  6\penalty0 (1), 2007.
+
+\bibitem[van~der Vaart(2014)]{van2014higher}
+Aad van~der Vaart.
+\newblock Higher order tangent spaces and influence functions.
+\newblock \emph{Statistical science}, 29\penalty0 (4):\penalty0 679--686, 2014.
+
+\bibitem[Wager and Athey(2018)]{wager2018estimation}
+Stefan Wager and Susan Athey.
+\newblock Estimation and inference of heterogeneous treatment effects using
+  random forests.
+\newblock \emph{Journal of the American Statistical Association}, 113\penalty0
+  (523):\penalty0 1228--1242, 2018.
+
+\bibitem[Wager and Walther(2015)]{wager2015adaptive}
+Stefan Wager and Guenther Walther.
+\newblock Adaptive concentration of regression trees, with application to
+  random forests.
+\newblock \emph{arXiv preprint arXiv:1503.06388}, 2015.
+
+\bibitem[Wang et~al.(2021)Wang, Wu, Weimer, and Zhu]{wang2021flaml}
+Chi Wang, Qingyun Wu, Markus Weimer, and Erkang Zhu.
+\newblock Flaml: A fast and lightweight automl library.
+\newblock \emph{Proceedings of Machine Learning and Systems}, 3:\penalty0
+  434--447, 2021.
+
+\bibitem[Wegkamp(2003)]{wegkamp2003model}
+Marten Wegkamp.
+\newblock Model selection in nonparametric regression.
+\newblock \emph{The Annals of Statistics}, 31\penalty0 (1):\penalty0 252--273,
+  2003.
+
+\bibitem[Wolpert(1992)]{wolpert1992stacked}
+David~H Wolpert.
+\newblock Stacked generalization.
+\newblock \emph{Neural networks}, 5\penalty0 (2):\penalty0 241--259, 1992.
+
+\bibitem[Wood et~al.(2008)Wood, Egger, Gluud, Schulz, J{\"u}ni, Altman, Gluud,
+  Martin, Wood, and Sterne]{wood2008empirical}
+Lesley Wood, Matthias Egger, Lise~Lotte Gluud, Kenneth~F Schulz, Peter
+  J{\"u}ni, Douglas~G Altman, Christian Gluud, Richard~M Martin, Anthony~JG
+  Wood, and Jonathan~AC Sterne.
+\newblock Empirical evidence of bias in treatment effect estimates in
+  controlled trials with different interventions and outcomes:
+  meta-epidemiological study.
+\newblock \emph{bmj}, 336\penalty0 (7644):\penalty0 601--605, 2008.
+
+\bibitem[Zhang(1993)]{zhang1993model}
+Ping Zhang.
+\newblock Model selection via multifold cross validation.
+\newblock \emph{The annals of statistics}, pages 299--313, 1993.
+
+\bibitem[Zhang and Yu(2005)]{zhang2005boosting}
+Tong Zhang and Bin Yu.
+\newblock Boosting with early stopping: Convergence and consistency.
+\newblock \emph{Annals of statistics}, 33\penalty0 (4):\penalty0 1538--1579,
+  2005.
+
+\bibitem[Zou and Hastie(2005)]{zou2005regularization}
+Hui Zou and Trevor Hastie.
+\newblock Regularization and variable selection via the elastic net.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 67\penalty0 (2):\penalty0 301--320, 2005.
+
+\end{thebibliography}

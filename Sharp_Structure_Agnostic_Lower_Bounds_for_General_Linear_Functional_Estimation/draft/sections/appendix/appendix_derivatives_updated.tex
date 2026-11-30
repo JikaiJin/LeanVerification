@@ -1,0 +1,162 @@
+
+\begin{proposition}[Derivative formulas for $\chi$ under covariate shift]
+\label{prop:compute-2nd-order-differential}
+
+Suppose Assumptions~\ref{asmp:density-bounded}, \ref{asmp:cond-prob-functional}, \ref{asmp:regularity}, and \ref{asmp:main} hold.
+Fix an anchor pair $(\hat P,\hat Q)$ and recall the covariate shift functional
+\[
+\chi(P,Q)=\E_{Z\sim Q}\left[m_1\left(Z,\gamma(Z;P)\right)\right],
+\]
+where for each fixed $z$ the map $h\mapsto m_1(z,h)$ is linear on its function domain $\mathcal H$. Integrated expressions use its continuous extension when necessary.
+Write $\hat\gamma(\cdot):=\gamma(\cdot;\hat P)$.
+All appearances of $\gamma_P'(\cdot;\hat P)$ and $\gamma_P''(\cdot;\hat P)$ below are understood on the set
+$\{z:\hat p_Z(z)>0\}$; in particular, the expectations in
+\eqref{eq:chi-first-derivative-pair}--\eqref{eq:chi-second-derivative-square-pair} are well-defined whenever
+$\hat Q(\hat p_Z(Z)>0)=1$ and all target perturbations $K$ considered are supported on $\{z:\hat p_Z(z)>0\}$ (e.g.\ under an overlap/density-boundedness assumption on the anchor pair and perturbations).
+We use the shorthand $\E_{K}[f(Z)]:=\int f(z)\,\dd K(z)$ for finite signed measures $K$ on $\gZ$.
+For a \emph{joint perturbation pair} $(H,K)$ consisting of a training perturbation $H$ on $\gO$ and a target
+perturbation $K$ on $\gZ$, define the first and mixed second directional (G\^ateaux) derivatives at $(\hat P,\hat Q)$ by
+\[
+\chi_{(P,Q)}'(\hat P,\hat Q)[H,K]
+:=
+\left.\frac{\partial}{\partial t}\right|_{t=0}\chi(\hat P+tH,\hat Q+tK)
+\]
+and
+\[
+\begin{aligned}
+\chi''(\hat P,\hat Q)[(H_0,K_0),(H_1,K_1)]
+&:=
+\left.\frac{\partial^2}{\partial t\,\partial s}\right|_{t=s=0}
+\chi(\hat P+tH_0+sH_1,\\
+&\qquad \hat Q+tK_0+sK_1),\\
+\chi''(\hat P,\hat Q)[(H,K)]
+&:= \chi''(\hat P,\hat Q)[(H,K),(H,K)].
+\end{aligned}
+\]
+Then:
+\begin{enumerate}
+\item For any joint perturbation pair $(H,K)$,
+\begin{equation}
+\label{eq:chi-first-derivative-pair}
+\chi_{(P,Q)}'(\hat P,\hat Q)[H,K]
+=
+\E_{\hat Q}\left[m_1\left(Z,\gamma_P'(Z;\hat P)[H]\right)\right]
+\;+
+\E_{K}\left[m_1\left(Z,\hat\gamma(Z)\right)\right].
+\end{equation}
+
+\item For any joint perturbation pairs $(H_0,K_0)$ and $(H_1,K_1)$ whose two-parameter path is feasible near the anchor,
+\begin{equation}
+\label{eq:chi-second-derivative-pair}
+\begin{aligned}
+\chi''(\hat P,\hat Q)[(H_0,K_0),(H_1,K_1)]
+&=
+\E_{\hat Q}\left[m_1\left(Z,\gamma_P''(Z;\hat P)[H_0,H_1]\right)\right]\\
+&\quad+
+\E_{K_0}\left[m_1\left(Z,\gamma_P'(Z;\hat P)[H_1]\right)\right]\\
+&\quad+
+\E_{K_1}\left[m_1\left(Z,\gamma_P'(Z;\hat P)[H_0]\right)\right].
+\end{aligned}
+\end{equation}
+In particular,
+\begin{equation}
+\label{eq:chi-second-derivative-square-pair}
+\chi''(\hat P,\hat Q)[(H,K)]
+=
+\E_{\hat Q}\left[m_1\left(Z,\gamma_P''(Z;\hat P)[H,H]\right)\right]
+\;+
+2\,\E_{K}\left[m_1\left(Z,\gamma_P'(Z;\hat P)[H]\right)\right].
+\end{equation}
+
+\item If $\gamma(\cdot;\hat P+tG_0)=\gamma(\cdot;\hat P)$ for all $|t|\le c_t$, then
+\begin{equation}
+\label{eq:chi-second-derivative-invariant-direction}
+\chi''(\hat P,\hat Q)[(G_0,K_0)]=0\qquad\text{for every target perturbation $K_0$.}
+\end{equation}
+
+\end{enumerate}
+
+\emph{Additional condition.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged.
+\end{proposition}
+
+\begin{proof}
+We prove the derivative identities in the order they are stated.
+
+\paragraph{Derivatives of $\chi$ along joint perturbations (proof of \eqref{eq:chi-first-derivative-pair} and \eqref{eq:chi-second-derivative-pair}).}
+Let $(H,K)$ be a joint perturbation of $(\hat P,\hat Q)$ and consider the one-dimensional path
+$(P_t,Q_t):=(\hat P+tH,\hat Q+tK)$ for $t$ in a neighborhood of $0$ on which $P_t$ and $Q_t$ are probability measures.
+Write $q_t:=\dd Q_t/\dd\mu_Z=\hat q+t k$ where $k:=\dd K/\dd\mu_Z$.
+Write $\gamma_t:=\gamma(\cdot;P_t)$ and define the remainder
+\[
+r_t := \gamma_t-\hat\gamma - t\,\gamma_P'(\cdot;\hat P)[H].
+\]
+By Assumption~\ref{asmp:regularity}(2), $\|r_t\|_{\hat P_Z,2}=o(t)$ as $t\to 0$.
+Since $h\mapsto \E_{\hat Q}[m_1(Z,h)]$ is a bounded linear functional on $L^2(\hat P_Z)$ with Riesz representer
+$\nu_m(\cdot;\hat P,\hat Q)$ (cf.\ \eqref{eq:riesz-representer}), we have
+\[
+\big|\E_{\hat Q}[m_1(Z,r_t(Z))]\big|
+=
+\big|\E_{\hat P}[r_t(Z)\,\nu_m(Z;\hat P,\hat Q)]\big|
+\le \|r_t\|_{\hat P_Z,2}\,\|\nu_m(\cdot;\hat P,\hat Q)\|_{\hat P_Z,2}
+=o(t).
+\]
+The functional under $K$ is continuous on the same $L^2$ space: take a fixed small feasible two-sided path, use the Riesz representations under its two target laws and equivalent training $L^2$ norms, and subtract the resulting bounded linear functionals. Thus the terms involving $tK$ and a vanishing $L^2$ remainder are also of smaller order.
+Using $Q_t=\hat Q+tK$ and linearity of $m_1$ in its second argument,
+\begin{align*}
+\chi(P_t,Q_t)
+&=\E_{\hat Q+tK}\Big[m_1\big(Z,\hat\gamma+t\,\gamma_P'(\cdot;\hat P)[H]+r_t\big)\Big]\\
+&=\chi(\hat P,\hat Q)
+\;+\;
+t\,\E_{\hat Q}\left[m_1\left(Z,\gamma_P'(Z;\hat P)[H]\right)\right]
+\;+\;
+t\,\E_K\left[m_1\left(Z,\hat\gamma(Z)\right)\right]
+\;+\;
+\E_{\hat Q}\left[m_1\left(Z,r_t\right)\right]
+\;+\;
+o(t),
+\end{align*}
+which yields \eqref{eq:chi-first-derivative-pair}.
+
+For the mixed second derivative, fix two joint perturbation pairs $(H_0,K_0)$ and $(H_1,K_1)$ and consider the
+two-parameter path
+$(P_{t,s},Q_{t,s}):=(\hat P+tH_0+sH_1,\hat Q+tK_0+sK_1)$.
+Write $q_{t,s}=\hat q+t k_0+s k_1$.
+Write $\gamma_{t,s}(z):=\gamma(z;P_{t,s})$.
+Differentiate the identity
+\[
+\chi(P_{t,s},Q_{t,s})
+=\int m_1\bigl(z,\gamma_{t,s}(z)\bigr)\,q_{t,s}(z)\,\dd\mu_Z(z),
+\qquad
+q_{t,s}(z)=\hat q(z)+t k_0(z)+s k_1(z),
+\]
+with respect to $(t,s)$ at $(0,0)$.
+Since $q_{t,s}$ is affine in $(t,s)$, it has no mixed $ts$ term, and by linearity of $m_1$ we have
+\begin{align*}
+\partial_t\,m_1\bigl(z,\gamma_{t,0}(z)\bigr)\big|_{t=0} &= m_1\bigl(z,\gamma_P'(z;\hat P)[H_0]\bigr),\\
+\partial_s\,m_1\bigl(z,\gamma_{0,s}(z)\bigr)\big|_{s=0} &= m_1\bigl(z,\gamma_P'(z;\hat P)[H_1]\bigr),\\
+\partial_{ts}\,m_1\bigl(z,\gamma_{t,s}(z)\bigr)\big|_{(0,0)} &= m_1\bigl(z,\gamma_P''(z;\hat P)[H_0,H_1]\bigr).
+\end{align*}
+Therefore,
+\[
+\begin{aligned}
+\chi''(\hat P,\hat Q)[(H_0,K_0),(H_1,K_1)]
+&=
+\E_{\hat Q}\left[m_1\left(Z,\gamma_P''(Z;\hat P)[H_0,H_1]\right)\right]\\
+&\quad+
+\E_{K_0}\left[m_1\left(Z,\gamma_P'(Z;\hat P)[H_1]\right)\right]\\
+&\quad+
+\E_{K_1}\left[m_1\left(Z,\gamma_P'(Z;\hat P)[H_0]\right)\right],
+\end{aligned}
+\]
+which is \eqref{eq:chi-second-derivative-pair}. Equation \eqref{eq:chi-second-derivative-square-pair} follows by
+specializing $(H_0,K_0)=(H_1,K_1)=(H,K)$.
+
+\paragraph{Invariance implication (proof of \eqref{eq:chi-second-derivative-invariant-direction}).}
+If $\gamma(\cdot;\hat P+tG_0)$ is constant for $|t|\le c_t$, then the map $t\mapsto \gamma(\cdot;\hat P+tG_0)$ is
+identically constant in a neighborhood of $0$, hence its first and second derivatives at $t=0$ vanish:
+$\gamma_P'(\cdot;\hat P)[G_0]\equiv 0$ and $\gamma_P''(\cdot;\hat P)[G_0,G_0]\equiv 0$.
+Substituting into \eqref{eq:chi-second-derivative-square-pair} yields
+$\chi''(\hat P,\hat Q)[(G_0,K_0)]=0$ for every $K_0$, proving \eqref{eq:chi-second-derivative-invariant-direction}.
+
+
+\end{proof}

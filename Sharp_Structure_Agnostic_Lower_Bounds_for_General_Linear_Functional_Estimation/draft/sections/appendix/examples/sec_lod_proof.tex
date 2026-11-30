@@ -1,0 +1,285 @@
+
+We prove Theorem \ref{thm:lod}. Throughout, let $O=(X,D,Y)\in \gX\times\{0,1\}\times\{0,1\}$ and write $Z=(X,D)$. Let $\mu=\mu_X\otimes\mu_D\otimes\mu_Y$, where $\mu_X$ is Lebesgue measure on $\gX=[0,1]^K$ and $\mu_D,\mu_Y$ are counting measures on $\{0,1\}$.
+
+\paragraph{Verifying Assumption \ref{asmp:cond-prob-functional}.}
+Let $P\ll \mu$ with density $p=\dd P/\dd\mu$ and define, for $(x,d)\in\gX\times\{0,1\}$,
+\[
+p_{dy}(x):=p(x,d,y),\qquad p_{d\cdot}(x):=\sum_{y\in\{0,1\}}p_{dy}(x),\qquad p_{\cdot\cdot}(x):=\sum_{d\in\{0,1\}}p_{d\cdot}(x).
+\]
+We also define the conditional mean and propensity score
+\[
+g(d,x;P):=\E_P[Y\mid D=d,X=x]=\frac{p_{d1}(x)}{p_{d\cdot}(x)},\qquad 
+\pi(x;P):=\E_P[D\mid X=x]=\frac{p_{1\cdot}(x)}{p_{\cdot\cdot}(x)}.
+\]
+Since $Y\in\{0,1\}$, the log-odds function can be written equivalently as
+\begin{equation}\label{eq:lod-gamma-density}
+\gamma(d,x;P)=\log\left(\frac{g(d,x;P)}{1-g(d,x;P)}\right)=\log\left(\frac{p_{d1}(x)}{p_{d0}(x)}\right).
+\end{equation}
+Let $\Lambda(t):=(1+\exp(-t))^{-1}$ denote the logistic link. Define the generalized regression score, for $o=(x,d,y)$ and scalar $\gamma\in\R$,
+\begin{equation}\label{eq:lod-rho-def}
+\rho(o,\gamma):=\frac{y-\Lambda(\gamma)}{\Lambda(\gamma)\{1-\Lambda(\gamma)\}}.
+\end{equation}
+Then, for any measurable function $\tilde\gamma:\gX\times\{0,1\}\to\R$ and $z=(x,d)$,
+\begin{align*}
+\E_P\left[\rho\{O,\tilde\gamma(Z)\}\mid Z=z\right]
+&=\frac{\E_P[Y\mid Z=z]-\Lambda\{\tilde\gamma(z)\}}{\Lambda\{\tilde\gamma(z)\}\{1-\Lambda\{\tilde\gamma(z)\}\}}\\
+&=\frac{g(z;P)-\Lambda\{\tilde\gamma(z)\}}{\Lambda\{\tilde\gamma(z)\}\{1-\Lambda\{\tilde\gamma(z)\}\}},
+\end{align*}
+where $g(z;P):=\E_P[Y\mid Z=z]=g(d,x;P)$. Since $\Lambda$ is strictly increasing, the unique solution to $\E_P[\rho\{O,\tilde\gamma(Z)\}\mid Z]=0$ is $\tilde\gamma(z)=\log\left(\frac{g(z;P)}{1-g(z;P)}\right)$, i.e.\ \eqref{eq:lod-gamma-density}. This verifies the conditional moment condition in Assumption \ref{asmp:cond-prob-functional}.
+
+Next, we verify the Riesz representer required by Assumption \ref{asmp:cond-prob-functional}. Let $m_1(o,h):=h(1,x)-h(0,x)$, which is linear in $h$. For any square-integrable $h$,
+\[
+\E_P[m_1\{O,h(Z)\}]=\E_P[h(1,X)]-\E_P[h(0,X)].
+\]
+A direct calculation shows that the Riesz representer $\nu_m(\cdot;P)$ is the unique function satisfying
+\[
+\E_P[m_1\{O,h(Z)\}]=\E_P[h(Z)\nu_m(Z;P)]
+\qquad\text{for all square-integrable $h$,}
+\]
+and is given by
+\begin{equation}\label{eq:lod-nu-m}
+\nu_m(z;P)=\frac{d}{\pi(x;P)}-\frac{1-d}{1-\pi(x;P)},\qquad z=(x,d).
+\end{equation}
+
+Finally, we compute $\nu_\rho$ and $\upsilon_\rho$. Fix $z=(x,d)$ and let $\gamma(z;P)$ denote the solution above. For $a\in\R$ define
+\[
+\psi_z(a):=\E_P\left[\rho\{O,\gamma(z;P)+a\}\mid Z=z\right]
+=\frac{g(z;P)-\Lambda\{\gamma(z;P)+a\}}{\Lambda\{\gamma(z;P)+a\}\{1-\Lambda\{\gamma(z;P)+a\}\}}.
+\]
+Since $g(z;P)=\Lambda\{\gamma(z;P)\}$, differentiating $\psi_z(a)$ at $a=0$ yields
+\begin{equation}\label{eq:lod-nu-rho}
+\nu_\rho(z;P):=\left.\frac{\dd}{\dd a}\psi_z(a)\right|_{a=0}=-1.
+\end{equation}
+A second derivative calculation gives
+\begin{equation}\label{eq:lod-upsilon-rho}
+\upsilon_\rho(z;P):=\left.\frac{\dd^2}{\dd a^2}\psi_z(a)\right|_{a=0}
+=1-2\Lambda\{\gamma(z;P)\}=1-2g(z;P).
+\end{equation}
+In particular, $\nu_\rho(\cdot;P)\equiv -1$ and $|\upsilon_\rho(z;P)|\leq 1$.
+
+Combining \eqref{eq:lod-nu-m}--\eqref{eq:lod-nu-rho}, we obtain
+\begin{equation}\label{eq:lod-alpha}
+\alpha(z;P):=-\frac{\nu_m(z;P)}{\nu_\rho(z;P)}=\nu_m(z;P),
+\end{equation}
+so that $\alpha(\cdot;P)$ depends on $P$ only through $\pi(\cdot;P)$.
+
+\paragraph{Verifying Assumption \ref{asmp:regularity}.}
+Fix $\hat P\ll \mu$ satisfying the conditions of Theorem \ref{thm:lod}, and write $\hat p=\dd\hat P/\dd\mu$. Let $H$ be any signed measure with $H\ll \mu$ and density $h=\dd H/\dd\mu$ satisfying $\int h\,\dd\mu=0$ and $\|h\|_\infty<\infty$. For $t$ such that $\hat p+t h\geq 0$ $\mu$-a.e., define $P_t:=\hat P+tH$ with density $p_t:=\hat p+t h$.
+
+\smallskip
+\noindent\textit{Directional derivatives of $\gamma$.}
+For $z=(x,d)$, using \eqref{eq:lod-gamma-density} with $P=P_t$, we have
+\[
+\gamma(z;P_t)=\log\left(\frac{p_t(x,d,1)}{p_t(x,d,0)}\right).
+\]
+Since $t\mapsto \log(\hat p(x,d,y)+t h(x,d,y))$ is twice continuously differentiable for each $(x,d,y)$ in the region where $\hat p(x,d,y)+t h(x,d,y)>0$, it follows that $\gamma(z;P_t)$ is twice differentiable in $t$ with
+\begin{align}
+\gamma_P'(z;\hat P)[H]
+&:=\left.\frac{\dd}{\dd t}\gamma(z;P_t)\right|_{t=0}
+=\frac{h(x,d,1)}{\hat p(x,d,1)}-\frac{h(x,d,0)}{\hat p(x,d,0)},\label{eq:lod-gamma-deriv}\\[0.25em]
+\gamma_P''(z;\hat P)[H,H]
+&:=\left.\frac{\dd^2}{\dd t^2}\gamma(z;P_t)\right|_{t=0}
+=-\frac{h(x,d,1)^2}{\hat p(x,d,1)^2}+\frac{h(x,d,0)^2}{\hat p(x,d,0)^2}.\label{eq:lod-gamma-second}
+\end{align}
+Moreover, by the density lower bound $\hat p\geq p_{\mathrm{lb}}>0$, we have the uniform bounds
+\begin{equation}\label{eq:lod-gamma-deriv-bounds}
+\sup_{z\in\gX\times\{0,1\}}|\gamma_P'(z;\hat P)[H]|
+\leq \frac{2}{p_{\mathrm{lb}}}\|h\|_\infty,\qquad
+\sup_{z\in\gX\times\{0,1\}}|\gamma_P''(z;\hat P)[H,H]|
+\leq \frac{2}{p_{\mathrm{lb}}^2}\|h\|_\infty^2.
+\end{equation}
+
+\smallskip
+\noindent\textit{Directional derivatives of $\alpha$.}
+For $x\in\gX$, define $\hat p_{1\cdot}(x):=\sum_{y}\hat p(x,1,y)$, $\hat p_{0\cdot}(x):=\sum_{y}\hat p(x,0,y)$, and $\hat p_{\cdot\cdot}(x):=\hat p_{1\cdot}(x)+\hat p_{0\cdot}(x)$. Likewise define $h_{1\cdot}(x):=\sum_{y}h(x,1,y)$, $h_{0\cdot}(x):=\sum_{y}h(x,0,y)$, and $h_{\cdot\cdot}(x):=h_{1\cdot}(x)+h_{0\cdot}(x)$.
+
+Using \eqref{eq:lod-nu-m}--\eqref{eq:lod-alpha} and $\pi(x;P_t)=p_{t,1\cdot}(x)/p_{t,\cdot\cdot}(x)$, we may write
+\[
+\alpha\{(x,1);\hat P\}=\frac{\hat p_{\cdot\cdot}(x)}{\hat p_{1\cdot}(x)},\qquad 
+\alpha\{(x,0);\hat P\}=-\frac{\hat p_{\cdot\cdot}(x)}{\hat p_{0\cdot}(x)}.
+\]
+Elementary differentiation yields, for $d\in\{0,1\}$,
+\begin{align}
+\alpha_P'\{(x,1);\hat P\}[H]
+&=\left.\frac{\dd}{\dd t}\frac{p_{t,\cdot\cdot}(x)}{p_{t,1\cdot}(x)}\right|_{t=0}
+=\frac{h_{\cdot\cdot}(x)\hat p_{1\cdot}(x)-\hat p_{\cdot\cdot}(x)h_{1\cdot}(x)}{\hat p_{1\cdot}(x)^2},\label{eq:lod-alpha-deriv-1}\\[0.25em]
+\alpha_P'\{(x,0);\hat P\}[H]
+&=-\left.\frac{\dd}{\dd t}\frac{p_{t,\cdot\cdot}(x)}{p_{t,0\cdot}(x)}\right|_{t=0}
+=-\frac{h_{\cdot\cdot}(x)\hat p_{0\cdot}(x)-\hat p_{\cdot\cdot}(x)h_{0\cdot}(x)}{\hat p_{0\cdot}(x)^2}.\label{eq:lod-alpha-deriv-0}
+\end{align}
+Similarly, $\alpha_P''(z;\hat P)[H,H]$ exists and can be computed explicitly. For $d=1$,
+\begin{align}
+\alpha_P''\{(x,1);\hat P\}[H,H]
+&:=\left.\frac{\dd^2}{\dd t^2}\frac{p_{t,\cdot\cdot}(x)}{p_{t,1\cdot}(x)}\right|_{t=0}
+=-2\,\frac{h_{\cdot\cdot}(x)\hat p_{1\cdot}(x)-\hat p_{\cdot\cdot}(x)h_{1\cdot}(x)}{\hat p_{1\cdot}(x)^3}\,h_{1\cdot}(x),\label{eq:lod-alpha-second-1}\\[0.25em]
+\alpha_P''\{(x,0);\hat P\}[H,H]
+&:=\left.\frac{\dd^2}{\dd t^2}\Big(-\frac{p_{t,\cdot\cdot}(x)}{p_{t,0\cdot}(x)}\Big)\right|_{t=0}
+=2\,\frac{h_{\cdot\cdot}(x)\hat p_{0\cdot}(x)-\hat p_{\cdot\cdot}(x)h_{0\cdot}(x)}{\hat p_{0\cdot}(x)^3}\,h_{0\cdot}(x).\label{eq:lod-alpha-second-0}
+\end{align}
+In view of the density bounds $\hat p\in[p_{\mathrm{lb}},p_{\mathrm{ub}}]$, we have $\hat p_{1\cdot}(x),\hat p_{0\cdot}(x)\in[2p_{\mathrm{lb}},2p_{\mathrm{ub}}]$ and $\hat p_{\cdot\cdot}(x)\in[4p_{\mathrm{lb}},4p_{\mathrm{ub}}]$ for all $x\in\gX$. Moreover, $|h_{\cdot\cdot}(x)|\leq 4\|h\|_\infty$ and $|h_{d\cdot}(x)|\leq 2\|h\|_\infty$ for $d\in\{0,1\}$. Therefore, from \eqref{eq:lod-alpha-deriv-1}--\eqref{eq:lod-alpha-second-0} we obtain the uniform bounds
+\begin{equation}\label{eq:lod-alpha-deriv-bounds}
+\sup_{z\in\gX\times\{0,1\}}\big|\alpha_P'(z;\hat P)[H]\big|
+\leq \frac{4\,p_{\mathrm{ub}}}{p_{\mathrm{lb}}^2}\|h\|_\infty,\qquad
+\sup_{z\in\gX\times\{0,1\}}\big|\alpha_P''(z;\hat P)[H,H]\big|
+\leq \frac{8\,p_{\mathrm{ub}}}{p_{\mathrm{lb}}^3}\|h\|_\infty^2.
+\end{equation}
+This verifies the differentiability and boundedness requirements in Assumption \ref{asmp:regularity}.
+
+\paragraph{Construction of perturbations required by Assumption \ref{asmp:main}.}
+We construct perturbations $G_0$ and $G_1$ (and set $H_0:=G_1$) satisfying the exact-invariance conditions in Assumption \ref{asmp:main} and such that $\chi_{\mathrm{LOD}}''(\hat P)[G_0,G_1]\neq 0$ and $\chi_{\mathrm{LOD}}''(\hat P)[H_0,H_0]\neq 0$.
+
+\smallskip
+\noindent\textit{Choice of a set where $\upsilon_\rho$ has fixed sign.}
+By assumption, $\hat P_X\{x:g(1,x;\hat P)\neq 1/2\}>0$. Define
+\[
+A_+:=\{x\in\gX: g(1,x;\hat P)>1/2\},\qquad A_-:=\{x\in\gX: g(1,x;\hat P)<1/2\}.
+\]
+Then $\hat P_X(A_+\cup A_-)>0$, so at least one of $\hat P_X(A_+)$ or $\hat P_X(A_-)$ is strictly positive. Let $A$ denote either $A_+$ or $A_-$ such that $\hat P_X(A)>0$, and define $b(x):=\mathbf{1}\{x\in A\}$.
+
+\smallskip
+\noindent\textit{Definition of the perturbation $G_0$.}
+Let $a(x)\equiv 1$ and define a bounded function $\phi_0:\gX\times\{0,1\}\times\{0,1\}\to\R$ by
+\begin{equation}\label{eq:lod-phi0}
+\phi_0(x,1,y):=\delta_0\,a(x)\,\hat p(x,1,y),\qquad 
+\phi_0(x,0,y):=-\delta_0\,a(x)\,\frac{\hat p_{1\cdot}(x)}{\hat p_{0\cdot}(x)}\,\hat p(x,0,y),
+\end{equation}
+where $\delta_0>0$ is a constant chosen below. Let $G_0$ be the signed measure with density $\phi_0$ with respect to $\mu$, i.e.\ $\dd G_0=\phi_0\,\dd\mu$.
+
+By construction, for each $x$,
+\[
+\sum_{d\in\{0,1\}}\sum_{y\in\{0,1\}}\phi_0(x,d,y)
+=\delta_0\,\hat p_{1\cdot}(x)-\delta_0\,\frac{\hat p_{1\cdot}(x)}{\hat p_{0\cdot}(x)}\hat p_{0\cdot}(x)=0,
+\]
+and hence $\int \phi_0\,\dd\mu=0$, so $\hat P+tG_0$ has total mass one for all $t$ for which the density is nonnegative.
+
+Moreover, for each $(x,d)$, the perturbation $\phi_0(x,d,\cdot)$ scales both $y=0$ and $y=1$ by the same multiplicative factor. Consequently, for any $t$ such that $\hat p+t\phi_0\geq 0$ we have
+\[
+g(d,x;\hat P+tG_0)=g(d,x;\hat P),\qquad \gamma(d,x;\hat P+tG_0)=\gamma(d,x;\hat P),
+\]
+i.e.\ $\gamma(\cdot;\hat P+tG_0)$ is exactly invariant in $t$, as required in Assumption \ref{asmp:main}(1).
+
+\smallskip
+\noindent\textit{Definition of the perturbation $G_1$ and $H_0$.}
+Define a bounded function $\phi_1:\gX\times\{0,1\}\times\{0,1\}\to\R$ by
+\begin{equation}\label{eq:lod-phi1}
+\phi_1(x,1,1):=\delta_1\,b(x)\,\hat p(x,1,0),\qquad
+\phi_1(x,1,0):=-\delta_1\,b(x)\,\hat p(x,1,0),\qquad 
+\phi_1(x,0,y):=0,
+\end{equation}
+where $\delta_1>0$ is a constant chosen below. Let $G_1$ be the signed measure with density $\phi_1$ and set $H_0:=G_1$.
+
+Since $\phi_1(x,1,1)+\phi_1(x,1,0)=0$ for all $x$, we have $\int\phi_1\,\dd\mu=0$. Moreover, for any $t$ such that $\hat p+t\phi_1\geq 0$, the $(X,D)$-marginal remains unchanged:
+\[
+\sum_{y\in\{0,1\}}(\hat p+t\phi_1)(x,d,y)=\sum_{y\in\{0,1\}}\hat p(x,d,y)\qquad\text{for all }(x,d).
+\]
+Therefore $\pi(x;\hat P+tH_0)=\pi(x;\hat P)$ for all such $t$, and hence $\alpha(\cdot;\hat P+tH_0)=\alpha(\cdot;\hat P)$ by \eqref{eq:lod-alpha}. This gives the required exact invariance of $\alpha$ along $H_0$ in Assumption \ref{asmp:main}(1).
+
+\smallskip
+\noindent\textit{Feasibility of the perturbations.}
+We now choose $\delta_0,\delta_1>0$ so that $G_0$ and $H_0$ are $\gM$-feasible perturbations around $\hat P$ (in the sense of Assumption \ref{asmp:main}). Since $\hat p\in[p_{\mathrm{lb}},p_{\mathrm{ub}}]$ and $\pi(\cdot;\hat P)\in[\eta,1-\eta]$, we have
+\[
+\frac{\hat p_{1\cdot}(x)}{\hat p_{0\cdot}(x)}=\frac{\pi(x;\hat P)}{1-\pi(x;\hat P)}\in\left[\frac{\eta}{1-\eta},\frac{1-\eta}{\eta}\right]\qquad\text{for $\hat P_X$-a.e.\ }x.
+\]
+Therefore, for all $(x,d,y)$,
+\[
+|\phi_0(x,d,y)|\leq \delta_0\,\frac{1-\eta}{\eta}\,\hat p(x,d,y),\qquad 
+|\phi_1(x,d,y)|\leq \delta_1\frac{1-\eta}{\eta}\,\hat p(x,d,y).
+\]
+Choose
+\begin{equation}\label{eq:lod-delta-choice}
+\delta_0:=\frac{\eta}{8(1-\eta)}\qquad\text{and}\qquad \delta_1:=\frac{\eta}{8(1-\eta)},
+\end{equation}
+and set $c_0:=1$.
+Then, for all $t\in[-c_0,c_0]$, we have $\hat p+t\phi_0\geq \hat p/2\geq p_{\mathrm{lb}}/2$ and $\hat p+t\phi_1\geq \hat p/2\geq p_{\mathrm{lb}}/2$, and also $\hat p+t\phi_0\leq 2\hat p\leq 2p_{\mathrm{ub}}$ and $\hat p+t\phi_1\leq 2\hat p\leq 2p_{\mathrm{ub}}$. In particular, $\hat P+tG_0$ and $\hat P+tH_0$ remain in a density-bounded neighborhood of $\hat P$.
+
+Moreover, by construction $g(\cdot;\hat P+tG_0)=g(\cdot;\hat P)$ for all $t$, and for $H_0$ we have, on the set $A$,
+\[
+g(1,x;\hat P+tH_0)
+=\frac{\hat p(x,1,1)+t\delta_1\hat p(x,1,0)}{\hat p_{1\cdot}(x)}
+=g(1,x;\hat P)+t\delta_1\{1-g(1,x;\hat P)\},
+\]
+while $g(1,x;\hat P+tH_0)=g(1,x;\hat P)$ on $A^c$ and $g(0,x;\hat P+tH_0)=g(0,x;\hat P)$ everywhere. Since $g(d,x;\hat P)\in[\eta,1-\eta]$ and $\delta_1=\eta/[8(1-\eta)]$, it follows that for all $t\in[-1,1]$,
+\[
+\frac{\eta}{2}\leq g(d,x;\hat P+tH_0)\leq 1-\frac{\eta}{2},\qquad d\in\{0,1\},
+\]
+so overlap is preserved along these perturbations (possibly with a smaller constant).
+
+This proves that $G_0,G_1,H_0$ are $\gM$-feasible perturbations around $\hat P$.
+
+\textit{Non-vanishing of the second-order derivatives.}
+We compute
+\[
+\chi_{\mathrm{LOD}}''(\hat P)[G_0,G_1]
+\qquad\text{and}\qquad
+\chi_{\mathrm{LOD}}''(\hat P)[H_0,H_0].
+\]
+
+\smallskip
+\noindent\textit{Computation of $\chi_{\mathrm{LOD}}''(\hat P)[G_0,G_1]$.}
+For $(s,t)$ in a neighborhood of $(0,0)$, let $P_{s,t}:=\hat P+sG_0+tG_1$ and denote its density by $p_{s,t}:=\hat p+s\phi_0+t\phi_1$. By the construction of $\phi_0$ and $\phi_1$, the $X$-marginal of $P_{s,t}$ equals that of $\hat P$, i.e.\ $P_{s,t,X}=\hat P_X$ for all such $(s,t)$. Moreover, $\gamma(0,x;P_{s,t})=\gamma(0,x;\hat P)$ for all $(s,t)$ because neither $\phi_0$ nor $\phi_1$ changes the odds ratio within $D=0$.
+
+For $D=1$, writing $\hat p_{11}(x):=\hat p(x,1,1)$ and $\hat p_{10}(x):=\hat p(x,1,0)$, \eqref{eq:lod-phi0}--\eqref{eq:lod-phi1} imply
+\[
+p_{s,t}(x,1,1)=\hat p_{11}(x)\{1+s\delta_0\}+t\delta_1 b(x)\hat p_{10}(x),\qquad 
+p_{s,t}(x,1,0)=\hat p_{10}(x)\{1+s\delta_0\}-t\delta_1 b(x)\hat p_{10}(x).
+\]
+Therefore, for each $x$,
+\begin{equation}\label{eq:lod-gamma-st}
+\gamma(1,x;P_{s,t})=\log\{p_{s,t}(x,1,1)\}-\log\{p_{s,t}(x,1,0)\}.
+\end{equation}
+Differentiating \eqref{eq:lod-gamma-st} with respect to $t$ and then $s$, and evaluating at $(s,t)=(0,0)$, we obtain
+\begin{align*}
+\left.\frac{\partial}{\partial t}\gamma(1,x;P_{s,t})\right|_{t=0}
+&=\delta_1 b(x)\hat p_{10}(x)\Big\{\frac{1}{\hat p_{11}(x)\{1+s\delta_0\}}+\frac{1}{\hat p_{10}(x)\{1+s\delta_0\}}\Big\},\\
+\left.\frac{\partial^2}{\partial s\,\partial t}\gamma(1,x;P_{s,t})\right|_{(s,t)=(0,0)}
+&=-\delta_0\delta_1\,b(x)\hat p_{10}(x)\Big\{\frac{1}{\hat p_{11}(x)}+\frac{1}{\hat p_{10}(x)}\Big\}.
+\end{align*}
+Since $\hat p_{10}(x)\{1/\hat p_{11}(x)+1/\hat p_{10}(x)\}=(\hat p_{10}(x)+\hat p_{11}(x))/\hat p_{11}(x)=1/g(1,x;\hat P)$, it follows that
+\begin{equation}\label{eq:lod-chi-second-G0G1}
+\chi_{\mathrm{LOD}}''(\hat P)[G_0,G_1]
+=\left.\frac{\partial^2}{\partial s\,\partial t}\chi_{\mathrm{LOD}}(P_{s,t})\right|_{(s,t)=(0,0)}
+=-\delta_0\delta_1\,\E_{\hat P_X}\left[\frac{b(X)}{g(1,X;\hat P)}\right].
+\end{equation}
+Because $b=\mathbf{1}\{X\in A\}$ and $\hat P_X(A)>0$, and since $g(1,x;\hat P)\in[\eta,1-\eta]$, the expectation in \eqref{eq:lod-chi-second-G0G1} is strictly positive. Hence $\chi_{\mathrm{LOD}}''(\hat P)[G_0,G_1]\neq 0$.
+
+\smallskip
+\noindent\textit{Computation of $\chi_{\mathrm{LOD}}''(\hat P)[H_0,H_0]$.}
+Let $P_t:=\hat P+tH_0$ and write $p_t=\hat p+t\phi_1$. As above, $P_{t,X}=\hat P_X$ for all $t$ and $\gamma(0,x;P_t)=\gamma(0,x;\hat P)$. For $D=1$ we have
+\[
+p_t(x,1,1)=\hat p_{11}(x)+t\delta_1 b(x)\hat p_{10}(x),\qquad 
+p_t(x,1,0)=\hat p_{10}(x)-t\delta_1 b(x)\hat p_{10}(x).
+\]
+Therefore, $\gamma(1,x;P_t)=\log\{p_t(x,1,1)\}-\log\{p_t(x,1,0)\}$ and, by direct differentiation,
+\[
+\left.\frac{\dd^2}{\dd t^2}\gamma(1,x;P_t)\right|_{t=0}
+=(\delta_1 b(x)\hat p_{10}(x))^2\Big\{\frac{1}{\hat p_{10}(x)^2}-\frac{1}{\hat p_{11}(x)^2}\Big\}.
+\]
+Using $\hat p_{10}/\hat p_{11}=(1-g)/g$ with $g=g(1,x;\hat P)$, we obtain
+\[
+\left.\frac{\dd^2}{\dd t^2}\gamma(1,x;P_t)\right|_{t=0}
+=\delta_1^2\,b(x)^2\,\frac{2g(1,x;\hat P)-1}{g(1,x;\hat P)^2}.
+\]
+Consequently,
+\begin{equation}\label{eq:lod-chi-second-H0}
+\chi_{\mathrm{LOD}}''(\hat P)[H_0,H_0]
+=\left.\frac{\dd^2}{\dd t^2}\chi_{\mathrm{LOD}}(P_t)\right|_{t=0}
+=\delta_1^2\,\E_{\hat P_X}\left[b(X)^2\,\frac{2g(1,X;\hat P)-1}{g(1,X;\hat P)^2}\right].
+\end{equation}
+By construction, $b(X)=\mathbf{1}\{X\in A\}$ and $2g(1,x;\hat P)-1$ has a constant nonzero sign on $A$. Therefore, \eqref{eq:lod-chi-second-H0} is nonzero, i.e.\ $\chi_{\mathrm{LOD}}''(\hat P)[H_0,H_0]\neq 0$.
+
+
+Take $H_1=G_0$, and take every target direction to be the corresponding Z-marginal in the no-shift model.
+The bounded density directions are centered at each x. Hence X-modulation preserves their mass constraints, and the positive density bounds give a common feasible two-step rectangle.
+The direction $G_1$ itself is a feasible parametric direction:
+\[
+\chi'_{\mathrm{LOD}}(\hat P)[G_1]
+=\delta_1\E_{\hat P_X}[b(X)/g(1,X;\hat P)]>0.
+\]
+This supplies the remaining condition in Assumption~\ref{asmp:main}.
+
+\textit{Conclusion.}
+The score function $\rho$ in \eqref{eq:lod-rho-def} is not affine in $\gamma$ (because $\Lambda(\gamma)$ is nonlinear), so this example falls under the general case of Theorem \ref{thm:main}. The arguments above verify Assumptions \ref{asmp:density-bounded}, \ref{asmp:cond-prob-functional}, \ref{asmp:cond-space-nontrivial}, \ref{asmp:regularity}, and \ref{asmp:main} and show that $\chi_{\mathrm{LOD}}''(\hat P)[H_0,H_0]\neq 0$. The minimax lower bound in Theorem \ref{thm:lod} therefore follows directly from Theorem \ref{thm:main}.
+
+
+The main theorem bounds the $\xi$-quantile risk. Taking a fixed $\xi=3/4$ and using
+$\E[|U|]\ge(1-\xi)Q_\xi(|U|)$ converts it to the expected absolute-error lower bound in Theorem~\ref{thm:lod}.

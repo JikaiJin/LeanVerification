@@ -1,0 +1,179 @@
+In this section, we prove Theorem \ref{thm:ate-only}, which asserts the optimality of first-order debiasing in the special case of ATE. Although this statement is a corollary of Theorem \ref{thm:main-mixed-bias}, we develop a stand-alone proof both because of ATE's prominence and because the construction here motivates the general strategy.
+
+
+
+\paragraph{Choosing the bump function (via ham--sandwich pairing).}
+Choose an integer \(r\ge 1\) and set \(M:=2^r\). Apply Corollary \ref{cor:ham-sandwich-implication} on \((\gX,\mu)\) with the two weight functions \(w_1(x)\equiv 1\) and \(w_2(x):=2\hat m(x)-1\) (with the corollary parameter set to \(r\), so the number of blocks is \(2^r=M\)) to obtain a partition \(B_1,B_2,\dots,B_M\) of \(\gX=[0,1]^K\) such that, for every \(j=1,\dots,M\),
+\[
+\mu(B_j)=\frac{1}{M}
+\quad\text{and}\quad
+\int_{B_j}w_2(x)\,d\mu(x)=\frac{1}{M}\int_{\gX}w_2(x)\,d\mu(x).
+\]
+Pair the blocks as \((B_1,B_2),(B_3,B_4),\dots,(B_{M-1},B_M)\). The choice \(w_1\equiv 1\) enforces uniform block measure (used in Lemma \ref{lemma:hellinger-bound-ate} to get \(p_j=2/M\)), while balancing \(w_2\) ensures \(\E[\Delta(\lambda,X)\,(2\hat m(X)-1)]=0\), which cancels the linear term in Lemma \ref{lemma:ate-separation}.
+
+\noindent\textit{Remark (notation).} $\Delta$ is the paired indicator function assigning opposite signs to the two cells of each fixed pair, with one coordinate of $\lambda$ per pair, and satisfies $\Delta(\lambda,\cdot)\in\{-1,1\}$ and $\Delta(\lambda,\cdot)^2\equiv1$. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $\Delta(\lambda,x)=\sum_{i=1}^{M/2}\lambda_i\big(\mathbbm{1}\{x\in B_{2i-1}\}-\mathbbm{1}\{x\in B_{2i}\}\big)$ for $x\in\gX=[0,1]^K$ and $\lambda\in\{-1,+1\}^{M/2}$; the chosen partition gives $\int\Delta(\lambda,x)\,\dd\mu(x)=0$ and $\int\Delta(\lambda,x)(2\hat m(x)-1)\,\dd\mu(x)=0$ for every sign vector. In Theorem~\ref{thm:att}, Lemma~\ref{lemma:bumped-slice}, Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:case1-asymptotic-separation}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: For a partition $\{\mathcal X_j\}_{j=1}^{2m}$ of $\gZ_1$, $\Delta(\lambda,z_1)=\sum_{i=1}^m\lambda_i\big(\mathbf1\{z_1\in\mathcal X_{2i-1}\}-\mathbf1\{z_1\in\mathcal X_{2i}\}\big)$ with $\lambda\in\{-1,1\}^m$; as a function of $z=(z_1,z_2)$ it depends only on $z_1$. In Theorem~\ref{thm:plm-numerator}: The proof uses $2M$ blocks and $\Delta(\lambda,x)=\sum_{j=1}^M\lambda_j\big(\mathbf1\{x\in B_{2j-1}\}-\mathbf1\{x\in B_{2j}\}\big)$ for $\lambda\in\{-1,+1\}^M$; the partition balances the weights $1$ and $s(x)\{1-2\hat g(x)\}$, where $s(x)=\sqrt{\hat g(x)\{1-\hat g(x)\}}$.
+
+
+For \(\lambda=(\lambda_1,\dots,\lambda_{M/2})\in\{-1,+1\}^{M/2}\), define the “bump”
+\[
+\Delta(\lambda,x)=\sum_{i=1}^{M/2}\lambda_i\big(\mathbbm{1}\{x\in B_{2i-1}\}-\mathbbm{1}\{x\in B_{2i}\}\big).
+\]
+By construction, for every fixed \(\lambda\) we have
+\[
+\begin{aligned}
+\int \Delta(\lambda,x)\,d\mu(x)
+&=\sum_{i=1}^{M/2}\lambda_i\big(\mu(B_{2i-1})-\mu(B_{2i})\big)=0,\\
+\int \Delta(\lambda,x)\,\big(2\hat m(x)-1\big)\,d\mu(x)
+&=\sum_{i=1}^{M/2}\lambda_i\left(\int_{B_{2i-1}}w_2\,d\mu-\int_{B_{2i}}w_2\,d\mu\right)\\
+&=0,
+\end{aligned}
+\]
+and pointwise \(\Delta(\lambda,x)\in\{-1,+1\}\), hence \(\Delta(\lambda,x)^2=1\) \(\mu\)-a.e.
+
+\paragraph{Defining the local alternatives.} We let
+\begin{equation}
+\label{eq:hypothesis-construction}
+    \begin{aligned}
+        g_{\lambda}(0,x) &= \hat{g}(0,x) + \eps_{n,g}\Delta(\lambda,x) (1-\hat{m}(x)+\eps_{n,m}\Delta(\lambda,x)) \\
+        m_{\lambda}(x) &= \hat{m}(x) + \eps_{n,m}\Delta(\lambda,x) \\
+        g_{\lambda}(1,x) &= \hat{g}(1,x) + \eps_{n,g}\Delta(\lambda,x) (\hat{m}(x)-\eps_{n,m}\Delta(\lambda,x)).
+    \end{aligned}
+\end{equation}
+
+\begin{lemma}
+    \label{lemma:mixture-dist-equal}
+    Let $\pi$ be the uniform distribution over $\{-1,+1\}^{M/2}$. Then, for every $o\in\gX\times\{0,1\}^2$, we have
+    \[
+    \hat{p}(o)=\int p_{\lambda}(o)\dd\pi(\lambda).
+    \]
+\end{lemma}
+
+\noindent\textit{Remark.} In this partition construction, $\mu$ is Lebesgue measure on $\gX=[0,1]^K$, so $\mu=P_X=\mathrm{Uniform}([0,1]^K)$.
+
+
+\begin{proof}
+Fix $x\in\gX$ and let $j(x)$ be the unique index such that $x\in B_{2j(x)-1}\cup B_{2j(x)}$. Then $\Delta(\lambda,x)=\pm\lambda_{j(x)}$, so under $\pi$ we have $\E_{\pi}[\Delta(\lambda,x)]=0$ and $\Delta(\lambda,x)^2=1$.
+
+By definition, for $(d,y)\in\{0,1\}^2$ we have
+\[
+p_{\lambda}(x,d,y)=m_{\lambda}(x)^d(1-m_{\lambda}(x))^{1-d}\,g_{\lambda}(d,x)^y(1-g_{\lambda}(d,x))^{1-y},
+\]
+and similarly for $\hat{p}(x,d,y)$ using $\hat m,\hat g$. Using \eqref{eq:hypothesis-construction} and $\Delta(\lambda,x)^2=1$, each $p_{\lambda}(x,d,y)$ is affine in $\Delta(\lambda,x)$ with constant term $\hat{p}(x,d,y)$. For example,
+\[
+\begin{aligned}
+p_{\lambda}(x,1,1)&=m_{\lambda}(x)g_{\lambda}(1,x)\\
+&=\big(\hat m(x)+\eps_{n,m}\Delta(\lambda,x)\big)\Big(\hat g(1,x)+\eps_{n,g}\Delta(\lambda,x)\big(\hat m(x)-\eps_{n,m}\Delta(\lambda,x)\big)\Big)\\
+&=\hat m(x)\hat g(1,x)+\Delta(\lambda,x)\Big(\eps_{n,m}\hat g(1,x)+\eps_{n,g}\hat m(x)^2-\eps_{n,g}\eps_{n,m}^2\Big),
+\end{aligned}
+\]
+and the other three cases $(d,y)\in\{0,1\}^2$ are analogous. Therefore, taking $\E_{\pi}$ kills the $\Delta(\lambda,x)$ term pointwise in $x$ and yields $\int p_{\lambda}(x,d,y)\dd\pi(\lambda)=\hat{p}(x,d,y)$ for all $(d,y)$.
+\end{proof}
+
+The next lemma provides sufficient conditions for $\eps_{n,g}$ and $\eps_{n,m}$ such that all $m_{\lambda}(\cdot)$ and $g_{\lambda}(\cdot,\cdot)$ lie in the designated uncertainty set.
+
+\begin{lemma}[Alternatives lie in the uncertainty set]
+    \label{lemma:inside-uncertainty-set}
+    If $\eps_{n,m},\eps_{n,g}\leq c$, then for all $x\in\gX$ and $d\in\{0,1\}$ we have $0\leq m_{\lambda}(x)\leq 1$ and $0\leq g_{\lambda}(d,x)\leq 1$, and
+    \[
+    \|g_{\lambda}(d,X)-\hat{g}(d,X)\|_{P_X,2}\leq\eps_{n,g},
+    \qquad
+    \|m_{\lambda}(X)-\hat{m}(X)\|_{P_X,2}\leq\eps_{n,m}.
+    \]
+\end{lemma}
+
+\noindent\textit{Remark.} The displayed probability-range and nuisance-error bounds hold under $\eps_{n,m},\eps_{n,g}\le c$. Membership in the ATE lower-bound class additionally requires the constructed propensity to satisfy overlap. The sufficient condition $\eps_{n,m}<c$ supplies this property, and vanishing radii guarantee that condition in the asymptotic argument.
+
+
+\begin{proof}
+Since $c\leq\hat{m}(x) \leq 1-c$ and $|\eps_{n,m}\Delta(\lambda,x)|\leq c$ by assumption, we have $0\leq m_{\lambda}(x)\leq 1$ for all $x$. Moreover, since $\Delta(\lambda,X)^2=1$ $P_X$-a.s.,
+\[
+\|\hat{m}(X)-m_{\lambda}(X)\|_{P_X,2}=\|\eps_{n,m}\Delta(\lambda,X)\|_{P_X,2}=\eps_{n,m}.
+\]
+Similarly, $0\leq \hat{m}(x)-\eps_{n,m}\Delta(\lambda,x)\leq 1$ and $0\leq 1-\hat{m}(x)+\eps_{n,m}\Delta(\lambda,x)\leq 1$. Plugging into \eqref{eq:hypothesis-construction}, we have for $d\in\{0,1\}$ that
+\[
+|g_{\lambda}(d,x)-\hat{g}(d,x)|\leq \eps_{n,g},\qquad \forall x\in\gX,
+\]
+and therefore $\|g_{\lambda}(d,X)-\hat{g}(d,X)\|_{P_X,2}\leq \eps_{n,g}$. Since $c\leq\hat{g}(d,x)\leq 1-c$ and $\eps_{n,g}\leq c$, we also have $0\leq g_{\lambda}(d,x)\leq 1$ for all $x$ and $d\in\{0,1\}$.
+\end{proof}
+
+Lemma \ref{lemma:mixture-dist-equal} allows us to apply Theorem \ref{semi-param-thm} to derive a Hellinger distance bound.
+
+\begin{lemma}[Hellinger bound for ATE mixtures]
+    \label{lemma:hellinger-bound-ate}
+    For any $\delta>0$, if $M\geq\max\{n, (2Cn^2)/(c^4\delta)\}$ where $C$ is the constant in Theorem \ref{semi-param-thm} with $A=2c^{-2}$, then we have
+    \begin{equation}
+        H^2(\hat{P}^{\otimes n}, \int P_{\lambda}^{\otimes n}\dd\pi(\lambda))\leq\delta.
+    \end{equation}
+
+\emph{Additional condition.} $\max\{\eps_{n,m},\eps_{n,g}\}\le c$.
+\end{lemma}
+
+\begin{proof}
+    We apply Theorem \ref{semi-param-thm} to the partition $\gX_j=(B_{2j-1}\cup B_{2j})\times\{0,1\}^2, j=1,2,\cdots,M/2$ of $\gX\times\{0,1\}^2$, $P=\hat{P}$ and $Q_{\lambda}=P_{\lambda}$ as constructed above. Since $\mu_{\gX}(B_j)=1/M$, we have $p_j=2/M$ and
+    \begin{equation}
+        \begin{aligned}
+            b &= \frac{M}{2}\max_j\sup_{\lambda}\int_{\gX_j}\frac{(p_{\lambda}-\hat{p})^2}{\hat{p}}\dd\mu \\
+            &\leq \frac M2\int_{B_{2j-1}\cup B_{2j}}
+            \left\{\sum_{d,y}\frac{p_\lambda(x,d,y)^2}{\hat p(x,d,y)}-1\right\}\dd x\\
+            &\leq c^{-2},
+        \end{aligned}
+    \end{equation}
+    where each nonzero anchor cell probability is at least $c^2$ and $\sum_{d,y}p_\lambda(x,d,y)^2\le1$. Hence we have $Cn^2\max_j p_j\cdot b^2 \leq (2Cn^2)/(c^4M)\leq\delta$, concluding the proof.
+\[
+n\max\{1,b\}\max_j p_j \leq n\cdot c^{-2}\cdot \frac{2}{M} \leq 2c^{-2}=A,
+\]
+so all conditions of Theorem \ref{semi-param-thm} are satisfied.
+\end{proof}
+
+Next we quantify the separation in ATE. Here the balanced pairing with respect to \(2\hat m-1\) is exactly what removes the linear term in \(\Delta\).
+
+\begin{lemma}[ATE separation]
+    \label{lemma:ate-separation}
+    Let \(\theta_{\lambda}\) be the ATE of \(P_{\lambda}\). Then \(\theta_{\lambda}= \hat{\theta}-2\eps_{n,m}\eps_{n,g}\).
+\end{lemma}
+
+\noindent\textit{Remark.} The parameter $\theta_\lambda$ is the identified ATE of an overlap-admissible constructed alternative. For fitted propensity between $c$ and $1-c$, the sufficient condition $\eps_{n,m}<c$ guarantees that overlap. Vanishing radii allow the lower-bound proof to use such alternatives for all sufficiently large sample sizes. The separation formula applies whenever the constructed alternative satisfies overlap. For an overlap-admissible constructed law $P_\lambda$, $\theta_\lambda=\E_{P_X}[g_\lambda(1,X)-g_\lambda(0,X)]$ is its identified ATE under the stated causal assumptions.
+
+
+\begin{proof}
+By definition,
+\[
+\theta_\lambda-\hat\theta=\E\big[g_\lambda(1,X)-g_\lambda(0,X)-(\hat g(1,X)-\hat g(0,X))\big].
+\]
+From \eqref{eq:hypothesis-construction},
+\[
+g_\lambda(1,X)-g_\lambda(0,X)
+=\hat g(1,X)-\hat g(0,X)\;+\;\eps_{n,g}\Delta(\lambda,X)\big(2\hat m(X)-1-2\eps_{n,m}\Delta(\lambda,X)\big).
+\]
+Taking \(\E_{\hat P}\) and using the pairing properties,
+\(\E[\Delta(\lambda,X)]=0\) and \(\E[\Delta(\lambda,X)\,(2\hat m(X)-1)]=0\), while \(\Delta(\lambda,X)^2=1\) \(P_X\)-a.s. Hence
+\[
+\theta_\lambda-\hat\theta
+=\E\left[\eps_{n,g}\Delta(\lambda,X)\big(2\hat m(X)-1\big)\right]
+-2\eps_{n,m}\eps_{n,g}\E\left[\Delta(\lambda,X)^2\right]
+=-2\eps_{n,m}\eps_{n,g}.
+\]
+\end{proof}
+
+\textit{Concluding the product lower bound.}
+Fix $\xi\in(1/2,1)$ and choose $\delta>0$ small enough that
+$\{1-\sqrt{\delta(1-\delta/4)}\}/2>1-\xi$.
+Choose the power-of-two partition size as in Lemma~\ref{lemma:hellinger-bound-ate}.
+For $T=-\theta^{\ate}$, the anchor value is $c=-\hat\theta$ and every alternative has value $c+2\eps_{n,m}\eps_{n,g}$.
+Theorem~\ref{fano-method} gives an error probability strictly above $1-\xi$ at threshold $\eps_{n,m}\eps_{n,g}$, hence the required $\xi$-quantile lower bound.
+
+For the known-baseline statement in Remark~\ref{remark:known-baseline}, keep $g_\lambda(0,x)=0$ and use the same formulas for $m_\lambda$ and $g_\lambda(1,x)$.
+The three nonzero binary cell probabilities still have anchor mixture means.
+The balancing identities give the parameter shift $-\eps_{n,m}\eps_{n,g}$.
+The same Hellinger argument applies on their common support, proving the same product rate.
+
+\paragraph{The parametric component.}
+Keep $m=\hat m$ and $g(0,x)=\hat g(0,x)$, and set
+$g_\pm(1,x)=\hat g(1,x)\pm\delta_n$, where
+$\delta_n=\min\{t/\sqrt n,\eps_{n,g}\}$.
+These alternatives satisfy the nuisance constraints and are separated in ATE by $2\delta_n$.
+For all sufficiently large $n$, the perturbed nonzero cell probabilities remain bounded below by a constant depending on $c$.
+Consequently their $n$-sample squared Hellinger distance is at most $C n\delta_n^2\le Ct^2$.
+Choose a fixed $t>0$ small enough for the same strict testing-error bound above.
+The two-point argument yields $\Omega(\min\{\eps_{n,g},n^{-1/2}\})$.
+Combining the product and parametric bounds by their maximum proves Theorem~\ref{thm:ate-only}, including the known-baseline case.

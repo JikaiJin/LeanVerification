@@ -1,0 +1,208 @@
+
+We verify that the assumptions of Theorem \ref{thm:main-mixed-bias} hold under the conditions imposed in Theorem \ref{thm:ate}. 
+Throughout, we let $O=(X,D,Y)\in\gO=\gX\times\gD\times\gY$ with $\gD=\gY=\{0,1\}$, and we take the dominating measure to be
+\[
+    \mu := \mu_{\gX}\otimes \mathrm{count}_{\gD}\otimes \mathrm{count}_{\gY}.
+\]
+For any $P\ll \mu$ we write $p:=\dd P/\dd\mu$ and similarly $\hat p := \dd \hat P/\dd\mu$. We also use the shorthand
+\[
+    p(x,d,\cdot):=\sum_{y\in\{0,1\}}p(x,d,y),\qquad p_X(x):=\sum_{d\in\{0,1\}}p(x,d,\cdot),
+\]
+and analogously for $\hat p$.
+
+\textit{Identifying the objects $(m_1,\rho,\gamma,\alpha)$ and checking affineness of $\rho$.}
+With $Z_1=X\in\gX$, $Z_2=D\in\gD$ and $W=Y\in\gY$, we set $Z=(Z_1,Z_2)=(X,D)$ and define, for any $\gM$-feasible $P$,
+\[
+    \gamma(z;P) := g(d,x;P) := \E_P[Y\mid X=x,D=d] = \frac{p(x,d,1)}{p(x,d,\cdot)},
+\]
+\[
+    \rho(o,\gamma):= y-\gamma(x,d), 
+    \qquad 
+    m_1(o,h):=h(x,1)-h(x,0).
+\]
+The mapping $\gamma\mapsto \rho(o,\gamma)$ is affine (indeed linear with slope $-1$), so the ``mixed-bias'' theorem (Theorem \ref{thm:main-mixed-bias}) is the appropriate main result to invoke.
+
+The Riesz representer for the ATE functional is the usual inverse-propensity weight
+\begin{equation}
+    \label{eq:ate-alpha-def}
+    \alpha(z;P)=\alpha(x,d;P)
+    :=
+    \frac{d}{\pi(x;P)}-\frac{1-d}{1-\pi(x;P)},
+    \qquad 
+    \pi(x;P):=\mathbb{P}(D=1\mid X=x)=\frac{p(x,1,\cdot)}{p_X(x)}.
+\end{equation}
+We will verify below that this $\alpha$ satisfies the weighted Riesz representer requirement in Assumption \ref{asmp:cond-prob-functional}.
+
+\paragraph{Verifying Assumption \ref{asmp:density-bounded}.}
+Under the factorization in Theorem \ref{thm:ate} we may write, for $\mu$-a.e.\ $(x,d,y)$,
+\[
+    \hat p(x,d,y) 
+    = \hat p_X(x)\,
+    \pi(x;\hat P)^d\big(1-\pi(x;\hat P)\big)^{1-d}\,
+    g(d,x;\hat P)^y\big(1-g(d,x;\hat P)\big)^{1-y}.
+\]
+By assumption, each of $\pi(x;\hat P)$, $1-\pi(x;\hat P)$, $g(d,x;\hat P)$ and $1-g(d,x;\hat P)$ is at least $c$.
+If $\hat p_X$ satisfies $l_X\le \hat p_X(x)\le u_X$ on $\gX$ (the density-boundedness hypothesis in Theorem \ref{thm:ate}), then for $\mu$-a.e.\ $(x,d,y)$,
+\[
+    l_X c^2 \;\le\; \hat p(x,d,y)\;\le\; u_X.
+\]
+Therefore Assumption \ref{asmp:density-bounded} holds for $\hat P$ with $l_{\hat p}=l_Xc^2$ and $u_{\hat p}=u_X$.
+
+\paragraph{Verifying Assumption \ref{asmp:cond-prob-functional}.}
+Both nuisances $\gamma(z;P)=g(d,x;P)$ and $\alpha(z;P)$ in \eqref{eq:ate-alpha-def} depend on $P$ only through the conditional law of $(D,Y)$ given $X=x$, equivalently through the collection $\{p(x,d,y):d,y\in\{0,1\}\}$ up to the multiplicative factor $p_X(x)$ which cancels in the ratios defining $\gamma$ and $\pi$.
+
+Next, we verify the weighted Riesz representer identity for $m_1$ and $\rho$. 
+Fix any square-integrable $h:\gZ\to\R$.
+Using iterated expectation and the definition of $\alpha$,
+\begin{align*}
+    \E_P\big[h(Z)\alpha(Z;P)\big]
+    &=\E_P\Big[\E_P\big[h(X,D)\alpha(X,D;P)\mid X\big]\Big] \\
+    &= \E_P\Big[ h(X,1)\frac{\mathbb{P}(D=1\mid X)}{\pi(X;P)} - h(X,0)\frac{\mathbb{P}(D=0\mid X)}{1-\pi(X;P)}\Big] \\
+    &= \E_P\big[ h(X,1)-h(X,0)\big]
+    = \E_P\big[m_1(O,h)\big].
+\end{align*}
+Moreover, since $\rho(o,\gamma)=y-\gamma(x,d)$ and $\gamma(z;P)=\E_P[Y\mid Z=z]$, we have
+\[
+    \E_P[\rho(O,\gamma(Z;P)+a)\mid Z=z]=\E_P[Y\mid Z=z]-(\gamma(z;P)+a)=-a,
+\]
+so that $\nu_\rho(z;P)=\frac{\dd}{\dd a}\E_P[\rho(O,\gamma(Z;P)+a)\mid Z=z]\big|_{a=0}=-1$ is well-defined and uniformly bounded.
+This verifies Assumption \ref{asmp:cond-prob-functional} for the ATE specification.
+
+\paragraph{Verifying Assumption \ref{asmp:regularity}.}
+Let $l_{\hat p}=l_Xc^2$ be the lower bound from the verification of Assumption \ref{asmp:density-bounded} and set $r:=\tfrac12 l_{\hat p}$.
+If $P$ satisfies $d_{\mu,\infty}(P,\hat P)\le r$, then $p(o)\ge \hat p(o)-r\ge \tfrac12 l_{\hat p}$ for $\mu$-a.e.\ $o$.
+In particular, for all $x\in\gX$ and $d\in\{0,1\}$,
+\[
+    p(x,d,\cdot)\ge \tfrac12 l_{\hat p},\qquad p_X(x)\ge l_{\hat p}.
+\]
+Now let $H$ be any perturbation with density $h=\dd H/\dd\mu$ satisfying $\|h\|_\infty\le C_P$ (as in Assumption \ref{asmp:regularity}).
+
+\textit{Derivative bounds for $\gamma$.}
+Write $a=p(x,d,1)$ and $b=p(x,d,0)$ so that $\gamma=a/(a+b)$ and $a+b=p(x,d,\cdot)\ge \tfrac12 l_{\hat p}$.
+A direct differentiation yields, for $\mu$-a.e.\ $(x,d)$,
+\begin{align}
+    \label{eq:ate-gamma-derivative}
+    \gamma_P'(x,d;P)[H]
+    &= \frac{b\,h(x,d,1)-a\,h(x,d,0)}{(a+b)^2}.
+\end{align}
+Hence,
+\[
+    \big|\gamma_P'(x,d;P)[H]\big|
+    \le 
+    \frac{|b|\,|h(x,d,1)|+|a|\,|h(x,d,0)|}{(a+b)^2}
+    \le 
+    \frac{2u_{\hat p}C_P}{(\tfrac12 l_{\hat p})^2},
+\]
+using $a,b\le u_{\hat p}$ and $\|h\|_\infty\le C_P$.
+Similarly, since $\gamma$ is a smooth rational function of $(a,b)$ on the set $\{a+b\ge \tfrac12 l_{\hat p}\}$, its second directional derivative $\gamma_P''(z;P)[H,H']$ exists and is uniformly bounded by a constant depending only on $(l_{\hat p},u_{\hat p},C_P)$; one may bound it explicitly by differentiating \eqref{eq:ate-gamma-derivative} once more and using $|h|,|h'|\le C_P$.
+
+\textit{Derivative bounds for $\alpha$.}
+Using \eqref{eq:ate-alpha-def}, $\alpha$ is a smooth function of $\pi(x;P)$ on $\pi\in[c,1-c]$.
+Moreover, $\pi(x;P)=p(x,1,\cdot)/p_X(x)$ is a smooth rational function of $(p(x,1,\cdot),p(x,0,\cdot))$ on the set where $p_X(x)\ge l_{\hat p}$.
+Therefore $\pi_P'(x;P)[H]$ and $\pi_P''(x;P)[H,H']$ exist and are uniformly bounded for all $P$ with $d_{\mu,\infty}(P,\hat P)\le r$ and all perturbations with bounded densities.
+Combining with the boundedness of the derivatives of $\pi\mapsto d/\pi-(1-d)/(1-\pi)$ on $[c,1-c]$ gives uniform bounds for $\alpha_P'(z;P)[H]$ and $\alpha_P''(z;P)[H,H']$ as required in \eqref{eq:asmp-regularity-derivative-bounded}.
+
+Finally, $\rho(o,\gamma)=y-\gamma(x,d)$ is uniformly bounded by $1$ and $\upsilon_\rho(\cdot;P)\equiv 0$ for all $P$ because $\rho$ is affine in $\gamma$.
+Thus Assumption \ref{asmp:regularity} holds.
+
+\paragraph{Verifying Assumption \ref{asmp:main} by constructing perturbations.}
+We now construct $\gM$-feasible perturbations $G_0,G_1,H_0,H_1$ of $\hat P$ satisfying the invariance conditions and the nondegeneracy of the mixed second derivatives required in Assumption \ref{asmp:main}.
+
+Fix any measurable set $B\subseteq \gX$ with $0<\mu_{\gX}(B)<1$ and define $\varphi(x):=\mathbf{1}\{x\in B\}-\mathbf{1}\{x\notin B\}$ so that $\varphi(x)\in\{-1,1\}$ and $\varphi^2(x)\equiv 1$.
+(Existence of such a $B$ is trivial since $\mu_{\gX}$ is non-atomic; e.g.\ for $\gX=[0,1]^d$ one can take $B=\{x:x_1\le 1/2\}$.)
+
+\textit{(a) A $\gamma$-invariant direction $G_0$ and a companion direction $G_1$ with $\chi''(\hat P)[G_0,G_1]\neq 0$.}
+Define $\dd G_0=g_0\,\dd\mu$ and $\dd G_1=g_1\,\dd\mu$ by
+\begin{equation}
+    \label{eq:ate-G0G1-def}
+    \begin{aligned}
+        g_0(x,1,y)&:=\varphi(x)\hat p(x,1,y), \\
+        g_0(x,0,y)&:=-\varphi(x)\hat p(x,1,\cdot)\frac{\hat p(x,0,y)}{\hat p(x,0,\cdot)},\\
+        g_1(x,1,1)&:=\varphi(x)\hat p(x,1,\cdot),\qquad g_1(x,1,0):=-\varphi(x)\hat p(x,1,\cdot),\\
+        g_1(x,0,1)&:=g_1(x,0,0):=0.
+    \end{aligned}
+\end{equation}
+First note that for each $x$, $g_0(x,1,\cdot)+g_0(x,0,\cdot)=0$, hence $\int g_0\,\dd\mu=0$.
+Also $\int g_1\,\dd\mu=0$ since $g_1(x,1,1)+g_1(x,1,0)=0$ and $g_1(x,0,\cdot)\equiv 0$.
+Both $g_0$ and $g_1$ are uniformly bounded because $\hat p$ is uniformly bounded away from $0$ and $\infty$ (Assumption \ref{asmp:density-bounded}), so $G_0$ and $G_1$ are valid perturbations; moreover, for sufficiently small $|t|$ the perturbed densities $\hat p+t g_0$ and $\hat p+t g_1$ remain nonnegative and uniformly bounded, hence define $\gM$-feasible distributions.
+
+\textit{$\gamma$-invariance along $G_0$.}
+Fix $z=(x,d)$.
+For $d=1$, we have for all sufficiently small $t$ and both $y\in\{0,1\}$,
+\[
+    \hat p_t(x,1,y):=\hat p(x,1,y)+t g_0(x,1,y)=\hat p(x,1,y)\big(1+t\varphi(x)\big),
+\]
+so the conditional law of $Y$ given $(X,D)=(x,1)$ is unchanged, and thus $\gamma(x,1;\hat P+tG_0)=\gamma(x,1;\hat P)$.
+For $d=0$, similarly,
+\[
+    \hat p_t(x,0,y)=\hat p(x,0,y)\Big(1-t\varphi(x)\frac{\hat p(x,1,\cdot)}{\hat p(x,0,\cdot)}\Big),
+\]
+so again the conditional law of $Y$ given $(X,D)=(x,0)$ is unchanged, and $\gamma(x,0;\hat P+tG_0)=\gamma(x,0;\hat P)$.
+Hence $\gamma(z;\hat P+tG_0)=\gamma(z;\hat P)$ for all $z$ and all sufficiently small $|t|$.
+
+\textit{Computing $\chi''(\hat P)[G_0,G_1]$.}
+For $s,t$ small, let $P_{s,t}:=\hat P+sG_0+tG_1$ and denote its density by $p_{s,t}$.
+By construction, $p_{s,t,X}(x)=\sum_{d,y}p_{s,t}(x,d,y)=\hat p_X(x)$, i.e.\ the marginal of $X$ is unchanged.
+Moreover, $g_{s,t}(0,x):=\gamma(x,0;P_{s,t})=\gamma(x,0;\hat P)$ since $G_1$ does not perturb the $d=0$ slice and $G_0$ preserves $\gamma$.
+For $d=1$,
+\[
+    g_{s,t}(1,x)
+    =\frac{\hat p(x,1,1)(1+s\varphi(x))+t\varphi(x)\hat p(x,1,\cdot)}
+    {\hat p(x,1,\cdot)(1+s\varphi(x))}
+    =\hat g(1,x)+t\frac{\varphi(x)}{1+s\varphi(x)}.
+\]
+Therefore
+\begin{align*}
+    \chi_{\ate}(P_{s,t})
+    &= \int_{\gX} \Big(g_{s,t}(1,x)-g_{s,t}(0,x)\Big)\,\dd \hat P_X(x) \\
+    &= \chi_{\ate}(\hat P) + t\int_{\gX}\frac{\varphi(x)}{1+s\varphi(x)}\,\dd \hat P_X(x).
+\end{align*}
+Expanding $(1+s\varphi)^{-1}=1-s\varphi+O(s^2)$ gives
+\[
+    \chi_{\ate}(P_{s,t})
+    = \chi_{\ate}(\hat P) + t\int \varphi\,\dd\hat P_X - st \int \varphi^2\,\dd\hat P_X + O(s^2t).
+\]
+Since $\varphi^2\equiv 1$ and $\hat P_X$ is a probability measure, $\int \varphi^2\,\dd\hat P_X = 1$, hence the coefficient of $st$ is $-1$.
+It follows that
+\[
+    \chi''_{\ate}(\hat P)[G_0,G_1] = \frac{\partial^2}{\partial s\,\partial t}\chi_{\ate}(\hat P+sG_0+tG_1)\Big|_{s=t=0} = -1\neq 0.
+\]
+
+\textit{(b) An $\alpha$-invariant direction $H_0$ and a companion direction $H_1$ with $\chi''(\hat P)[H_0,H_1]\neq 0$.}
+Define $\dd H_0=h_0\,\dd\mu$ and $\dd H_1=h_1\,\dd\mu$ by
+\begin{equation}
+    \label{eq:ate-H0H1-def}
+    \begin{aligned}
+        h_0(x,1,1)&:=\varphi(x)\hat p(x,1,\cdot),\qquad h_0(x,1,0):=-\varphi(x)\hat p(x,1,\cdot),\\
+        h_0(x,0,1)&:=h_0(x,0,0):=0,\\
+        h_1(x,d,y)&:=g_0(x,d,y)\qquad (\text{i.e. }H_1:=G_0).
+    \end{aligned}
+\end{equation}
+As before, $\int h_0\,\dd\mu=0$ and $h_0$ is bounded, so $H_0$ is a valid perturbation; $H_1$ is already known to be $\gM$-feasible.
+
+\textit{$\alpha$-invariance along $H_0$.}
+Along the path $P_t:=\hat P+tH_0$, we have $p_t(x,d,\cdot)=\hat p(x,d,\cdot)$ for both $d=0,1$ because $h_0(x,d,1)+h_0(x,d,0)=0$ for each $(x,d)$.
+Hence $\pi(x;P_t)=\pi(x;\hat P)$ for all $x$ and all sufficiently small $|t|$, and therefore $\alpha(z;P_t)=\alpha(z;\hat P)$ for all $z$.
+
+\textit{Computing $\chi''(\hat P)[H_0,H_1]$.}
+Let $P_{s,t}:=\hat P+sH_0+tH_1$.
+Since $H_1=G_0$ preserves the marginal of $X$, we again have $p_{s,t,X}=\hat p_X$.
+Moreover, the same calculation as in part (a) (with the roles of $(s,t)$ swapped) yields
+\[
+    \chi_{\ate}(P_{s,t})
+    =\chi_{\ate}(\hat P)+ s\int_{\gX}\frac{\varphi(x)}{1+t\varphi(x)}\,\dd\hat P_X(x),
+\]
+so the coefficient of $st$ equals $- \int \varphi^2\,\dd\hat P_X=-1$.
+Thus $\chi''_{\ate}(\hat P)[H_0,H_1]=-1\neq 0$.
+
+
+The no-shift target directions are $K_i=G_{i,Z}$ and $L_i=H_{i,Z}$.
+All four densities are bounded and have zero total mass at each x, so centered X-modulation preserves feasibility; positivity gives a common two-step radius.
+For the parametric direction take
+$g_{\mathrm{LC}}(x,1,1)=\hat p(x,1,\cdot)$,
+$g_{\mathrm{LC}}(x,1,0)=-\hat p(x,1,\cdot)$ and zero on $D=0$.
+It keeps the $(X,D)$ marginal fixed and has ATE derivative one.
+Thus it is modulation closed and satisfies Assumption~\ref{asmp:main}(4).
+
+\textit{Conclusion.}
+The arguments above verify Assumptions \ref{asmp:density-bounded}, \ref{asmp:cond-prob-functional}, \ref{asmp:regularity}, \ref{asmp:cond-space-nontrivial} (assumed in Theorem \ref{thm:ate}) and \ref{asmp:main}. Since $\rho$ is affine in $\gamma$, Theorem \ref{thm:main-mixed-bias} applies and yields the desired lower bound in Theorem \ref{thm:ate}.

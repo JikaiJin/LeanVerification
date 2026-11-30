@@ -1,0 +1,243 @@
+
+We verify that the assumptions of Theorem \ref{thm:main-mixed-bias} hold for the weighted average derivative (WAD) estimand in Theorem \ref{thm:wad}.
+Throughout, we take $O=(X,D,Y)\in\gO=\gX\times \gD\times\gY$ with $\gD=[0,1]$ and $\gY=\{0,1\}$, and we use the dominating measure
+\[
+    \mu := \mu_{\gX}\otimes \mathrm{Leb}_{[0,1]}\otimes \mathrm{count}_{\{0,1\}}.
+\]
+For any $P\ll \mu$, we write $p:=\dd P/\dd\mu$ and similarly $\hat p := \dd \hat P/\dd\mu$, and we use the shorthand
+\[
+    p(x,d,\cdot):=\sum_{y\in\{0,1\}}p(x,d,y),
+    \qquad 
+    p_X(x):=\int_0^1 p(x,u,\cdot)\,\dd u,
+\]
+and analogously for $\hat p$.
+
+\textit{Identifying $(m_1,\rho,\gamma,\alpha)$ and checking affineness of $\rho$.}
+We set $Z_1=X\in\gX$, $Z_2=D\in[0,1]$, $W=Y\in\{0,1\}$, and $Z=(Z_1,Z_2)=(X,D)$.
+For any $\gM$-feasible $P$, define the outcome regression
+\[
+    \gamma(z;P)=\gamma(x,d;P):=g(x,d;P):=\E_P[Y\mid X=x,D=d]=\frac{p(x,d,1)}{p(x,d,\cdot)},
+\]
+the residual
+\[
+    \rho(o,\gamma):=y-\gamma(x,d),
+\]
+and the linear functional
+\[
+    m_1(o,h):=\int_0^1 s(u)\,\omega(u)\,h(x,u)\,\dd u,
+    \qquad s(u):=-\frac{\omega'(u)}{\omega(u)}.
+\]
+Again, $\gamma\mapsto \rho(o,\gamma)$ is affine, so Theorem \ref{thm:main-mixed-bias} is the correct main theorem to invoke.
+
+The Riesz representer for $m_1$ under the $L^2(P_Z)$ inner product is
+\begin{equation}
+    \label{eq:wad-alpha-def}
+    \alpha(z;P)=\alpha(x,d;P)
+    :=
+    \frac{s(d)\omega(d)}{p(d\mid x;P)}
+    =
+    -\frac{\omega'(d)}{p(d\mid x;P)},
+    \qquad 
+    p(d\mid x;P):=\frac{p(x,d,\cdot)}{p_X(x)}.
+\end{equation}
+We verify the Riesz identity below.
+
+\paragraph{Verifying Assumption \ref{asmp:density-bounded}.}
+Theorem \ref{thm:wad} assumes uniform bounds $l_{\hat p}\le \hat p\le u_{\hat p}$ on $\gO$ (and an additional $d$-smoothness condition).
+This directly implies Assumption \ref{asmp:density-bounded}.
+Moreover, if $P$ satisfies $d_{\mu,\infty}(P,\hat P)\le r$ for $r:=\tfrac12 l_{\hat p}$, then $p\ge \hat p-r\ge \tfrac12 l_{\hat p}$ $\mu$-a.e.\ on $\gO$, so all denominators below remain uniformly bounded away from $0$.
+
+\paragraph{Verifying Assumption \ref{asmp:cond-prob-functional}.}
+Both nuisances $\gamma(x,d;P)$ and $\alpha(x,d;P)$ in \eqref{eq:wad-alpha-def} depend on $P$ only through the conditional law of $(D,Y)$ given $X=x$, equivalently through the conditional density $p(d,y\mid x)$.
+
+We now verify the Riesz identity for $m_1$. 
+Fix any square-integrable $h:\gZ\to\R$.
+By iterated expectation and Fubini's theorem,
+\begin{align*}
+    \E_P[m_1(O,h)]
+    &= \E_P\Big[\int_0^1 s(u)\omega(u)h(X,u)\,\dd u\Big] \\
+    &= \int_{\gX}\Big(\int_0^1 s(u)\omega(u)h(x,u)\,\dd u\Big)\,p_X(x)\,\dd \mu_{\gX}(x).
+\end{align*}
+On the other hand,
+\begin{align*}
+    \E_P[h(Z)\alpha(Z;P)]
+    &= \int_{\gX}\int_0^1 h(x,d)\,\alpha(x,d;P)\,p(x,d,\cdot)\,\dd d\,\dd \mu_{\gX}(x)\\
+    &= \int_{\gX}\int_0^1 h(x,d)\,\frac{s(d)\omega(d)}{p(d\mid x;P)}\,\frac{p(x,d,\cdot)}{1}\,\dd d\,\dd \mu_{\gX}(x)\\
+    &= \int_{\gX}\int_0^1 h(x,d)\,s(d)\omega(d)\,p_X(x)\,\dd d\,\dd \mu_{\gX}(x)
+    = \E_P[m_1(O,h)].
+\end{align*}
+Finally, as in the ATE case,
+\[
+    \E_P[\rho(O,\gamma(Z;P)+a)\mid Z=z]= -a,
+    \qquad 
+    \nu_\rho(z;P)=-1,
+\]
+so the weighted-Riesz requirements in Assumption \ref{asmp:cond-prob-functional} are satisfied.
+
+\paragraph{Verifying Assumption \ref{asmp:regularity}.}
+Fix $r=\tfrac12 l_{\hat p}$ (as in the verification of Assumption \ref{asmp:density-bounded}) and let $P$ satisfy $d_{\mu,\infty}(P,\hat P)\le r$.
+Then $p(x,d,\cdot)\ge l_{\hat p}$ and $p_X(x)\ge l_{\hat p}$ for all $(x,d)$, since $p(x,d,\cdot)\ge p(x,d,0)+p(x,d,1)\ge l_{\hat p}$ and $p_X(x)=\int_0^1 p(x,u,\cdot)\dd u\ge l_{\hat p}$.
+
+Let $H$ be any perturbation with density $h=\dd H/\dd\mu$ satisfying $\|h\|_\infty\le C_P$, and define the shorthand
+\[
+    h(x,d,\cdot):=\sum_{y\in\{0,1\}}h(x,d,y),
+    \qquad 
+    h_X(x):=\int_0^1 h(x,u,\cdot)\,\dd u.
+\]
+
+\textit{Derivative bounds for $\gamma$.}
+Write $a=p(x,d,1)$ and $b=p(x,d,0)$ so that $\gamma=a/(a+b)$.
+A direct calculation yields, for $\mu$-a.e.\ $(x,d)$,
+\begin{equation}
+    \label{eq:wad-gamma-derivative}
+    \gamma_P'(x,d;P)[H]
+    =
+    \frac{b\,h(x,d,1)-a\,h(x,d,0)}{(a+b)^2},
+\end{equation}
+and therefore $|\gamma_P'(x,d;P)[H]|\lesssim (u_{\hat p}C_P)/l_{\hat p}^2$ uniformly over $P$ in the $r$-ball.
+The existence and boundedness of $\gamma_P''(z;P)[H,H']$ follow similarly because $\gamma$ is smooth in $(a,b)$ on $\{a+b\ge l_{\hat p}\}$.
+
+\textit{Derivative bounds for $\alpha$.}
+Let $q(x,d):=p(x,d,\cdot)$ and $q_X(x):=p_X(x)=\int_0^1 q(x,u)\dd u$.
+Then $p(d\mid x;P)=q(x,d)/q_X(x)$ and
+\[
+    \alpha(x,d;P)=s(d)\omega(d)\frac{q_X(x)}{q(x,d)}.
+\]
+Since $q,q_X$ are bounded away from $0$ on the $r$-ball, $\alpha$ is smooth in $(q,q_X)$.
+Differentiating in the direction $H$ gives, for $\mu$-a.e.\ $(x,d)$,
+\begin{align}
+    \label{eq:wad-alpha-derivative}
+    \alpha_P'(x,d;P)[H]
+    &= s(d)\omega(d)\Big\{\frac{h_X(x)}{q(x,d)}-\frac{q_X(x)\,h(x,d,\cdot)}{q(x,d)^2}\Big\}.
+\end{align}
+Using $|h_X(x)|\le \int_0^1 |h(x,u,\cdot)|\dd u\le C_P$ and $|h(x,d,\cdot)|\le 2C_P$, we obtain the uniform bound
+\[
+    |\alpha_P'(x,d;P)[H]|
+    \le 
+    |s(d)\omega(d)|\Big(\frac{C_P}{l_{\hat p}}+\frac{2u_{\hat p}C_P}{l_{\hat p}^2}\Big),
+\]
+and the existence/boundedness of $\alpha_P''(z;P)[H,H']$ follow by differentiating \eqref{eq:wad-alpha-derivative} once more and using again that $q,q_X$ are bounded away from $0$.
+
+Finally, $\rho(o,\gamma)$ is bounded by $1$, $\nu_\rho\equiv -1$, and $\upsilon_\rho(\cdot;P)\equiv 0$ since $\rho$ is affine in $\gamma$.
+This verifies Assumption \ref{asmp:regularity}.
+
+\paragraph{Verifying Assumption \ref{asmp:main} by constructing perturbations.}
+We construct $\gM$-feasible perturbations $G_0,G_1,H_0,H_1$ of $\hat P$ satisfying the invariance conditions and the nondegeneracy of the mixed second derivatives.
+
+\textit{Choosing a nontrivial mean-zero function of $d$.}
+Since $\omega$ is a probability density vanishing at both endpoints, its continuous derivative is not identically zero.
+Then there exists an open interval $I\subset(0,1)$ on which $\omega'$ has a constant sign.
+Choose any nonconstant $b\in C_c^\infty(I)$ and define $\varphi(d):=b'(d)$.
+Then $\varphi\in C_c^\infty(I)$, $\int_0^1 \varphi(d)\dd d = b(1)-b(0)=0$, and $\int_0^1 \omega'(d)\varphi(d)^2\dd d\neq 0$ because $\varphi^2$ is strictly positive on a subset of $I$ and $\omega'$ has constant sign on $I$.
+
+\textit{(a) A $\gamma$-invariant direction $G_0$ and a companion direction $G_1$ with $\chi''(\hat P)[G_0,G_1]\neq 0$.}
+Define $\dd G_0=g_0\,\dd\mu$ and $\dd G_1=g_1\,\dd\mu$ by
+\begin{equation}
+    \label{eq:wad-G0G1-def}
+    \begin{aligned}
+        g_0(x,d,y) &:= \varphi(d)\frac{\hat p(x,d,y)}{\hat p(x,d,\cdot)},\\
+        g_1(x,d,1) &:= \varphi(d)\hat p(x,d,\cdot),\qquad 
+        g_1(x,d,0):=-\varphi(d)\hat p(x,d,\cdot).
+    \end{aligned}
+\end{equation}
+First, $\int g_0\,\dd\mu=0$ since $\sum_y g_0(x,d,y)=\varphi(d)$ and $\int_0^1\varphi(d)\dd d=0$.
+Also $\int g_1\,\dd\mu=0$ because $g_1(x,d,1)+g_1(x,d,0)=0$ for every $(x,d)$.
+Both $g_0$ and $g_1$ are bounded and continuously differentiable in $d$ because $\hat p$ is bounded and $C^1$ in $d$ and $\varphi\in C^\infty$.
+Thus, for sufficiently small $|t|$, the perturbed density $\hat p+t g_i$ remains nonnegative, uniformly bounded, and $C^1$ in $d$ with bounded derivative; hence $G_0$ and $G_1$ are $\gM$-feasible perturbations under the $\gM$ defined in Theorem \ref{thm:wad}.
+
+\textit{$\gamma$-invariance along $G_0$.}
+For $P_t:=\hat P+tG_0$ we have, for all $(x,d)$,
+\[
+    p_t(x,d,\cdot)=\hat p(x,d,\cdot)+t\varphi(d),
+    \qquad 
+    p_t(x,d,1)=\hat p(x,d,1)+t\varphi(d)\frac{\hat p(x,d,1)}{\hat p(x,d,\cdot)}.
+\]
+Therefore
+\[
+    \gamma(x,d;P_t)
+    =
+    \frac{p_t(x,d,1)}{p_t(x,d,\cdot)}
+    =
+    \frac{\hat p(x,d,1)\big(1+t\varphi(d)/\hat p(x,d,\cdot)\big)}
+         {\hat p(x,d,\cdot)\big(1+t\varphi(d)/\hat p(x,d,\cdot)\big)}
+    =
+    \gamma(x,d;\hat P),
+\]
+for all sufficiently small $|t|$.
+
+\textit{Computing $\chi''(\hat P)[G_0,G_1]$.}
+Let $P_{s,t}:=\hat P+sG_0+tG_1$ and denote the corresponding regression function by $\gamma_{s,t}$.
+Since $\sum_y g_0(x,d,y)=\varphi(d)$ and $\int_0^1\varphi(d)\dd d=0$, the marginal of $X$ is unchanged along $G_0$; similarly, $G_1$ does not change the marginal of $X$ because it has zero $y$-sum.
+Hence $P_{s,t,X}=\hat P_X$ for all sufficiently small $(s,t)$.
+
+Moreover, for fixed $(x,d)$, the $d$-marginal $p_{s,t}(x,d,\cdot)=\hat p(x,d,\cdot)+s\varphi(d)$ is unaffected by $G_1$ since $g_1(x,d,1)+g_1(x,d,0)=0$, while the numerator $p_{s,t}(x,d,1)$ changes by $t\varphi(d)\hat p(x,d,\cdot)$.
+Thus
+\[
+    \gamma_{s,t}(x,d)
+    = \gamma(x,d;\hat P) + t\,\frac{\varphi(d)\hat p(x,d,\cdot)}{\hat p(x,d,\cdot)+s\varphi(d)}.
+\]
+Plugging this into the WAD functional $\chi_{\wad}(P)=\E_P\big[\int_0^1 s(d)\omega(d)\gamma(X,d;P)\dd d\big]$ yields
+\begin{align*}
+    \chi_{\wad}(P_{s,t})
+    &= \chi_{\wad}(\hat P)
+    + t \int_{\gX}\int_0^1 s(d)\omega(d)\,\frac{\varphi(d)\hat p(x,d,\cdot)}{\hat p(x,d,\cdot)+s\varphi(d)}\,\dd d\,\dd \hat P_X(x).
+\end{align*}
+Expanding $(\hat p+s\varphi)^{-1} = \hat p^{-1} - s\varphi\,\hat p^{-2} + O(s^2)$ gives
+\[
+    \begin{aligned}
+    \chi_{\wad}(P_{s,t})
+    = \chi_{\wad}(\hat P)
+    &+ t \int_{\gX}\int_0^1 s(d)\omega(d)\varphi(d)\,\dd d\,\dd \hat P_X(x)\\
+    &- st \int_{\gX}\int_0^1 s(d)\omega(d)\frac{\varphi(d)^2}{\hat p(x,d,\cdot)}\,\dd d\,\dd \hat P_X(x)\\
+    &+ O(s^2t).
+    \end{aligned}
+\]
+The coefficient of $st$ is
+\[
+    - \int_{\gX}\int_0^1 s(d)\omega(d)\frac{\varphi(d)^2}{\hat p(x,d,\cdot)}\,\dd d\,\dd \hat P_X(x).
+\]
+By construction, $\varphi$ is supported on an interval where $s(d)\omega(d)=-\omega'(d)$ has a constant nonzero sign, and $\hat p(x,d,\cdot)>0$ everywhere, so this coefficient is nonzero.
+Therefore $\chi_{\wad}''(\hat P)[G_0,G_1]\neq 0$.
+
+\textit{(b) An $\alpha$-invariant direction $H_0$ and a companion direction $H_1$ with $\chi''(\hat P)[H_0,H_1]\neq 0$.}
+Define $\dd H_0=h_0\,\dd\mu$ and $\dd H_1=h_1\,\dd\mu$ by
+\begin{equation}
+    \label{eq:wad-H0H1-def}
+    \begin{aligned}
+        h_0(x,d,1)&:= \varphi(d)\hat p(x,d,\cdot),\qquad h_0(x,d,0):=-\varphi(d)\hat p(x,d,\cdot),\\
+        h_1(x,d,y)&:= g_0(x,d,y)\qquad (\text{i.e. }H_1:=G_0).
+    \end{aligned}
+\end{equation}
+We already know $H_1$ is $\gM$-feasible, and $H_0$ is $\gM$-feasible for the same reasons as $G_1$.
+
+\textit{$\alpha$-invariance along $H_0$.}
+Along $P_t:=\hat P+tH_0$, we have $p_t(x,d,\cdot)=\hat p(x,d,\cdot)$ for every $(x,d)$, since $h_0(x,d,1)+h_0(x,d,0)=0$.
+Consequently $p_t(d\mid x)=\hat p(d\mid x)$ and therefore $\alpha(z;P_t)=\alpha(z;\hat P)$ for all $z$ and all sufficiently small $|t|$.
+
+\textit{Nondegeneracy of $\chi''(\hat P)[H_0,H_1]$.}
+Let $P_{s,t}:=\hat P+sH_0+tH_1$.
+As in part (a), $P_{s,t,X}=\hat P_X$.
+Moreover, since $H_1=G_0$ changes $\hat p(x,d,\cdot)$ by $t\varphi(d)$ and $H_0$ changes only $p(x,d,1)$ by $s\varphi(d)\hat p(x,d,\cdot)$ while keeping $p(x,d,\cdot)$ fixed, we obtain
+\[
+    \gamma_{s,t}(x,d)
+    = \gamma(x,d;\hat P) + s\,\frac{\varphi(d)\hat p(x,d,\cdot)}{\hat p(x,d,\cdot)+t\varphi(d)}.
+\]
+Repeating the same expansion as in part (a) (with $(s,t)$ swapped) shows that the coefficient of $st$ in $\chi_{\wad}(P_{s,t})$ is again proportional to
+\[
+    - \int_{\gX}\int_0^1 s(d)\omega(d)\frac{\varphi(d)^2}{\hat p(x,d,\cdot)}\,\dd d\,\dd \hat P_X(x)\neq 0,
+\]
+hence $\chi_{\wad}''(\hat P)[H_0,H_1]\neq 0$.
+
+
+The constructed densities and their d-derivatives are uniformly bounded.
+Since $C_d>0$ and the anchor derivative is at most $C_d$, the candidate budget $2C_d$ leaves a uniform positive margin.
+Every bounded X-modulation preserves these bounds and zero mass, so sufficiently small two-step rectangles are feasible.
+Take the no-shift target directions to be the corresponding Z-marginals.
+For a parametric direction choose a nonzero nonnegative smooth function $b$ supported inside an interval where $\omega'$ has fixed nonzero sign, and set
+$g_{\mathrm{LC}}(x,d,1)=b(d)\hat p(x,d,\cdot)$,
+$g_{\mathrm{LC}}(x,d,0)=-b(d)\hat p(x,d,\cdot)$.
+Its target direction is zero, and its WAD derivative is
+$-\int_0^1\omega'(d)b(d)\,\dd d\ne0$.
+
+\textit{Conclusion.}
+The arguments above verify Assumptions \ref{asmp:density-bounded}, \ref{asmp:cond-prob-functional}, \ref{asmp:regularity}, \ref{asmp:cond-space-nontrivial} (assumed in Theorem \ref{thm:wad}) and \ref{asmp:main}. Since $\rho$ is affine in $\gamma$, Theorem \ref{thm:main-mixed-bias} applies and yields the desired lower bound in Theorem \ref{thm:wad}.

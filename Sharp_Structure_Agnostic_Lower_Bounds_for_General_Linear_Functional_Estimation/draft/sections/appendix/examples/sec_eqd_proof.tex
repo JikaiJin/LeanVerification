@@ -1,0 +1,649 @@
+\begin{proposition}[Feasible perturbations under derivative constraints]\label{prop:eqd-feasible-perturbation}
+	    Suppose $P$ has a density function $p$ (with respect to $\mu$) such that
+	    \begin{equation}\label{eq:eqd-perturbation-slack}
+	        \Delta_P
+	        :=
+	        \operatorname*{ess\,inf}_{(x,y)\in \gX\times[0,1]}
+	        \min\left\{
+	        \begin{array}{l}
+	            p(x,y)-l_{\hat{P}}/2,\\
+	            2u_{\hat{P}}-p(x,y),\\
+	            2C_{X,1}-|\partial_{x_1}p(x,y)|,\\
+	            2C_{Y,1}-|\partial_{y}p(x,y)|,\\
+	            2C_{Y,2}-|\partial_{y}^2p(x,y)|
+	        \end{array}
+	        \right\}
+	        >0.
+	    \end{equation}
+    Here the essential infimum and $\|\cdot\|_\infty$ are taken with respect to $\mu$, and derivatives are understood in the weak sense.
+
+    Let $H$ be a signed measure with density $h=\dd H/\dd\mu$ such that $\int h\,\dd\mu=0$, $\|h\|_\infty<\infty$ and
+    \[
+        L_H
+        :=
+        \max\Bigl\{
+            \|\partial_{x_1}h\|_\infty,\ 
+            \|\partial_{y}h\|_\infty,\ 
+            \|\partial_{y}^2h\|_\infty
+        \Bigr\}
+        <\infty.
+    \]
+For the forward implication, assume also that $p$ and $h$ admit measurable versions whose slices, for $\mu_{\gX_{-1}}$-almost every $x_{-1}$, are continuously differentiable in $x_1$ and twice continuously differentiable in $y$, and whose three partial derivative maps $\partial_{x_1}$, $\partial_y$, and $\partial_y^2$ are jointly continuous on $[0,1]^2$. The direction density $h$ may be signed and need not satisfy density bounds. 
+
+Then $H$ is a $\gM$-feasible perturbation of $P$. In particular, defining
+    $M_H:=\max\{1,\|h\|_\infty,L_H\}$ and $r_H:=\Delta_P/M_H$, we have
+    $P+tH\in \gM$ for all $|t|\le r_H$.
+
+    Conversely, if $H$ is a $\gM$-feasible perturbation of $P$ with feasible radius $r>0$ (i.e.\ $P+tH\in\gM$ for all $|t|\le r$),
+    then
+    \[
+        L_H
+        \le
+        4r^{-1}\max\{C_{X,1},C_{Y,1},C_{Y,2}\}.
+    \]
+\end{proposition}
+
+\noindent\textit{Remark.} Let $Z_1=X_{-1}\in\gX_{-1}, Z_2=X_1\in\gX_1=[0,1], W=Y\in\gY=[0,1]$, $\gM$ be the convex class of positive integrable slices $h:\gX_1\times\gY\mapsto\R_+$ with the local density bounds above and first $x_1$ and first two $y$-derivatives whose maps $(x_1,y)\mapsto\partial_{x_1}h(x_1,y)$, $(x_1,y)\mapsto\partial_yh(x_1,y)$ and $(x_1,y)\mapsto\partial_y^2h(x_1,y)$ are jointly continuous on $[0,1]^2$, such that $|{\partial h}/{\partial x_1}|\leq 2C_{X,1}$ and $|{\partial^k h}/{\partial y^k}|\leq 2C_{Y,k}, k\in\{1,2\}$.
+
+\noindent\textit{Remark (notation).} $\Delta_P=\operatorname*{ess\,inf}_{(x,y)\in\gX\times[0,1]}\min\{p(x,y)-l_{\hat P}/2,\,2u_{\hat P}-p(x,y),\,2C_{X,1}-|\partial_{x_1}p(x,y)|,\,2C_{Y,1}-|\partial_y p(x,y)|,\,2C_{Y,2}-|\partial_y^2p(x,y)|\}>0$, where the essential infimum is with respect to $\mu$ and the derivatives are weak derivatives. $L_H=\max\{\|\partial_{x_1}h\|_\infty,\|\partial_y h\|_\infty,\|\partial_y^2h\|_\infty\}<\infty$, with weak derivatives and $\mu$-essential supremum norms.
+
+
+\begin{proof}
+    For the forward direction, fix $|t|\le r_H$. By \eqref{eq:eqd-perturbation-slack},
+    $p(x,y)\ge l_{\hat{P}}/2+\Delta_P$ and $p(x,y)\le 2u_{\hat{P}}-\Delta_P$ for $\mu$-a.e.\ $(x,y)$. Hence
+    \[
+        p(x,y)+th(x,y)
+        \ge
+        l_{\hat{P}}/2+\Delta_P-|t|\|h\|_\infty
+        \ge
+        l_{\hat{P}}/2,
+    \]
+    and similarly $p(x,y)+th(x,y)\le 2u_{\hat{P}}$.
+    Also, $\int (p+th)\,\dd\mu=1$ since $\int h\,\dd\mu=0$, so $P+tH$ is a probability measure.
+
+    Moreover, for each of the constrained derivatives,
+    \[
+        |\partial_{x_1}(p+th)|
+        \le
+        |\partial_{x_1}p|+|t||\partial_{x_1}h|
+        \le
+        (2C_{X,1}-\Delta_P)+r_H L_H
+        \le
+        2C_{X,1},
+    \]
+    and the same argument applies to $|\partial_y(p+th)|$ and $|\partial_y^2(p+th)|$.
+The regular versions of $p+th$ have the required treatment and outcome smoothness, and their three partial derivative maps remain jointly continuous by linearity. Uniqueness of weak derivatives identifies these partial derivatives with the weak derivatives almost everywhere. Continuity extends the preceding essential bounds to every point of the physical square on each good outer slice.
+Thus $P+tH\in\gM$ for all $|t|\le r_H$.
+
+    For the converse direction, fix any $t\in(0,r]$. Since $P\pm tH\in\gM$, the weak derivatives $\partial_{x_1}(p\pm th)$ exist and satisfy $\|\partial_{x_1}(p\pm th)\|_\infty\le 2C_{X,1}$, and by linearity
+    \[
+        |\partial_{x_1}h|
+        =
+        \left|\frac{\partial_{x_1}(p+th)-\partial_{x_1}(p-th)}{2t}\right|
+        \le
+        \frac{|\partial_{x_1}(p+th)|+|\partial_{x_1}(p-th)|}{2t}
+        \le
+        \frac{4C_{X,1}}{t}.
+    \]
+
+    Taking $t=r$ yields $\|\partial_{x_1}h\|_\infty\le 4C_{X,1}/r$. The same argument gives
+    $\|\partial_y h\|_\infty\le 4C_{Y,1}/r$ and $\|\partial_y^2 h\|_\infty\le 4C_{Y,2}/r$, proving the bound on $L_H$.
+\end{proof}
+
+We now verify the conditions needed to apply Theorem~\ref{thm:main} to the EQD functional in Theorem~\ref{thm:eqd} and then construct the perturbations required by Assumption~\ref{asmp:main}.
+
+\paragraph{Verifying Assumption~\ref{asmp:density-bounded}.}
+Take $r:=l_{\hat P}/4$. If $d_{\mu,\infty}(P,\hat P)\le r$ and $\dd P/\dd\mu=p$, then
+$p(x,y)\ge \hat p(x,y)-r\ge 3l_{\hat P}/4$ and $p(x,y)\le \hat p(x,y)+r\le 2u_{\hat P}$ for $\mu$-a.e.\ $(x,y)$, so Assumption~\ref{asmp:density-bounded} holds.
+
+\paragraph{Verifying Assumption~\ref{asmp:cond-prob-functional}.}
+For EQD, the estimating equation uses
+$\rho(o,\gamma)=\mathbbm{1}\{y\le \gamma(x)\}-q$ with $z=x$ and $w=y$.
+Then $\E_P[\rho(O,\gamma)\mid X=x]=F_{Y\mid X=x}(\gamma(x))-q$, so we can take
+\[
+    \nu_\rho(x;P)=f_{Y\mid X=x}(\gamma(x;P))=\frac{p(x,\gamma(x;P))}{p_X(x)}
+    \quad\text{and}\quad
+    \upsilon_\rho(x;P)=\partial_y f_{Y\mid X=x}(y)\big|_{y=\gamma(x;P)}
+    =
+    \frac{\partial_y p(x,\gamma(x;P))}{p_X(x)},
+\]
+where $p_X(x):=\int_0^1 p(x,y)\dd y$ is the marginal density of $X$.
+This is exactly the structure required by Assumption~\ref{asmp:cond-prob-functional}.
+
+\textit{Bounds for $\gamma(\cdot;\hat P)$ and its $x_1$-derivative.}
+We will repeatedly use that the conditional quantile stays away from the boundary and that it is differentiable in $x_1$ under Assumption~\ref{asmp:eqd-density}.
+
+\begin{lemma}[Quantile stays away from the boundary]\label{lem:eqd-gamma-bound}
+Under Assumption~\ref{asmp:eqd-density}, for all $x\in\gX$,
+\[
+    \frac{l_{\hat P} q}{2u_{\hat P}}
+    \le
+    \gamma(x;\hat P)
+    \le
+    1-\frac{l_{\hat P}(1-q)}{2u_{\hat P}}.
+\]
+
+\emph{Additional condition.} Choose a representative of $\hat p$ satisfying $l_{\hat P}\le\hat p(x,y)\le u_{\hat P}$ for every $(x,y)\in\gX\times[0,1]$, including exceptional control fibres.
+\end{lemma}
+\begin{proof}
+Fix $x\in\gX$ and abbreviate $\gamma:=\gamma(x;\hat P)$ and $\hat p_X(x):=\int_0^1 \hat p(x,y)\dd y$.
+Since $\gamma$ is a $q$-quantile of $Y\mid X=x$,
+\[
+    q
+    =
+    \frac{\int_0^\gamma \hat p(x,u)\dd u}{\hat p_X(x)}
+    \le
+    \frac{u_{\hat P}\gamma}{l_{\hat P}/2},
+\]
+which yields $\gamma\ge l_{\hat P}q/(2u_{\hat P})$. The upper bound is analogous, using
+$1-q=\int_\gamma^1 \hat p(x,u)\dd u/\hat p_X(x)\le u_{\hat P}(1-\gamma)/(l_{\hat P}/2)$.
+\end{proof}
+
+\begin{lemma}[Derivative of the conditional quantile in $x_1$]\label{lem:eqd-gamma-x1-derivative}
+Under Assumption~\ref{asmp:eqd-density}, the map $x\mapsto \gamma(x;\hat P)$ is differentiable in $x_1$, with
+\[
+    \begin{aligned}
+    \partial_{x_1}\gamma(x;\hat P)
+    &=
+    -\frac{1}{\hat p(x,\gamma(x;\hat P))}
+    \Bigg\{\int_0^{\gamma(x;\hat P)} \partial_{x_1}\hat p(x,u)\dd u
+    - q\int_0^1 \partial_{x_1}\hat p(x,u)\dd u\Bigg\}.
+    \end{aligned}
+\]
+In particular, $\|\partial_{x_1}\gamma(\cdot;\hat P)\|_\infty\le 2C_{X,1}/l_{\hat P}$.
+
+\emph{Additional condition.} Choose a representative of $\hat p$ satisfying $l_{\hat P}\le\hat p(x,y)\le u_{\hat P}$ for every $(x,y)\in\gX\times[0,1]$, including exceptional control fibres.
+\end{lemma}
+
+\noindent\textit{Remark.} For fixed $x_{-1}$, differentiation in $x_1$ is taken within $[0,1]$: the derivative is ordinary on $(0,1)$, right-sided at $0$, and left-sided at $1$.
+
+\begin{proof}
+For fixed $x$, define
+$G(x,y):=\int_0^y \hat p(x,u)\dd u-q\int_0^1 \hat p(x,u)\dd u$.
+Then $G(x,\gamma(x;\hat P))=0$ and $\partial_y G(x,y)=\hat p(x,y)\ge l_{\hat P}>0$.
+By the implicit function theorem \citep[Chapter~1]{krantz2002implicit}, $\gamma(\cdot;\hat P)$ is differentiable in $x_1$ and
+$\partial_{x_1}\gamma(x;\hat P)=-\partial_{x_1}G(x,\gamma)/\partial_y G(x,\gamma)$, yielding the displayed formula.
+The bound follows from
+\[
+|\partial_{x_1}G(x,\gamma)|
+\le \int_0^{\gamma}|\partial_{x_1}\hat p|\dd u + q\int_0^1|\partial_{x_1}\hat p|\dd u
+\le 2C_{X,1}.
+\]
+\end{proof}
+
+\paragraph{Verifying Assumption~\ref{asmp:regularity}.}
+Fix $P$ in the $r$-neighborhood of $\hat P$ from Assumption~\ref{asmp:density-bounded} and write $p=\dd P/\dd\mu$.
+Use the direction norms
+\[
+\|H\|_{\mathcal T}=\|h\|_\infty+\|\partial_{x_1}h\|_\infty+
+\|\partial_yh\|_\infty+\|\partial_y^2h\|_\infty,\qquad
+\|K\|_{\mathcal T}=\|k\|_\infty+\|\partial_{x_1}k\|_\infty.
+\]
+Modulation in $Z_1=X_{-1}$ preserves these bounds.
+Let $H,H'$ be feasible directions with norms at most $C_P$.
+Thus every density derivative needed below is bounded by $C_P$, independently of the individual feasible radii.
+The strictly positive budgets in Assumption~\ref{asmp:eqd-density} imply positive slack at the anchor in \eqref{eq:eqd-perturbation-slack}.
+
+We now derive (and bound) the first and mixed second directional derivatives of $\gamma(\cdot;P)$ and $\alpha(\cdot;P)$.
+For each $x$, let
+\[
+    p_X(x):=\int_0^1 p(x,u)\dd u,\qquad
+    h_X(x):=\int_0^1 h(x,u)\dd u,\qquad
+    h'_X(x):=\int_0^1 h'(x,u)\dd u,
+\]
+and define
+$A_x(y):=\int_0^y p(x,u)\dd u$ and $B_x(y):=\int_0^y h(x,u)\dd u$, $B_x'(y):=\int_0^y h'(x,u)\dd u$.
+
+For fixed $x$, $\gamma(x;P+tH)$ is defined implicitly by
+\[
+    A_x(\gamma(x;P+tH))+tB_x(\gamma(x;P+tH)) = q\bigl(p_X(x)+t h_X(x)\bigr).
+\]
+Since $y\mapsto A_x(y)$ is continuously differentiable with derivative $p(x,y)$, and $p(x,\gamma(x;P))$ is bounded away from $0$
+uniformly in $x$ (by Assumption~\ref{asmp:density-bounded}), the implicit function theorem gives twice differentiability of
+$t\mapsto \gamma(x;P+tH)$ for $|t|\le r_P$ and yields the following standard formulas.
+
+\begin{equation}\label{eq:eqd-gamma-first-derivative}
+    \gamma_P'(x;P)[H]
+    =
+    -\frac{B_x(\gamma(x;P))-q h_X(x)}{p(x,\gamma(x;P))}.
+\end{equation}
+
+\begin{equation}\label{eq:eqd-gamma-second-derivative}
+    \gamma_P''(x;P)[H,H']
+    =
+    -\frac{
+        \partial_y p(x,\gamma)\,\gamma_P'(x;P)[H]\,\gamma_P'(x;P)[H']
+        + h(x,\gamma)\,\gamma_P'(x;P)[H']
+        + h'(x,\gamma)\,\gamma_P'(x;P)[H]
+    }{p(x,\gamma)},
+\end{equation}
+where $\gamma=\gamma(x;P)$.
+
+Since $|B_x(\gamma)-qh_X(x)|\le \int_0^\gamma |h|\dd u + q|h_X(x)|\le 2C_P$, we have
+$\|\gamma_P'(\cdot;P)[H]\|_\infty\lesssim C_P$ uniformly over such $H$.
+Similarly, using \eqref{eq:eqd-gamma-second-derivative}, the bounds on $\partial_y p$, and the already-derived bound on $\gamma_P'$,
+we obtain $\|\gamma_P''(\cdot;P)[H,H']\|_\infty\lesssim C_P^2$ uniformly over such $(H,H')$.
+
+Next, recall
+\[
+\alpha(x;P)=p(x,\gamma(x;P))^{-1}\partial_{x_1}\bigl(w(x)p_X(x)\bigr).
+\]
+Let $N(x;P):=\partial_{x_1}(w(x)p_X(x))$ and $D(x;P):=p(x,\gamma(x;P))$, so that $\alpha=N/D$.
+Then for any perturbation direction $H$,
+\[
+    N_P'(x;P)[H] = \partial_{x_1}\bigl(w(x)h_X(x)\bigr),
+    \qquad
+    D_P'(x;P)[H]
+    =
+    h(x,\gamma)+\partial_y p(x,\gamma)\,\gamma_P'(x;P)[H].
+\]
+Therefore the first directional (G\^ateaux) derivative of $\alpha$ is
+\begin{equation}\label{eq:eqd-alpha-first-derivative}
+    \alpha_P'(x;P)[H]
+    =
+    \frac{\partial_{x_1}(w h_X)(x)}{p(x,\gamma)}
+    -
+    \alpha(x;P)\frac{h(x,\gamma)+\partial_y p(x,\gamma)\gamma_P'(x;P)[H]}{p(x,\gamma)}.
+\end{equation}
+
+For the second derivative, we additionally need the mixed second derivative of $D(x;P)$ along $(H,H')$.
+A direct differentiation of $D(s,t)=p+s h+t h'$ evaluated at $\gamma(x;P+sH+tH')$ yields
+\begin{equation}
+    \notag
+    \begin{aligned}
+        D_P''(x;P)[H,H']
+    & =
+    \partial_y p(x,\gamma)\,\gamma_P''(x;P)[H,H']
+    +
+    \partial_y^2 p(x,\gamma)\,\gamma_P'(x;P)[H]\,\gamma_P'(x;P)[H'] \\
+    &\quad
+    +
+    \partial_y h(x,\gamma)\,\gamma_P'(x;P)[H']
+    +
+    \partial_y h'(x,\gamma)\,\gamma_P'(x;P)[H].
+    \end{aligned}
+\end{equation}
+
+Using the quotient rule for mixed derivatives of $N/D$ (and that $N$ is linear in $p_X$),
+we obtain
+\begin{equation}\label{eq:eqd-alpha-second-derivative}
+\begin{aligned}
+    \alpha_P''(x;P)[H,H']
+    &=
+    -\frac{N_P'(x;P)[H]\,D_P'(x;P)[H'] + N_P'(x;P)[H']\,D_P'(x;P)[H]}{p(x,\gamma)^2}\\
+    &\quad
+    -\alpha(x;P)\frac{D_P''(x;P)[H,H']}{p(x,\gamma)}
+    +2\alpha(x;P)\frac{D_P'(x;P)[H]\,D_P'(x;P)[H']}{p(x,\gamma)^2}.
+\end{aligned}
+\end{equation}
+
+The positive density bounds and the direction norm bound every term in
+\eqref{eq:eqd-alpha-first-derivative}--\eqref{eq:eqd-alpha-second-derivative} by a constant times $C_P$ and $C_P^2$, respectively, uniformly on the local model.
+Integrating the bounded second derivatives along a feasible segment gives the nuisance remainders and first-derivative Lipschitz bounds in Assumption~\ref{asmp:regularity}.
+
+The boundary condition on $w$ gives
+\[
+\chi_{\eqd}(P)=-\int\partial_{x_1}\{w(x)p_X(x)\}\gamma(x;P)\,\dd\mu_X(x).
+\]
+This verifies both the Riesz identity and the slice-integral representation with slicing coordinate $X_{-1}$.
+Implicit differentiation once more in the density directions expresses the third derivative of gamma using only bounded $\partial_y^2p$, the already bounded first two derivatives of gamma, and bounded first y-derivatives of the direction densities.
+It is therefore bounded by a constant times the product of the three direction norms.
+The coefficient $\partial_{x_1}(wp_X)$ is linear in the density and has a bounded first density derivative in this norm.
+Differentiating the last integral gives a bounded third derivative of chi, hence its Hessian Lipschitz bound.
+These bounds justify differentiation under the slice integral and verify Assumption~\ref{asmp:regularity}(4).
+
+\paragraph{Constructing $(G_0,G_1)$ with $\gamma(\cdot;\hat P+tG_0)=\gamma(\cdot;\hat P)$ and $\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]\neq 0$.}
+Define
+\[
+    r_\ell:=\frac{l_{\hat P}q}{4u_{\hat P}},
+    \qquad
+    r_u:=1-\frac{l_{\hat P}(1-q)}{4u_{\hat P}}.
+\]
+Then $\gamma(x;\hat P)\in[r_\ell,r_u]$ for all $x$ by Lemma~\ref{lem:eqd-gamma-bound}.
+
+\noindent\textit{Remark (notation).} $r_\ell$ is a fixed lower interval endpoint in $(0,1)$. In Lemma~\ref{lem:alpha-invariant-perturbation}: $0<r_\ell<y_q<r_u<1$; the endpoint is otherwise arbitrary subject to the stated extension conditions. In Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: $r_\ell=l_{\hat P}q/(4u_{\hat P})$, independently of $x$, and the conditional quantile $y_q=\gamma(x;\hat P)$ lies strictly inside $(r_\ell,r_u)$ uniformly in $x$. $r_u\in(0,1)$ is the upper endpoint of the interval $[r_\ell,r_u]$ containing the baseline quantile strictly in its interior. In Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: $r_u=1-l_{\hat P}(1-q)/(4u_{\hat P})$ is independent of $x$, and $y_q\le1-2(1-r_u)<r_u$ uniformly in $x$.
+
+
+Define $g_0(x,y)$ (for $x\in\gX$) by
+\[
+    g_0(x,y)
+    :=
+    -\frac14\times
+    \begin{cases}
+        1-140\Bigl(\dfrac{y}{\gamma(x;\hat P)}\Bigr)^3\Bigl(1-\dfrac{y}{\gamma(x;\hat P)}\Bigr)^3, & 0\le y\le \gamma(x;\hat P),\\[1.25ex]
+        1-140\Bigl(\dfrac{y-\gamma(x;\hat P)}{1-\gamma(x;\hat P)}\Bigr)^3\Bigl(1-\dfrac{y-\gamma(x;\hat P)}{1-\gamma(x;\hat P)}\Bigr)^3, & \gamma(x;\hat P)<y\le 1.
+    \end{cases}
+\]
+A direct calculation (using $\int_0^1 v^3(1-v)^3\dd v=1/140$) shows that for each $x$:
+\[
+    \int_0^{\gamma(x;\hat P)} g_0(x,u)\dd u = 0,
+    \qquad
+    \int_{\gamma(x;\hat P)}^1 g_0(x,u)\dd u = 0,
+    \qquad\text{and}\qquad
+    g_0(x,\gamma(x;\hat P))=-\frac14.
+\]
+In particular, $g_0(x,\cdot)$ integrates to $0$ over $[0,1]$, so $G_0$ does not change the marginal distribution of $X$.
+Let $G_0$ be the signed measure with density $g_0$ with respect to $\mu$.
+Using Lemmas~\ref{lem:eqd-gamma-bound} and~\ref{lem:eqd-gamma-x1-derivative}, $g_0$ and its required derivatives
+(first in $x_1$, first/second in $y$) are uniformly bounded, so $G_0$ is $\gM$-feasible by Proposition~\ref{prop:eqd-feasible-perturbation}.
+
+Moreover, for any sufficiently small $t$, the conditional CDF of $Y\mid X=x$ under $\hat P+tG_0$ at $y=\gamma(x;\hat P)$ satisfies
+\[
+    F_{Y\mid X=x}^{\hat P+tG_0}(\gamma(x;\hat P))
+    =
+    \frac{\int_0^{\gamma(x;\hat P)}\bigl(\hat p(x,u)+t g_0(x,u)\bigr)\dd u}{\hat p_X(x)}
+    =
+    q+\frac{t}{\hat p_X(x)}\int_0^{\gamma(x;\hat P)} g_0(x,u)\dd u
+    =
+    q.
+\]
+Since the conditional density is bounded away from zero and $\hat P+tG_0$ remains $\gM$-feasible for all $|t|\le c_t$ for some $c_t>0$ (by Proposition~\ref{prop:eqd-feasible-perturbation}), the $q$-quantile is unique, hence
+$\gamma(x;\hat P+tG_0)=\gamma(x;\hat P)$ for all $x$ and all sufficiently small $t$.
+
+Next define
+\[
+    A(x):=\partial_{x_1}\bigl(w(x)\hat p_X(x)\bigr),
+    \qquad
+    \gamma(x):=\gamma(x;\hat P),
+    \qquad
+    I_2(x):=\frac{A(x)\,g_0(x,\gamma(x))}{\hat p(x,\gamma(x))^2}.
+\]
+By assumption, $\mu_X(\{x:\alpha(x;\hat P)\neq 0\})>0$, and $g_0(x,\gamma(x))=-1/4$ with $\hat p(x,\gamma(x))>0$, so $\mu_X(\{x:I_2(x)\neq 0\})>0$.
+
+To construct a $\gM$-feasible $G_1$, we smooth $I_2$ in the $x_1$ coordinate. Let $K:\R\to\R$ be a fixed nonnegative $C^\infty$ kernel supported on $[-1,1]$ with $\int K=1$, and write $K_\varepsilon(u):=\varepsilon^{-1}K(u/\varepsilon)$.
+For $\varepsilon\in(0,1)$ define the (one-dimensional) convolution
+\[
+    I_{2,\varepsilon}(x_1,x_{-1})
+    :=
+    \int_0^1 I_2(u,x_{-1})K_\varepsilon(x_1-u)\dd u.
+\]
+Then $I_{2,\varepsilon}$ is $C^1$ in $x_1$, with
+$\|I_{2,\varepsilon}\|_\infty\le \|I_2\|_\infty$ and
+$\|\partial_{x_1}I_{2,\varepsilon}\|_\infty\lesssim \varepsilon^{-1}\|I_2\|_\infty$.
+Moreover, $I_{2,\varepsilon}\to I_2$ in $L^2(\mu_X)$ as $\varepsilon\downarrow 0$.
+
+Define, for $\gamma\in(r_\ell,r_u)$, the $C^2$ function
+\[
+    b_\gamma(y)
+    :=
+    \begin{cases}
+        \dfrac{4}{\gamma^4}(\gamma-y)^3, & 0\le y<\gamma,\\[1.25ex]
+        -\dfrac{4}{(1-\gamma)^4}(y-\gamma)^3, & \gamma\le y\le 1.
+    \end{cases}
+\]
+Then $\int_0^\gamma b_\gamma(y)\dd y=1$ and $\int_0^1 b_\gamma(y)\dd y=0$.
+
+For a constant $\kappa\neq 0$ (chosen small enough for feasibility), define
+\[
+    g_1(x,y)
+    :=
+    \kappa\, I_{2,\varepsilon}(x)\,b_{\gamma(x)}(y),
+    \qquad\text{and let }G_1\text{ be the signed measure with density }g_1\text{ w.r.t.\ }\mu.
+\]
+By construction, $g_1(x,\cdot)$ integrates to $0$ over $[0,1]$, so $G_1$ preserves the $X$-marginal.
+Also, since $b_{\gamma(x)}$ has uniformly bounded $y$-derivatives up to order $2$ (because $\gamma(x)\in[r_\ell,r_u]$),
+and $x_1\mapsto I_{2,\varepsilon}(x)$ is $C^1$ with bounded derivative, it follows that $g_1$ has uniformly bounded
+first $x_1$-derivative and first/second $y$-derivatives.
+Thus $G_1$ is $\gM$-feasible by Proposition~\ref{prop:eqd-feasible-perturbation} (after taking $|\kappa|$ small enough).
+
+Finally, we compute $\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]$.
+Consider the two-parameter path $P_{s,t}:=\hat P+sG_0+tG_1$.
+Because both $G_0$ and $G_1$ preserve the $X$-marginal, the EQD Riesz representer
+\[
+\nu_m(x;P)= -p_X(x)^{-1}\partial_{x_1}\bigl(w(x)p_X(x)\bigr)
+\]
+is constant along $(s,t)$, and
+\[
+    \chi_{\mathrm{eqd}}(P_{s,t})
+    =
+    \int \nu_m(x;\hat P)\,\gamma(x;P_{s,t})\,p_X(x)\dd\mu_X(x)
+    =
+    -\int A(x)\,\gamma(x;P_{s,t})\,\dd\mu_X(x).
+\]
+Therefore,
+\[
+    \chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]
+    =
+    -\int A(x)\,\gamma_P''(x;\hat P)[G_0,G_1]\,\dd\mu_X(x).
+\]
+Since $\gamma_P'(x;\hat P)[G_0]=0$ (because $\int_0^{\gamma(x)}g_0(x,u)\dd u=0$) and $\gamma_P'(x;\hat P)[G_1]=-\int_0^{\gamma(x)}g_1(x,u)\dd u\,/\,\hat p(x,\gamma(x))$,
+the mixed derivative formula \eqref{eq:eqd-gamma-second-derivative} gives
+\[
+    \gamma_P''(x;\hat P)[G_0,G_1]
+    =
+    -\frac{g_0(x,\gamma(x))\,\gamma_P'(x;\hat P)[G_1]}{\hat p(x,\gamma(x))}
+    =
+    \frac{g_0(x,\gamma(x))}{\hat p(x,\gamma(x))^2}\int_0^{\gamma(x)}g_1(x,u)\dd u.
+\]
+By the defining property of $b_{\gamma(x)}$,
+\[
+    \int_0^{\gamma(x)}g_1(x,u)\dd u
+    =
+    \kappa\,I_{2,\varepsilon}(x)\int_0^{\gamma(x)}b_{\gamma(x)}(u)\dd u
+    =
+    \kappa\,I_{2,\varepsilon}(x),
+\]
+and hence
+\[
+    \chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]
+    =
+    -\kappa\int I_2(x)\,I_{2,\varepsilon}(x)\,\dd\mu_X(x).
+\]
+Since $I_{2,\varepsilon}\to I_2$ in $L^2(\mu_X)$ and $\|I_2\|_{L^2(\mu_X)}^2>0$, the integral is nonzero for all sufficiently small $\varepsilon$.
+Choosing such an $\varepsilon$ and any $\kappa\neq 0$ therefore yields $\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]\neq 0$.
+
+\textit{Constructing $H_0$ with $\alpha(\cdot;\hat P+tH_0)=\alpha(\cdot;\hat P)$ and $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$.}
+We now construct a perturbation direction along which the ``regression'' $\alpha$ is invariant, but for which the second directional derivative of $\chi_{\mathrm{eqd}}$ is nonzero.
+
+We first give a one-dimensional lemma that allows us to perturb a density while keeping the density \emph{at the moving quantile} unchanged.
+(The smoothness assumptions ensure the resulting perturbations are $\gM$-feasible.)
+
+\begin{lemma}[Perturbing a density while preserving the density at the moving quantile]\label{lem:alpha-invariant-perturbation}
+Let $p$ be a three times continuously differentiable density on $[0,1]$ with $p(y)\ge l_p>0$ for all $y$, and let $y_q$ be its (unique) $q$-quantile.
+Fix $0<r_\ell<y_q<r_u<1$ and define, for $y\in[r_\ell,r_u]\setminus\{y_q\}$,
+\[
+    \lambda(y)
+    :=
+    \frac{p(y)-p(y_q)}{\int_{y_q}^{y}p(z)\dd z},
+    \qquad
+    \lambda(y_q):=\frac{p'(y_q)}{p(y_q)}.
+\]
+Let $D(y):=\exp\bigl(\int_{y_q}^{y}\lambda(s)\dd s\bigr)$ and define $\delta(y):=D'(y)=\lambda(y)D(y)$ for $y\in[r_\ell,r_u]$.
+Let $\bar\delta$ be any twice continuously differentiable extension of $\delta$ to $[0,1]$ such that
+$\int_0^{r_\ell}\bar\delta(u)\dd u=D(r_\ell)$ and $\int_0^1 \bar\delta(u)\dd u=0$.
+Let $y_{\eta,q}$ be the $q$-quantile of the density $p+\eta\bar\delta$.
+If $y_{\eta,q}\in[r_\ell,r_u]$, then
+\[
+    p(y_{\eta,q})+\eta\bar\delta(y_{\eta,q})
+    =
+    p(y_q).
+\]
+\end{lemma}
+
+\noindent\textit{Remark (notation).} $y_q\in(0,1)$ is the unique baseline $q$-quantile of the locally specified univariate density, characterized by its cumulative integral being $q$. In Lemma~\ref{lem:alpha-invariant-perturbation}: $\int_0^{y_q}p(u)\dd u=q$ and $0<r_\ell<y_q<r_u<1$. In Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: For each fixed $x$, $y_q=\gamma(x;\hat P)$ is the $q$-quantile of $p_x(y)=\hat p(x,y)/\hat p_X(x)$ and lies in $[2r_\ell,1-2(1-r_u)]\subset(r_\ell,r_u)$ uniformly in $x$. $\bar\delta\in C^2([0,1])$ extends $\delta$ from $[r_\ell,r_u]$ and satisfies $\int_0^{r_\ell}\bar\delta(u)\dd u=D(r_\ell)$ and $\int_0^1\bar\delta(u)\dd u=0$. In Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: The proof chooses extensions $\bar\delta_x$ for $p_x(y)=\hat p(x,y)/\hat p_X(x)$, with uniformly bounded values, first $x_1$ derivatives, and first two $y$ derivatives; the resulting signed density is $\hat h_0(x,y)=\hat p_X(x)\bar\delta_x(y)$. $y_{\eta,q}$ denotes a $q$-quantile of the density $p+\eta\bar\delta$ on $[0,1]$, so $\int_0^{y_{\eta,q}}(p(u)+\eta\bar\delta(u))\dd u=q$. In Lemma~\ref{lem:alpha-invariant-perturbation}: The asserted identity is conditional on $y_{\eta,q}\in[r_\ell,r_u]$; the notation presupposes that $p+\eta\bar\delta$ is a density.
+
+\begin{proof}
+Writing $v=y-y_q$, the quotient defining $\lambda$ has the equivalent expression
+\[
+\lambda(y)=\frac{\int_0^1p'(y_q+sv)\,\dd s}{\int_0^1p(y_q+sv)\,\dd s}.
+\]
+The denominator is bounded below, so $\lambda$ is $C^2$ and $\delta=\lambda D$ is $C^2$ across $y_q$.
+For $y\in[r_\ell,r_u]$ we have $\int_0^{y}\bar\delta(u)\dd u=D(y)$: this holds at $y=r_\ell$ by assumption, and for $y>r_\ell$ by integrating $\delta=D'$.
+The identity
+\[
+    \bigl(p(y_q)-p(y)\bigr)D(y)+\delta(y)\int_{y_q}^{y}p(z)\dd z=0
+\]
+follows immediately from $\delta(y)=\lambda(y)D(y)$ and the definition of $\lambda(y)$.
+Now, by the definition of $y_{\eta,q}$,
+\[
+    \int_{y_q}^{y_{\eta,q}}p(u)\dd u+\eta\int_0^{y_{\eta,q}}\bar\delta(u)\dd u=0.
+\]
+If $y_{\eta,q}\in[r_\ell,r_u]$ then $\int_0^{y_{\eta,q}}\bar\delta(u)\dd u=D(y_{\eta,q})$, so
+$\int_{y_q}^{y_{\eta,q}}p(u)\dd u=-\eta D(y_{\eta,q})$.
+Plugging this into the identity above evaluated at $y=y_{\eta,q}$ yields
+\[
+    \bigl(p(y_q)-p(y_{\eta,q})-\eta\bar\delta(y_{\eta,q})\bigr)D(y_{\eta,q})=0.
+\]
+Since $D(y_{\eta,q})>0$, the claim follows.
+\end{proof}
+
+\begin{corollary}[Constructing an $\alpha$-invariant perturbation for EQD]\label{cor:eqd-alpha-invariant-perturbation}
+Under Assumption~\ref{asmp:eqd-density}, there exists a $\gM$-feasible perturbation $\hat H_0$ with density $\hat h_0=\dd\hat H_0/\dd\mu$ and a constant $c_t>0$ such that:
+\begin{enumerate}
+    \item $\int_0^1 \hat h_0(x,u)\dd u=0$ for all $x$ (so $\hat H_0$ does not change the $X$-marginal);\label{it:eqd-h0-marginal}
+    \item for all $|t|\le c_t$ and all $x$, writing $\gamma_t(x):=\gamma(x;\hat P+t\hat H_0)$,
+    \[
+        \frac{\dd(\hat P+t\hat H_0)}{\dd\mu}\bigl(x,\gamma_t(x)\bigr)=\hat p\bigl(x,\gamma(x;\hat P)\bigr);
+    \]\label{it:eqd-h0-density-at-quantile}
+    \item and $\int_0^{\gamma(x;\hat P)}\hat h_0(x,u)\dd u=\hat p_X(x)>0$ for all $x$.\label{it:eqd-h0-positive-mass}
+\end{enumerate}
+\end{corollary}
+
+\noindent\textit{Remark.} Let $Z_1=X_{-1}\in\gX_{-1}, Z_2=X_1\in\gX_1=[0,1], W=Y\in\gY=[0,1]$, $\gM$ be the convex class of positive integrable slices $h:\gX_1\times\gY\mapsto\R_+$ with the local density bounds above and first $x_1$ and first two $y$-derivatives whose maps $(x_1,y)\mapsto\partial_{x_1}h(x_1,y)$, $(x_1,y)\mapsto\partial_yh(x_1,y)$ and $(x_1,y)\mapsto\partial_y^2h(x_1,y)$ are jointly continuous on $[0,1]^2$, such that $|{\partial h}/{\partial x_1}|\leq 2C_{X,1}$ and $|{\partial^k h}/{\partial y^k}|\leq 2C_{Y,k}, k\in\{1,2\}$.
+
+\noindent\textit{Remark (notation).} $\hat H_0$ is an existentially chosen, deterministic $\gM$-feasible signed training direction at $\hat P$, with density $\hat h_0$ on $\gX\times[0,1]$. $\hat h_0$ is a deterministically constructed signed density on $\gX\times[0,1]$ associated with the anchor $\hat P$.
+
+\begin{proof}
+Fix $x\in\gX$ and consider the conditional density $p_x(y):=\hat p(x,y)/\hat p_X(x)$ on $[0,1]$, whose $q$-quantile is $y_q=\gamma(x;\hat P)$.
+Define
+\[
+    r_\ell:=\frac{l_{\hat P}q}{4u_{\hat P}},
+    \qquad
+    r_u:=1-\frac{l_{\hat P}(1-q)}{4u_{\hat P}},
+\]
+so that Lemma~\ref{lem:eqd-gamma-bound} implies $y_q\in[2r_\ell,1-2(1-r_u)]\subset(r_\ell,r_u)$ uniformly in $x$.
+
+Apply Lemma~\ref{lem:alpha-invariant-perturbation} to the density $p_x$, the quantile $y_q$, and the interval $[r_\ell,r_u]$.
+This yields a function $\bar\delta_x$ on $[0,1]$ with $\int_0^1 \bar\delta_x=0$ and, on $[r_\ell,r_u]$, $\int_0^{y}\bar\delta_x(u)\dd u=D_x(y)$ where $D_x(y_q)=1$.
+For a uniform extension, on $[0,r_\ell]$ use a polynomial matching the value and first two y-derivatives of $\delta_x$ at $r_\ell$ and zero value and derivatives at zero; use the analogous polynomial on $[r_u,1]$.
+Correct the two integral constraints with fixed smooth bumps supported inside these two outer intervals.
+The interval lengths are fixed away from zero. The mixed-derivative assumptions on the anchor, the quotient formula for $\lambda$, and the bound on $\partial_{x_1}\gamma$ make all endpoint coefficients and their first $x_1$ derivatives uniformly bounded.
+Thus this choice of extensions has uniformly bounded density, first $x_1$ derivative, and first two y-derivatives.
+
+Define
+\[
+    \hat h_0(x,y):=\hat p_X(x)\,\bar\delta_x(y),
+    \qquad\text{and let }\hat H_0\text{ be the signed measure with density }\hat h_0\text{ w.r.t.\ }\mu.
+\]
+Then $\int_0^1 \hat h_0(x,u)\dd u=\hat p_X(x)\int_0^1 \bar\delta_x(u)\dd u=0$, proving~\ref{it:eqd-h0-marginal}.
+Also,
+\[
+    \int_0^{\gamma(x;\hat P)}\hat h_0(x,u)\dd u
+    =
+    \hat p_X(x)\int_0^{y_q}\bar\delta_x(u)\dd u
+    =
+    \hat p_X(x)D_x(y_q)
+    =
+    \hat p_X(x),
+\]
+which gives~\ref{it:eqd-h0-positive-mass}.
+
+Now let $\gamma_t(x)=\gamma(x;\hat P+t\hat H_0)$ be the $q$-quantile under the perturbed law.
+Since the $X$-marginal is unchanged, the conditional density under $\hat P+t\hat H_0$ is $p_x+t\bar\delta_x$.
+Lemma~\ref{lem:alpha-invariant-perturbation} therefore implies that if $\gamma_t(x)\in[r_\ell,r_u]$, then
+\[
+    p_x(\gamma_t(x))+t\bar\delta_x(\gamma_t(x))=p_x(y_q).
+\]
+Multiplying by $\hat p_X(x)$ yields~\ref{it:eqd-h0-density-at-quantile}.
+
+Finally, $\gamma_t(x)$ stays in $[r_\ell,r_u]$ for all $|t|\le c_t$ uniformly in $x$ for some $c_t>0$.
+Indeed, by \eqref{eq:eqd-gamma-first-derivative} applied at $P=\hat P$ and $H=\hat H_0$ and using that $\hat p(x,\gamma(x;\hat P))\ge l_{\hat P}$,
+\[
+    |\gamma_{\hat P}'(x;\hat P)[\hat H_0]|
+    \le
+    \frac{\int_0^1|\hat h_0(x,u)|\dd u + q|\hat h_{0,X}(x)|}{l_{\hat P}}
+    \le
+    \frac{\|\hat h_0\|_\infty}{l_{\hat P}},
+\]
+The same derivative bound holds on a sufficiently small density-positive segment, with $l_{\hat P}$ replaced by $l_{\hat P}/2$, so $t\mapsto\gamma_t(x)$ is uniformly Lipschitz on that segment.
+Because $\gamma(x;\hat P)$ is uniformly at least distance $\min\{r_\ell,1-r_u\}>0$ from the boundary of $[r_\ell,r_u]$, choosing $c_t>0$ small enough yields $\gamma_t(x)\in[r_\ell,r_u]$ for all $x$ and $|t|\le c_t$.
+
+The construction of $\bar\delta_x$ and the smoothness/boundedness assumptions on $\hat p$ imply that $\hat h_0$ has bounded first $x_1$-derivative and bounded first/second $y$-derivatives uniformly over $(x,y)$, so $\hat H_0$ is $\gM$-feasible by Proposition~\ref{prop:eqd-feasible-perturbation}.
+\end{proof}
+
+We now use $\hat H_0$ to build a perturbation $H_0$ that guarantees $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$.
+Because the X-marginal is fixed, alpha invariance means that
+$p_t(x,\gamma_t(x))$ is constant in t.
+Differentiating at zero gives
+$h_0(x,\gamma)+\partial_yp(x,\gamma)\gamma'_P[H_0]=0$.
+Substitution into \eqref{eq:eqd-gamma-second-derivative} yields
+$\gamma''_P[H_0,H_0]=(\partial_yp/p)(x,\gamma)\{\gamma'_P[H_0]\}^2$.
+Integration by parts therefore gives
+\[
+\chi_{\eqd}''(\hat P)[H_0,H_0]
+=-\E_{\hat P}\!\left[\alpha(X;\hat P)\upsilon_\rho(X;\hat P)
+\{\gamma'_P(X;\hat P)[H_0]\}^2\right].
+\]
+The moving-density identity supplies this second-derivative formula directly.
+Define, with $\gamma(x)=\gamma(x;\hat P)$,
+\[
+    I_3(x):=\frac{\alpha(x;\hat P)\,\upsilon_\rho(x;\hat P)}{\hat p(x,\gamma(x))^2}.
+\]
+By assumption, $\mu_X(\{x:I_3(x)\neq 0\})>0$. Without loss of generality, suppose $\mu_X(\{x:I_3(x)>0\})>0$; otherwise use $-I_3$ in the cutoff construction below, which reverses the final sign and still gives a nonzero second derivative.
+Hence there exists $\delta_0>0$ with $\mu_X(\{x:I_3(x)\ge 4\delta_0\})>0$.
+
+As in the construction of $I_{2,\varepsilon}$, let $I_{3,\varepsilon}$ be the $x_1$-mollification of $I_3$:
+\[
+    I_{3,\varepsilon}(x_1,x_{-1})
+    :=
+    \int_0^1 I_3(u,x_{-1})K_\varepsilon(x_1-u)\dd u.
+\]
+Let $\varphi:\R\to[0,1]$ be smooth, zero below $2\delta_0$ and one above $3\delta_0$.
+Since $I_{3,\varepsilon}\to I_3$ in $L^1$ and is uniformly bounded, the cutoff products converge in $L^1$:
+\[
+\int I_3\varphi(I_{3,\varepsilon})^2\hat p_X^3\,\dd\mu_X
+\longrightarrow
+\int I_3\varphi(I_3)^2\hat p_X^3\,\dd\mu_X>0.
+\]
+The limit is nonnegative everywhere and positive on $\{I_3\ge4\delta_0\}$.
+Fix $\varepsilon$ sufficiently small that the entire integral on the left is positive.
+Define $s(x):=\varphi(I_{3,\varepsilon}(x))$ and set
+\[
+    h_0(x,y)
+    :=
+    \frac{s(x)\,\hat h_0(x,y)}{\int |s(x)\hat h_0(x,y)|\,\dd\mu(x,y)}.
+\]
+Let $H_0$ be the signed measure with density $h_0$ w.r.t.\ $\mu$.
+Because $s$ is $C^1$ in $x_1$ (as a smooth function of $I_{3,\varepsilon}$) and bounded by $1$,
+$h_0$ has bounded first $x_1$-derivative and bounded first/second $y$-derivatives, so $H_0$ is $\gM$-feasible by Proposition~\ref{prop:eqd-feasible-perturbation}.
+Moreover, since $h_0(x,\cdot)$ is just a (possibly $x$-dependent) scalar multiple of $\hat h_0(x,\cdot)$, the density-at-quantile property in Corollary~\ref{cor:eqd-alpha-invariant-perturbation} implies that $\alpha(x;\hat P+tH_0)=\alpha(x;\hat P)$ for all $x$ and all $|t|\le c_t^{(H)}$ for some $c_t^{(H)}>0$ (for instance, one may take $c_t^{(H)}:=c_t\int |s\hat h_0|\,\dd\mu$, where $c_t$ is the constant from Corollary~\ref{cor:eqd-alpha-invariant-perturbation}).
+Thus Assumption~\ref{asmp:main} holds with $H_1=H_0$.
+
+Finally, we show $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$.
+Because $\int_0^1 h_0(x,u)\dd u=0$, \eqref{eq:eqd-gamma-first-derivative} gives
+\[
+    \gamma_P'(x;\hat P)[H_0]
+    =
+    -\frac{\int_0^{\gamma(x)} h_0(x,u)\dd u}{\hat p(x,\gamma(x))}
+    =
+    -\frac{s(x)\,\hat p_X(x)}{\hat p(x,\gamma(x))\int |s\hat h_0|\,\dd\mu}.
+\]
+Therefore,
+\[
+    \chi_{\mathrm{eqd}}''(\hat P)[H_0]
+    =
+    -\frac{1}{\bigl(\int |s\hat h_0|\,\dd\mu\bigr)^2}
+    \int_{\gX}
+        I_3(x)\,s(x)^2\,\hat p_X(x)^3\,\dd\mu_X(x).
+\]
+Here we used $\int f(x)\dd\hat P(x,y)=\int f(x)\hat p_X(x)\dd\mu_X(x)$ for any integrable function $f$.
+The whole integral is strictly positive by the preceding choice of $\varepsilon$.
+Hence $\chi_{\mathrm{eqd}}''(\hat P)[H_0]<0$, completing the construction.
+
+
+All constructed directions have bounded $\mathcal T$-norms and zero X-marginal.
+The positive derivative budgets give a common feasible radius by Proposition~\ref{prop:eqd-feasible-perturbation}; the same radius, reduced by a fixed factor, works for two-step rectangles and every bounded $X_{-1}$-modulation.
+The no-shift target directions are zero for these constructions.
+For the parametric direction take $G_{\mathrm{LC}}=G_1$.
+In addition to the nonzero mixed derivative, the mollifier bandwidth can be chosen so that
+\[
+\chi'_{\eqd}(\hat P)[G_1]
+=\kappa\int\frac{A(x)}{\hat p(x,\gamma(x))}I_{2,\varepsilon}(x)\,\dd\mu_X(x)\ne0,
+\]
+because its limit is
+$-\kappa\int A(x)^2/[4\hat p(x,\gamma(x))^3]\,\dd\mu_X(x)\ne0$.
+Choose a single fixed bandwidth small enough for both nonzero limits.
+This verifies the separate parametric-direction condition as well as modulation closure.
+
+Together with the construction of $(G_0,G_1)$ above, this verifies Assumption~\ref{asmp:main} and the non-degeneracy conditions
+$\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]\neq 0$ and $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$, so Theorem~\ref{thm:main} yields Theorem~\ref{thm:eqd}.

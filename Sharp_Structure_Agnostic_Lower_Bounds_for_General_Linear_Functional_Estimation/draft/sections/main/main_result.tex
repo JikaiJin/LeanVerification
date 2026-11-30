@@ -1,0 +1,173 @@
+% In this section, we present our main results on the structure-agnostic estimation errors for the \ate, which implies the minimax optimality of first-order debiasing estimators. We start with a formal statement of the error rate achieved by first-order debiasing estimators:
+
+Before going into full generality, we first revisit the ATE example to build intuition for first-order debiasing and the structure-agnostic viewpoint. In the standard setting, we observe $O=(X,D,Y)$, where $X$ is a
+high-dimensional covariate vector, $D\in \{0,1\}$ is a binary treatment, and $Y\in\R$ is an outcome. Let $Y(1)$ and
+$Y(0)$ denote the potential outcomes under each treatment level. The \emph{average treatment effect} (\ate) is defined as
+\begin{align}
+	    \theta^{\ate} :=~& \E\left[Y(1) - Y(0)\right]
+\end{align}
+
+We consider the case when all potential confounders $X\in \cX \subseteq \R^K$ of the treatment and outcome are observed,
+a setting that has received substantial attention in the causal inference literature. In particular, we will make the
+widely used assumption of \emph{conditional ignorability}:
+\begin{align}
+	    Y(1), Y(0) \ci D \mid X.
+\end{align}
+
+We assume that we are given data that consist of samples of the tuple of random variables $(X, D, Y)$, that satisfy the basic \emph{consistency} property 
+\begin{align}
+    Y = Y(D).
+\end{align} 
+
+Without loss of generality, the data generating process obeys the regression equations:
+\begin{equation}
+    \label{model}
+    \begin{aligned}
+        Y =~& g_0(D,X) + U, & \E\left[ U\mid D,X\right]=~& 0\\
+        D =~& m_0(X) + V, & \E\left[V\mid X\right]=~& 0
+    \end{aligned}
+\end{equation}
+where $U,V$ are noise variables. Note that when the outcome $Y$ is also binary, then the non-parametric functions $g_0$ and $m_0$, as well as the marginal probability law of the covariates $X$, fully determine the likelihood of the observed data.
+
+Under conditional ignorability, consistency and the \emph{overlap assumption} that both treatment values are probable conditional on $X$, i.e., $m_0(X)\in [c, 1-c]$ almost surely, for some $c>0$, it is well known that the \ate~ is identified by the statistical estimands:
+\begin{align}
+\theta^{\ate} =~& \E[g_0(1, X) - g_0(0, X)].
+\end{align}
+This is the no-shift specialization ($Q_0=P_{0,Z}$) of \eqref{eq:parameter-of-interest}, with squared-loss regression for $\gamma$.
+
+
+If we have access to a nuisance estimate $\hat{g}$, a straightforward approach is to plug it into \eqref{eq:parameter-of-interest} and replace the expectation with a sample average. However, this approach makes the estimation accuracy of the target parameter highly susceptible to errors in the outcome regression nuisance function, which can be large due to high dimensionality, regularization, and model selection. Moreover, the function spaces over which these estimators operate might be complex and do not necessarily satisfy commonly invoked Donsker conditions \citep{dudley2014uniform}.
+
+To mitigate this dependence on the outcome regression model and to lift restrictions on the nuisance estimation algorithm
+beyond root-mean-squared-error (RMSE) accuracy, first-order debiasing/DML uses sample splitting and an orthogonal score.
+For the \ate, this yields a sample-splitting variant of the well-known doubly robust estimator; see, for example,
+\citet{robins1995analysis,chernozhukov2018double,foster2023orthogonal}:
+\opt{opt-arxiv}{
+\begin{align}
+        \label{eq:ate-debias-estimator}
+        \hat{\theta}^{\ate} = \frac{1}{n}\sum_{i=1}^n \left[ \hat{g}(1,X_i) - \hat{g}(0,X_i) + \frac{D_i - \hat{m}(X_i)}{\hat{m}(X_i)\,(1-\hat{m}(X_i))}\left( Y_i - \hat{g}(D_i,X_i)\right) \right],
+\end{align}}
+\opt{opt-or}{
+\begin{equation}
+    \label{eq:ate-debias-estimator}
+    \begin{aligned}
+        &\hat{\theta}^{\ate} = \frac{1}{n}\sum_{i=1}^n \bigg[ \hat{g}(1,X_i) - \hat{g}(0,X_i) \\
+        &+ \frac{D_i - \hat{m}(X_i)}{\hat{m}(X_i)\,(1-\hat{m}(X_i))}\left( Y_i - \hat{g}(D_i,X_i)\right) \bigg],
+    \end{aligned}
+\end{equation}}
+where $\hat{g}, \hat{m}$ are estimates of $g_0$ and $m_0$ respectively. 
+
+\noindent\textit{Remark (notation).} $\hat g$ is a supplied fitted or anchor regression function whose argument convention follows the locally defined regression $g$. In Theorem~\ref{thm:ate-upper-bound}: $\hat g(d,x)$ estimates $g_0(d,x)$ and is clipped to $[-G,G]$: $\hat g(d,x)=\min\{G,\max\{-G,\hat g_{\mathrm{original}}(d,x)\}\}$ for $d\in\{0,1\}$ and $x\in\gX$. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $\hat g:\{0,1\}\times[0,1]^K\to[c,1-c]$ is the binary anchor outcome regression, $\hat g(d,x)=\E_{\hat P}[Y\mid D=d,X=x]$. In Theorem~\ref{thm:ate}: In the proof, $\hat g(d,x)$ abbreviates $g(d,x;\hat P)=\E_{\hat P}[Y\mid X=x,D=d]$. In Theorem~\ref{thm:plm-numerator}: $\hat g(x):=g(x;\hat P)=\mathbb P_{\hat P}(T=1\mid X=x)$ is the anchor treatment propensity on $[0,1]^K$, with $c\leq\hat g(x)\leq1-c$. $\hat m$ denotes the supplied propensity fit approximating $m_0(x)=\E[D\mid X=x]$. In Theorem~\ref{thm:ate-upper-bound}: $c\leq\hat m(x)\leq1-c$ for every $x\in\mathrm{supp}(X)$. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $\hat m:[0,1]^K\to[c,1-c]$ is the propensity of the binary anchor law $\hat P$ used to center the alternatives. $\hat\theta^{\ate}$ is the empirical average in equation~(\ref{eq:ate-debias-estimator}), evaluated on the observations indexed by $i=1,\ldots,n$ using nuisance fits $\hat g$ and $\hat m$. In Theorem~\ref{thm:ate-upper-bound}: The displayed estimator uses nuisance fits learned on an independent training sample; the proof's sampling calculation holds conditional on those fits. Under the cross-fitting variant discussed in the proof, conditioning is within each fold on its own nuisance fits.
+
+
+Even though the $n^{1/4}$ requirement can be achieved by a broad range of machine learning methods \citep{bickel2009simultaneous,belloni2011l1,belloni2013least,chen1999improved,wager2018estimation,athey2019generalized} (under assumptions), it can often be violated in practice. Even when this requirement is violated, a small modification of the arguments in \cite{chernozhukov2018double,foster2023orthogonal} can be used to show that $\hat{\theta}^{\ate} - \theta^{\ate} = \gO_P\left( \eps_{n,m}\eps_{n,g} + n^{-1/2}\right)$, under the assumption that
+\opt{opt-arxiv}{\begin{equation}
+\label{eq:nuisance-estimation-error}
+    \|\hat{g}(d, X) - g_0(d, X)\|_{P_X, 2} \leq \eps_{n,g},  d\in\{0,1\} \quad\text{and}\quad
+    \|\hat{m}(X) - m_0(X)\|_{P_X, 2} \leq \eps_{n,m}.
+\end{equation}}
+\opt{opt-or}{\begin{equation}
+\label{eq:nuisance-estimation-error}
+\begin{aligned}
+    & \|\hat{g}(d, X) - g_0(d, X)\|_{P_X, 2} \leq \eps_{n,g},  d\in\{0,1\} \quad\text{and}\\
+    & 
+    \|\hat{m}(X) - m_0(X)\|_{P_X, 2} \leq \eps_{n,m}.
+\end{aligned}
+\end{equation}}
+
+\noindent\textit{Remark (notation).} $\eps_{n,m}$ is a nonnegative propensity-error radius indexed by sample size $n$, measured in the population norm $L^2(P_X)$. In Theorem~\ref{thm:ate-upper-bound}: $\|\hat m(X)-m_0(X)\|_{P_X,2}\leq\eps_{n,m}$. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $\eps_{n,m}$ is the radius about $\hat m$ in $\gM_1$ and satisfies $\eps_{n,m}=o(1)$ as $n\to\infty$. In Lemma~\ref{lemma:inside-uncertainty-set}: The alternative-feasibility assertion assumes $\eps_{n,m}\leq c$. $\eps_{n,g}$ is a nonnegative nuisance-error radius indexed by sample size $n$, with its regression target specified by the local definition of $g$. In Theorem~\ref{thm:ate-upper-bound}: $\eps_{n,g}$ bounds both armwise population errors $\|\hat g(d,X)-g_0(d,X)\|_{P_X,2}$, $d\in\{0,1\}$. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $\eps_{n,g}$ is the common armwise radius about $\hat g$ in $\gM_1$ and satisfies $\eps_{n,g}=o(1)$ as $n\to\infty$. In Lemma~\ref{lemma:inside-uncertainty-set}: The alternative-feasibility assertion assumes $\eps_{n,g}\leq c$. In Theorem~\ref{thm:plm-numerator}: $\eps_{n,g}$ bounds the error of the treatment propensity $g(x;P)=\mathbb P_P(T=1\mid X=x)$ about its anchor in $L^2(P_X)$; the stated range is $0<\eps_{n,g}\leq\eps_0$ for sufficiently large $n$, with fixed sufficiently small $\eps_0>0$ and no parametric lower floor.
+
+
+The formal statement of this result is presented below. The proof is in Section~\ref{sec:proof:ate-upper-bound}.
+\begin{theorem}[Doubly robust ATE upper bound]
+\label{thm:ate-upper-bound}
+    Suppose that the nuisance fits use an independent training sample, that $\hat g$ is clipped to $[-G,G]$, and that there exists a constant $c\in(0,1/2)$ such that $c\leq \hat{m}(x)\leq 1-c, \forall x\in\mathrm{supp}(X)$ and $|Y|\leq G$ \emph{a.s.}, for some constant $G$. Then for any $\delta>0$, there exists a constant $C_{\delta}$ such that the doubly robust estimator of the \ate~ (defined in \eqref{eq:ate-debias-estimator})
+    achieves estimation error
+    \begin{equation}
+        \notag
+        |\hat{\theta}^{\ate}-\theta^{\ate}| \leq C_{\delta}\left( \eps_{n,m}\eps_{n,g} + n^{-1/2} \right).
+    \end{equation}
+    with probability $\geq 1-\delta$.
+\end{theorem}
+
+\noindent\textit{Remark.} The causal conditions are $(Y(1),Y(0))\ci D\mid X$ and $Y=Y(D)$ almost surely.
+
+\noindent\textit{Remark (notation).} $\delta$ denotes the local tolerance, constant, radius, or function specified where it is introduced; separate uses do not identify these objects. In Theorem~\ref{thm:ate-upper-bound}, Theorem~\ref{thm:upper-bound-general}: $\delta>0$ is a fixed probability tolerance in a bound holding with probability at least $1-\delta$. In Theorem~\ref{fuzzy-thm}: $\delta$ is a squared-Hellinger tolerance satisfying $H^2(P^{\otimes n},Q_1)\le\delta<2$, hence $0\le\delta<2$. In Lemma~\ref{lemma:hellinger-bound-ate}: $\delta>0$ is the desired squared-Hellinger bound, and the partition size satisfies $M\ge\max\{n,2Cn^2/(c^4\delta)\}$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: The statement introduces an existential constant $\delta>0$; this unindexed constant does not occur in the displayed risk conclusion. The proof separately defines $\delta_\xi=(2\xi-1)^2/4$ as a testing tolerance. In Theorem~\ref{thm:plm-numerator}: In the density-validity argument, $\delta>0$ is a sufficiently small fixed radius such that $|u|,|v|\le\delta$ implies $|p_\lambda^{u,v}-\hat p|\le c_0/2$ uniformly. In Lemma~\ref{lem:alpha-invariant-perturbation}: $\delta$ is the $C^2$ function $\delta(y)=D'(y)=\lambda(y)D(y)$ on $[r_\ell,r_u]$, where $D(y)=\exp(\int_{y_q}^y\lambda(s)\,\dd s)$; $\bar\delta$ is its specified extension to $[0,1]$. In Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: The construction applies the univariate density-perturbation function conditionally at each $x$, giving $\delta_x$ and its extension $\bar\delta_x$. $G$ is overloaded between a numerical bound, a signed training direction, and an auxiliary function, each fixed once its defining inputs are fixed. In Theorem~\ref{thm:ate-upper-bound}: $G$ is the finite response and regression clipping bound: $|Y|\le G$ almost surely and $\hat g$ takes values in $[-G,G]$. In Proposition~\ref{prop:main-asmp-suff-cond}, Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Theorem~\ref{thm:ate}, Theorem~\ref{thm:att}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Theorem~\ref{thm:lod}, Theorem~\ref{thm:eqd}, Lemma~\ref{lemma:bump-derivative}, Corollary~\ref{cor:bump-invariance}, Proposition~\ref{prop:compute-2nd-order-differential}, Lemma~\ref{lemma:bumped-slice}, Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:parametric-rootn}, Lemma~\ref{lemma:case1-asymptotic-separation}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: In perturbation expressions, $G$ is a finite signed measure on $\gO$, with $G(\gO)=0$ and $G\ll\mu$; writing $g=\dd G/\dd\mu$, the path $P+tG$ has density $p+tg$. Feasibility of a pair $(G,K)$ additionally requires bounded densities and a two-sided segment in $\gP_0$. In Lemma~\ref{lem:eqd-gamma-x1-derivative}: In the proof, $G(x,y):=\int_0^y\hat p(x,u)\dd u-q\int_0^1\hat p(x,u)\dd u$ is a real-valued function used for implicit differentiation, with $G(x,\gamma(x;\hat P))=0$.
+
+
+Theorem \ref{thm:ate-upper-bound} highlights an important practical benefit of the doubly robust estimator: its accuracy depends only on the root-mean-squared error (RMSE) rates of the nuisance estimators, with no explicit structural assumptions on the nuisance classes. This is in stark contrast with higher-order debiasing schemes, which can lead to improved error rates \citep{bickel1988estimating,birge1995estimation,robins2008higher,van2014higher,robins2017minimax,liu2017semiparametric,kennedy2022minimax} under smoothness assumptions but no longer apply when these assumptions are violated.
+
+To establish the matching lower bound, we restrict ourselves to the case of binary outcomes:
+
+\begin{assumption}
+    \label{asmp:outcome-binary}
+    The outcome variable $Y$ is binary, \emph{i.e.}, $Y\in\{0,1\}$.
+\end{assumption}
+
+Given that the black-box nuisance function estimators satisfy \eqref{eq:nuisance-estimation-error}, we define the following constraint set
+\opt{opt-arxiv}{\begin{equation}
+    \label{local-set}
+    \begin{aligned}
+        \gM_1(\hat{P};\eps_{n,m},\eps_{n,g}) = \Bigl\{ & (m,g) \mid \mathrm{supp}(X)=[0,1]^K, P_X=\mathrm{Uniform}\bigl([0,1]^K\bigr),  \\
+        & \Vert g(d,X)-\hat{g}(d,X)\Vert_{P_X,2} \leq \eps_{n,g},\ d\in\{0,1\}, \Vert m(X)-\hat{m}(X)\Vert _{P_X,2} \leq \eps_{n,m}, \\
+        & 0\leq m(x),g(d,x)\leq 1,\forall x\in[0,1]^K\Bigr\}
+    \end{aligned}
+\end{equation}}
+\opt{opt-or}{\begin{equation}
+    \label{local-set}
+    \begin{aligned}
+        & \gM_1(\hat{P};\eps_{n,m},\eps_{n,g}) = \Bigl\{  (m,g) \mid \mathrm{supp}(X)=[0,1]^K, \\
+        & P_X=\mathrm{Uniform}\bigl([0,1]^K\bigr),  \Vert g(d,X)-\hat{g}(d,X)\Vert_{P_X,2} \leq \eps_{n,g},\ d\in\{0,1\}, \\
+        & \Vert m(X)-\hat{m}(X)\Vert _{P_X,2} \leq \eps_{n,m}, 0\leq m(x),\\
+        & 0\leq g(d,x)\leq 1,\forall x\in[0,1]^K\Bigr\}
+    \end{aligned}
+\end{equation}}
+where $\eps_{n,m},\eps_{n,g} = o(1)\quad (n\to +\infty).$ Note that introducing Assumption \ref{asmp:estimator-bounded} and constraints on $P_X$ in \eqref{local-set} only strengthens the lower bound that we are going to prove, since they provide additional information on the ground-truth model. Moreover, the constraints $0\leq m(x), g(d,x)\leq 1$ naturally holds due to the fact that both the treatment and outcome variables are binary. 
+
+\noindent\textit{Remark (notation).} $\gM_1$ is an $n$-indexed class of nuisance pairs with $\eps_{n,m},\eps_{n,g}=o(1)$ as $n\to\infty$, each pair identifying the binary observation law with density $p_{m,g}(x,d,y)=m(x)^d(1-m(x))^{1-d}g(d,x)^y(1-g(d,x))^{1-y}$ relative to Lebesgue measure on $[0,1]^K$ times counting measure on the two binary coordinates. Bare $\gM$ imposes a fixed local restriction on each unnormalized slice $p_{z_1}$, whereas $\gM((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha})$ denotes the anchored class of admissible distributional pairs, with $\gM(\hat P;\eps_{n,\gamma},\eps_{n,\alpha})$ its application-specific notation for training laws. In Proposition~\ref{prop:main-asmp-suff-cond}: The model includes all $\gM$-feasible laws with $Q=P_Z$, without further restrictions; the interior condition uses $d_{\mathsf{c},\infty}(\hat P,P):=\sup_{o=(z,w)\in\gO}|\hat p(w\mid z)-p(w\mid z)|$, so its reference to laws in $\gM$ uses the induced class of feasible laws. In Theorem~\ref{thm:ate}: The slice class consists of positive density slices on $\{0,1\}^2$, with $Z_1=X$, $Z_2=D$, $W=Y$, and the stated local density bounds. In Theorem~\ref{thm:wad}: The slice class consists of nonnegative $h:[0,1]\times\{0,1\}\to\mathbb R$ continuously differentiable in $d$ with $|\partial h/\partial d|\le 2C_d$, including the positive local density bounds; the candidate laws also satisfy the displayed derivative restriction on $p$. In Theorem~\ref{thm:ape}: The slice class consists of positive density slices on $\gD\times\gY$, with $Z_1=X$, $Z_2=D$, $W=Y\in\{0,1\}$, and the stated local density bounds. In Theorem~\ref{thm:ds}: With $Z_2=\varnothing$ and $W=Y\in\{0,1\}$, the stated slice class is the set of functions from $\gY$ to $\mathbb R_+$, subject to the application section's local positive density restrictions. In Theorem~\ref{thm:eqd}, Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: The slice class consists of positive integrable $h:[0,1]\times[0,1]\to\mathbb R_+$ with the local density bounds, continuous first $x_1$ and first two $y$ derivatives, and $|\partial_{x_1}h|\le2C_{X,1}$, $|\partial_y^k h|\le2C_{Y,k}$ for $k\in\{1,2\}$. In Proposition~\ref{prop:eqd-feasible-perturbation}: The notation $P+tH\in\gM$ means that the perturbed law is $\gM$-feasible: its unnormalized slices belong almost everywhere to the positive integrable slice class with density bounds $l_{\hat P}/2\le p\le2u_{\hat P}$, continuous first $x_1$ and first two $y$ derivatives, and derivative bounds $2C_{X,1},2C_{Y,1},2C_{Y,2}$. The displayed slack and norm conditions use weak derivatives and essential bounds relative to $\mu$. For the forward implication, $p$ and $h$ additionally admit measurable versions whose slices, for $\mu_{\gX_{-1}}$-almost every $x_{-1}$, are continuously differentiable in $x_1$ and twice continuously differentiable in $y$, with the three specified partial derivative maps jointly continuous on $[0,1]^2$; the signed direction density $h$ need not satisfy density bounds. In Theorem~\ref{thm:eqd}: In the displayed uncertainty set $\gM(\hat P;\eps_{n,\gamma},\eps_{n,\alpha})$, the candidate derivatives $\partial_{x_1}p$, $\partial_y p$, and $\partial_y^2p$ are distributional derivatives represented by essentially bounded measurable functions, and their displayed bounds hold $\mu$-almost everywhere.
+
+
+
+We then define the minimax $\xi$-quantile risk of estimating $\theta^{\ate}$ over a function space $\gF$ as $$\mathfrak{M}_{n,\xi}^{\ate}\left(\gF\right) = \inf_{\hat{\theta}:\left(\gX\times\gD\times\gY\right)^n\mapsto\R} \sup_{(m^*,g^*)\in\gF} \gQ_{P_{m^*,g^*},\xi}\left( |\hat{\theta}-\theta^{\ate}| \right),$$
+where $\gQ_{P,\gamma}(X)=\inf\left\{x\in\R: P[X\leq x]\geq\gamma\right\}$ denotes the quantile function of a random variable $X$ with distribution $P$, and $P_{m^*,g^*}$ is the joint distribution of $(X,D,Y)$ which is uniquely determined by the functions $m^*$ and $g^*$. Specifically, let $\mu$ be Lebesgue measure on $[0,1]^K$ times counting measure on each binary coordinate, then the density $p_{m^*,g^*}=\dd P_{m^*,g^*}/{\dd\mu}$ can be expressed as $p_{m^*,g^*}(x,d,y) = m^*(x)^d(1-m^*(x))^{1-d}g^*(d,x)^y(1-g^*(d,x))^{1-y}.$
+
+\noindent\textit{Remark (notation).} $\gX$ is the fixed support space specified in the local model, with the following application-specific interpretations. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Theorem~\ref{thm:plm-numerator}, Theorem~\ref{thm:lod}: $\gX=[0,1]^K$; specifying this support alone does not specify a uniform covariate law. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:att}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}: $\gX=\mathrm{supp}(X)$ is the covariate slicing space, and $(\gX,\mu_{\gX})$ satisfies the stated nondegeneracy assumption; these statements do not identify this space with $[0,1]^K$. In Theorem~\ref{thm:eqd}, Proposition~\ref{prop:eqd-feasible-perturbation}, Lemma~\ref{lem:eqd-gamma-bound}, Lemma~\ref{lem:eqd-gamma-x1-derivative}, Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: $\gX=\gX_{-1}\times\gX_1$ with $\gX_1=[0,1]$. In Theorem~\ref{fuzzy-thm}: $\gX$ is the common support of the full observations under the distributions in $\mathcal P$, and the sample space is $\gX^n$.
+
+
+A lower bound on this $\xi$-quantile risk implies the corresponding lower bound on expected absolute error up to the factor $1-\xi$. Precisely, for every smaller threshold and every estimator there is a candidate law whose tail probability is at least $1-\xi$; allowing an arbitrarily small threshold slack avoids requiring the supremum over candidate laws to be attained. The converse implication from expected risk alone does not generally hold.
+
+The main objective of this section is to derive lower bounds for $\mathfrak{M}_{n,\xi}^{\ate}\left(\gM_1(\hat{P};\eps_{n,m},\eps_{n,g})\right)$ in terms of $\eps_{n,m},\eps_{n,g}$ and $n$. To derive our lower bound, we also need to assume that the estimators $\hat{m}(x): [0,1]^K\mapsto[0,1]$ and $\hat{g}(d,x):\{0,1\}\times[0,1]^K\mapsto[0,1]$ are bounded away from $0$ and $1$.
+
+\begin{assumption}
+\label{asmp:estimator-bounded}
+    There exists a constant $c\in(0,1/2)$ such that $c \leq \hat{m}(x), \hat{g}(d,x) \leq 1-c$ for all $d\in\{0,1\}$ and $x\in[0,1]^K$.
+\end{assumption}
+
+The assumption that $c \leq \hat{m}(x)\leq 1-c$ is common in deriving upper bounds for the error induced by debiased estimators. On the other hand, the assumption that $c\leq \hat{g}(d,x)\leq 1-c$ is typically not needed for deriving upper bounds, but it is also made in prior works for proving \textit{lower bounds} of estimating the expected conditional covariance $\E\left[\mathrm{Cov}(D,Y)\mid X \right]$ \citep{robins2009semiparametric,balakrishnan2023fundamental}.
+
+Now we are ready to state our main results for \ate.
+
+\begin{theorem}[Minimax lower bound for ATE]
+    \label{thm:ate-only}
+    For any constant $\xi\in\left(\frac{1}{2},1\right)$ and estimators $\hat{m}(x)$ and $\hat{g}(d,x)$ that satisfy Assumption \ref{asmp:estimator-bounded}, the minimax risk of estimating the \ate~ is
+    \begin{equation}
+        \notag
+        \mathfrak{M}_{n,\xi}^{\ate}\left(\gM_1(\hat{P};\eps_{n,m},\eps_{n,g})\right) = \Omega\left( \eps_{n,m}\eps_{n,g} + \min\{\eps_{n,g},n^{-1/2}\} \right)
+    \end{equation}
+\end{theorem}
+
+\noindent\textit{Remark.} In the standalone ATE lower-bound class $gM_1(\hat P;\eps_{n,m},\eps_{n,g})$, every candidate additionally satisfies overlap: there exists $\kappa>0$ such that $\kappa\le m(X)\le1-\kappa$ almost surely under $P_X$. The margin may depend on the candidate but not on $X$. The covariate law, nuisance-error constraints and outcome-probability ranges are as displayed. For the standalone ATE lower bound, the function class $\gF$ consists of overlap-admissible pairs. Each candidate's ATE is identified from its observed-data law under the stated causal assumptions and equals $\E_{P_X}[g(1,X)-g(0,X)]$. The minimax risk takes the infimum over all measurable full-sample estimators and the supremum over these candidates, using the displayed IID experiment, quantile convention and confidence range. Every $(m,g)\in\gM_1(\hat P;\eps_{n,m},\eps_{n,g})$ satisfies $\kappa\le m(X)\le1-\kappa$ $P_X$-almost surely for some candidate-specific constant $\kappa>0$. For each overlap-admissible $(m^*,g^*)\in\gF$, the loss uses $\theta^{\ate}=\E_{P_X}[g^*(1,X)-g^*(0,X)]$ and its quantile is taken under $P_{m^*,g^*}^{\otimes n}$, with the infimum over all measurable full-sample estimators.
+
+
+When $\eps_{n,g}\ge n^{-1/2}$, Theorem~\ref{thm:ate-upper-bound} matches this rate.
+When $\eps_{n,g}<n^{-1/2}$, the known uniform covariate law permits the nuisance-only estimate
+$\int_{[0,1]^K}\{\hat g(1,x)-\hat g(0,x)\}\,\dd x$, whose deterministic error is at most $2\eps_{n,g}$.
+Choosing between these two estimates using the supplied radii attains the full rate, including its truncated parametric term.
+
+The proof can be found in Section~\ref{sec:proof:ate-only}. As discussed in Section~\ref{subsec:previous-proof-limitation}, it relies on a fundamentally different construction of fuzzy hypotheses compared with the lower bound proof of ECC in \citet{balakrishnan2023fundamental}.
+
+\begin{remark}
+\label{remark:known-baseline}
+    If we only assume that $c\leq\hat{m}(x), \hat{g}(1,x) \leq 1-c$ in Assumption \ref{asmp:estimator-bounded}, then we would still have the same lower bound.
+    Furthermore, this lower bound still holds in the case where we know the baseline response, \emph{i.e.,} $\hat{g}(0,x)=g_0(0,x)=0$.
+\end{remark}

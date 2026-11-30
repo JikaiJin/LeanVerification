@@ -1,0 +1,48 @@
+name = "GeneralFunctionalLowerBounds"
+version = "0.1.0"
+defaultTargets = ["Toolkit", "Papers"]
+
+# Lean verification of "Sharp Structure-Agnostic Lower Bounds for General Linear Functional
+# Estimation".
+#   Papers   the statements and proofs of the paper's results (Papers/GeneralFunctional).
+#   Toolkit  general-purpose lemmas that the paper's proofs use.
+# Every dependency is pinned to a fixed revision; `lake-manifest.json` records the full set.
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Causal inference and statistics foundations (identification, minimax tools, concentration).
+[[require]]
+name = "Causalean"
+git = "https://github.com/Jiyuan-Tan/CausalSmith"
+rev = "a7085d88d2e4b30003db7097ca374f4718da0f01"
+
+# Mathematical statistics (hypothesis testing, quantile functions).
+[[require]]
+name = "StatLean"
+git = "https://github.com/Jiyuan-Tan/PaperFormalizer"
+rev = "7811664dfc1960818adcb2df81f9adc2d9adec98"
+subDir = "third_party/StatLean"
+
+# Ham sandwich and Borsuk-Ulam theorems: an adapted copy of github.com/akopjan/HamSandwich
+# (Apache 2.0) for this Lean and Mathlib version; see third_party/HamSandwich/UPSTREAM.md.
+[[require]]
+name = "HamSandwich"
+path = "third_party/HamSandwich"
+
+# Mathlib for the toolchain in `lean-toolchain`. Keep it the last require.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[lean_lib]]
+name = "Toolkit"
+requiresModuleSystem = true
+
+[[lean_lib]]
+name = "Papers"
+requiresModuleSystem = true
