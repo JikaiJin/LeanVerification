@@ -1,217 +1,63 @@
-% ============================================================
-% Proof details for the Average Policy Effect (APE) example.
-% ============================================================
-
-For this example we write $o=(x,d,y)$ and $z=(x,d)$. For any density $p$ on
-$\gO=\gX\times[0,1]\times\{0,1\}$ (w.r.t.~$\mu=\mu_{\gX}\otimes\mathrm{Leb}\otimes\mu_{\{0,1\}}$), we use the shorthand
-\[
-  p(x,d,\cdot):=p(x,d,0)+p(x,d,1),\qquad 
-  p(x,\cdot,\cdot):=\int_0^1 p(x,u,\cdot)\,\dd u.
-\]
-We denote by $\tau^{-1}$ the inverse of $\tau$ (well-defined since $\tau$ is strictly monotone on $[0,1]$).
-
-\paragraph{Verifying Assumption~\ref{asmp:cond-prob-functional}.}
-By definition, $\gamma(z;P)=g(x,d;P)=\E_P[Y\mid X=x,D=d]$ depends on $P$ only through the conditional law $P(\cdot\mid X=x)$ (equivalently, through the conditional density $p(x,\cdot,\cdot)$).
-
-Next, for any square-integrable test function $h:\gX\times[0,1]\to\R$,
-\[
-  \E_P\big[h\{X,\tau(D)\}\big]
-  =\int_{\gX}\int_0^1 h\{x,\tau(d)\}\,p(x,d,\cdot)\,\dd d\,\dd\mu_{\gX}(x).
-\]
-Assuming $\tau$ is a $C^1$-bijection of $[0,1]$ onto itself, we may change variables $u=\tau(d)$ to obtain
-\[
-  \E_P\big[h\{X,\tau(D)\}\big]
-  =\int_{\gX}\int_0^1 h(x,u)\,\frac{p\{x,\tau^{-1}(u),\cdot\}}{|\tau'|\{\tau^{-1}(u)\}}\,\dd u\,\dd\mu_{\gX}(x).
-\]
-Therefore,
+\begin{proof}
+We apply Theorem~\ref{thm:main-mixed-bias} as described in Section~\ref{subsec:examples-common}, with $Z_1=X$, $Z_2=D$ and $W=Y$; the slice of a density $p$ at $x$ is the function $(d,y)\mapsto p(x,d,y)$ on $[0,1]\times\{0,1\}$, and the score $\rho(o,a)=y-a$ is of the form \eqref{eq:mixed-bias}.
+Let $c_\tau:=\min_{d\in[0,1]}|\tau'(d)|>0$, and for a function $f$ on $\gZ=\gX\times[0,1]$ let
+$f_\tau(x,d):=f(x,\tau^{-1}(d))/|\tau'(\tau^{-1}(d))|$, so that, by the change of variables $u=\tau(d)$,
 \begin{equation}
-\label{eq:ape-riesz}
-  \E_P\big[h\{X,\tau(D)\}-h(X,D)\big]
-  =\E_P\big[ h(X,D)\,\nu_m\{X,D;P\}\big],
+\label{eq:ape-change-of-variables}
+\int_0^1h(x,\tau(d))\,f(x,d)\,\dd d=\int_0^1h(x,u)\,f_\tau(x,u)\,\dd u
 \end{equation}
-where the Riesz representer is
-\begin{equation}
-\label{eq:ape-nu-m}
-  \nu_m(x,d;P)
-  :=\frac{p\{x,\tau^{-1}(d),\cdot\}}{|\tau'|\{\tau^{-1}(d)\}\,p(x,d,\cdot)}-1
-  \;=\;\frac{p_{\tau}(d\mid x)}{p(d\mid x)}-1,
-\end{equation}
-and $p_\tau(\cdot\mid x)$ denotes the conditional density of $\tau(D)$ given $X=x$.
+whenever one of the integrals exists.
 
-Since $\rho(o,\gamma)=y-\gamma(x,d)$ is affine in $\gamma$, we have $\nu_\rho\equiv-1$ and hence
-\begin{equation}
-\label{eq:ape-alpha}
-  \alpha(z;P)=-\frac{\nu_m(z;P)}{\nu_\rho(z;P)}=\nu_m(z;P).
-\end{equation}
-Finally, $m_1(o,h)=h\{x,\tau(d)\}-h(x,d)$ is linear in $h$ and $\chi_{\ape}(P)=\E_P[m_1\{O,\gamma(Z;P)\}]$ by definition.
-This verifies Assumption~\ref{asmp:cond-prob-functional}.
-
-\paragraph{Verifying Assumption~\ref{asmp:regularity}.}
-Fix $\hat P$ as in Theorem~\ref{thm:ape} and write $\hat p$ for its density.
-Assume in addition that
-\begin{equation}
-\label{eq:ape-tau-bilipschitz}
-  0<\underline\tau\leq |\tau'(d)|\leq \overline\tau<\infty,\qquad \forall d\in[0,1].
-\end{equation}
-(Equivalently, $\tau$ is bi-Lipschitz and $\tau^{-1}$ is Lipschitz.)
-
-Under the density boundedness assumption $l_{\hat P}\leq \hat p\leq u_{\hat P}$, we have
-$\hat p(x,d,\cdot)\ge 2l_{\hat P}$ for all $(x,d)$.
-Choose $r:=l_{\hat P}/2$.
-Then for any $\gM$-feasible $P$ with $d_{\mu,\infty}(P,\hat P)\le r$, we have
-$p(x,d,y)\ge l_{\hat P}/2$ and hence $p(x,d,\cdot)\ge l_{\hat P}$ for all $(x,d)$.
-
-Let $H$ be a feasible perturbation with density $h=\dd H/\dd\mu$ satisfying $\|h\|_{\mu,\infty}\le C_P$.
-A direct quotient-rule calculation gives, for $z=(x,d)$,
-\begin{align}
-\label{eq:ape-gamma-derivs}
-  \gamma_P'(z;P)[H]
-  &=\frac{h(x,d,1)}{p(x,d,\cdot)}-\frac{p(x,d,1)\,h(x,d,\cdot)}{p(x,d,\cdot)^2},\\
-  \gamma_P''(z;P)[H,H']
-  &= -\frac{h(x,d,1)h'(x,d,\cdot)+h'(x,d,1)h(x,d,\cdot)}{p(x,d,\cdot)^2}\\
-  &\quad +\frac{2p(x,d,1)\,h(x,d,\cdot)h'(x,d,\cdot)}{p(x,d,\cdot)^3}.
-\end{align}
-Using $p(x,d,\cdot)\ge l_{\hat P}$ and $|h|,|h'|\le C_P$, we obtain uniform bounds
+Let $P$ be a law of the model.
+Then $b_0\le p_Z\le4b_1$ and $0\le(p_Z)_\tau\le4b_1/c_\tau$, and \eqref{eq:ape-change-of-variables} gives, for $h\in L^2(P_Z)$,
 \[
-|\gamma_P'(z;P)[H]|\le 3C_P l_{\hat P}^{-1},
+\E_P[m_1(Z,h)]=\int_{\gZ}h\,\{(p_Z)_\tau-p_Z\}\,\dd\mu_Z=\E_P[h(Z)\,\alpha(Z;P)],
 \qquad
-|\gamma_P''(z;P)[H,H']|\le 4C_P^2 l_{\hat P}^{-2}.
+\alpha(\cdot;P)=\frac{(p_Z)_\tau}{p_Z}-1 .
 \]
-
-For $\alpha$, using \eqref{eq:ape-alpha}--\eqref{eq:ape-nu-m} we can write
+This is \eqref{eq:ex-riesz}, with the function $\alpha$ of Section~\ref{subsec:ape}, which is bounded.
+By \eqref{eq:ex-chi-product}, with $\gamma(x,d;P)=p(x,d,1)/p_Z(x,d)$, Lemma~\ref{lem:ex-composite} applies with
 \[
-  \alpha(x,d;P)=\frac{p\{x,\tau^{-1}(d),\cdot\}}{|\tau'|\{\tau^{-1}(d)\}\,p(x,d,\cdot)}-1.
+\Xi(p,q)(x,d):=\big(p(x,d,0),\,p(x,d,1),\,(p_Z)_\tau(x,d)\big),
+\qquad
+C_\Xi=\max\{1,2/c_\tau\},
 \]
-Let $H,H'$ be feasible perturbations with densities $h,h'$.
-Since $\tau$ is fixed and does not depend on $P$, we have
-\begin{align}
-\label{eq:ape-alpha-derivs}
-  \alpha_P'(x,d;P)[H]
-  &= \frac{h\{x,\tau^{-1}(d),\cdot\}}{|\tau'|\{\tau^{-1}(d)\}\,p(x,d,\cdot)}
-     -\frac{p\{x,\tau^{-1}(d),\cdot\}\,h(x,d,\cdot)}{|\tau'|\{\tau^{-1}(d)\}\,p(x,d,\cdot)^2},\\
-  \alpha_P''(x,d;P)[H,H']
-  &= -\frac{h\{x,\tau^{-1}(d),\cdot\}h'(x,d,\cdot)+h'\{x,\tau^{-1}(d),\cdot\}h(x,d,\cdot)}{|\tau'|\{\tau^{-1}(d)\}\,p(x,d,\cdot)^2} \\
-  &\hspace{2em}
-     +\frac{2p\{x,\tau^{-1}(d),\cdot\}\,h(x,d,\cdot)h'(x,d,\cdot)}{|\tau'|\{\tau^{-1}(d)\}\,p(x,d,\cdot)^3}.
-\end{align}
-Combining $p(x,d,\cdot)\ge l_{\hat P}$ with \eqref{eq:ape-tau-bilipschitz} yields the uniform bounds
-$|\alpha_P'(x,d;P)[H]|\le 2\underline\tau^{-1} C_P l_{\hat P}^{-1}$ and
-$|\alpha_P''(x,d;P)[H,H']|\le 4\underline\tau^{-1} C_P^2 l_{\hat P}^{-2}$.
-
-Moreover, since $Y\in\{0,1\}$ and $\gamma\in[0,1]$, we have
-$|\rho(o,\gamma)|=|y-\gamma(x,d)|\le 1$.
-Because $\rho$ is affine in $\gamma$, $\nu_{\rho}\equiv-1$ and $\upsilon_{\rho}\equiv 0$.
-Therefore Assumption~\ref{asmp:regularity} holds.
-
-\paragraph{Verifying Assumption~\ref{asmp:main}.}
-We now construct perturbations $G_0,G_1,H_0,H_1$ at $\hat P$.
-
-\smallskip
-\textit{A $\gamma$-invariant direction $G_0$.}
-Let $\phi$ be a bounded (e.g.~smooth) function on $[0,1]$ satisfying $\int_0^1\phi(u)\,\dd u=0$.
-Define the perturbation density
-\begin{equation}
-\label{eq:ape-g0}
-  g_0(x,d,y):=\phi(d)\,\frac{\hat p(x,d,y)}{\hat p(x,d,\cdot)}.
-\end{equation}
-Then $g_0(x,d,\cdot)=\phi(d)$, and hence $\int g_0\,\dd\mu = 0$ because $\int_0^1\phi(u)\,\dd u=0$.
-Thus $G_0$ is a valid perturbation. Moreover, for any $s$ such that $\hat p+s g_0\ge 0$,
 \[
-  \gamma\{x,d;\hat P+sG_0\}
-  =\frac{\hat p(x,d,1)+s g_0(x,d,1)}{\hat p(x,d,\cdot)+s g_0(x,d,\cdot)}
-  =\frac{\hat p(x,d,1)}{\hat p(x,d,\cdot)}
-  =\gamma(x,d;\hat P),
+F_\gamma(z,v):=\frac{v_2}{v_1+v_2},
+\qquad
+F_\alpha(z,v):=\frac{v_3}{v_1+v_2}-1,
+\qquad
+F_\chi:=(v_1+v_2)\,F_\gamma F_\alpha ,
 \]
-so $\gamma(\cdot;\hat P+sG_0)$ is exactly invariant along $G_0$.
+and gives Assumptions~\ref{asmp:cond-prob-functional} and~\ref{asmp:regularity}.
 
-\smallskip
-\textit{Choosing $G_1$ so that $\chi_{\ape}''(\hat P)[G_0,G_1]\neq 0$.}
-Let $\psi$ be a bounded measurable function on $\gX\times[0,1]$ and define
-\begin{equation}
-\label{eq:ape-g1}
-  g_1(x,d,1):=\psi(x,d),\qquad g_1(x,d,0):=-\psi(x,d).
-\end{equation}
-Then $g_1(x,d,\cdot)=0$ for all $(x,d)$, so perturbing along $G_1$ does not change
-$p(x,d,\cdot)$ and hence does not change $\alpha$ (cf.~\eqref{eq:ape-alpha}).
-
-For $s,t$ small, write $P_{s,t}:=\hat P+sG_0+tG_1$.
-Since $g_1(x,d,\cdot)=0$ we have
-$p_{s,t}(x,d,\cdot)=\hat p(x,d,\cdot)+s\phi(d)$.
-A direct calculation yields, for every $(x,d)$,
-\begin{equation}
-\label{eq:ape-gamma-st}
-  \gamma\{x,d;P_{s,t}\}=\gamma(x,d;\hat P)+t\,\frac{g_1(x,d,1)}{\hat p(x,d,\cdot)+s\phi(d)}.
-\end{equation}
-Using the definition $\chi_{\ape}(P)=\E_P\big[\gamma\{X,\tau(D);P\}-\gamma(X,D;P)\big]$ and the fact that $p_{s,t}(x,d,\cdot)$ is the $(X,D)$-marginal density of $P_{s,t}$, we can write
-\begin{equation}
-\label{eq:ape-chi-st}
-  \chi_{\ape}(P_{s,t})
-  =\int_{\gX}\int_0^1 \Big(\gamma\{x,\tau(d);P_{s,t}\}-\gamma\{x,d;P_{s,t}\}\Big)\,\big\{\hat p(x,d,\cdot)+s\phi(d)\big\}\,\dd d\,\dd\mu_{\gX}(x).
-\end{equation}
-Differentiate \eqref{eq:ape-chi-st} with respect to $t$ at $t=0$ and use \eqref{eq:ape-gamma-st}:
+For Assumptions~\ref{asmp:main} and~\ref{asmp:alpha-direction}, note that $\tau$ is not the identity, since otherwise $\alpha(\cdot;\hat P)=0$.
+Let $d_0\in(0,1)$ be such that $\tau(d_0)\neq d_0$.
+Since $\tau$ is continuous, there is an open interval $I\subset(0,1)$ that contains $d_0$, is disjoint from $\tau(I)$ and is such that $I':=[0,1]\setminus(I\cup\tau(I))$ has positive Lebesgue measure.
+Let $\varphi:=\mathbbm{1}_I-c_I\mathbbm{1}_{I'}$, with the constant $c_I>0$ chosen such that $\int_0^1\varphi(d)\,\dd d=0$.
+We use Lemma~\ref{lem:ex-binary} with the bounded functions
 \[
-  \partial_t\chi_{\ape}(P_{s,t})\big|_{t=0}
-  =\int_{\gX}\int_0^1
-  \Bigg[\frac{g_1\{x,\tau(d),1\}}{\hat p\{x,\tau(d),\cdot\}+s\phi\{\tau(d)\}}
-        -\frac{g_1(x,d,1)}{\hat p(x,d,\cdot)+s\phi(d)}\Bigg]\,\big\{\hat p(x,d,\cdot)+s\phi(d)\big\}\,\dd d\,\dd\mu_{\gX}(x).
+\sigma(x,d):=\varphi(d),
+\qquad
+\beta:=\sigma_\tau\,\hat p_Z-\sigma\,(\hat p_Z)_\tau,
+\qquad
+\beta_{\mathrm{LC}}:=\alpha(\cdot;\hat P)\,\hat p_Z .
 \]
-The second term inside the brackets cancels with the factor $\hat p(x,d,\cdot)+s\phi(d)$.
-Hence the mixed derivative at $(s,t)=(0,0)$ is
-\begin{align}
-\label{eq:ape-mixed-deriv}
-  \chi_{\ape}''(\hat P)[G_0,G_1]
-  &=\partial_s\partial_t\chi_{\ape}(P_{s,t})\big|_{(s,t)=(0,0)}\\
-  &=\int_{\gX}\int_0^1 g_1\{x,\tau(d),1\}\,\frac{\phi(d)\,\hat p\{x,\tau(d),\cdot\}-\phi\{\tau(d)\}\,\hat p(x,d,\cdot)}{\hat p\{x,\tau(d),\cdot\}^2}\,\dd d\,\dd\mu_{\gX}(x).
-\end{align}
-(Justification: the integrand is uniformly bounded in a neighborhood of $s=0$ since $\hat p$ is bounded away from $0$, hence we may differentiate under the integral sign by dominated convergence.)
-
-Now choose
-\begin{equation}
-\label{eq:ape-psi-choice}
-  \psi(x,d)
-  :=\lambda\Big(\phi\{\tau^{-1}(d)\}\,\hat p(x,d,\cdot)-\phi(d)\,\hat p\{x,\tau^{-1}(d),\cdot\}\Big),
-\end{equation}
-with $\lambda>0$ small enough so that $\|g_1\|_{\mu,\infty}$ is uniformly bounded and $\hat p+t g_1\ge 0$ for all $|t|\le c_t$.
-Then $g_1\{x,\tau(d),1\}=\psi\{x,\tau(d)\}=\lambda\big(\phi(d)\hat p\{x,\tau(d),\cdot\}-\phi\{\tau(d)\}\hat p(x,d,\cdot)\big)$.
-Plugging this into \eqref{eq:ape-mixed-deriv} gives
-\begin{equation}
-\label{eq:ape-mixed-square}
-  \begin{aligned}
-  \chi_{\ape}''(\hat P)[G_0,G_1]
-  &=\lambda\int_{\gX}\int_0^1
-  \frac{\big(\phi(d)\hat p\{x,\tau(d),\cdot\}-\phi\{\tau(d)\}\hat p(x,d,\cdot)\big)^2}{\hat p\{x,\tau(d),\cdot\}^2}\\
-  &\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\,\dd d\,\dd\mu_{\gX}(x).
-  \end{aligned}
-\end{equation}
-To make this square positive on a set of positive measure, choose $d_0\in(0,1)$ with $\tau(d_0)\ne d_0$.
-There are disjoint small neighborhoods $U,V$ with $\tau(U)\subset V$ and with a nonempty open complement.
-Choose a smooth nonnegative bump $\phi_1$ supported in U and positive on a smaller interval, and a smooth bump $\phi_2$ supported outside $U\cup V$ with nonzero integral.
-Set $\phi=\phi_1-c\phi_2$ with c chosen to center its integral.
-On the smaller interval, $\phi(d)>0$ and $\phi(\tau(d))=0$.
-The positive lower bound on $\hat p(x,\tau(d),\cdot)$ then makes the square integral positive, without requiring continuity of the density in x or d.
-Hence $\chi_{\ape}''(\hat P)[G_0,G_1]\neq 0$.
-
-\smallskip
-\textit{Constructing $H_0,H_1$ for the $\alpha$-invariance condition.}
-Since $g_1(x,d,\cdot)=0$, the $(X,D)$-marginal density $p(x,d,\cdot)$ is unchanged along $G_1$, and therefore $\alpha(z;\hat P+tG_1)=\alpha(z;\hat P)$ for all $z$ and all small $t$.
-Consequently, we may take
+Part (ii) of the lemma gives parts (i) and (ii) of Assumption~\ref{asmp:main} and the invariance of $\alpha$ along $(H_0,L_0)=U_\beta$.
+Under $P_{s,0}$ the density of $Z$ is $\hat p_Z+s\sigma$, so that
 \[
-  H_0:=G_1,\qquad H_1:=G_0.
+\alpha(\cdot;P_{s,0})=\frac{(\hat p_Z)_\tau+s\,\sigma_\tau}{\hat p_Z+s\,\sigma}-1,
+\qquad
+\frac{\partial}{\partial s}\,\alpha(\cdot;P_{s,0})\Big|_{s=0}=\frac{\beta}{\hat p_Z^2} .
 \]
-Then Assumption~\ref{asmp:main}(1) holds for $H_0$ and
-$\chi_{\ape}''(\hat P)[H_0,H_1]=\chi_{\ape}''(\hat P)[G_1,G_0]\neq 0$ by \eqref{eq:ape-mixed-square}.
-This completes the Verifying Assumption~\ref{asmp:main}.
-
-
-All four directions preserve the X-marginal, and have bounded densities.
-Centered X-modulation preserves zero mass and the no-shift coupling; positivity gives a common two-step feasible radius.
-For the parametric direction set
-$g_{\mathrm{LC}}(x,d,1)=\alpha(x,d;\hat P)\hat p(x,d,\cdot)$ and
-$g_{\mathrm{LC}}(x,d,0)=-g_{\mathrm{LC}}(x,d,1)$.
-Its $(X,D)$ marginal direction is zero, and its target derivative is
-$\E_{\hat P_Z}[\alpha(Z;\hat P)^2]>0$ by the added nondegeneracy condition.
-Thus the root-n term is covered by Lemma~\ref{lemma:parametric-rootn}.
-
-\textit{Conclusion.}
-All assumptions required to invoke Theorem~\ref{thm:main-mixed-bias} are satisfied for $\chi_{\ape}$, and since $\rho$ is affine in $\gamma$ we obtain the claimed
-$\Omega(\eps_{n,\gamma}\eps_{n,\alpha}+1/\sqrt{n})$ lower bound.
+By part (iii) of the lemma and differentiation under the integral sign,
+\[
+\chi_{\ape}''(\hat P)[U_\sigma,U_\beta]
+=\int_{\gZ}\frac{\beta(z)^2}{\hat p_Z(z)^2}\,\dd\mu_Z(z),
+\qquad
+\chi_{\ape}'(\hat P)[U_{\mathrm{LC}}]
+=\int_{\gZ}\alpha(z;\hat P)^2\,\hat p_Z(z)\,\dd\mu_Z(z) .
+\]
+The first integral is positive because, for $d$ in the interval $\tau(I)$, we have $\varphi(d)=0$ and $\varphi(\tau^{-1}(d))=1$, so that $\beta(x,d)=\sigma_\tau(x,d)\,\hat p_Z(x,d)>0$; the second is positive by the hypothesis of the theorem.
+These are parts (iii) and (iv) of Assumption~\ref{asmp:main}, which implies Assumption~\ref{asmp:alpha-direction}\ref{item:alpha-companion}, and Theorem~\ref{thm:main-mixed-bias} gives the claim.
+\end{proof}

@@ -1,33 +1,109 @@
-Write $\hat\alpha_z=\alpha(z;\hat P)$ and
-$F_z(w)=F_0(z,w)-\hat\alpha_zF_1(z,w)$.
-For a conditional density direction $h_z$ with zero integral, the ratio representation gives
+In the examples of Section~\ref{sec:examples} the invariant directions of Assumptions~\ref{asmp:main} and~\ref{asmp:alpha-direction} are constructed explicitly. This section gives conditions under which, without covariate shift, an invariant direction exists for a nuisance function that is a ratio of two conditional expectations, as $\gamma$ is for an affine score by Section~\ref{subsec:mixed-bias}. The model is described by a restriction on the slices of Section~\ref{subsec:slices}.
+
+\begin{definition}[Slice class]
+\label{def:feasible-pair}
+Let $\gM$ be a subset of $L^1(\mu_{Z_2}\otimes\mu_W)$, the \emph{slice class}. A law $P$ on $\gO$ is \emph{$\gM$-feasible} if $P\ll\mu$ and $p_{z_1}\in\gM$ for $\mu_{Z_1}$-almost every $z_1\in\gZ_1$.
+\end{definition}
+
+A slice class carries restrictions that are imposed on one slice at a time, such as bounds that keep the denominators of the nuisance functions away from zero.
+
+\begin{proposition}[Invariant directions without covariate shift]
+\label{prop:main-asmp-suff-cond}
+Let $\gP_0$ be the set of pairs $(P,P_Z)$ with $P$ an $\gM$-feasible law, let $\mu_W$ be a probability measure
+such that $(\gW,\mu_W)$ is $3$-nondegenerate, and suppose that the density $\hat p_Z$ of $\hat P_Z$ is bounded.
+Let $\eta(\cdot;P)$ stand for $\gamma(\cdot;P)$ or for $\alpha(\cdot;P,P_Z)$, and suppose that there exist bounded
+measurable functions $F_0,F_1:\gO\to\R$ and constants $c>0$ and $t_0>0$ such that
+\begin{enumerate}[label=(\roman*)]
+\item for every $\gM$-feasible law $P$ and every $z$ with $\E_P[F_1(O)\mid Z=z]\neq0$,
+\[
+\eta(z;P)=\frac{\E_P[F_0(O)\mid Z=z]}{\E_P[F_1(O)\mid Z=z]},
+\]
+and $|\E_{\hat P}[F_1(O)\mid Z=z]|\ge c$ for all $z\in\gZ$;
+\item for all $z\in\gZ$,
+\begin{equation}
+    \label{eq:non-affine}
+    \inf_{a,b\in\R}\int \big\{F_0(z,w)-aF_1(z,w)-b\big\}^2\,\dd\mu_W(w) \ge c;
+\end{equation}
+\item for every measurable $h:\gO\to[-1,1]$ with $\int h(z,w)\,\dd\mu_W(w)=0$ for all $z\in\gZ$ and every
+$|t|\le t_0$, the function $(z,w)\mapsto\hat p(z,w)+t\,\hat p_Z(z)\,h(z,w)$ is the density of an $\gM$-feasible law.
+\end{enumerate}
+Then there exist $t_1>0$ and a signed measure $H_0$ on $\gO$, with a bounded density that is not $\mu$-almost
+everywhere zero and with $Z$-marginal zero, such that, for all $|t|\le t_1$, the law $\hat P+tH_0$ is
+$\gM$-feasible and $\eta(\cdot;\hat P+tH_0)=\eta(\cdot;\hat P)$ $\hat P_Z$-almost everywhere.
+\end{proposition}
+
+Thus $(H_0,0)$ is a feasible joint perturbation along which $\eta$ is invariant, as required in
+Assumption~\ref{asmp:main}(i) for $\eta=\gamma$ and in Assumption~\ref{asmp:alpha-direction} for $\eta=\alpha$; the
+other parts of these assumptions are to be verified separately.
+Condition (ii) excludes that, given $Z=z$, the function $F_0$ is close to an affine function of $F_1$, and
+condition (iii) places the conditional density of $W$ given $Z$ under the anchor in the interior of the model.
+
+\begin{proof}
+Write $\hat\eta:=\eta(\cdot;\hat P)$ and, for $z\in\gZ$,
+\[
+F_z:=F_0(z,\cdot)-\hat\eta(z)\,F_1(z,\cdot),
+\qquad
+\bar F_z:=\int F_z\,\dd\mu_W,
+\qquad
+\sigma_z^2:=\int\big(F_z-\bar F_z\big)^2\,\dd\mu_W .
+\]
+By condition (i), $|\hat\eta|\le\|F_0\|_\infty/c$, so that the functions $F_z$ are bounded uniformly in $z$, and
+$\E_{\hat P}[F_z(W)\mid Z=z]=0$. By condition (ii) with $a=\hat\eta(z)$ and $b=\bar F_z$, we have $\sigma_z^2\ge c$.
+
+\emph{A criterion for invariance.}
+Let $h:\gO\to[-1,1]$ be a measurable function such that $\int h(z,w)\,\dd\mu_W(w)=0$ for all $z\in\gZ$, and let $H$
+be the signed measure on $\gO$ with density $\hat p_Z(z)\,h(z,w)$ with respect to $\mu$. By condition (iii),
+$P_t:=\hat P+tH$ is an $\gM$-feasible law for $|t|\le t_0$. Its $Z$-marginal is $\hat P_Z$, so that, for
+$i\in\{0,1\}$ and $\hat P_Z$-almost every $z$,
 \begin{equation}\label{eq:invariant-direction-equiv}
-\alpha(z;\hat P+tH)=\hat\alpha_z\ \text{for all sufficiently small }|t|
-\quad\Longleftrightarrow\quad
-\int F_z(w)h_z(w)\,\dd\mu_W(w)=0.
+\E_{P_t}[F_i(O)\mid Z=z]=\E_{\hat P}[F_i(O)\mid Z=z]+t\int F_i(z,w)\,h(z,w)\,\dd\mu_W(w).
 \end{equation}
-The denominator stays nonzero by its assumed uniform lower bound and boundedness of the perturbation.
-
-Let $c_z=\int F_z\,\dd\mu_W$ and
-$\sigma_z^2=\int(F_z-c_z)^2\,\dd\mu_W$.
-Condition \eqref{eq:non-affine} implies $\sigma_z^2\ge c$.
-For a bounded function $f$ define
-\begin{equation}\label{eq:invariant-direction-gram-schmidt}
-R_zf=f-\int f\,\dd\mu_W
--\frac{\int f(F_z-c_z)\,\dd\mu_W}{\sigma_z^2}(F_z-c_z).
+Because $\mu_W$ is a probability measure, the last integral is at most $\|F_1\|_\infty$ in absolute value for
+$i=1$, and condition (i) gives $|\E_{P_t}[F_1(O)\mid Z=z]|\ge c/2$ for
+\[
+|t|\le t_1:=\min\big\{t_0,\ c/(2\|F_1\|_\infty)\big\}.
+\]
+For such $t$, the representation of $\eta$ in condition (i) applies to $P_t$; with
+\eqref{eq:invariant-direction-equiv} and $\E_{\hat P}[F_z(W)\mid Z=z]=0$ it gives
+\[
+\eta(z;P_t)-\hat\eta(z)
+=\frac{t\int F_z(w)\,h(z,w)\,\dd\mu_W(w)}{\E_{P_t}[F_1(O)\mid Z=z]} .
+\]
+Hence $\eta(\cdot;\hat P+tH)=\eta(\cdot;\hat P)$ $\hat P_Z$-almost everywhere, for all $|t|\le t_1$, whenever
+\begin{equation}\label{eq:invariant-direction-orthogonal}
+\int F_z(w)\,h(z,w)\,\dd\mu_W(w)=0\qquad\text{for all } z\in\gZ .
 \end{equation}
-Then $R_zf$ is orthogonal to both $1$ and $F_z$.
-The assumed bounds on $F_i,\hat\alpha$ and $\sigma_z^{-2}$ bound $R_zf$ uniformly.
 
-Choose the three bounded functions $f_1,f_2,f_3$ in Definition~\ref{def:nondegenerate} for the W-space.
-At each z at least one $R_zf_j$ is nonzero in $L^2(\mu_W)$, since a two-dimensional span cannot contain these three linearly independent functions.
-Choose the smallest index maximizing $\|R_zf_j\|_{L^2(\mu_W)}$ and set $h_z=R_zf_j$ for that index.
-The integrals defining the three norms are measurable in z, so this finite selection is measurable.
-It is uniformly bounded, has zero conditional integral, and is nonzero on a positive-measure set.
+\emph{Construction of $h$.}
+For a bounded measurable function $f$ on $\gW$ let
+\[
+R_zf:=f-\int f\,\dd\mu_W
+-\sigma_z^{-2}\Big(\int f\,\big(F_z-\bar F_z\big)\,\dd\mu_W\Big)\big(F_z-\bar F_z\big),
+\]
+the residual of the projection of $f$ in $L^2(\mu_W)$ on the span of the orthogonal functions $1$ and
+$F_z-\bar F_z$. Thus $\int R_zf\,\dd\mu_W=0$ and $\int (R_zf)\,F_z\,\dd\mu_W=0$, and, since $\sigma_z^2\ge c$ and
+the functions $F_z$ are uniformly bounded, there is a constant $C_R$ such that $|R_zf|\le C_R$ for all $z$ and all
+$f$ with $\|f\|_\infty\le1$.
+Let $f_1,f_2,f_3$ be functions as in Definition~\ref{def:nondegenerate} for the $3$-nondegenerate space
+$(\gW,\mu_W)$; dividing each of them by $1+\sum_i|f_i|$, we may take them bounded by one. They are linearly independent in
+$L^2(\mu_W)$, because a nonzero linear combination of them that vanished $\mu_W$-almost everywhere would vanish on a
+set of positive measure. For every $z$ they therefore do not all belong to the span of $1$ and $F_z-\bar F_z$,
+which has dimension two; that is, $R_zf_j\neq0$ in $L^2(\mu_W)$ for some $j\in\{1,2,3\}$. Let $j(z)$ be the
+smallest such $j$, and let
+\[
+h(z,w):=C_R^{-1}\,\big(R_zf_{j(z)}\big)(w).
+\]
+By Fubini's theorem, $\hat\eta(z)$, $\bar F_z$, $\sigma_z^2$, the coefficients in the definition of $R_zf_j$ and
+the norms $\|R_zf_j\|_{L^2(\mu_W)}$ are measurable functions of $z$, so that $h$ is measurable on $\gO$. It takes
+values in $[-1,1]$, it satisfies $\int h(z,w)\,\dd\mu_W(w)=0$ for all $z$ and
+\eqref{eq:invariant-direction-orthogonal}, and $h(z,\cdot)\neq0$ in $L^2(\mu_W)$ for every $z$.
 
-Define the joint direction density $h(z,w)=\hat p_Z(z)h_z(w)$.
-It has zero marginal on Z and zero total mass, is bounded, and is nonzero.
-The interior condition on the anchor conditional density makes $\hat p(w\mid z)+th_z(w)$ feasible for a common sufficiently small two-sided interval.
-Equation \eqref{eq:invariant-direction-equiv} proves invariance, with $H_Z=0$ in the no-shift coupling.
-The identical construction applies to a ratio representation of gamma.
-This proves the stated invariance conclusion; no target-curvature conclusion is inferred from nuisance nonconstancy.
+\emph{Conclusion.}
+Let $H_0$ be the signed measure $H$ of the first step for this function $h$, with density
+$h_0(z,w):=\hat p_Z(z)\,h(z,w)$. This
+density is bounded, because $\hat p_Z$ is bounded; it is not $\mu$-almost everywhere zero, because
+$\int h_0^2\,\dd\mu=\int\hat p_Z(z)^2\,\|h(z,\cdot)\|_{L^2(\mu_W)}^2\,\dd\mu_Z(z)>0$; and its integral with
+respect to $\mu_W$ vanishes for every $z$, so that the $Z$-marginal of $H_0$ is zero. By the first step, for all
+$|t|\le t_1$ the law $\hat P+tH_0$ is $\gM$-feasible and $\eta(\cdot;\hat P+tH_0)=\eta(\cdot;\hat P)$
+$\hat P_Z$-almost everywhere.
+\end{proof}

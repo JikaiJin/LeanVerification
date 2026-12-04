@@ -1,95 +1,57 @@
-We write $\gamma_0:=\gamma(\cdot;P_0)$ and $\alpha_0(\cdot):=\alpha(\cdot;P_0,Q_0)$ for the true nuisance functions in the
-covariate shift setting. Recall that the target parameter is
-\[
-\chi(P_0,Q_0)=\E_{Q_0}\big[m_1(Z,\gamma_0)\big].
-\]
-Since $\gamma_0$ satisfies the first-order optimality condition \eqref{eq:first-order-optimality-cond} under the training law
-$P_0$, we have
-\[
-\E_{P_0}\big[\rho(O,\gamma_0(Z))\mid Z\big]=0
-\qquad\text{almost surely,}
-\]
-hence
+\begin{proof}
+Write $\gamma_0:=\gamma(\cdot;P_0)$ and $\alpha_0:=\alpha(\cdot;P_0,Q_0)$, and abbreviate $\nu_m(\cdot;P_0,Q_0)$
+and $\nu_\rho(\cdot;P_0)$ to $\nu_m$ and $\nu_\rho$. By condition (i), the summands of the two averages in
+\eqref{eq:dml-estimator} have finite second moments, and the mean of $\hat\chi$ is
 \begin{equation}
-    \label{eq:upper-bound-general-1}
-    \chi(P_0,Q_0)
-    =
-    \E_{Q_0}\big[m_1(Z,\gamma_0)\big]
-    +
-    \E_{P_0}\big[\alpha_0(Z)\,\rho(O,\gamma_0(Z))\big].
-\end{equation}
-
-Define the intermediate (population) quantity
-\begin{equation}
-    \label{eq:upper-bound-general-2}
-    \tilde{\chi}
-    =
+    \label{eq:upper-bound-general-4}
+    \bar\chi
+    :=
     \E_{Q_0}\big[m_1(Z,\hat{\gamma})\big]
     +
-    \E_{P_0}\big[\alpha_0(Z)\,\rho(O,\hat{\gamma}(Z))\big].
+    \E_{P_0}\big[\hat{\alpha}(Z)\,\rho(O,\hat{\gamma}(Z))\big].
 \end{equation}
-Then
+
+\emph{Bias.}
+Since $m_1(z,\cdot)$ is linear and $\hat\gamma-\gamma_0\in\mathcal H$, the identity \eqref{eq:riesz-representer} and
+the definition of $\alpha_0$ in \eqref{eq:weighted-riesz}, by which $\nu_m=-\alpha_0\nu_\rho$, give
+\begin{align*}
+\E_{Q_0}\big[m_1(Z,\hat\gamma)\big]-\chi(P_0,Q_0)
+&=\E_{P_0}\big[\nu_m(Z)\{\hat\gamma(Z)-\gamma_0(Z)\}\big]\\
+&=-\E_{P_0}\big[\alpha_0(Z)\,\nu_\rho(Z)\{\hat\gamma(Z)-\gamma_0(Z)\}\big].
+\end{align*}
+Moreover, $\E_{P_0}[\rho(O,\hat\gamma(Z))\mid Z]=\bar\rho(Z,\hat\gamma(Z))$. Hence
 \begin{equation}
     \label{eq:upper-bound-general-3}
     \begin{aligned}
-        |\tilde{\chi}-\chi(P_0,Q_0)|
-        &= \Big|\E_{Q_0}\Big[m_1(Z,\hat{\gamma}) - m_1(Z,\gamma_0)\Big]
-        + \E_{P_0}\Big[\alpha_0(Z)\big\{\rho(O,\hat{\gamma}(Z))-\rho(O,\gamma_0(Z))\big\}\Big]\Big|\\
-        &= \Big|\E_{P_0}\Big[\big\{\hat{\gamma}(Z)-\gamma_0(Z)\big\}\nu_m(Z;P_0,Q_0)
-        + \alpha_0(Z)\big\{\rho(O,\hat{\gamma}(Z))-\rho(O,\gamma_0(Z))\big\}\Big]\Big|\\
-        &= \Big|\E_{P_0}\Big[\alpha_0(Z)\Big\{\rho(O,\hat{\gamma}(Z))-\rho(O,\gamma_0(Z))
-        - \nu_\rho(Z;P_0)\big(\hat{\gamma}(Z)-\gamma_0(Z)\big)\Big\}\Big]\Big|\\
-        &= \Big|\E_{P_0}\Big[\alpha_0(Z)\,\E_{P_0}\Big[\rho(O,\hat{\gamma}(Z))-\rho(O,\gamma_0(Z))
-        - \nu_\rho(Z;P_0)\big(\hat{\gamma}(Z)-\gamma_0(Z)\big)\,\Big|\, Z\Big]\Big]\Big|\\
-        &\le A\,\E_{P_0}\Big[\Big|\E_{P_0}\Big[\rho(O,\hat{\gamma}(Z))-\rho(O,\gamma_0(Z))
-        - \nu_\rho(Z;P_0)\big(\hat{\gamma}(Z)-\gamma_0(Z)\big)\,\Big|\, Z\Big]\Big|\Big]\\
-        &\le A\, C_{\rho,2}\,\|\hat{\gamma}(Z)-\gamma_0(Z)\|_{P_{0,Z},2}^2\\
-        &\le A\, C_{\rho,2}\,\eps_{N,\gamma}^2.
+        \bar\chi-\chi(P_0,Q_0)
+        ={}& \E_{P_0}\big[\{\hat\alpha(Z)-\alpha_0(Z)\}\,\bar\rho(Z,\hat\gamma(Z))\big]\\
+        &+ \E_{P_0}\Big[\alpha_0(Z)\Big\{\bar\rho(Z,\hat\gamma(Z))-\nu_\rho(Z)\big\{\hat\gamma(Z)-\gamma_0(Z)\big\}\Big\}\Big].
     \end{aligned}
 \end{equation}
-Here the second equality uses the linearity of $\gamma\mapsto \E_{Q_0}[m_1(Z,\gamma)]$ together with the cross-population
-Riesz representation \eqref{eq:riesz-representer}, and the third equality uses
-$\nu_m(z;P_0,Q_0)=-\alpha_0(z)\nu_\rho(z;P_0)$ (by definition of $\alpha_0$ in \eqref{eq:weighted-riesz}).
-The penultimate inequality is exactly the (conditional) second-order remainder bound
-\eqref{eq:def-2nd-order-effect-rho-equiv} defining $C_{\rho,2}$.
+By \eqref{eq:first-order-optimality-cond}, $\bar\rho(z,\gamma_0(z))=0$ for $P_{0,Z}$-almost every $z$, so that
+condition (ii) gives $|\bar\rho(z,\hat\gamma(z))|\le C_{\rho,1}|\hat\gamma(z)-\gamma_0(z)|$. By the Cauchy--Schwarz
+inequality and condition (iv), the first term on the right-hand side of \eqref{eq:upper-bound-general-3} is at most
+$C_{\rho,1}\,\eps_{n,\gamma}\eps_{n,\alpha}$ in absolute value. Since $|\alpha_0|\le A$, conditions (iii) and (iv)
+bound the second term by $A\,C_{\rho,2}\,\eps_{n,\gamma}^2$.
 
-\medskip
-
-On the other hand, define the population analogue of the empirical estimator \eqref{eq:dml-estimator}:
-\begin{equation}
-    \label{eq:upper-bound-general-4}
-    \chi'
-    =
-    \E_{Q_0}\big[m_1(Z,\hat{\gamma})\big]
-    +
-    \E_{P_0}\big[\hat{\alpha}(Z)\rho(O,\hat{\gamma}(Z))\big].
-\end{equation}
-Conditioning on the nuisance estimators under sample splitting, the two empirical averages have the population means in $\chi'$.
-Their summands have second moments at most $C_m^2$ and $A^2C_{\rho,0}^2$, respectively. Therefore, by Chebyshev's inequality applied to each average and a union bound, we obtain that
+\emph{Sampling error.}
+The summands of the first average in \eqref{eq:dml-estimator} are i.i.d.\ and bounded by $C_m$ in absolute value,
+and those of the second are i.i.d.\ with second moment at most $A^2C_{\rho,0}^2$. By Chebyshev's inequality, with
+probability at least $1-\delta/2$ the first average differs from its mean by at most
+$(2/\delta)^{1/2}C_m\,n^{-1/2}$, and with probability at least $1-\delta/2$ the second differs from its mean by at
+most $(2/\delta)^{1/2}A\,C_{\rho,0}\,n^{-1/2}$. The two events hold together with probability at least $1-\delta$,
+whatever the dependence between the two samples, and on their intersection
 \begin{equation}
     \label{eq:upper-bound-general-5}
-    |\chi' - \hat{\chi}| \le C_\delta\big(C_m + A C_{\rho,0}\big)N^{-1/2}
+    |\hat{\chi}-\bar\chi| \le (2/\delta)^{1/2}\big(C_m + A\, C_{\rho,0}\big)\,n^{-1/2}.
 \end{equation}
-with probability at least $1-\delta$, where one may take $C_\delta=(2/\delta)^{1/2}$.
+Together with the two bounds on the terms of \eqref{eq:upper-bound-general-3}, this gives
+\eqref{eq:upper-bound-general}.
 
-\medskip
-
-Finally,
-\begin{equation}
-    \label{eq:upper-bound-general-6}
-    \begin{aligned}
-        |\chi' - \tilde{\chi}|
-        &= \Big|\E_{P_0}\big[(\hat{\alpha}(Z) - \alpha_0(Z))\,\rho(O,\hat{\gamma}(Z))\big]\Big|\\
-        &= \Big|\E_{P_0}\big[(\hat{\alpha}(Z) - \alpha_0(Z))\big\{\rho(O,\hat{\gamma}(Z))-\rho(O,\gamma_0(Z))\big\}\big]\Big|\\
-        &= \Big|\E_{P_0}\big[(\hat\alpha-\alpha_0)(Z)
-        \{\bar\rho(Z,\hat\gamma(Z))-\bar\rho(Z,\gamma_0(Z))\}\big]\Big|\\
-        &\le C_{\rho,1}\,\E_{P_0}\big[|\hat{\alpha}(Z) - \alpha_0(Z)|\cdot|\hat{\gamma}(Z)-\gamma_0(Z)|\big]\\
-        &\le C_{\rho,1}\,\|\hat{\alpha}(Z) - \alpha_0(Z)\|_{P_{0,Z},2}\,\|\hat{\gamma}(Z)-\gamma_0(Z)\|_{P_{0,Z},2}\\
-        &\le C_{\rho,1}\,\eps_{N,\alpha}\eps_{N,\gamma}.
-    \end{aligned}
-\end{equation}
-The second equality uses $\E_{P_0}[\rho(O,\gamma_0(Z))\mid Z]=0$ and the fact that $\hat{\alpha}(Z)-\alpha_0(Z)$ is
-$Z$-measurable. The bound uses the Lipschitz property of the conditional score mean $\bar\rho$, so no pointwise Lipschitz condition on the individual score is needed.
-
-Combining \eqref{eq:upper-bound-general-3}, \eqref{eq:upper-bound-general-5} and \eqref{eq:upper-bound-general-6} yields the
-desired upper bound and concludes the proof.
+\emph{Affine scores.}
+If $a\mapsto\rho(o,a)$ is affine for every $o\in\gO$, then $a\mapsto\bar\rho(z,a)$ is affine. For
+$P_{0,Z}$-almost every $z$ this function vanishes at $a=\gamma_0(z)$, by \eqref{eq:first-order-optimality-cond},
+and its slope is $\nu_\rho(z)$, by \eqref{eq:weighted-riesz}. Hence
+$\bar\rho(z,a)=\nu_\rho(z)\{a-\gamma_0(z)\}$ for all $a\in\R$, and the left-hand side of
+\eqref{eq:def-2nd-order-effect-rho-equiv} is zero.
+\end{proof}

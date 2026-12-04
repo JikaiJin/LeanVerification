@@ -1,0 +1,213 @@
+This section proves the theorems of Section~\ref{sec:examples}.
+Theorems~\ref{thm:ate}, \ref{thm:att}, \ref{thm:wad}, \ref{thm:ape} and~\ref{thm:ds} are deduced from Theorem~\ref{thm:main-mixed-bias}, and Theorems~\ref{thm:lod} and~\ref{thm:eqd} from Theorem~\ref{thm:main}; Theorem~\ref{thm:plm-numerator} is proved directly.
+Assumption~\ref{asmp:examples} is in force in Sections~\ref{subsec:examples-common}--\ref{sec:proof:eqd}.
+
+\subsection{Setting and common lemmas}
+\label{subsec:examples-common}
+
+For a law $P\ll\mu$ we write $p$ for its density, and $\hat p$ for the density of the anchor $\hat P$.
+A subscript denotes the density of a marginal, as in $p_X$ and $p_Z$, also when $p$ is an integrable function that is not a probability density, and the $Z$-marginal of a signed measure $G$ on $\gO$ is denoted by $G_Z$.
+As in Section~\ref{subsec:slices}, a direction $U=(G,K)$ has the densities $g$ and $k$.
+Integrals with respect to $x$ are over $\gX=[0,1]^{d_X}$.
+
+\paragraph{Smoothness.}
+The first three lemmas are stated in the setting of Section~\ref{subsec:slices}, for an arbitrary model $\gP_0$, anchor $(\hat P,\hat Q)\in\gP_0$ and norm $\|\cdot\|_{\mathcal T}$ that satisfies \eqref{eq:direction-norm}.
+The first one reduces Assumption~\ref{asmp:cond-prob-functional}(ii) and Assumption~\ref{asmp:regularity}(ii) to the smoothness of the integrand in \eqref{eq:target-slice-integral}.
+
+\begin{lemma}[Smoothness of the functional]
+\label{lem:ex-smooth}
+Suppose that $\mu_{Z_1}$ is a finite measure, that $\mathcal T$ contains every feasible joint perturbation at $(\hat P,\hat Q)$, and that $\Phi$ is a real-valued function on $\gZ_1\times L^1(\mu_{Z_2}\otimes\mu_W)\times L^1(\mu_{Z_2})$ such that \eqref{eq:target-slice-integral} holds for every $(P,Q)\in\gP_0$, with a $\mu_{Z_1}$-integrable integrand.
+Suppose further that there exist constants $r>0$ and $C<\infty$ such that, for every $(P,Q)\in\mathcal N_r$, with densities $(p,q)$, all directions $U_1,U_2,U_3\in\mathcal T$ with $\|U_i\|_{\mathcal T}\le1$, with densities $(g_i,k_i)$, and $\mu_{Z_1}$-almost every $z_1$, the function
+\[
+t=(t_1,t_2,t_3)\ \mapsto\ \Phi\Big(z_1,\Big(p+\sum_{i=1}^3t_ig_i\Big)_{z_1},\Big(q+\sum_{i=1}^3t_ik_i\Big)_{z_1}\Big)
+\]
+is three times continuously differentiable on $\{t\in\R^3:|t_1|+|t_2|+|t_3|<r\}$, with all partial derivatives of orders one, two and three bounded in absolute value by $C$.
+Then Assumption~\ref{asmp:cond-prob-functional}(ii) holds, and Assumption~\ref{asmp:regularity}(ii) holds with this $r$ and $C_{\chi,2}=C_{\chi,3}=C\mu_{Z_1}(\gZ_1)$.
+\end{lemma}
+
+\begin{proof}
+Let $(P,Q)\in\mathcal N_r$ and $U_0,U_1\in\mathcal T$, with densities $(g_0,k_0)$ and $(g_1,k_1)$, and write
+$\phi_{z_1}(s,t):=\Phi(z_1,(p+sg_0+tg_1)_{z_1},(q+sk_0+tk_1)_{z_1})$.
+Writing $U_i=\|U_i\|_{\mathcal T}E_i$ with $\|E_i\|_{\mathcal T}\le1$ and applying the hypothesis to the directions $E_0$, $E_1$ and $0$, we see that, for almost every $z_1$, the function $\phi_{z_1}$ is three times continuously differentiable on $\Omega:=\{(s,t):|s|\,\|U_0\|_{\mathcal T}+|t|\,\|U_1\|_{\mathcal T}<r\}$ and that
+$|\partial_s^i\partial_t^j\phi_{z_1}|\le C\|U_0\|_{\mathcal T}^i\|U_1\|_{\mathcal T}^j$ for $1\le i+j\le3$.
+Let $\Omega'\subseteq\Omega$ be an open set such that $(P,Q)+sU_0+tU_1\in\gP_0$ for all $(s,t)\in\Omega'$.
+On $\Omega'$, the function $(s,t)\mapsto\chi((P,Q)+sU_0+tU_1)$ is the integral of $\phi_{z_1}(s,t)$ over $z_1$, by \eqref{eq:target-slice-integral}.
+Since $\mu_{Z_1}$ is finite and the derivatives of $\phi_{z_1}$ are bounded, the dominated convergence theorem shows that this function is twice continuously differentiable on $\Omega'$ and that its partial derivatives of orders one and two are the integrals over $z_1$ of the corresponding derivatives of $\phi_{z_1}$.
+For $(P,Q)=(\hat P,\hat Q)$ this is the second part of Assumption~\ref{asmp:cond-prob-functional}(ii), the directions that occur there being feasible joint perturbations and hence elements of $\mathcal T$.
+Applied at the pair $(P,Q)+s_0U_0+t_0U_1$, for each interior point $(s_0,t_0)$ of the set of all $(s,t)$ for which $(P,Q)+sU_0+tU_1\in\mathcal N_r$, it gives the differentiability required in Assumption~\ref{asmp:regularity}(ii), and it gives
+$|\chi''(P,Q)[U_0,U_1]|\le C\mu_{Z_1}(\gZ_1)\|U_0\|_{\mathcal T}\|U_1\|_{\mathcal T}$ if the origin is such a point.
+
+For the last bound of Assumption~\ref{asmp:regularity}(ii), let $U\in\mathcal T$, with densities $(g,k)$, satisfy $\|U\|_{\mathcal T}\le r$ and $(P,Q)+uU\in\mathcal N_r$ for all $u\in[0,1]$, and let $\zeta_{z_1}(u)$ be the derivative $\partial_s\partial_t$ at $s=t=0$ of
+$\Phi(z_1,(p+ug+sg_0+tg_1)_{z_1},(q+uk+sk_0+tk_1)_{z_1})$.
+The hypothesis, applied at the pair $(P,Q)+U/2$ and to $U$, $U_0$ and $U_1$ as above, shows that $\zeta_{z_1}$ is differentiable at every $u$ with $|u-1/2|\,\|U\|_{\mathcal T}<r$, hence at every $u\in[0,1]$, and that $|\zeta_{z_1}'(u)|\le C\|U\|_{\mathcal T}\|U_0\|_{\mathcal T}\|U_1\|_{\mathcal T}$ there.
+By the mean value theorem,
+$|\zeta_{z_1}(1)-\zeta_{z_1}(0)|\le C\|U\|_{\mathcal T}\|U_0\|_{\mathcal T}\|U_1\|_{\mathcal T}$ for almost every $z_1$.
+By the first part of the proof, $\chi''((P,Q)+U)[U_0,U_1]$ and $\chi''(P,Q)[U_0,U_1]$ are the integrals over $z_1$ of $\zeta_{z_1}(1)$ and of $\zeta_{z_1}(0)$, and the bound follows.
+\end{proof}
+
+In the examples with a binary outcome, the nuisance functions and the functional are explicit functions of finitely many linear functionals of the densities, and the hypotheses of Lemma~\ref{lem:ex-smooth} are verified by means of the following lemma.
+
+\begin{lemma}[Functions of finitely many linear functionals of the slices]
+\label{lem:ex-composite}
+Suppose that $\mu_{Z_1}$ and $\mu_{Z_2}$ are finite measures and that $\mathcal T$ contains every feasible joint perturbation at $(\hat P,\hat Q)$.
+Let $J\ge1$ be an integer, $r>0$, $\mathcal K\subset\R^J$ a compact convex set and $\mathcal G\subseteq\R^J$ an open set that contains $\mathcal K$, and suppose that the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item $\Xi=(\Xi_1,\ldots,\Xi_J)$ is a linear map from $L^\infty(\mu)\times L^\infty(\mu_Z)$ to the bounded measurable functions from $\gZ$ to $\R^J$ such that $\|\Xi(g,k)\|_\infty\le C_\Xi\max\{\|g\|_\infty,\|k\|_\infty\}$ for a constant $C_\Xi$, and such that, for $\mu_{Z_1}$-almost every $z_1$, the function $z_2\mapsto\Xi(g,k)(z_1,z_2)$ depends on $(g,k)$ only through the slices $g_{z_1}$ and $k_{z_1}$.
+\item $F_\gamma$, $F_\alpha$ and $F_\chi$ are measurable real functions of $(z,v)\in\gZ\times\mathcal G$ that are three times continuously differentiable in $v$ and, together with their partial derivatives of orders one to three in $v$, bounded on $\gZ\times\mathcal K$; and $F_\gamma(z,v)$ depends on $v$ only through coordinates $v_j$ for which $\Xi_j(g,k)$ does not depend on $k$.
+\item For every $(P,Q)\in\gP_0$, with densities $(p,q)$, and $\mu_Z$-almost every $z$,
+\[
+\gamma(z;P)=F_\gamma\big(z,\Xi(p,q)(z)\big),\qquad
+\alpha(z;P,Q)=F_\alpha\big(z,\Xi(p,q)(z)\big),
+\]
+\[
+\chi(P,Q)=\int_{\gZ}F_\chi\big(z,\Xi(p,q)(z)\big)\,\dd\mu_Z(z),
+\]
+and $\Xi(p',q')$ takes its values in $\mathcal K$ for all $p'\in L^\infty(\mu)$ and $q'\in L^\infty(\mu_Z)$ with $\|p'-p\|_\infty\le r$ and $\|q'-q\|_\infty\le r$.
+\end{enumerate}
+Then Assumption~\ref{asmp:cond-prob-functional} holds, and Assumption~\ref{asmp:regularity} holds with the given $r$.
+\end{lemma}
+
+\begin{proof}
+By (a), the function $\Xi(p,q)(z_1,\cdot)$ is determined by $z_1$ and the slices of $p$ and $q$ at $z_1$, and by them alone.
+With (b) and (c), this gives the representations of Assumption~\ref{asmp:cond-prob-functional}(i), that of $\gamma$ involving only the slice of $p$, and it gives \eqref{eq:target-slice-integral} for a function $\Phi$ such that
+$\Phi(z_1,p'_{z_1},q'_{z_1})=\int F_\chi(z,\Xi(p',q')(z))\,\dd\mu_{Z_2}(z_2)$ whenever $\Xi(p',q')$ takes its values in $\mathcal K$.
+Let $(P,Q)\in\mathcal N_r$, let $U_1,U_2,U_3\in\mathcal T$ satisfy $\|U_i\|_{\mathcal T}\le1$, and let $|t_1|+|t_2|+|t_3|<r$.
+By \eqref{eq:direction-norm}, the densities $p+\sum_it_ig_i$ and $q+\sum_it_ik_i$ differ from $p$ and $q$ by at most $r$ in supremum norm, so that
+$v_t(z):=\Xi(p,q)(z)+\sum_it_i\,\Xi(g_i,k_i)(z)$ lies in $\mathcal K$, and it is an affine function of $t$ whose coefficients are bounded by $C_\Xi$.
+By the chain rule, $t\mapsto F_\chi(z,v_t(z))$ is three times continuously differentiable, with partial derivatives of orders one to three bounded by a constant that depends only on $J$, $C_\Xi$ and the bounds in (b).
+Integration over $z_2$, with differentiation under the integral sign, shows that the hypotheses of Lemma~\ref{lem:ex-smooth} hold, which gives Assumption~\ref{asmp:cond-prob-functional}(ii) and Assumption~\ref{asmp:regularity}(ii).
+If $U=(G,K)\in\mathcal T$ satisfies $\|U\|_{\mathcal T}\le r$ and $(P,Q)+U\in\mathcal N_r$, then $\Xi(p,q)(z)$ and $\Xi(p+g,q+k)(z)$ belong to the convex set $\mathcal K$ and differ by at most $C_\Xi\|U\|_{\mathcal T}$ in each coordinate.
+The mean value theorem, applied to $F_\gamma(z,\cdot)$ and $F_\alpha(z,\cdot)$, therefore bounds $|\gamma(z;P+G)-\gamma(z;P)|$ and $|\alpha(z;P+G,Q+K)-\alpha(z;P,Q)|$ by a constant multiple of $\|U\|_{\mathcal T}$ for almost every $z$, which implies \eqref{eq:nuisance-lipschitz}.
+\end{proof}
+
+\paragraph{Modulation closure.}
+The next lemma gives the $Z_1$-modulation closure required in Assumptions~\ref{asmp:main} and~\ref{asmp:alpha-direction}.
+
+\begin{lemma}[Modulation closure]
+\label{lem:ex-feasible}
+Let $\mathcal T_0$ be a linear subspace of $\mathcal T$ such that $U^\psi\in\mathcal T_0$ for every $U\in\mathcal T_0$ and every sign function $\psi$ for which $U^\psi$ is a direction, and suppose that there exists $r_0>0$ such that $(\hat P,\hat Q)+U\in\gP_0$ for every $U\in\mathcal T_0$ with $\|U\|_{\mathcal T}\le r_0$.
+Then any directions $U_1,\ldots,U_j\in\mathcal T_0$, not all zero, are $Z_1$-modulation closed at $(\hat P,\hat Q)$ with every radius $\bar t\le r_0/(\|U_1\|_{\mathcal T}+\cdots+\|U_j\|_{\mathcal T})$.
+In particular, $(\hat P,\hat Q)+tU\in\gP_0$ for every nonzero $U\in\mathcal T_0$ and all $|t|\le r_0/\|U\|_{\mathcal T}$.
+\end{lemma}
+
+\begin{proof}
+Let $t_1,\ldots,t_j\in[-\bar t,\bar t]$ and let $\psi$ be a sign function for which $U_1^\psi,\ldots,U_j^\psi$ are directions.
+Then $U:=\sum_it_iU_i^\psi$ belongs to $\mathcal T_0$, and
+$\|U\|_{\mathcal T}\le\sum_i|t_i|\,\|U_i^\psi\|_{\mathcal T}=\sum_i|t_i|\,\|U_i\|_{\mathcal T}\le r_0$ by \eqref{eq:direction-norm}.
+Hence $(\hat P,\hat Q)+U\in\gP_0$.
+The last assertion is the case $j=1$ and $\psi\equiv1$.
+\end{proof}
+
+\paragraph{Application of the general theorems.}
+Each of the seven proofs that use Theorem~\ref{thm:main-mixed-bias} or Theorem~\ref{thm:main} specifies a model $\gP_0$, an anchor and a space $\mathcal T$ of directions with its norm, and verifies the conditions of the theorem.
+Except in the proof of Theorem~\ref{thm:att}, there is no covariate shift and the choices are as follows.
+The model is the one over which the class of the theorem is defined in Section~\ref{sec:examples}: the set of the pairs $(P,P_Z)$ such that $b_0/2\le p\le2b_1$ and $p$ satisfies the smoothness restrictions, if any, of that class.
+As there, a pair $(P,P_Z)$ is identified with the law $P$; the anchor is $\hat P$, and its derivatives \eqref{eq:target-derivatives} are written $\chi'(\hat P)[U]$ and $\chi''(\hat P)[U_0,U_1]$.
+The anchored class \eqref{eq:candidate-distribution} is then the class of the theorem, and the risk in the theorem, for which only the training sample is observed, is at least the risk \eqref{eq:cs-minimax-risk} over this class.
+The theorem therefore follows from the general theorem, which bounds the latter risk from below, with the same constants $c$ and $\eps_0$.
+
+The space $\mathcal T$ consists of the directions of the form $(G,G_Z)$, restricted in Sections~\ref{sec:proof:wad} and~\ref{sec:proof:eqd} to densities $g$ with the smoothness of the class.
+By Remark~\ref{rem:no-shift-coupling}, it contains every feasible joint perturbation at the anchor.
+Unless a proof specifies another norm, $\|U\|_{\mathcal T}:=\|g\|_\infty+\|k\|_\infty$, which satisfies \eqref{eq:direction-norm}, again by Remark~\ref{rem:no-shift-coupling}.
+In each of these six proofs, $\hat p_Z=\int\hat p\,\dd\mu_W\ge b_0$, so that Assumption~\ref{asmp:density-bounded} holds with the constant $b_0$; the reference measure of the slicing covariate is Lebesgue measure on a cube, so that Assumption~\ref{asmp:cond-space-nontrivial} holds by the remark that follows Definition~\ref{def:nondegenerate}; and Lemma~\ref{lem:ex-feasible} is applied with $\mathcal T_0=\mathcal T$ and a number $r_0>0$ such that
+\begin{equation}
+\label{eq:ex-r0}
+\hat P+G\ \text{is a law of the model for every } U=(G,G_Z)\in\mathcal T \text{ with } \|U\|_{\mathcal T}\le r_0 .
+\end{equation}
+When the model has no smoothness restriction and the norm is the one just given, \eqref{eq:ex-r0} holds with $r_0=b_0/2$: if $G(\gO)=0$ and $\|g\|_\infty\le b_0/2$, then $\hat p+g$ is a probability density with values in $[b_0/2,\,b_1+b_0/2]\subseteq[b_0/2,2b_1]$.
+
+\paragraph{Regression with a binary outcome.}
+In the six proofs of Sections~\ref{sec:proof:ate}--\ref{sec:proof:lod} the outcome $Y$ is binary, and the nuisance function $\gamma$ is a function of the regression of $Y$ on the other coordinates of the observation.
+We write $\bar Z$ for these coordinates; $\bar Z=Z$ except in the proof of Theorem~\ref{thm:att}, where $\bar Z=(X,D)$ and $Z=X$.
+The directions of Assumptions~\ref{asmp:main} and~\ref{asmp:alpha-direction} are of the two kinds described in the following lemma: the first changes the law of $\bar Z$ and not the regression, and the second changes the regression and not the law of $\bar Z$.
+
+\begin{lemma}[Two directions for a regression with a binary outcome]
+\label{lem:ex-binary}
+Let $O=(\bar Z,Y)$ with $Y\in\{0,1\}$ and $\mu=\mu_{\bar Z}\otimes\mu_Y$, where $\mu_Y$ is the counting measure.
+For a law $P$ of $O$ with a positive density $p$, let $p_{\bar Z}(\bar z):=p(\bar z,0)+p(\bar z,1)$ and $\bar\gamma(\bar z;P):=p(\bar z,1)/p_{\bar Z}(\bar z)=\E_P[Y\mid \bar Z=\bar z]$.
+Let $\sigma$, $\beta$ and $\beta_{\mathrm{LC}}$ be bounded measurable real functions on the space of $\bar Z$, with $\int\sigma\,\dd\mu_{\bar Z}=0$.
+Let $G^{\bar Z}_\sigma$ and $G^Y_\beta$ be the signed measures with the densities
+\[
+g^{\bar Z}_\sigma(\bar z,y):=\sigma(\bar z)\,\frac{\hat p(\bar z,y)}{\hat p_{\bar Z}(\bar z)},
+\qquad
+g^Y_\beta(\bar z,y):=(2y-1)\,\beta(\bar z),
+\]
+let $G^Y_{\beta_{\mathrm{LC}}}$ be defined in the same way as $G^Y_\beta$, and let $P_{s,t}:=\hat P+sG^{\bar Z}_\sigma+tG^Y_\beta$.
+\begin{enumerate}[label=(\roman*)]
+\item The $\bar Z$-marginal of $G^{\bar Z}_\sigma$ has the density $\sigma$, and the $\bar Z$-marginal of $G^Y_\beta$ is zero. For all real $s$ and $t$ such that the density of $P_{s,t}$ is positive, $P_{s,t}$ is a law, the density of $\bar Z$ under $P_{s,t}$ is $\hat p_{\bar Z}+s\sigma$, and
+\[
+\bar\gamma(\bar z;P_{s,t})=\bar\gamma(\bar z;\hat P)+\frac{t\,\beta(\bar z)}{\hat p_{\bar Z}(\bar z)+s\,\sigma(\bar z)} .
+\]
+\item Suppose that $\bar Z=Z$ and that there is no covariate shift, in the setting described above, and that, for every law $P$ of the model, $\gamma(\cdot;P)$ is determined by $\bar\gamma(\cdot;P)$ and $\alpha(\cdot;P)$ is determined by $P_Z$.
+Suppose further that the directions
+\[
+U_\sigma:=\big(G^{\bar Z}_\sigma,(G^{\bar Z}_\sigma)_Z\big),
+\qquad
+U_\beta:=\big(G^Y_\beta,0\big),
+\qquad
+U_{\mathrm{LC}}:=\big(G^Y_{\beta_{\mathrm{LC}}},0\big)
+\]
+belong to $\mathcal T$ and are not all zero, and let $\bar t:=r_0/(\|U_\sigma\|_{\mathcal T}+\|U_\beta\|_{\mathcal T}+\|U_{\mathrm{LC}}\|_{\mathcal T})$, with $r_0$ as in \eqref{eq:ex-r0}.
+Then parts (i) and (ii) of Assumption~\ref{asmp:main} hold with this $\bar t$ and
+\[
+(G_0,K_0):=U_\sigma,\qquad (G_1,K_1):=U_\beta,\qquad (G_{\mathrm{LC}},K_{\mathrm{LC}}):=U_{\mathrm{LC}} .
+\]
+Moreover, $\alpha(\cdot;\hat P+tG^Y_\beta)=\alpha(\cdot;\hat P)$ for all $|t|\le\bar t$, the direction $U_\beta$ alone is $Z_1$-modulation closed at the anchor with radius $\bar t$, and $P_{s,t}$ is a law of the model for all $|s|,|t|\le\bar t$.
+\item Suppose in addition that $\rho(o,a)=y-a$ and that, for every law $P$ of the model, $\alpha(\cdot;P)$ is bounded and $\E_P[m_1(Z,h)]=\E_P[h(Z)\,\alpha(Z;P)]$ for every bounded measurable $h$. Then, for all $|s|,|t|\le\bar t$,
+\[
+\chi(P_{s,t})=\chi(P_{s,0})+t\int_{\gZ}\alpha(z;P_{s,0})\,\beta(z)\,\dd\mu_Z(z).
+\]
+Consequently,
+\begin{align*}
+\chi''(\hat P)[U_\sigma,U_\beta]&=\frac{\dd}{\dd s}\int_{\gZ}\alpha(z;P_{s,0})\,\beta(z)\,\dd\mu_Z(z)\Big|_{s=0},\\
+\chi'(\hat P)[U_{\mathrm{LC}}]&=\int_{\gZ}\alpha(z;\hat P)\,\beta_{\mathrm{LC}}(z)\,\dd\mu_Z(z),
+\end{align*}
+the first whenever the derivative on the right exists.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The statements on the marginals follow from $\sum_yg^{\bar Z}_\sigma(\bar z,y)=\sigma(\bar z)$ and $\sum_yg^Y_\beta(\bar z,y)=0$, and they imply that $P_{s,t}$ has total mass one.
+Its density at $(\bar z,1)$ is $\hat p(\bar z,1)\{\hat p_{\bar Z}(\bar z)+s\,\sigma(\bar z)\}/\hat p_{\bar Z}(\bar z)+t\,\beta(\bar z)$; dividing by $\hat p_{\bar Z}(\bar z)+s\,\sigma(\bar z)$ gives the formula.
+
+(ii) By (i), the three directions are of the form $(G,G_Z)$.
+Lemma~\ref{lem:ex-feasible} therefore shows that $U_\sigma$ and $U_\beta$ together, and $U_\beta$ alone, are $Z_1$-modulation closed with radius $\bar t$, and that $\hat P+tG^Y_{\beta_{\mathrm{LC}}}$ is a law of the model for all $|t|\le\bar t$; this is Assumption~\ref{asmp:main}(ii).
+With $\psi\equiv1$, the first of these statements shows that $P_{s,t}$ is a law of the model for $|s|,|t|\le\bar t$.
+Its density is therefore positive, and by (i) the laws $P_{s,0}$ have the regression $\bar\gamma(\cdot;\hat P)$ and the laws $P_{0,t}$ have the $Z$-marginal $\hat P_Z$.
+Hence $\gamma(\cdot;\hat P+sG^{\bar Z}_\sigma)=\gamma(\cdot;\hat P)$, which is Assumption~\ref{asmp:main}(i), and $\alpha(\cdot;\hat P+tG^Y_\beta)=\alpha(\cdot;\hat P)$.
+
+(iii) Here $\gamma=\bar\gamma$ and $\alpha=\nu_m$.
+By (i), the laws $P_{s,t}$ and $P_{s,0}$ have the same $Z$-marginal, with density $\hat p_Z+s\sigma\ge b_0$, and
+$\gamma(\cdot;P_{s,t})=\gamma(\cdot;P_{s,0})+t\,h$ with the bounded function $h:=\beta/(\hat p_Z+s\sigma)$.
+Since $m_1$ is linear in its second argument,
+$\chi(P_{s,t})-\chi(P_{s,0})=t\,\E_{P_{s,0}}[m_1(Z,h)]=t\,\E_{P_{s,0}}[h(Z)\,\alpha(Z;P_{s,0})]$, which is the stated integral.
+Hence $\partial_t\chi(P_{s,t})$ is this integral for all $|s|,|t|\le\bar t$, which gives the formula for the mixed derivative.
+The same identity with $s=0$ and $\beta_{\mathrm{LC}}$ in place of $\beta$ gives $\chi(\hat P+tG^Y_{\beta_{\mathrm{LC}}})=\chi(\hat P)+t\int\alpha(z;\hat P)\,\beta_{\mathrm{LC}}(z)\,\dd\mu_Z(z)$.
+\end{proof}
+
+In Sections~\ref{sec:proof:ate} and~\ref{sec:proof:wad}--\ref{sec:proof:lod} the directions are those of Lemma~\ref{lem:ex-binary}(ii), which belong to $\mathcal T$ by part (i) of the lemma when $\mathcal T$ consists of all directions of the form $(G,G_Z)$, and the $\alpha$-invariant direction of Assumption~\ref{asmp:alpha-direction} is $(H_0,L_0):=(G_1,K_1)$; the same choice is made in Section~\ref{sec:proof:att}.
+For Theorem~\ref{thm:lod}, condition~\ref{item:alpha-curvature} of that assumption then reduces to $\chi''(\hat P)[U_\beta,U_\beta]\neq0$.
+In the five proofs that use Theorem~\ref{thm:main-mixed-bias}, the companion direction is $(H_1,L_1):=(G_0,K_0)$.
+The two directions of condition~\ref{item:alpha-companion} are then those of Assumption~\ref{asmp:main}(ii), and its mixed derivative is the one of Assumption~\ref{asmp:main}(iii) with the two directions exchanged; the two are equal, because the functional is twice continuously differentiable along the two directions by Assumption~\ref{asmp:regularity}(ii).
+Condition~\ref{item:alpha-companion} thus follows from Assumption~\ref{asmp:main}.
+
+The other conditions of the general theorems are verified in the same way in the six proofs.
+In Lemma~\ref{lem:ex-composite} we take $J\in\{2,3\}$, $r:=b_0/4$ and $\mathcal G:=(0,\infty)^2\times\R^{J-2}$, and the first two coordinates of $\Xi(p,q)$ are the values of $p$ at $Y=0$ and at $Y=1$.
+A function that differs by at most $b_0/4$ from a density with values in $[b_0/2,2b_1]$ takes its values in $[b_0/4,3b_1]$, and the third coordinate, if there is one, is bounded by hypothesis (a) of the lemma, because the densities of the pairs of the model are uniformly bounded.
+The last condition in (c) therefore holds with $\mathcal K:=[b_0/4,3b_1]^2\times[-c_{\mathcal K},c_{\mathcal K}]^{J-2}$ for a suitable constant $c_{\mathcal K}$.
+The functions $F_\gamma$, $F_\alpha$ and $F_\chi$ are products of bounded measurable functions of $z$ and of infinitely differentiable functions of $v\in\mathcal G$, and $F_\gamma$ depends on $v_1$ and $v_2$ only, so that (b) holds.
+Each proof therefore gives only $\Xi$, with the constant $C_\Xi$, and the three functions.
+
+In Sections~\ref{sec:proof:ate} and~\ref{sec:proof:wad}--\ref{sec:proof:lod}, moreover, $W=Y$ and $\nu_\rho(\cdot;P)=-1$, by Section~\ref{subsec:auxiliary-nuisance} for the least-squares score and by Section~\ref{subsec:lod} for the logistic one.
+Each of these proofs exhibits, for every law $P$ of the model, a bounded function $\alpha(\cdot;P)$ such that
+\begin{equation}
+\label{eq:ex-riesz}
+\E_P\big[m_1(Z,h)\big]=\E_P\big[h(Z)\,\alpha(Z;P)\big]
+\qquad\text{for all } h\in L^2(P_Z).
+\end{equation}
+The Riesz representer in \eqref{eq:riesz-representer} then exists on $\mathcal H=L^2(P_Z)$ and is $\alpha(\cdot;P)$, which is therefore the auxiliary nuisance, so that the nuisance functions are defined at every pair of the model, as Section~\ref{subsec:general-setup} requires.
+For the least-squares score, $\rho_0(O)\,\alpha(Z;P)=Y\alpha(Z;P)$ is bounded, which is the integrability condition of Theorem~\ref{thm:main-mixed-bias}, and \eqref{eq:ex-riesz} with $h=\gamma(\cdot;P)$ gives
+\begin{equation}
+\label{eq:ex-chi-product}
+\chi(P)=\int_{\gZ}\gamma(z;P)\,\alpha(z;P)\,p_Z(z)\,\dd\mu_Z(z).
+\end{equation}

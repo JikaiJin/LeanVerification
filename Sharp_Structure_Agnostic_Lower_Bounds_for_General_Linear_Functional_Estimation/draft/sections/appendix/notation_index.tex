@@ -1,0 +1,87 @@
+\section{Notation}
+\label{sec:notation-index}
+
+The following table lists the notation that is used in more than one section, with the place where it is
+defined. A hat marks an estimate or the anchor. The letter $g$ has two uses: the outcome regression
+$g(x,d)=\E[Y\mid X=x,D=d]$ in the examples with a treatment $D$, and the density of the first component $G$ of a
+direction $(G,K)$.
+
+\begingroup
+% \small and not \footnotesize: at \footnotesize the class sets subscripts almost as large as the symbols.
+\renewcommand{\baselinestretch}{1}\small
+\setlength{\lineskip}{0pt}
+\setlength{\parskip}{0pt}
+% \nrow{symbol}{meaning}{place of definition}: one row of the table, set as a line of three top-aligned
+% boxes, so that the table can be broken between rows. \nhead{title}: heading of a group of rows.
+% Where a row has several groups of symbols separated by semicolons, the meanings and the places of definition
+% are given in the same order.
+\newcommand{\nrow}[3]{\par\noindent
+  \parbox[t]{\dimexpr0.25\textwidth-0.8em}{\raggedright\strut #1\strut}\hspace{0.8em}%
+  \parbox[t]{\dimexpr0.55\textwidth-0.8em}{\raggedright\strut #2\strut}\hspace{0.8em}%
+  \parbox[t]{0.20\textwidth}{\raggedright\strut #3\strut}\par}
+\newcommand{\nhead}[1]{\par\vspace{3pt}\noindent\strut\textit{#1}\par\nobreak}
+\newcommand{\nrule}{\par\nobreak\vspace{2pt}\hrule\nobreak\vspace{2pt}}
+
+\medskip
+\nrule
+\nrow{Symbol}{Meaning}{Defined in}
+\nrule
+\nhead{Observations and laws}
+\nrow{$O=(Z,W)$; $\mu=\mu_Z\otimes\mu_W$}{observation in $\gO=\gZ\times\gW$, with covariates $Z$ and outcome $W$; reference measure on $\gO$}{Section~\ref{subsec:problem-formulation}}
+\nrow{$P$, $Q$; $P_0$, $Q_0$}{a training law on $\gO$ and a target law on $\gZ$; the laws of the two samples}{Section~\ref{subsec:problem-formulation}}
+\nrow{$O_1,\dots,O_n$; $\tilde Z_1,\dots,\tilde Z_n$}{training sample from $P_0$; target sample of covariates from $Q_0$}{Section~\ref{subsec:problem-formulation}}
+\nrow{$P_Z$, $P_X$; $\E_P$}{laws of $Z$ and of $X$ under $P$; expectation under $P$}{Section~\ref{subsec:notations}}
+\nrow{$p$, $p_Z$, $p_X$, $q$}{densities of $P$, $P_Z$, $P_X$ and $Q$ with respect to the reference measures}{Section~\ref{subsec:notations}}
+\nrow{$\|\cdot\|_{P,2}$}{norm of $L^2(P)$}{Section~\ref{subsec:intro-framework}}
+\nhead{Functional, nuisance functions and estimator}
+\nrow{$m_1(z,h)$; $\chi(P,Q)$}{known function, linear in $h$; the functional $\E_Q[m_1(Z,\gamma(\cdot;P))]$, whose value at $(P_0,Q_0)$ is the parameter of interest}{\eqref{eq:parameter-of-interest}}
+\nrow{$\ell$; $\gamma(\cdot;P)$}{loss; regression function, a minimizer of the expected loss}{\eqref{eq:generalized-regression-formula}}
+\nrow{$\rho(o,a)$; $\rho_0$, $\rho_1$}{score; its coefficients when it is affine in $a$}{\eqref{eq:first-order-optimality-cond}; \eqref{eq:mixed-bias}}
+\nrow{$\mathcal H$; $\nu_m(\cdot;P,Q)$}{subspace of $L^2(P_Z)$ on which $h\mapsto\E_Q[m_1(Z,h)]$ is defined and continuous; Riesz representer of this functional}{Section~\ref{subsec:auxiliary-nuisance}; \eqref{eq:riesz-representer}}
+\nrow{$\nu_\rho(\cdot;P)$; $\alpha(\cdot;P,Q)$}{derivative at $a=0$ of $a\mapsto\E_P[\rho(O,\gamma(Z;P)+a)\mid Z=z]$; auxiliary nuisance $-\nu_m/\nu_\rho$}{\eqref{eq:weighted-riesz}}
+\nrow{$\gamma_0$, $\alpha_0$}{the nuisance functions $\gamma(\cdot;P_0)$ and $\alpha(\cdot;P_0,Q_0)$ at the laws of the samples}{Section~\ref{subsec:intro-debiasing}}
+\nrow{$\hat\gamma$, $\hat\alpha$; $\eps_{n,\gamma}$, $\eps_{n,\alpha}$}{estimates of $\gamma_0$ and $\alpha_0$; radii, the bounds on their errors in $L^2(P_{0,Z})$}{\eqref{eq:nuisance-constraint}}
+\nrow{$\hat\chi$; $\tilde\chi$}{first-order debiased estimator; an arbitrary estimator}{\eqref{eq:dml-estimator}; \eqref{eq:ate-minimax-risk}}
+\nhead{Minimax problem}
+\nrow{$\gQ_{R,\xi}(V)$}{$\xi$-quantile of the random variable $V$ under the law $R$; the lower bounds are for levels $\xi\in(1/2,1)$}{Section~\ref{subsec:ate-lower}}
+\nrow{$\gP_0$}{model: the set of pairs $(P,Q)$ under consideration}{Section~\ref{subsec:general-setup}}
+\nrow{$\mathfrak M^{\chi}_{n,\xi}(\gP)$}{minimax $\xi$-quantile risk of estimating $\chi$ over a class $\gP$ of pairs, from the two samples; over a class of laws, from the training sample alone}{\eqref{eq:cs-minimax-risk}; \eqref{eq:ate-minimax-risk}, Section~\ref{sec:examples}}
+\nrow{$\gP(\hat\gamma,\hat\alpha;\eps_{n,\gamma},\eps_{n,\alpha})$}{uncertainty set: the pairs of $\gP_0$ compatible with the estimates}{\eqref{eq:cs-uncertainty-set-data}}
+\nrow{$(\hat P,\hat Q)$; $\hat p$, $\hat q$}{anchor, a fixed pair of $\gP_0$; its densities}{Section~\ref{subsec:general-setup}; Assumption~\ref{asmp:density-bounded}}
+\nrow{$\gP(\hat P,\hat Q;\eps_{n,\gamma},\eps_{n,\alpha})$}{anchored class: the uncertainty set centered at the nuisance functions of the anchor}{\eqref{eq:candidate-distribution}}
+\nrow{$\mathcal N_r$}{pairs of $\gP_0$ with densities within $r$ of $\hat p$ and $\hat q$ in supremum norm}{Section~\ref{subsec:slices}}
+\nrow{$\gP^{\circ}(\hat P,\hat Q;\eps_{n,\gamma},\eps_{n,\alpha})$}{local class: the pairs $(P,Q)$ of the anchored class in $\mathcal N_r$ with $\dd P_Z/\dd\hat P_Z\le2$}{\eqref{eq:localized-class}}
+\nrow{$r$; $C_1$, $C_{\chi,2}$, $C_{\chi,3}$}{constants of the local smoothness of the nuisance functions and of the functional on $\mathcal N_r$}{Assumption~\ref{asmp:regularity}}
+\nrow{$c_{\min}$, $\eps_0$}{constants in the lower bounds, which hold for radii between $c_{\min}n^{-1/2}$ and $\eps_0$}{Theorem~\ref{thm:main-mixed-bias}}
+\nrow{$b_0$; $b_1$}{lower bound on the densities of the anchor; upper bound on the density of the anchor in the examples}{Assumption~\ref{asmp:density-bounded}; Assumption~\ref{asmp:examples}}
+\nrow{$Z=(Z_1,Z_2)$; $p_{z_1}$, $q_{z_1}$}{slicing covariate $Z_1$; slices of the densities $p$ and $q$ at $z_1$}{Section~\ref{subsec:slices}}
+\nrow{$\Gamma_\gamma$, $\Gamma_\alpha$, $\Phi$}{maps that give the nuisance functions and the integrand of the functional from the slices}{Assumption~\ref{asmp:cond-prob-functional}}
+\nrow{$\gM$}{slice class: a set of slices that defines a model without covariate shift}{Definition~\ref{def:feasible-pair}}
+\nhead{Directions and alternatives}
+\nrow{$U=(G,K)$; $g$, $k$}{direction: signed measures on $\gO$ and $\gZ$ of total mass zero; their densities}{Section~\ref{subsec:slices}}
+\nrow{$\psi$; $U^\psi=(G^\psi,K^\psi)$}{sign function $\gZ_1\to\{-1,1\}$; $Z_1$-modulation of $U$, with densities $\psi(z_1)g$ and $\psi(z_1)k$}{Definition~\ref{def:z1-modulation-closure}}
+\nrow{$\mathcal T$, $\|\cdot\|_{\mathcal T}$}{linear space of directions and its norm}{\eqref{eq:direction-norm}}
+\nrow{$\chi'(P,Q)[U]$, $\chi''(P,Q)[U_0,U_1]$}{first derivative and mixed second derivative of the functional along directions}{\eqref{eq:target-derivatives}}
+\nrow{$(G_0,K_0)$, $(G_1,K_1)$}{$\gamma$-invariant direction and its companion direction}{Assumption~\ref{asmp:main}}
+\nrow{$(G_{\mathrm{LC}},K_{\mathrm{LC}})$; $\bar t$}{direction along which the functional varies to first order; a positive bound on the step size for which the conditions of the assumptions hold}{Assumption~\ref{asmp:main}}
+\nrow{$(H_0,L_0)$, $(H_1,L_1)$}{$\alpha$-invariant direction and its companion direction}{Assumption~\ref{asmp:alpha-direction}}
+\nrow{$H^2(R,R')$}{squared Hellinger distance}{\eqref{eq:hellinger-distance}}
+\nrow{$\lambda\in\Lambda$, $\Pi$; $R_0$, $R_\lambda$, $R_\Pi$}{index of an alternative and its distribution; laws of the samples under the anchor and under the alternative with index $\lambda$, and the mixture of the latter over $\Pi$}{Section~\ref{subsec:hellinger-mixtures}}
+\nrow{$b$, $p_{\max}$, $n_{\mathrm{tot}}$}{quantities in the bound on the Hellinger distance between $R_0$ and $R_\Pi$}{\eqref{eq:def-b}}
+\nrow{$B_1,\dots,B_{2m}$; $\Delta_\lambda$}{sets of a balanced partition, whose unions $B_{2i-1}\cup B_{2i}$, $i=1,\dots,m$, are the cells; sign function equal to $\lambda_i$ on $B_{2i-1}$ and to $-\lambda_i$ on $B_{2i}$}{Section~\ref{subsec:ate-lower}}
+\nrow{$(P_\lambda,Q_\lambda)$; $\tau_0$, $\tau_1$}{alternatives; sizes of their steps along an invariant direction and along its companion}{Section~\ref{subsec:proof-sketch}}
+\nhead{Examples}
+\nrow{$O=(X,D,Y)$; $\gX$, $d_X$}{covariates $X\in\gX\subseteq\R^{d_X}$, treatment $D$ and outcome $Y$}{Section~\ref{subsec:ate-upper}}
+\nrow{$g(x,d;P)$; $g_0$, $\hat g$}{outcome regression $\E_P[Y\mid X=x,D=d]$; its value at $P_0$ and an estimate of it}{Example~\ref{example:ate}; Section~\ref{subsec:ate-upper}}
+\nrow{$\pi(x;P)$; $\pi_0$, $\hat\pi$}{propensity score $\E_P[D\mid X=x]$; its value at $P_0$ and an estimate of it}{Section~\ref{subsec:ate-general}; Section~\ref{subsec:ate-upper}}
+\nrow{$\eps_{n,\pi}$, $\eps_{n,g}$; $C_Y$}{radii for the propensity score and for the outcome regression; bound on $|Y|$}{\eqref{eq:nuisance-estimation-error}; Theorem~\ref{thm:ate-upper-bound}}
+\nrow{$P_{\pi,g}$; $\gP_{\ate}(\hat P;\eps_{n,\pi},\eps_{n,g})$}{law with uniform covariates, propensity score $\pi$ and outcome regression $g$; class of the lower bound for the \ate}{Section~\ref{subsec:ate-lower}; \eqref{local-set}}
+\nrow{$\chi(P)$, $\alpha(\cdot;P)$; $\gP(\hat P;\eps_{n,\gamma},\eps_{n,\alpha})$}{$\chi(P,P_Z)$ and $\alpha(\cdot;P,P_Z)$, used when there is no covariate shift; the anchored class in that case}{Section~\ref{sec:examples}}
+\nrow{$\chi_{\ate}$, $\chi_{\att}$, \dots, $\chi_{\ecc}$}{functionals of the eight examples}{Section~\ref{sec:examples}}
+\nrow{$\gP_{\wad}(\hat P;\eps_{n,\gamma},\eps_{n,\alpha})$, $\gP_{\eqd}(\hat P;\eps_{n,\gamma},\eps_{n,\alpha})$}{laws of the anchored class whose densities satisfy bounds on their derivatives}{Section~\ref{subsec:wad}; Section~\ref{subsec:eqd}}
+\nrow{$\gP_{\mathrm{PLM}}$; $\gP_{\mathrm{PLM}}(\hat P;\eps_{n,\pi},\eps_{n,\bar g})$}{laws with uniform covariates that satisfy the partially linear model; class of the lower bound for the \ecc}{Section~\ref{subsec:ecc}}
+\nrow{$\nu_\rho^{(2)}(\cdot;P)$}{second derivative at $a=0$ of $a\mapsto\E_P[\rho(O,\gamma(Z;P)+a)\mid Z=z]$}{Section~\ref{subsec:lod}}
+\nrow{$\bar g(x;P)$; $\eps_{n,\bar g}$}{regression $\E_P[Y\mid X=x]$; radius for it}{Section~\ref{subsec:ecc}}
+\nrow{$\theta_{\att}$; $\theta_0$}{average treatment effect on the treated; coefficient of the partially linear model}{\eqref{eq:att-cs-functional}; \eqref{eq:plm-model}}
+\nrule
+\endgroup

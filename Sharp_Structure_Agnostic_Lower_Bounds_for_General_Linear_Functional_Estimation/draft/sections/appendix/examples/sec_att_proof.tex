@@ -1,264 +1,77 @@
+\begin{proof}
+Here $Z=Z_1=X$ and $W=(D,Y)$, there is no component $Z_2$, and the slice of a density $p$ at $x$ is the function $(d,y)\mapsto p(x,d,y)$ on $\{0,1\}^2$.
+We write $p_{X,D}(x,d):=p(x,d,0)+p(x,d,1)$.
+We apply Theorem~\ref{thm:main-mixed-bias} to a smaller model than that of Section~\ref{subsec:att}, in which the target law and the law of $(X,Y)$ given $D=1$ are fixed: the set $\gP_0'$ of the pairs $(P,\hat Q)$ such that $b_0/2\le p\le2b_1$ and $p(x,1,y)=\hat p(x,1,y)$ for all $(x,y)$.
+For such a law, $P(D=1)=\hat P(D=1)$ and $P(X\in\cdot\mid D=1)=\hat Q$, so that $\gP_0'$ is contained in the model of Section~\ref{subsec:att}, and
+\begin{equation}
+\label{eq:att-theta-chi}
+\theta_{\att}(P)=\E_{\hat P}[Y\mid D=1]-\chi_{\att}(P,\hat Q)
+\qquad\text{for all }(P,\hat Q)\in\gP_0' .
+\end{equation}
+In the remainder of the proof $\gP_0'$ takes the place of the model $\gP_0$ of Sections~\ref{sec:structure-agnostic-general} and~\ref{subsec:examples-common}; the space $\mathcal T$ consists of all directions, with the norm $\|U\|_{\mathcal T}:=\|g\|_\infty+\|k\|_\infty$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:att}]
-We verify Assumptions~\ref{asmp:density-bounded}, \ref{asmp:cond-prob-functional}, \ref{asmp:regularity}, and
-\ref{asmp:main} for the functional $\chi_{\att}$ in \eqref{eq:att-cs-functional}, and then invoke
-Theorem~\ref{thm:main-mixed-bias}.
+The density of $\hat Q$ is $\hat q(x)=\hat p_{X,D}(x,1)/\hat P(D=1)$, where $2b_0\le\hat p_{X,D}\le2b_1$ and $2b_0\le\hat P(D=1)\le1$.
+Hence $2b_0\le\hat q\le b_1/b_0$, and Assumption~\ref{asmp:density-bounded} holds with the constant $b_0$; Assumption~\ref{asmp:cond-space-nontrivial} holds because $\mu_{Z_1}$ is Lebesgue measure on $\gX$.
 
-\textit{Setup and notation.}
-Let $O=(X,D,Y)$, where $X\in\gX$, $D\in\{0,1\}$, and $Y\in\{0,1\}$.
-Fix a dominating measure $\mu:=\mu_{\gX}\otimes\mathrm{count}_{\{0,1\}}\otimes\mathrm{count}_{\{0,1\}}$ on $\gO$,
-where $\mu_{\gX}$ is the uniform distribution on $\gX$.
-Write the anchor training law $\hat P$ by its density $\hat p:=\dd \hat P/\dd\mu$.
-Write the anchor target law $\hat Q$ by its $X$-density $\hat q_{\gX}:=\dd \hat Q/\dd\mu_{\gX}$.
-For any $P\ll \mu$ with density $p:=\dd P/\dd\mu$, write
+Let $(P,\hat Q)\in\gP_0'$.
+Then $b_0\le p_{X,D}\le4b_1$, and, by Section~\ref{subsec:att},
 \[
-p_{\gX}(x):=\sum_{d\in\{0,1\}}\sum_{y\in\{0,1\}}p(x,d,y),\qquad
-p_{d,\cdot}(x):=\sum_{y\in\{0,1\}}p(x,d,y),
+\gamma(x;P)=\frac{p(x,0,1)}{p_{X,D}(x,0)},
+\qquad
+\nu_\rho(x;P)=-\frac{p_{X,D}(x,0)}{p_X(x)},
+\qquad
+\alpha(x;P,\hat Q)=\frac{\hat q(x)}{p_{X,D}(x,0)} .
 \]
-and define the propensity and outcome regressions by
+The Riesz representer $\hat q/p_X$ of $h\mapsto\E_{\hat Q}[h(X)]$ on $\mathcal H=L^2(P_X)$ is bounded, so that the nuisance functions are defined at every pair of $\gP_0'$; the score is of the form \eqref{eq:mixed-bias} with $\rho_0(o)=(1-d)y$, and $\rho_0(O)\,\alpha(X;P,\hat Q)$ is bounded.
+Since $\chi_{\att}(P,\hat Q)=\int\hat q(x)\,\gamma(x;P)\,\dd x$, Lemma~\ref{lem:ex-composite} applies with
 \[
-\pi(x;P):=P(D=1\mid X=x)=\frac{p_{1,\cdot}(x)}{p_{\gX}(x)},\qquad
-g(d,x;P):=P(Y=1\mid X=x,D=d)=\frac{p(x,d,1)}{p_{d,\cdot}(x)}.
+\Xi(p,q)(x):=\big(p(x,0,0),\,p(x,0,1),\,q(x)\big),
+\qquad
+C_\Xi=1,
 \]
-The regression nuisance of interest is the control regression $\gamma(x;P):=g(0,x;P)$.
+\[
+F_\gamma(x,v):=\frac{v_2}{v_1+v_2},
+\qquad
+F_\alpha(x,v):=\frac{v_3}{v_1+v_2},
+\qquad
+F_\chi:=v_3\,F_\gamma ,
+\]
+and gives Assumptions~\ref{asmp:cond-prob-functional} and~\ref{asmp:regularity}.
 
-\paragraph{Verifying Assumption~\ref{asmp:density-bounded}.}
-Condition (2) in Theorem~\ref{thm:att} gives constants $0<l\le u<\infty$ such that
-$l\le \hat p_{\gX}(x)\le u$ and $l\le \hat q_{\gX}(x)\le u$ for all $x\in\gX$.
-Condition (1) gives $c\le \pi(x;\hat P)\le 1-c$ and $c\le g(d,x;\hat P)\le 1-c$ for all $x$ and $d$.
-Therefore, for all $(x,d,y)$,
+For Assumptions~\ref{asmp:main} and~\ref{asmp:alpha-direction}, let $x_1$ denote the first coordinate of $x$ and let
+$\varphi(x):=\mathbbm{1}\{x_1\le1/2\}-\hat P(X_1\le1/2\mid D=0)$, a bounded function that is not almost everywhere zero and satisfies $\int\varphi(x)\,\hat p_{X,D}(x,0)\,\dd x=0$.
+We use the signed measures of Lemma~\ref{lem:ex-binary} with $\bar Z=(X,D)$ and
 \[
-\hat p(x,d,y)
-=\hat p_{\gX}(x)\,P_{\hat P}(D=d\mid X=x)\,P_{\hat P}(Y=y\mid X=x,D=d)
+\sigma(x,d)=\beta(x,d):=(1-d)\,\varphi(x)\,\hat p_{X,D}(x,0),
+\qquad
+\beta_{\mathrm{LC}}(x,d):=(1-d)\,\hat p_{X,D}(x,0),
 \]
-is bounded above and below by positive constants depending only on $(c,l,u)$.
-Thus Assumption~\ref{asmp:density-bounded} holds at $(\hat P,\hat Q)$ with some $0<b_0<b_1<\infty$.
+and set
+\[
+(G_0,K_0):=(G^{\bar Z}_\sigma,0),\qquad (G_1,K_1):=(G^Y_\beta,0),\qquad (G_{\mathrm{LC}},K_{\mathrm{LC}}):=(G^Y_{\beta_{\mathrm{LC}}},0),
+\]
+with $(H_0,L_0):=(G_1,K_1)$ and $(H_1,L_1):=(G_0,K_0)$.
+The densities of $G_0$, $G_1$ and $G_{\mathrm{LC}}$ vanish for $d=1$.
+The set $\mathcal T_0$ of the directions $(G,0)$ such that $g(x,1,y)=0$ for all $(x,y)$ is a linear space, and it contains $U^\psi$ whenever it contains $U$ and $U^\psi$ is a direction.
+If $(G,0)\in\mathcal T_0$ and $\|g\|_\infty\le b_0/2$, then $\hat p+g$ is a probability density with values in $[b_0/2,2b_1]$ that coincides with $\hat p$ for $d=1$, so that $(\hat P+G,\hat Q)\in\gP_0'$.
+Lemma~\ref{lem:ex-feasible}, with $r_0=b_0/2$, therefore gives Assumption~\ref{asmp:main}(ii) and the $Z_1$-modulation closure required in Assumption~\ref{asmp:alpha-direction}\ref{item:alpha-companion}, with
+$\bar t:=b_0/\{2(\|(G_0,K_0)\|_{\mathcal T}+\|(G_1,K_1)\|_{\mathcal T}+\|(G_{\mathrm{LC}},K_{\mathrm{LC}})\|_{\mathcal T})\}$.
+For $|s|,|t|\le\bar t$, the law $P_{s,t}:=\hat P+sG_0+tG_1$ has a density that is at least $b_0/2$, and Lemma~\ref{lem:ex-binary}(i) gives
+\[
+\gamma(x;P_{s,t})=\gamma(x;\hat P)+\frac{t\,\varphi(x)}{1+s\,\varphi(x)}
+\]
+and shows that the law of $(X,D)$ under $\hat P+tG_1$ is its law under $\hat P$.
+Hence $\gamma$ is invariant along $G_0$, which is Assumption~\ref{asmp:main}(i), $\alpha$ is invariant along $(H_0,L_0)$, and
+\[
+\chi_{\att}(P_{s,t},\hat Q)=\chi_{\att}(\hat P,\hat Q)+t\int\hat q(x)\,\frac{\varphi(x)}{1+s\,\varphi(x)}\,\dd x ,
+\]
+so that $\chi_{\att}''(\hat P,\hat Q)[(G_0,K_0),(G_1,K_1)]=-\int\hat q(x)\,\varphi(x)^2\,\dd x<0$.
+In the same way, $\gamma(x;\hat P+tG_{\mathrm{LC}})=\gamma(x;\hat P)+t$, so that $\chi_{\att}'(\hat P,\hat Q)[(G_{\mathrm{LC}},K_{\mathrm{LC}})]=\int\hat q(x)\,\dd x=1$.
+These are parts (iii) and (iv) of Assumption~\ref{asmp:main}, and the mixed derivative of Assumption~\ref{asmp:alpha-direction}\ref{item:alpha-companion} is nonzero by the symmetry noted after Lemma~\ref{lem:ex-binary}.
 
-\paragraph{Verifying Assumption~\ref{asmp:cond-prob-functional} (conditional moment and Riesz representer).}
-We cast the ATT second term into the general form \eqref{eq:cs-target-functional}.
-Set $Z=X$ and $W=(D,Y)$ so that $O=(Z,W)$, and define $m_1(z,h)=h(z)$.
-Define the residual
-\[
-\rho(O,\gamma):=(1-D)\{Y-\gamma(X)\}.
-\]
-Then for any measurable $\gamma:\gX\to\R$,
-\[
-\E_P[\rho(O,\gamma)\mid X=x]=(1-\pi(x;P))\{g(0,x;P)-\gamma(x)\}.
-\]
-Hence $\gamma(\cdot;P)=g(0,\cdot;P)$ is the unique solution of the conditional moment restriction
-$\E_P[\rho(O,\gamma)\mid X]=0$, which is \eqref{eq:att-gamma-moment}.
-
-Next, we compute $\nu_\rho(\cdot;P)$ and the Riesz representer $\nu_m(\cdot;P,\hat Q)$.
-For any $a\in\R$,
-\[
-\E_P[\rho(O,\gamma+a)\mid X=x]=-(1-\pi(x;P))\,a,
-\]
-so $\nu_\rho(x;P)=-(1-\pi(x;P))$.
-At the anchor, $|\nu_\rho(x;\hat P)|\ge c$ by Condition (1).
-
-For $\nu_m$, note that for any $\Delta\in L^2(P_X)$,
-\[
-\E_{\hat Q}[\Delta(X)]
-=\int_{\gX}\Delta(x)\hat q_{\gX}(x)\,\mu_{\gX}(\dd x)
-=\E_P\!\left[\Delta(X)\,\frac{\hat q_{\gX}(X)}{p_{\gX}(X)}\right].
-\]
-By Assumption~\ref{asmp:density-bounded}, $\hat q_{\gX}/p_{\gX}$ is essentially bounded in a small
-$d_{\mu,\infty}$-neighborhood of $\hat P$, so this functional is continuous on $L^2(P_X)$ and the Riesz representer is
-\[
-\nu_m(x;P,\hat Q)=\frac{\hat q_{\gX}(x)}{p_{\gX}(x)}.
-\]
-Therefore, the debiasing weight is
-\[
-\alpha(x;P,\hat Q)=-\frac{\nu_m(x;P,\hat Q)}{\nu_\rho(x;P)}
-=\frac{\hat q_{\gX}(x)}{p_{\gX}(x)}\cdot \frac{1}{1-\pi(x;P)},
-\]
-as stated in Theorem~\ref{thm:att}. This verifies Assumption~\ref{asmp:cond-prob-functional}.
-
-\textit{Mixed-bias property and affinity of $\rho$.}
-The map $\gamma\mapsto \rho(O,\gamma)$ is affine in $\gamma$, since $\rho(O,\gamma)=(1-D)Y-(1-D)\gamma(X)$.
-Moreover, using $\nu_m(x;P,\hat Q)=\hat q_{\gX}(x)/p_{\gX}(x)$ and iterated expectations,
-\begin{align*}
-\chi_{\att}(P,\hat Q)
-&=\E_{\hat Q}[\gamma(X;P)]
-=\E_P[\gamma(X;P)\nu_m(X;P,\hat Q)]\\
-&=\E_P\!\left[\gamma(X;P)\frac{\hat q_{\gX}(X)}{p_{\gX}(X)}\right]
-=\E_P\!\left[\gamma(X;P)(1-\pi(X;P))\alpha(X;P,\hat Q)\right]\\
-&=\E_P\!\left[\E_P[(1-D)Y\mid X]\;\alpha(X;P,\hat Q)\right]
-=\E_P[(1-D)Y\,\alpha(X;P,\hat Q)].
-\end{align*}
-Thus $\chi_{\att}$ satisfies the mixed-bias property with $m_2(o,a)=a(x)(1-d)y$, which is linear in $a$.
-
-\paragraph{Verifying Assumption~\ref{asmp:regularity}.}
-We check differentiability and local boundedness of the first and second derivatives of $\gamma(\cdot;P)$ and
-$\alpha(\cdot;P,\hat Q)$ at $\hat P$.
-
-Let $G$ be a signed measure on $\gO$ with density $g=\dd G/\dd\mu$ such that
-$\|g\|_{\mu,\infty}\le 1$ and $\int g\,\dd\mu=0$. For $|t|$ small, define $P_t=\hat P+tG$ with density
-$p_t=\hat p+t g$.
-
-\textit{Derivative of $\gamma$.}
-For each $x\in\gX$, set
-\[
-A_t(x):=p_t(x,0,1),\qquad B_t(x):=p_t(x,0,0),\qquad S_t(x):=A_t(x)+B_t(x)=p_{0,\cdot,t}(x).
-\]
-Then $\gamma(x;P_t)=A_t(x)/S_t(x)$. Since $S_0(x)\ge b_0$ for all $x$ and
-$|S_t(x)-S_0(x)|\le 2|t|$ whenever $\|g\|_{\mu,\infty}\le 1$, there exists $t_0>0$ such that
-$S_t(x)\ge b_0/2$ for all $x$ and $|t|\le t_0$.
-For such $t$, quotient differentiation gives the Gateaux derivative
-\[
-\gamma_P'(x;\hat P)[G]
-=\frac{g(x,0,1)S_0(x)-\hat p(x,0,1)\{g(x,0,1)+g(x,0,0)\}}{S_0(x)^2},
-\]
-and hence
-\[
-|\gamma_P'(x;\hat P)[G]|
-\le \frac{|g(x,0,1)|S_0(x)+\hat p(x,0,1)(|g(x,0,1)|+|g(x,0,0)|)}{S_0(x)^2}
-\le \frac{3b_1}{b_0^2}\|g\|_{\mu,\infty}.
-\]
-Differentiating again yields, for signed measures $G_1,G_2$ with densities $g_1,g_2$,
-\[
-\gamma_{PP}''(x;\hat P)[G_1,G_2]
-=\frac{2\hat p(x,0,1)\,S_0'(x;G_1)\,S_0'(x;G_2)}{S_0(x)^3}
--\frac{g_1(x,0,1)\,S_0'(x;G_2)+g_2(x,0,1)\,S_0'(x;G_1)}{S_0(x)^2},
-\]
-where $S_0'(x;G)=g(x,0,1)+g(x,0,0)$, so
-$|\gamma_{PP}''(x;\hat P)[G_1,G_2]|\lesssim \|g_1\|_{\mu,\infty}\|g_2\|_{\mu,\infty}$ uniformly in $x$.
-
-\textit{Derivative of $\alpha$.}
-Write
-\[
-\alpha(x;P,\hat Q)=\frac{\hat q_{\gX}(x)}{p_{\gX}(x)(1-\pi(x;P))}.
-\]
-Let $U_t(x):=p_{\gX,t}(x)=\sum_{d,y}p_t(x,d,y)$ and $V_t(x):=1-\pi_t(x)$, where
-$\pi_t(x)=\frac{\sum_y p_t(x,1,y)}{U_t(x)}$.
-Then $\alpha(x;P_t,\hat Q)=\hat q_{\gX}(x)/(U_t(x)V_t(x))$.
-Since $U_0(x)\ge l$ and $V_0(x)\ge c$ uniformly in $x$, and $U_t,V_t$ vary Lipschitzly in $t$ under the
-$d_{\mu,\infty}$-constraint, there exists $t_1>0$ such that $U_t(x)V_t(x)\ge lc/2$ for all $x$ and $|t|\le t_1$.
-For such $t$, the product/quotient rule yields a Gateaux derivative
-\[
-\alpha_P'(x;\hat P,\hat Q)[G]
-=-\alpha(x;\hat P,\hat Q)\left\{\frac{U_0'(x;G)}{U_0(x)}+\frac{V_0'(x;G)}{V_0(x)}\right\},
-\]
-where $U_0'(x;G)=\sum_{d,y}g(x,d,y)$ and
-\[
-V_0'(x;G)=\frac{\sum_y g(x,0,y)}{U_0(x)}-\frac{\sum_y \hat p(x,0,y)}{U_0(x)^2}\,U_0'(x;G).
-\]
-All denominators are bounded away from $0$, and $|U_0'|,|V_0'|\lesssim \|g\|_{\mu,\infty}$ pointwise, so
-$|\alpha_P'(x;\hat P,\hat Q)[G]|\lesssim \|g\|_{\mu,\infty}$ uniformly in $x$.
-A second differentiation gives $\alpha_{PP}''(x;\hat P,\hat Q)[G_1,G_2]$ and the same reasoning shows
-$|\alpha_{PP}''(x;\hat P,\hat Q)[G_1,G_2]|\lesssim \|g_1\|_{\mu,\infty}\|g_2\|_{\mu,\infty}$ uniformly in $x$.
-These bounds verify Assumption~\ref{asmp:regularity}.
-
-\paragraph{Verifying Assumption~\ref{asmp:main} (invariant directions and non-degenerate mixed curvature).}
-We construct explicit perturbations around $\hat P$ with $\hat Q$ held fixed.
-
-By Assumption~\ref{asmp:cond-space-nontrivial}, there exists a measurable set $B\subseteq\gX$ with
-$0<\mu_{\gX}(B)<1$. Define the bounded, mean-zero function
-\[
-\varphi(x):=\1\{x\in B\}-\hat P(X\in B\mid D=0),
-\qquad\text{so that}\qquad \E_{\hat P}[\varphi(X)\mid D=0]=0.
-\]
-
-\textit{(i) A $\gamma$-invariant direction.}
-Define a signed measure $G_0$ with density
-\[
-g_0(x,d,y):=\varphi(x)\,\hat p(x,0,y)\,\1\{d=0\}.
-\]
-Then $\int g_0\,\dd\mu=0$ since $\E_{\hat P}[\varphi(X)\mid D=0]=0$ and $\sum_y \hat p(x,0,y)\le \hat p_{\gX}(x)$ is bounded.
-For $|t|$ small, $p_t=\hat p+t g_0$ remains nonnegative, so $\hat P+tG_0$ is a probability measure.
-Moreover, for every $x$ and $|t|$ small,
-\[
-p_t(x,0,y)=\hat p(x,0,y)\{1+t\varphi(x)\},\qquad p_t(x,1,y)=\hat p(x,1,y),
-\]
-so the ratio $p_t(x,0,1)/\sum_y p_t(x,0,y)$ is unchanged. Hence
-\[
-\gamma(x;\hat P+tG_0)=\gamma(x;\hat P)\qquad\text{for all }x\in\gX\text{ and all }|t|\le c_t
-\]
-for a sufficiently small constant $c_t>0$, verifying the first part of Assumption~\ref{asmp:main}.
-
-\textit{(ii) A companion direction producing mixed curvature.}
-Define a signed measure $G_1$ with density
-\[
-g_1(x,d,y):=\varphi(x)\,\hat p(x,0,0)\,\1\{d=0\}\{\,\1\{y=1\}-\1\{y=0\}\,\}.
-\]
-Again $\int g_1\,\dd\mu=0$ since the $y$-terms cancel, and for small $|t|$ the density $\hat p+t g_1$ is nonnegative.
-Consider the two-parameter perturbation $P_{s,t}:=\hat P+sG_0+tG_1$ and write
-\[
-A:=\hat p(x,0,1),\qquad B:=\hat p(x,0,0),\qquad S:=A+B.
-\]
-Then for each $x$,
-\[
-p_{s,t}(x,0,1)=A(1+s\varphi(x))+t\varphi(x)B,\qquad
-p_{s,t}(x,0,0)=B(1+s\varphi(x))-t\varphi(x)B,
-\]
-so $p_{s,t}(x,0,1)+p_{s,t}(x,0,0)=S(1+s\varphi(x))$ and therefore
-\[
-\gamma(x;P_{s,t})
-=\frac{A(1+s\varphi(x))+t\varphi(x)B}{S(1+s\varphi(x))}
-=\frac{A}{S}+\frac{t\,\varphi(x)\,B}{S(1+s\varphi(x))}.
-\]
-Consequently,
-\[
-\chi_{\att}(P_{s,t},\hat Q)
-=\E_{\hat Q}\!\left[\frac{A}{S}\right]
-+t\,\E_{\hat Q}\!\left[\frac{\varphi(X)\,B(X)}{S(X)\{1+s\varphi(X)\}}\right].
-\]
-Differentiating at $(s,t)=(0,0)$ yields
-\[
-\frac{\partial^2}{\partial s\,\partial t}\chi_{\att}(P_{s,t},\hat Q)\Big|_{s=t=0}
-=-\E_{\hat Q}\!\left[\frac{\varphi(X)^2\,B(X)}{S(X)}\right].
-\]
-Since $B/S=P_{\hat P}(Y=0\mid X,D=0)\ge c$ by Condition (1), and $\varphi^2$ is nonzero $\hat Q$-a.s.\ (because $B$
-has positive measure under $\mu_{\gX}$ and $\hat q_{\gX}$ is bounded away from $0$), the right-hand side is strictly
-negative. Hence $\chi_{PP}''(\hat P,\hat Q)[G_0,G_1]\neq 0$.
-
-\textit{(iii) An $\alpha$-invariant direction and its mixed curvature.}
-Set $H_0:=G_1$. Along $P_t=\hat P+tH_0$, we have for each $x$,
-$p_t(x,0,1)+p_t(x,0,0)=\hat p(x,0,1)+\hat p(x,0,0)$ and $p_t(x,1,y)=\hat p(x,1,y)$.
-Therefore $p_{\gX,t}(x)=\hat p_{\gX}(x)$ and $\pi(x;P_t)=\pi(x;\hat P)$ for all $x$, so
-$\alpha(x;P_t,\hat Q)=\alpha(x;\hat P,\hat Q)$ for all $x$ and all $|t|$ small.
-Thus $H_0$ is an $\alpha$-invariant direction in the sense of Assumption~\ref{asmp:main}.
-	With $H_1:=G_0$, the calculation in (ii) shows
-	$\chi_{PP}''(\hat P,\hat Q)[H_0,H_1]=\chi_{PP}''(\hat P,\hat Q)[G_1,G_0]\neq 0$.
-	This completes the verification of Assumption~\ref{asmp:main}.
-
-	\textit{$Z_1$-modulation closure.}
-	We verify that the perturbation pairs used above are $Z_1$-modulation closed in the sense of
-	Definition~\ref{def:z1-modulation-closure}.
-	Here $Z_1=X$ (and $Z_2$ is empty), and we take $K_0=K_1=0$ and $L_0=L_1=0$ since the coupled ATT target law
-	$Q(\cdot)\allowbreak=P(X\in\cdot\mid D=1)$ is unchanged along our perturbations.
-	Indeed, each of $g_0,g_1,h_0,h_1$ is supported on $\{D=0\}$, so for any bounded $\psi:\gX\to\R$ the modulated density
-	$\psi(X)g(x,d,y)$ leaves the joint law of $(X,D)$ on $\{D=1\}$ unchanged; consequently $P_t(X\in\cdot\mid D=1)\allowbreak=\hat Q$
-	for all sufficiently small $|t|$.
-	Moreover, since $|\psi|\le 1$ and the perturbation densities are bounded, there exists $r^{\mathrm{mod}}>0$ (depending
-	only on $\|\hat p\|_{\mu,\infty}$ and the $L^\infty$ bounds on $g_0,g_1,h_0,h_1$) such that
-	$\hat p+t\,\psi\,g\ge 0$ $\mu$-a.e.\ for all $|t|\le r^{\mathrm{mod}}$.
-	Hence, whenever $\psi$ also satisfies the centering condition $\int \psi\,\dd G=0$ (so that $G^\psi(\gO)=0$), the
-	pairs $(G,0)$ and $(G^\psi,0)$ are feasible joint perturbations in the coupled ATT class for all $|t|\le r^{\mathrm{mod}}$,
-	as required by Definition~\ref{def:z1-modulation-closure}.
-
-	\textit{Conclusion.}
-	We have shown that $(\chi_{\att},\rho,m_1)$ satisfies Assumptions~\ref{asmp:density-bounded},
-	\ref{asmp:cond-prob-functional}, \ref{asmp:regularity}, and \ref{asmp:main} at the anchor pair $(\hat P,\hat Q)$.
-	Since $\rho$ is affine and $\chi_{\att}$ satisfies the mixed-bias property,
-Theorem~\ref{thm:main-mixed-bias} yields
-\[
-\mathfrak{M}^{\chi_{\att}}_{N,\xi}\!\left(\gM\!\left((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha}\right)\right)
-=\Omega\!\left(\eps_{N,\gamma}\eps_{N,\alpha}+N^{-1/2}\right),
-\]
-as claimed.
-Finally, $\theta_{\att}(P_0)=\E_{P_0}[Y\mid D=1]-\chi_{\att}(P_0,Q_0)$ differs from $\chi_{\att}$ only by the regular term
-$\E_{P_0}[Y\mid D=1]$, which is estimable at the parametric rate $N^{-1/2}$ under the same boundedness/overlap
-conditions, and is constant along the constructed hard alternatives. Their separation therefore gives the ATT lower bound directly; the additional parametric direction below supplies its root-n component.
-
-For the separate parametric direction use
-$g_{\mathrm{LC}}(x,0,1)=\hat p(x,0,\cdot)$,
-$g_{\mathrm{LC}}(x,0,0)=-\hat p(x,0,\cdot)$ and zero on $D=1$, with $K_{\mathrm{LC}}=0$.
-The derivative of $\chi_{\att}$ is one, while the treated joint distribution remains fixed.
-All directions and centered X-modulations preserve that distribution; the local positive density bounds give common two-step radii.
-The regularity bounds also hold for joint $(G,K)$ directions, since
-$\alpha(x;P,Q)=q(x)/p(x,0,\cdot)$ is a smooth ratio on the stated local neighborhood.
-The hard alternatives therefore separate ATT itself by the negative of their separation in $\chi_{\att}$.
-The parametric direction gives the root-n component for ATT directly.
-
+Let $\gP_n'$ be the anchored class \eqref{eq:candidate-distribution} of $\gP_0'$, with radii $\eps_{n,\gamma}$ and $\eps_{n,\alpha}$.
+For every $\xi\in(1/2,1)$ and $c_{\min}>0$, Theorem~\ref{thm:main-mixed-bias} gives constants $c>0$ and $\eps_0>0$ such that
+$\mathfrak M^{\chi_{\att}}_{n,\xi}(\gP_n')\ge c\,(\eps_{n,\gamma}\eps_{n,\alpha}+n^{-1/2})$ for every $n\ge1$ and all radii in $[c_{\min}n^{-1/2},\eps_0]$.
+By \eqref{eq:att-theta-chi}, an estimator $\tilde\theta$ of $\theta_{\att}(P)$ and the estimator $\E_{\hat P}[Y\mid D=1]-\tilde\theta$ of $\chi_{\att}(P,\hat Q)$ have the same absolute error at every pair of $\gP_n'$, so that the minimax $\xi$-quantile risk of estimating $\theta_{\att}$ over $\gP_n'$ is equal to $\mathfrak M^{\chi_{\att}}_{n,\xi}(\gP_n')$.
+Both claims of the theorem follow, because $\gP_n'\subseteq\gP(\hat P,\hat Q;\eps_{n,\gamma},\eps_{n,\alpha})$ and the minimax risk is nondecreasing in the class.
 \end{proof}

@@ -1,5 +1,20 @@
-This paper develops sharp \emph{structure-agnostic} minimax lower bounds for a broad class of semiparametric functionals built from (generalized) regression nuisances. Assuming only $L^2$ error rates for black-box nuisance estimates, our main theorems identify two regimes: an \emph{affine-score / mixed-bias} regime in which the optimal error is of order $\eps_{n,\gamma}\eps_{n,\alpha}+n^{-1/2}$ (matching the doubly robust rate), and a more general \emph{non-affine} regime in which an additional term $\eps_{n,\gamma}^2$ is unavoidable.  These lower bounds match the generic first-order debiasing upper bounds and therefore imply that these methods are unimprovable without additional modeling structure.
+For functionals of the form \eqref{eq:parameter-of-interest}, under the assumptions of
+Theorems~\ref{thm:main-mixed-bias} and~\ref{thm:main} and for radii between a constant multiple of $n^{-1/2}$ and a
+sufficiently small constant, the rate of first-order debiased estimators cannot be improved in the
+structure-agnostic framework: the minimax risk is at least of order $\eps_{n,\gamma}\eps_{n,\alpha}+n^{-1/2}$ when the score is affine, and at least of order
+$\eps_{n,\gamma}\eps_{n,\alpha}+\eps_{n,\gamma}^2+n^{-1/2}$ when the score is not affine and the curvature condition
+\eqref{eq:nonaffine-extra-asmp} holds, and first-order debiasing attains these rates under the conditions of
+Corollary~\ref{cor:minimax-rate}.
 
-Technically, the lower bounds are proved via the method of fuzzy hypotheses, reducing estimation to testing between carefully constructed mixtures of local alternatives.  The key new ingredient is a \emph{two-step sequential perturbation} scheme that decouples feasibility (staying inside the anchored nuisance neighborhood) from separation (creating the desired second-order change in the target functional), together with a ham-sandwich-style partitioning argument that enforces exact invariances needed to “hide” perturbations from the nuisance constraints.  We verify the required conditions for a collection of canonical examples, illustrating how the abstract theory specializes to concrete causal, policy, and quantile-based targets.
-
-Several directions are suggested by these results.  First, it would be valuable to broaden the class of functionals for which a unified optimality theory can be established.  Second, our analysis is minimax by design; a natural next step is to disentangle the roles of approximation and stochastic errors as suggested in \citet{pmlr-v291-gu25b}.  Third, extending the framework beyond i.i.d.\ sampling (e.g.\ dependent data, clustering, distribution shift with weak overlap, or heavy-tailed outcomes) and connecting these lower bounds more directly to finite-sample inference remain important open problems.
+Several limitations remain. The general theorems do not cover radii of smaller order than $n^{-1/2}$, for which the
+form of the parametric term depends on the model, as noted after Theorem~\ref{thm:main}. For a score that is not
+affine, they do not determine the rate when \eqref{eq:nonaffine-extra-asmp} fails. The construction of the
+alternatives requires that the measure space of the slicing covariate be nondegenerate
+(Assumption~\ref{asmp:cond-space-nontrivial}), which excludes measures with atoms, and that the reference measure
+have finite mass (Assumption~\ref{asmp:density-bounded}); it therefore does not apply when all covariates are
+discrete, or when the outcome space is the real line with Lebesgue measure as the reference measure. In Section~\ref{sec:examples} the conditions of the
+general theorems are verified for covariates with a Lebesgue density on the unit cube and, except in
+Section~\ref{subsec:eqd}, for a binary outcome. Functionals that are not of the form
+\eqref{eq:parameter-of-interest}, such as the coefficient of the partially linear model, require separate
+arguments. Finally, the radii bound the total $L^2$ errors of the nuisance estimates; a natural next step is to
+separate the roles of approximation and stochastic errors, as suggested by \citet{pmlr-v291-gu25b}.

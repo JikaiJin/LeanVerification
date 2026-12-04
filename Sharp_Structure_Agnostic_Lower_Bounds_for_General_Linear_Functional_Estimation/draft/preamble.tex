@@ -1,0 +1,42 @@
+% Shared preamble: packages, theorem environments and macros used by every
+% version of the paper (main_arxiv.tex, aos_main.tex, aos_supplement.tex).
+% Load after natbib and hyperref.
+\input{math_commands.tex}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,amsthm,bbm,graphicx}
+\usepackage{tikz}
+\usepackage[shortlabels]{enumitem}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\Crefname{table}{Table}{Tables}
+\Crefname{assumption}{Assumption}{Assumptions}
+\crefname{equation}{}{}
+
+% All kinds of statements share one counter within a section.
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ate}{\textsc{ATE}}
+\newcommand{\att}{\textsc{ATT}}
+\newcommand{\dis}{\textsc{DS}}
+\newcommand{\ape}{\textsc{APE}}
+\newcommand{\eqd}{\textsc{EQD}}
+\newcommand{\ecc}{\textsc{ECC}}
+\newcommand{\wad}{\textsc{WAD}}
+\newcommand{\dml}{\textsc{DML}}
+\newcommand{\argmin}{\operatornamewithlimits{argmin}}
+\newcommand{\argmax}{\operatornamewithlimits{argmax}}
+\newcommand\ci{\protect\mathpalette{\protect\independenT}{\perp}}
+\def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
+\newcommand{\dd}{\textup{d}}
+\newcommand\normx[1]{\left\Vert#1\right\Vert}
+
+% Let TeX loosen a line rather than let a long inline formula stick out into the margin.
+\AtBeginDocument{\tolerance=2000 \emergencystretch=2em}

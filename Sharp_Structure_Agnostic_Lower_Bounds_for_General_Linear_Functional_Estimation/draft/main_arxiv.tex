@@ -1,142 +1,23 @@
-\documentclass[11pt]{article} % Set font size to 11pt
-\usepackage{setspace} % Package for line spacing
-\onehalfspacing % Set line spacing to one and a half
-% Add packages here
-\usepackage[opt-arxiv]{optional}
-\opt{opt-neurips}{\usepackage[preprint]{neurips_2024}}
-%\usepackage{iclr2023_conference,times}
-
-% Optional math commands from https://github.com/goodfeli/dlbook_notation.
-\input{math_commands.tex}
+% Single-file version (main text followed by the appendix), article class.
+\documentclass[11pt]{article}
+\usepackage[left=2.0cm, right=2.0cm, top=2.3cm]{geometry}
+\usepackage{setspace}
 \usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
 \usepackage[usenames,dvipsnames]{xcolor}
-\usepackage{svg}
-\usepackage{tikz}
-\usepackage{tikz-3dplot}
-\usepackage{upgreek}
-% Command WITHOUT 'JJ' displayed (just the colored text)
-\newcommand{\jjnote}[1]{\textcolor{purple}{#1}}
-\usepackage{amssymb,enumerate,graphicx,verbatim,natbib,amsthm,bbm}
-\usepackage{silence}
-\WarningFilter{natbib}{Citation}
-\WarningFilter{natbib}{There were undefined citations}
-\WarningFilter{hyperref}{Token not allowed in a PDF string}
-\WarningFilter{hyperref}{Suppressing link with empty target}
-\WarningFilter{minitoc}{W0062}
-\WarningFilter{minitoc}{W0071}
-\WarningFilter{minitoc}{W0046}
-\WarningFilter{minitoc}{W0024}
-\usepackage[inline, shortlabels]{enumitem}
-\usepackage{thmtools}
-\usepackage{thm-restate}
+\usepackage{natbib}
 \usepackage[hypertexnames=false]{hyperref}
-\usepackage{subcaption}
-\usepackage{mwe}
-\usepackage[toc,page,header]{appendix}
-\usepackage[nohints]{minitoc}
-\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
 \definecolor{amethyst}{rgb}{0.6, 0.4, 0.8}
-\hypersetup{
-    colorlinks=true,
-    linkcolor=purple,
-    filecolor=magenta,      
-    urlcolor=cyan,
-    citecolor=amethyst,
-    bookmarksdepth=2,
-}
-\usepackage{url}
-\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
-\Crefname{table}{Table}{Tables}
-\Crefname{assumption}{Assumption}{Assumptions}
-\crefname{equation}{}{}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{assumption}{Assumption}[section]
-\newtheorem{remark}{Remark}[section]
-\newtheorem{proposition}{Proposition}[section]
-\newtheorem{conjecture}{Conjecture}[section]
-\newtheorem{definition}{Definition}[section]
-\newtheorem{problem}{Problem}[section]
-\newtheorem{corollary}{Corollary}[section]
-\newtheorem{example}{Example}[section]
-
-% Avoid repeated font-shape warnings by formalizing the same substitutions LaTeX
-% already applies by default (keeps output unchanged).
-\DeclareFontShape{OT1}{cmr}{m}{scit}{<->ssub * cmr/m/sc}{}
-\DeclareFontShape{OT1}{cmr}{bx}{sc}{<->ssub * cmr/bx/n}{}
-
-\makeatletter
-% Backward-compatible label aliasing for updated section files.
-% Keeps the PDF text unchanged while preventing recurring "undefined reference" warnings.
-\AtBeginDocument{%
-  \@ifundefined{r@def:perturbation}{%
-    \@ifundefined{r@def:joint-perturbation}{}{%
-      \expandafter\global\expandafter\edef\csname r@def:perturbation\endcsname{\csname r@def:joint-perturbation\endcsname}%
-    }%
-  }{}%
-}
-\makeatother
-
-\input{symbol.tex}
-\usepackage{color}
-%\newcommand{\notate}[1]{\textcolor{blue}{LM: #1}}
-%\renewcommand{\notate}[1]{}
-\newcommand{\jj}[1]{\textcolor{purple}{JJ: #1}}
-\renewcommand \thepart{}
-\renewcommand \partname{}
-\newenvironment{proof-sketch}{\noindent\textbf{\textit{Proof sketch}:}}{\hfill$\square$}
-\renewenvironment{proof}{\noindent\textbf{\textit{Proof }:}}{\hfill$\square$}
-
-\renewcommand{\sp}{\mathtt{sp}}
-\newcommand{\tpi}{\mathtt{pi}}
-
-\newcommand{\dml}{\textsc{DML}}
-\newcommand{\oml}{\textsc{OML}}
-\newcommand{\iidsim}{\widesim[2.33]{\mathrm{i.i.d.}}}
-
-\newcommand\normx[1]{\left\Vert#1\right\Vert}
-\newcommand\absx[1]{\left\vert#1\right\vert}
-\newcommand{\dr}{\textsc{DR}}
-\newcommand{\myproj}{\mathrm{Proj}}
-\newcommand{\ate}{\textsc{ATE}}
-\newcommand{\att}{\textsc{ATT}}
-\newcommand{\dis}{\textsc{DS}}
-\newcommand{\ape}{\textsc{APE}}
-\newcommand{\eqd}{\textsc{EQD}}
-\renewcommand{\dml}{\textsc{DML}}
-\newcommand{\ecc}{\textsc{ECC}}
-\newcommand{\adlo}{\textsc{ADLO}}
-\newcommand{\wad}{\textsc{WAD}}
-\newcommand{\argmin}{\operatornamewithlimits{argmin}}
-\newcommand{\argmax}{\operatornamewithlimits{argmax}}
-\newcommand\ci{\protect\mathpalette{\protect\independenT}{\perp}}
-\def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
-\newcommand{\dd}{\textup{d}}
-\providecommand{\HH}{H}
-\newcommand{\ml}{\textsc{ml}}
-\newcommand{\cX}{\ensuremath{{\cal X}}}
-\def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
-
-
-
-\usepackage{color-edits}
-\addauthor{vs}{red}
-\addauthor{jj}{blue}
-
+\hypersetup{colorlinks=true, linkcolor=purple, urlcolor=cyan, citecolor=amethyst, bookmarksdepth=2}
+\input{preamble}
+% Where the proofs are: "Appendix" here, "Supplementary Material" in the journal version.
+\newcommand{\supplementname}{Appendix}
 
 \title{Sharp Structure-Agnostic Lower Bounds for General Linear Functional
 Estimation}
 
-% Authors must not appear in the submitted version. They should be hidden
-% as long as the \iclrfinalcopy macro remains commented out below.
-% Non-anonymous submissions will be rejected without review.
-\opt{opt-arxiv}{
 \author{Jikai Jin \thanks{Stanford University. Email: \texttt{jkjin@stanford.edu}. Jikai Jin was supported by NSF Award IIS-2337916.}
-~~~~Vasilis Syrgkanis \thanks{Stanford University. Email: \texttt{vsyrgk@stanford.edu}. Vasilis Syrgkanis was supported by NSF Award IIS-2337916.}}}
-
-\opt{opt-arxiv}{
-\usepackage[left=2.0cm, right=2.0cm, top=2.3cm]{geometry}}
+~~~~Vasilis Syrgkanis \thanks{Stanford University. Email: \texttt{vsyrgk@stanford.edu}. Vasilis Syrgkanis was supported by NSF Award IIS-2337916.}}
+\date{}
 
 \begin{document}
 \maketitle
@@ -144,186 +25,20 @@ Estimation}
 \begin{abstract}
     \input{sections/abstract}
 \end{abstract}
+
+% Table of contents (this version only).
+{\setcounter{tocdepth}{2}\tableofcontents}
+\newpage
 \onehalfspacing
 
-\section{Introduction}
-\label{sec:intro}
+\input{body_main}
 
-\input{sections/main/introduction}
-
-
-
-\section{Optimality of first-order debiasing: the ATE case}
-\label{sec:main-result}
-
-\input{sections/main/main_result}
-
-\section{General error rates of first-order debiasing estimators}
-\label{sec:first-order-debiasing-general}
-
-\input{sections/main/first-order-debiasing-general}
-
-\section{A general framework for structure-agnostic estimation}
-\label{sec:structure-agnostic-general}
-
-\input{sections/main/structure-agnostic-general}
-
-\section{Optimality of first-order debiasing: the general case}
-
-\input{sections/main/main-result-general}
-
-\section{Instantiating the lower bounds}
-\label{sec:examples}
-
-\input{sections/main/examples}
-
-
-
-%\section{Proof of Theorem \ref{thm:ate}}
-%\label{sec:proofs}
-
-%\input{sections/proofs}
-
-
-\section{Conclusion}
-
-\input{sections/main/conclusion}
-
-%\begin{appendix}
-%\section{}\label{appn} %% if no title is needed, leave empty \section*{}.
-%\input{sections/appendix}
-%\end{appendix}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Support information, if any,             %%
-%% should be provided in the                %%
-%% Acknowledgements section.                %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{acks}[Acknowledgments]
-% The authors would like to thank the anonymous referees, an Associate
-% Editor and the Editor for their constructive comments that improved the
-% quality of this paper.
-% \end{acks}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Funding information, if any,             %%
-%% should be provided in the                %%
-%% funding section.                         %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{funding}
-% The first author was supported by NSF Grant DMS-??-??????.
-
-% The second author was supported in part by NIH Grant ???????????.
-% \end{funding}
-
-% Bibliography.
-% Prefer an included `.bbl` (arXiv-style build) so compilation does not depend on a local `.bib`.
-\bibliographystyle{plainnat}%
-\bibliography{example}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% APPENDIX
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{plainnat}
+\bibliography{references}
 
 \newpage
 \appendix
 
-
-\addcontentsline{toc}{section}{Appendix} % Add the appendix text to the document TOC
-\part{Appendix} % Start the appendix part
-\parttoc % Insert the appendix TOC
-
-\input{sections/appendix/sec_fuzzy}
-
-\input{sections/appendix/sec_technical_lemmas}
-
-\section{Proof of Theorem \ref{thm:ate-upper-bound}}
-\label{sec:proof:ate-upper-bound}
-
-\input{sections/appendix/sec_ate_upper_bound_proof}
-
-\section{Proof of Theorem \ref{thm:ate-only}}
-\label{sec:proof:ate-only}
-
-\input{sections/appendix/sec_ate_simple_proof}
-
-\section{Directional derivatives of the functional \texorpdfstring{$\chi(P)$}{chi(P)}}
-
-\input{sections/appendix/appendix_derivatives_updated}
-
-\input{sections/appendix/sec_main_proof}
-
-\section{Proof of lower bounds of the examples in Section \ref{sec:examples}}
-\label{sec:proof:examples}
-
-The binary-outcome examples use $\|G\|_{\mathcal T}=\|g\|_\infty$ and
-$\|K\|_{\mathcal T}=\|k\|_\infty$; WAD additionally includes $\|\partial_dg\|_\infty$.
-Positive density bounds make all conditional ratios and their first three density derivatives uniformly bounded on the local neighborhood.
-For ATE and LOD the slice target is the target X-marginal density times the difference of the two regressions.
-For ATT it is $q(x)\gamma(x)$.
-For WAD and APE it is, respectively,
-\[
-q_X(x)\int_0^1-\omega'(u)\gamma(x,u)\,\dd u,\qquad
-\int_0^1q(x,d)\{\gamma(x,\tau(d))-\gamma(x,d)\}\,\dd d.
-\]
-For DS it is $(f_2-f_1)(x)\gamma(x)$.
-These formulas verify the slice-integral condition, including its known-weight dependence.
-The bounded density derivatives and finite reference measures justify differentiation under these integrals and give the target Hessian bound and its local Lipschitz bound.
-The displayed nuisance derivative calculations below give the remaining bounds in Assumption~\ref{asmp:regularity}, uniformly over the local neighborhood.
-Positive slack in any derivative constraints gives a common feasible radius for each finite direction list, its two-step rectangles, and every centered $Z_1$-modulation: modulation does not differentiate in the constrained coordinates.
-EQD uses the stronger direction norm and the implicit-function calculation specified in its proof.
-PLM is treated directly because its constant-effect constraint is nonlinear.
-
-
-\subsection{Proof of Theorem \ref{thm:ate}}
-\label{sec:proof:ate}
-
-\input{sections/appendix/examples/sec_ate_proof}
-
-\subsection{Proof of Theorem \ref{thm:att}}\label{sec:proof:att}
-\input{sections/appendix/examples/sec_att_proof}
-
-\subsection{Proof of Theorem \ref{thm:wad}}
-\label{sec:proof:wad}
-
-\input{sections/appendix/examples/sec_wad_proof}
-
-\subsection{Proof of Theorem \ref{thm:ape}}
-\label{sec:proof:ape}
-
-\input{sections/appendix/examples/sec_ape_proof}
-
-\subsection{Proof of Theorem \ref{thm:plm-numerator}}
-\label{sec:proof:plm-numerator}
-
-\input{sections/appendix/examples/sec_plm_proof}
-
-\subsection{Proof of Theorem \ref{thm:ds}}
-\label{sec:proof:ds}
-
-\input{sections/appendix/examples/sec_ds_proof}
-
-\subsection{Proof of Theorem \ref{thm:lod}}
-\label{sec:proof:lod}
-
-\input{sections/appendix/examples/sec_lod_proof}
-
-\subsection{Proof of Theorem \ref{thm:eqd}}
-\label{sec:proof:eqd}
-
-\input{sections/appendix/examples/sec_eqd_proof}
-
-\section{Proof of Theorem \ref{thm:upper-bound-general}}
-\label{sec:proof:upper-bound-general}
-
-\input{sections/appendix/appendix_upper_bound_proof}
-
-\section{Proof of Proposition \ref{prop:main-asmp-suff-cond}}
-\label{sec:proof:main-asmp-suff-cond}
-
-\input{sections/appendix/appendix_sufficient_cond_proof}
+\input{body_supplement}
 
 \end{document}
