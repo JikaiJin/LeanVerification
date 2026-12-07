@@ -1,0 +1,1 @@
+Neutral parser edit only: main_arxiv.tex line 81 uses \input{symbol.tex} directly because symbol.tex is shipped beside it. This is the branch taken by the original \IfFileExists. The unused ../symbol.tex fallback is rejected by the parser as outside the source tree. Original revised sources remain unchanged in input/. No mathematical text was changed.

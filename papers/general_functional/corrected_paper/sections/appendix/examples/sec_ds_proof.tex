@@ -1,0 +1,185 @@
+% ============================================================
+% Proof details for the Distribution Shift (DS) example.
+% ============================================================
+
+For this example we write $o=(x,y)$ and $z=x$. For any density $p$ on
+$\gO=\gX\times\{0,1\}$ (w.r.t.~$\mu=\mu_{\gX}\otimes\mu_{\{0,1\}}$), we use the shorthand
+\[
+  p(x,\cdot):=p(x,0)+p(x,1),
+\]
+so that $p(x,\cdot)$ is the $X$-marginal density of $P$ at $x$.
+
+\paragraph{Verifying Assumption~\ref{asmp:cond-prob-functional}.}
+By definition,
+\[
+  \gamma(x;P)=\E_P[Y\mid X=x]=\frac{p(x,1)}{p(x,\cdot)}.
+\]
+Hence $\gamma(\cdot;P)$ depends on $P$ only through the conditional law $P(\cdot\mid X=x)$ (equivalently, through the function $y\mapsto p(x,y)$).
+Moreover, for any square-integrable test function $h:\gX\to\R$,
+\[
+  \E_P\big[m_1\{O,h(Z)\}\big]
+  =\int_{\gX} h(x)\,\{f_2(x)-f_1(x)\}\,\dd\mu_{\gX}(x),
+\]
+since $m_1(o,h)=\int h(x)\{f_2(x)-f_1(x)\}\dd\mu_{\gX}(x)$ does not depend on $o$.
+Writing $f(x):=p(x,\cdot)$ for the $X$-marginal density under $P$, we can also express the same functional as
+\[
+  \int_{\gX} h(x)\,\{f_2(x)-f_1(x)\}\,\dd\mu_{\gX}(x)
+  =\E_P\Big[h(X)\,\frac{f_2(X)-f_1(X)}{f(X)}\Big],
+\]
+so the (unweighted) Riesz representer is
+\[
+  \nu_m(x;P)=\frac{f_2(x)-f_1(x)}{p(x,\cdot)}.
+\]
+With $\rho(o,\gamma)=y-\gamma(x)$ we have $\nu_\rho\equiv-1$ and therefore
+\[
+  \alpha(x;P)=-\frac{\nu_m(x;P)}{\nu_\rho(x;P)}=\nu_m(x;P)=\frac{f_2(x)-f_1(x)}{p(x,\cdot)}.
+\]
+This verifies Assumption~\ref{asmp:cond-prob-functional}.
+
+\paragraph{Verifying Assumption~\ref{asmp:regularity}.}
+Fix $\hat P$ as in Theorem~\ref{thm:ds} and write $\hat p$ for its density.
+Under the density boundedness assumption $l_{\hat P}\le \hat p\le u_{\hat P}$, we have
+$\hat p(x,\cdot)\ge 2l_{\hat P}$.
+Choose $r:=l_{\hat P}/2$.
+Then for any $\gM$-feasible $P$ with $d_{\mu,\infty}(P,\hat P)\le r$, we have
+$p(x,y)\ge l_{\hat P}/2$ and hence $p(x,\cdot)\ge l_{\hat P}$ for all $x$.
+
+Let $H$ be a feasible perturbation with density $h=\dd H/\dd\mu$ satisfying $\|h\|_{\mu,\infty}\le C_P$ and write $h(x,\cdot):=h(x,0)+h(x,1)$.
+A quotient-rule calculation yields, for each $x$,
+\begin{align}
+\label{eq:dis-gamma-derivs}
+  \gamma_P'(x;P)[H]
+  &=\frac{h(x,1)}{p(x,\cdot)}-\frac{p(x,1)\,h(x,\cdot)}{p(x,\cdot)^2},\\
+  \gamma_P''(x;P)[H,H']
+  &= -\frac{h(x,1)h'(x,\cdot)+h'(x,1)h(x,\cdot)}{p(x,\cdot)^2}
+     +\frac{2p(x,1)\,h(x,\cdot)h'(x,\cdot)}{p(x,\cdot)^3}.
+\end{align}
+Using $p(x,\cdot)\ge l_{\hat P}$ and $|h|,|h'|\le C_P$, we obtain the uniform bounds
+$|\gamma_P'(x;P)[H]|\le 3C_P l_{\hat P}^{-1}$ and $|\gamma_P''(x;P)[H,H']|\le 4C_P^2 l_{\hat P}^{-2}$.
+
+Next, since $f_1,f_2$ are fixed and bounded and $\alpha(x;P)=\{f_2(x)-f_1(x)\}/p(x,\cdot)$, we have
+\begin{align}
+\label{eq:dis-alpha-derivs}
+  \alpha_P'(x;P)[H]
+  &= -\{f_2(x)-f_1(x)\}\,\frac{h(x,\cdot)}{p(x,\cdot)^2},\\
+  \alpha_P''(x;P)[H,H']
+  &= 2\{f_2(x)-f_1(x)\}\,\frac{h(x,\cdot)h'(x,\cdot)}{p(x,\cdot)^3}.
+\end{align}
+Hence, using $|f_2-f_1|\le 2C_F$ and $p(x,\cdot)\ge l_{\hat P}$,
+$|\alpha_P'(x;P)[H]|\le 2C_F C_P l_{\hat P}^{-2}$ and
+$|\alpha_P''(x;P)[H,H']|\le 4C_F C_P^2 l_{\hat P}^{-3}$.
+
+Finally, since $Y\in\{0,1\}$ and $\gamma\in[0,1]$, we have $|\rho(o,\gamma)|\le 1$, and because $\rho$ is affine in $\gamma$ we have $\nu_\rho\equiv -1$ and $\upsilon_\rho\equiv 0$.
+Therefore Assumption~\ref{asmp:regularity} holds.
+
+\paragraph{Verifying Assumption~\ref{asmp:main}.}
+We construct perturbations $G_0,G_1,H_0,H_1$ at $\hat P$.
+
+\smallskip
+\textit{Choosing a bounded function $\zeta$ with two properties.}
+Since $F_1\neq F_2$ and both are absolutely continuous w.r.t.~$\mu_{\gX}$, the signed density $f_2-f_1$ is not a.e.~zero.
+Hence there exists a measurable set $S\subseteq \gX$ of positive $\mu_{\gX}$-measure on which $f_2-f_1$ has a constant sign.
+Without loss of generality, assume $f_2-f_1<0$ on $S$ (otherwise replace $S$ by a subset where $f_2-f_1>0$).
+
+Pick two disjoint measurable subsets $A,B\subseteq S$ such that
+$\int_A \hat p(x,\cdot)\dd\mu_{\gX}(x)>0$ and $\int_B \hat p(x,\cdot)\dd\mu_{\gX}(x)>0$.
+Define
+\[
+  c:=\frac{\int_A \hat p(x,\cdot)\dd\mu_{\gX}(x)}{\int_B \hat p(x,\cdot)\dd\mu_{\gX}(x)},\qquad
+  \zeta(x):=\1\{x\in A\}-c\,\1\{x\in B\}.
+\]
+Then $\zeta$ is bounded and satisfies the mean-zero constraint
+\begin{equation}
+\label{eq:dis-zeta-mean0}
+  \int_{\gX} \zeta(x)\,\hat p(x,\cdot)\,\dd\mu_{\gX}(x)=0.
+\end{equation}
+Moreover, since $A,B\subseteq S$ and $f_2-f_1<0$ on $S$, we have
+\begin{equation}
+\label{eq:dis-zeta-nonzero}
+  \int_{\gX}\frac{\zeta(x)^2}{\hat p(x,\cdot)}\,\dd(F_2-F_1)(x)
+  =\int_A\frac{f_2(x)-f_1(x)}{\hat p(x,\cdot)^2}\dd\mu_{\gX}(x)
+   +c^2\int_B\frac{f_2(x)-f_1(x)}{\hat p(x,\cdot)^2}\dd\mu_{\gX}(x)\;<\;0,
+\end{equation}
+and in particular the left-hand side is nonzero.
+
+\smallskip
+\textit{A $\gamma$-invariant direction $G_0$.}
+Define
+\begin{equation}
+\label{eq:dis-g0}
+  g_0(x,y):=\zeta(x)\,\hat p(x,y).
+\end{equation}
+Then, using \eqref{eq:dis-zeta-mean0},
+\[
+  \int g_0\,\dd\mu=\int_{\gX}\zeta(x)\hat p(x,\cdot)\dd\mu_{\gX}(x)=0,
+\]
+so $G_0$ is a valid perturbation.
+For any $s$ such that $\hat p+s g_0\ge 0$, we have
+\[
+  \gamma\{x;\hat P+sG_0\}
+  =\frac{\hat p(x,1)+s g_0(x,1)}{\hat p(x,\cdot)+s g_0(x,\cdot)}
+  =\frac{\hat p(x,1)\{1+s\zeta(x)\}}{\hat p(x,\cdot)\{1+s\zeta(x)\}}
+  =\gamma(x;\hat P),
+\]
+so $\gamma(\cdot;\hat P+sG_0)$ is exactly invariant along $G_0$.
+
+\smallskip
+\textit{Choosing $G_1$ so that $\chi_{\dis}''(\hat P)[G_0,G_1]\neq 0$.}
+Define
+\begin{equation}
+\label{eq:dis-g1}
+  g_1(x,y):=(-1)^y\,\zeta(x).
+\end{equation}
+Then $g_1(x,\cdot)=g_1(x,0)+g_1(x,1)=0$ for all $x$, so perturbing along $G_1$ does not change the $X$-marginal density $p(x,\cdot)$ and therefore does not change $\alpha(x;P)$.
+
+For $s,t$ small, write $P_{s,t}:=\hat P+sG_0+tG_1$.
+Then
+\[
+  p_{s,t}(x,y)=\hat p(x,y)\{1+s\zeta(x)\}+t(-1)^y\zeta(x),\qquad
+  p_{s,t}(x,\cdot)=\hat p(x,\cdot)\{1+s\zeta(x)\}.
+\]
+Therefore,
+\[
+  \gamma\{x;P_{s,t}\}
+  =\frac{p_{s,t}(x,1)}{p_{s,t}(x,\cdot)}
+  =\frac{\hat p(x,1)\{1+s\zeta(x)\}-t\zeta(x)}{\hat p(x,\cdot)\{1+s\zeta(x)\}}
+  =\gamma(x;\hat P)-t\,\frac{\zeta(x)}{\hat p(x,\cdot)\{1+s\zeta(x)\}}.
+\]
+Since $\chi_{\dis}(P)=\int_{\gX}\gamma(x;P)\dd(F_2-F_1)(x)$, it follows that
+\[
+  \chi_{\dis}(P_{s,t})
+  =\chi_{\dis}(\hat P)-t\int_{\gX}\frac{\zeta(x)}{\hat p(x,\cdot)\{1+s\zeta(x)\}}\,\dd(F_2-F_1)(x).
+\]
+Differentiating in $t$ and then in $s$ gives the mixed derivative
+\begin{align}
+\label{eq:dis-mixed-deriv}
+  \chi_{\dis}''(\hat P)[G_0,G_1]
+  &=\partial_s\partial_t\chi_{\dis}(P_{s,t})\big|_{(s,t)=(0,0)}
+    =\int_{\gX}\frac{\zeta(x)^2}{\hat p(x,\cdot)}\,\dd(F_2-F_1)(x),
+\end{align}
+which is nonzero by \eqref{eq:dis-zeta-nonzero}.
+
+\smallskip
+\textit{Constructing $H_0,H_1$ for the $\alpha$-invariance condition.}
+As noted above, $g_1(x,\cdot)\equiv 0$, so $p(x,\cdot)$ and hence $\alpha(x;P)$ are invariant along $G_1$.
+Thus we may take
+\[
+  H_0:=G_1,\qquad H_1:=G_0.
+\]
+Then Assumption~\ref{asmp:main}(1) holds for $H_0$, and
+$\chi_{\dis}''(\hat P)[H_0,H_1]=\chi_{\dis}''(\hat P)[G_1,G_0]\neq 0$ by \eqref{eq:dis-mixed-deriv}.
+This completes the Verifying Assumption~\ref{asmp:main}.
+
+
+Here the slice target is $(f_2-f_1)(x)\gamma(x)$, which verifies \eqref{eq:target-slice-integral} even though $m_1$ itself is a global integral.
+Centered X-modulations of the bounded directions preserve positivity and mass, and the local model supplies a common two-step radius.
+For a parametric direction take
+$g_{\mathrm{LC}}(x,1)=f_2(x)-f_1(x)$ and
+$g_{\mathrm{LC}}(x,0)=-g_{\mathrm{LC}}(x,1)$.
+It preserves the X-marginal, and its derivative is
+$\int(f_2-f_1)^2/\hat p_X\,\dd\mu_X>0$.
+This proves the required parametric-direction condition.
+
+\textit{Conclusion.}
+All assumptions required to invoke Theorem~\ref{thm:main-mixed-bias} are satisfied for $\chi_{\dis}$, and since $\rho$ is affine in $\gamma$ we obtain the claimed
+$\Omega(\eps_{n,\gamma}\eps_{n,\alpha}+1/\sqrt{n})$ lower bound.

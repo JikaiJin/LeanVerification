@@ -1,0 +1,33 @@
+Write $\hat\alpha_z=\alpha(z;\hat P)$ and
+$F_z(w)=F_0(z,w)-\hat\alpha_zF_1(z,w)$.
+For a conditional density direction $h_z$ with zero integral, the ratio representation gives
+\begin{equation}\label{eq:invariant-direction-equiv}
+\alpha(z;\hat P+tH)=\hat\alpha_z\ \text{for all sufficiently small }|t|
+\quad\Longleftrightarrow\quad
+\int F_z(w)h_z(w)\,\dd\mu_W(w)=0.
+\end{equation}
+The denominator stays nonzero by its assumed uniform lower bound and boundedness of the perturbation.
+
+Let $c_z=\int F_z\,\dd\mu_W$ and
+$\sigma_z^2=\int(F_z-c_z)^2\,\dd\mu_W$.
+Condition \eqref{eq:non-affine} implies $\sigma_z^2\ge c$.
+For a bounded function $f$ define
+\begin{equation}\label{eq:invariant-direction-gram-schmidt}
+R_zf=f-\int f\,\dd\mu_W
+-\frac{\int f(F_z-c_z)\,\dd\mu_W}{\sigma_z^2}(F_z-c_z).
+\end{equation}
+Then $R_zf$ is orthogonal to both $1$ and $F_z$.
+The assumed bounds on $F_i,\hat\alpha$ and $\sigma_z^{-2}$ bound $R_zf$ uniformly.
+
+Choose the three bounded functions $f_1,f_2,f_3$ in Definition~\ref{def:nondegenerate} for the W-space.
+At each z at least one $R_zf_j$ is nonzero in $L^2(\mu_W)$, since a two-dimensional span cannot contain these three linearly independent functions.
+Choose the smallest index maximizing $\|R_zf_j\|_{L^2(\mu_W)}$ and set $h_z=R_zf_j$ for that index.
+The integrals defining the three norms are measurable in z, so this finite selection is measurable.
+It is uniformly bounded, has zero conditional integral, and is nonzero on a positive-measure set.
+
+Define the joint direction density $h(z,w)=\hat p_Z(z)h_z(w)$.
+It has zero marginal on Z and zero total mass, is bounded, and is nonzero.
+The interior condition on the anchor conditional density makes $\hat p(w\mid z)+th_z(w)$ feasible for a common sufficiently small two-sided interval.
+Equation \eqref{eq:invariant-direction-equiv} proves invariance, with $H_Z=0$ in the no-shift coupling.
+The identical construction applies to a ratio representation of gamma.
+This proves the stated invariance conclusion; no target-curvature conclusion is inferred from nuisance nonconstancy.

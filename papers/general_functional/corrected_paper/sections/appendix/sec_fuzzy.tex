@@ -1,0 +1,473 @@
+\section{The method of fuzzy hypotheses}
+\label{subsec:prelim}
+Our proof uses the method of fuzzy hypotheses. For two probability measures $P,Q$ that are absolutely continuous with respect to a common measure $\mu$, with densities $p=\dd P/\dd\mu$ and $q=\dd Q/\dd\mu$, we define the squared Hellinger distance
+\begin{equation}
+    \label{eq:hellinger-distance}
+    H^2(P,Q):=\int \left(\sqrt{p}-\sqrt{q}\right)^2\dd\mu
+    =2-2\int \sqrt{p q}\dd\mu
+    \in [0,2].
+\end{equation}
+We also define the associated \emph{Hellinger affinity}
+\begin{equation}
+    \label{eq:hellinger-affinity}
+    \rho(P,Q):=\int \sqrt{p q}\,\dd\mu = 1 - \frac{1}{2}H^2(P,Q)\in[0,1].
+\end{equation}
+\paragraph{Notation.}
+In this appendix, $\rho(P,Q)$ denotes the Hellinger affinity \eqref{eq:hellinger-affinity} and should not be confused
+with the score function $\rho(o,\gamma)$ used elsewhere in the paper. Similarly, the symbol $\pi$ denotes a mixing
+measure on $\Lambda$ (and $\pi_j$ on $\Lambda_j$), unrelated to propensity-score notation.
+
+\noindent\textit{Remark (notation).} For $j\in\{1,\ldots,m\}$, $\pi_j$ is a probability measure on the coordinate parameter space $\Lambda_j$, and $\pi=\bigotimes_{j=1}^m\pi_j$ on $\Lambda=\prod_{j=1}^m\Lambda_j$.
+
+
+\paragraph{A multi-sample Hellinger bound for hypercube mixtures.}
+The first result we use is a \emph{multi-sample} extension of the Hellinger bound for hypercube mixtures
+appearing, for instance, as a special case of \citet[Theorem 2.1]{robins2009semiparametric}.
+Unlike the classical i.i.d. setting, we allow for \emph{multiple independent samples} drawn from
+potentially different distributions (e.g., a training and a target sample under covariate shift).
+We give a self-contained proof.
+
+\begin{theorem}[Multi-sample Hellinger bound for hypercube mixtures]
+\label{semi-param-thm}
+\label{thm:semi-param-thm}
+Fix an integer $S\ge 1$ (the number of samples) and sample sizes $n_1,\ldots,n_S\in\mathbb{N}$.
+For each $s\in\{1,\ldots,S\}$, let $(\mathcal{X}^{(s)},\mathcal{A}^{(s)})$ be a measurable space with
+a $\sigma$-finite dominating measure $\mu_s$, and let $P^{(s)}$ be a probability measure on $\mathcal{X}^{(s)}$
+with density $p^{(s)}:=\dd P^{(s)}/\dd\mu_s$.
+Let $m\in\mathbb{N}$ and let $\Lambda=\Lambda_1\times\cdots\times \Lambda_m$ be a product parameter space,
+equipped with a product probability measure $\pi=\pi_1\otimes\cdots\otimes \pi_m$.
+
+For each $\lambda=(\lambda_1,\ldots,\lambda_m)\in\Lambda$ and each $s\in\{1,\ldots,S\}$, let $Q^{(s)}_\lambda$
+be a probability measure on $\mathcal{X}^{(s)}$ with density $q^{(s)}_\lambda:=\dd Q^{(s)}_\lambda/\dd\mu_s$.
+Assume the following.
+
+\begin{enumerate}[label=(A.\arabic*)]
+    \item \textbf{Hypercube/partition structure.}
+    For each $s\in\{1,\ldots,S\}$, there exists a measurable partition
+    $\{\mathcal{X}^{(s)}_1,\ldots,\mathcal{X}^{(s)}_m\}$ of $\mathcal{X}^{(s)}$ such that:
+    \begin{enumerate}[label=(\roman*)]
+        \item \emph{Cell probabilities are fixed:} for every $j\in\{1,\ldots,m\}$,
+        \[
+            p_{s,j}:=P^{(s)}(\mathcal{X}^{(s)}_j)=Q^{(s)}_\lambda(\mathcal{X}^{(s)}_j)\in(0,1)
+            \qquad\text{for all }\lambda\in\Lambda;
+        \]
+        \item \emph{Only the $j$-th coordinate matters on the $j$-th cell:} if $x\in \mathcal{X}^{(s)}_j$,
+        then $q^{(s)}_\lambda(x)$ depends on $\lambda$ only through $\lambda_j$.
+    \end{enumerate}
+    \item \textbf{Mixture equals baseline (centering).} For each $s\in\{1,\ldots,S\}$,
+    \begin{equation}
+        \label{eq:centering-single-sample}
+        p^{(s)}(x) = \int q^{(s)}_\lambda(x)\,\pi(\dd\lambda)\qquad\text{for $\mu_s$-a.e. }x\in\mathcal{X}^{(s)}.
+    \end{equation}
+\end{enumerate}
+
+Define
+\begin{equation}
+\label{eq:def-b}
+b \;:=\; \max_{1\le s\le S}\max_{1\le j\le m}\; p_{s,j}^{-1}\,\sup_{\lambda\in\Lambda}\int_{\mathcal{X}^{(s)}_j}\frac{\bigl(q^{(s)}_\lambda-p^{(s)}\bigr)^2}{p^{(s)}}\,\dd\mu_s,
+\qquad
+p_{\max}:=\max_{1\le s\le S}\max_{1\le j\le m}p_{s,j},
+\qquad
+n_{\mathrm{tot}}:=\sum_{s=1}^S n_s.
+\end{equation}
+Assume that for some constant $A>0$,
+\begin{equation}
+\label{eq:hellinger-assumption-A}
+n_{\mathrm{tot}}\cdot p_{\max}\cdot \max\{1,b\}\le A.
+\end{equation}
+
+Let $\mathbb{P}:=\bigotimes_{s=1}^S (P^{(s)})^{\otimes n_s}$ be the joint law of $S$ independent samples
+$(X^{(s)}_1,\ldots,X^{(s)}_{n_s})$ with $X^{(s)}_i\overset{\mathrm{i.i.d.}}{\sim}P^{(s)}$,
+and let $\mathbb{Q}_\lambda:=\bigotimes_{s=1}^S (Q^{(s)}_\lambda)^{\otimes n_s}$.
+Define the mixture $\overline{\mathbb{Q}}:=\int \mathbb{Q}_\lambda\,\pi(\dd\lambda)$.
+
+Then the squared Hellinger distance between $\mathbb{P}$ and $\overline{\mathbb{Q}}$ satisfies
+\begin{equation}
+\label{eq:hellinger-bound-multisample}
+H^2\bigl(\mathbb{P},\overline{\mathbb{Q}}\bigr)\;\le\; C(A)\, n_{\mathrm{tot}}^2\,p_{\max}\, b^2,
+\end{equation}
+where one may take $C(A)=\exp(A)/2$.
+
+\emph{Additional condition.} For every $s\in\{1,\ldots,S\}$, the map $(\lambda,x)\mapsto q^{(s)}_\lambda(x)$ is jointly measurable on $\Lambda\times\mathcal X^{(s)}$ for the product of the sigma-algebras carrying $\pi$ and $\mu_s$.
+\end{theorem}
+
+\noindent\textit{Remark.} The quotient $\bigl(q^{(s)}_\lambda-p^{(s)}\bigr)^2/p^{(s)}$ defining $b$ is interpreted as $0$ where $p^{(s)}=q^{(s)}_\lambda=0$, and as $+\infty$ where $p^{(s)}=0<q^{(s)}_\lambda$. The integrand $\bigl(q^{(s)}_\lambda-p^{(s)}\bigr)^2/p^{(s)}$ is interpreted as a nonnegative extended-real function, equal to $0$ where $p^{(s)}=q^{(s)}_\lambda=0$ and to $+\infty$ where $p^{(s)}=0<q^{(s)}_\lambda$.
+
+\noindent\textit{Remark (notation).} $S$ is locally defined deterministic notation whose domain and definition are specified by the surrounding passage. In Theorem~\ref{semi-param-thm}: $S\ge1$ is a fixed integer giving the number of samples; the sample index ranges over $\{1,\ldots,S\}$. In Theorem~\ref{thm:att}: In the mixed-curvature calculation, $S=S(x):=A(x)+B(x)=\hat p(x,0,1)+\hat p(x,0,0)$ is an anchor-density function. In Theorem~\ref{thm:plm-numerator}: In the separation calculation, $S:=\E_{\mu_X}[s(X)^2]$, where $s(x)=\sqrt{\hat g(x)\{1-\hat g(x)\}}$; thus $S$ is an anchor-dependent scalar and $S\ge c(1-c)>0$. In Theorem~\ref{thm:ds}: In the perturbation construction, $S\subseteq\gX$ is a chosen measurable set of positive $\mu_{\gX}$-measure on which $f_2-f_1$ has a constant sign. In Theorem~\ref{thm:ham-sandwich}: The notation $S^q:=\{\alpha\in\R^{q+1}:\|\alpha\|_2=1\}$ denotes the unit sphere used in the proof. $n_s\in\mathbb N$ is the given sample size for population $s$, for $s\in\{1,\ldots,S\}$, fixed within each experiment. For $s\in\{1,\ldots,S\}$, $\mu_s$ is a $\sigma$-finite measure on $(\mathcal{X}^{(s)},\mathcal{A}^{(s)})$ dominating $P^{(s)}$ and every $Q^{(s)}_\lambda$, $\lambda\in\Lambda$. For each $s\in\{1,\ldots,S\}$, $P^{(s)}$ is a given probability measure on $(\mathcal X^{(s)},\mathcal A^{(s)})$, dominated by the given $\sigma$-finite measure $\mu_s$, with density $p^{(s)}:=\dd P^{(s)}/\dd\mu_s$. For $s\in\{1,\ldots,S\}$, $p^{(s)}$ is the nonnegative $\mu_s$-density of the baseline probability law $P^{(s)}$ on $\mathcal{X}^{(s)}$, with $\int_{\mathcal{X}^{(s)}}p^{(s)}\,\dd\mu_s=1$. For $s\in\{1,\ldots,S\}$ and $\lambda=(\lambda_1,\ldots,\lambda_m)\in\Lambda_1\times\cdots\times\Lambda_m$, $Q^{(s)}_\lambda$ is a given probability measure on $(\mathcal X^{(s)},\mathcal A^{(s)})$, dominated by $\mu_s$, with density $q^{(s)}_\lambda:=\dd Q^{(s)}_\lambda/\dd\mu_s$. For $s\in\{1,\ldots,S\}$ and $\lambda\in\Lambda=\prod_{j=1}^m\Lambda_j$, $q^{(s)}_\lambda$ is the nonnegative $\mu_s$-density of $Q^{(s)}_\lambda$ on $\mathcal{X}^{(s)}$, with $\int_{\mathcal{X}^{(s)}}q^{(s)}_\lambda\,\dd\mu_s=1$; on $\mathcal{X}^{(s)}_j$ its dependence on $\lambda$ is only through $\lambda_j$. For $s\in\{1,\ldots,S\}$ and $j\in\{1,\ldots,m\}$, $p_{s,j}=P^{(s)}(\mathcal{X}^{(s)}_j)=Q^{(s)}_\lambda(\mathcal{X}^{(s)}_j)\in(0,1)$ for every $\lambda\in\Lambda$, so the cell mass is independent of $\lambda$. For each $\lambda\in\Lambda$, $\mathbb Q_\lambda:=\bigotimes_{s=1}^S(Q^{(s)}_\lambda)^{\otimes n_s}$ is a probability measure on $\prod_{s=1}^S(\mathcal X^{(s)})^{n_s}$, with the same parameter $\lambda$ in every factor. $\overline{\mathbb Q}:=\int \mathbb Q_\lambda\,\pi(\dd\lambda)$ is a probability measure on $\prod_{s=1}^S(\mathcal X^{(s)})^{n_s}$, where $\pi=\pi_1\otimes\cdots\otimes\pi_m$ is the given probability measure on $\Lambda=\Lambda_1\times\cdots\times\Lambda_m$ and the integral mixes the entire joint law with one common parameter $\lambda$.
+
+
+\begin{proof}
+Throughout, all integrals are with respect to the appropriate dominating measures, and we freely use Tonelli/Fubini
+whenever integrands are nonnegative.
+
+\paragraph{Reduce to a bound on the Hellinger affinity.}
+Let $\mu^{(\boldsymbol{n})}:=\bigotimes_{s=1}^S \mu_s^{\otimes n_s}$ denote a dominating measure for both
+$\mathbb{P}$ and $\overline{\mathbb{Q}}$ on $\prod_{s=1}^S (\mathcal{X}^{(s)})^{n_s}$.
+Let $p^{(\boldsymbol{n})}:=\dd\mathbb{P}/\dd\mu^{(\boldsymbol{n})}$ and
+$\bar q^{(\boldsymbol{n})}:=\dd\overline{\mathbb{Q}}/\dd\mu^{(\boldsymbol{n})}$ denote the corresponding densities.
+By \eqref{eq:hellinger-distance}--\eqref{eq:hellinger-affinity},
+\begin{equation}
+\label{eq:H2-vs-affinity}
+H^2(\mathbb{P},\overline{\mathbb{Q}})=2-2\rho(\mathbb{P},\overline{\mathbb{Q}}),
+\qquad
+\rho(\mathbb{P},\overline{\mathbb{Q}})=\int \sqrt{p^{(\boldsymbol{n})}\,\bar q^{(\boldsymbol{n})}}\,\dd\mu^{(\boldsymbol{n})}.
+\end{equation}
+Since $H^2(\mathbb{P},\overline{\mathbb{Q}})\le 2\{1-\rho(\mathbb{P},\overline{\mathbb{Q}})\}$, it suffices to lower bound
+$\rho(\mathbb{P},\overline{\mathbb{Q}})$.
+
+\paragraph{Factorize the mixture likelihood ratio over cells and condition on cell indices.}
+For each sample $s$ and observation $i\in\{1,\ldots,n_s\}$, define the (random) cell index
+\[
+I^{(s)}_i \;:=\; j \quad\Longleftrightarrow\quad X^{(s)}_i\in \mathcal{X}^{(s)}_j,
+\qquad j\in\{1,\ldots,m\},
+\]
+and the corresponding cell counts
+\[
+N_{s,j}:=\sum_{i=1}^{n_s}\mathbf{1}\{I^{(s)}_i=j\},
+\qquad
+M_j:=\sum_{s=1}^S N_{s,j}.
+\]
+
+For each $s$ and $j$, define the conditional densities (supported on $\mathcal{X}^{(s)}_j$)
+\[
+p^{(s)}_j(x):=\frac{p^{(s)}(x)\mathbf{1}\{x\in \mathcal{X}^{(s)}_j\}}{p_{s,j}},
+\qquad
+q^{(s)}_{j,\lambda_j}(x):=\frac{q^{(s)}_\lambda(x)\mathbf{1}\{x\in \mathcal{X}^{(s)}_j\}}{p_{s,j}},
+\]
+where $q^{(s)}_{j,\lambda_j}$ is well-defined because, by Assumption (A.1)(ii), $q^{(s)}_\lambda(x)$ depends on $\lambda$
+only through $\lambda_j$ when $x\in\mathcal{X}^{(s)}_j$.
+Then, for $x\in\mathcal{X}^{(s)}_j$,
+\begin{equation}
+\label{eq:cell-factorization-single}
+p^{(s)}(x)=p_{s,j}\,p^{(s)}_j(x),
+\qquad
+q^{(s)}_\lambda(x)=p_{s,j}\,q^{(s)}_{j,\lambda_j}(x).
+\end{equation}
+
+Define the mixture likelihood ratio
+\[
+L(\mathbf{x}) \;:=\; \frac{\bar q^{(\boldsymbol{n})}(\mathbf{x})}{p^{(\boldsymbol{n})}(\mathbf{x})},
+\qquad \mathbf{x}\in\prod_{s=1}^S (\mathcal{X}^{(s)})^{n_s}.
+\]
+By definition of $\overline{\mathbb{Q}}$ and Tonelli,
+\[
+\bar q^{(\boldsymbol{n})}(\mathbf{x})
+=\int \prod_{s=1}^S\prod_{i=1}^{n_s} q^{(s)}_\lambda(x^{(s)}_i)\,\pi(\dd\lambda).
+\]
+Using \eqref{eq:cell-factorization-single} and the product structure of $\pi=\bigotimes_{j=1}^m\pi_j$, we obtain
+\begin{align}
+\label{eq:L-factorization}
+L(\mathbf{x})
+&=\frac{\int \prod_{s=1}^S\prod_{i=1}^{n_s} q^{(s)}_\lambda(x^{(s)}_i)\,\pi(\dd\lambda)}
+{\prod_{s=1}^S\prod_{i=1}^{n_s} p^{(s)}(x^{(s)}_i)}\\
+\nonumber
+&=\int \prod_{s=1}^S\prod_{i=1}^{n_s} \frac{q^{(s)}_\lambda(x^{(s)}_i)}{p^{(s)}(x^{(s)}_i)}\,\pi(\dd\lambda)\\
+\nonumber
+&=\int \prod_{j=1}^m\;\prod_{s=1}^S\;\prod_{i:\,I^{(s)}_i=j}\frac{q^{(s)}_{j,\lambda_j}(x^{(s)}_i)}{p^{(s)}_j(x^{(s)}_i)}\,
+\bigotimes_{j=1}^m\pi_j(\dd\lambda_j)\\
+\nonumber
+&=\prod_{j=1}^m \left\{ \int \prod_{s=1}^S\;\prod_{i:\,I^{(s)}_i=j}\frac{q^{(s)}_{j,\lambda_j}(x^{(s)}_i)}{p^{(s)}_j(x^{(s)}_i)}\,\pi_j(\dd\lambda_j)\right\}.
+\end{align}
+In the last step we used Tonelli and the fact that the integrand is a product over $j$ of nonnegative functions of
+$\lambda_j$.
+
+Taking square roots yields
+\begin{equation}
+\label{eq:sqrtL-factorization}
+\sqrt{L(\mathbf{x})}
+=\prod_{j=1}^m \left\{ \int \prod_{s=1}^S\;\prod_{i:\,I^{(s)}_i=j}\frac{q^{(s)}_{j,\lambda_j}(x^{(s)}_i)}{p^{(s)}_j(x^{(s)}_i)}\,\pi_j(\dd\lambda_j)\right\}^{1/2}.
+\end{equation}
+
+Now use \eqref{eq:H2-vs-affinity} together with $\rho(\mathbb{P},\overline{\mathbb{Q}})=\mathbb{E}_{\mathbb{P}}[\sqrt{L(\mathbf{X})}]$,
+where $\mathbf{X}$ denotes the full collection of observations.
+Conditioning on the cell indices $\mathbf{I}:=(I^{(s)}_i)_{s,i}$ and using \eqref{eq:sqrtL-factorization}, we get
+\begin{equation}
+\label{eq:rho-conditional}
+\rho(\mathbb{P},\overline{\mathbb{Q}})
+=\mathbb{E}_{\mathbb{P}}\left[\,\mathbb{E}_{\mathbb{P}}\left[\prod_{j=1}^m U_j(\mathbf{X})\ \Big|\ \mathbf{I}\right]\right],
+\end{equation}
+where
+\[
+U_j(\mathbf{X})
+:=\left\{ \int \prod_{s=1}^S\;\prod_{i:\,I^{(s)}_i=j}\frac{q^{(s)}_{j,\lambda_j}(X^{(s)}_i)}{p^{(s)}_j(X^{(s)}_i)}\,\pi_j(\dd\lambda_j)\right\}^{1/2}.
+\]
+Under $\mathbb{P}$, conditional on $\mathbf{I}$ (equivalently on the counts $(N_{s,j})_{s,j}$), the collections of observations
+$\{X^{(s)}_i: I^{(s)}_i=j,\ 1\le s\le S\}$ are independent across $j$, and $U_j(\mathbf{X})$ is a measurable function
+of the observations in cell $j$ only. Therefore, conditional on $\mathbf{I}$,
+\[
+\mathbb{E}_{\mathbb{P}}\left[\prod_{j=1}^m U_j(\mathbf{X})\ \Big|\ \mathbf{I}\right]
+=\prod_{j=1}^m \mathbb{E}_{\mathbb{P}}\left[U_j(\mathbf{X})\ \Big|\ \mathbf{I}\right].
+\]
+Plugging this into \eqref{eq:rho-conditional} and using the tower property yields
+\begin{equation}
+\label{eq:rho-factorized}
+\rho(\mathbb{P},\overline{\mathbb{Q}})
+=\mathbb{E}\left[\prod_{j=1}^m \rho_j(N_{1,j},\ldots,N_{S,j})\right],
+\end{equation}
+where $\rho_j(n_1,\ldots,n_S)$ denotes the Hellinger affinity between the \emph{within-cell} baseline and mixture laws:
+\begin{equation}
+\label{eq:rhoj-def}
+\rho_j(n_1,\ldots,n_S)
+:=\rho\left(\bigotimes_{s=1}^S (P^{(s)}_j)^{\otimes n_s},\ \int \bigotimes_{s=1}^S (Q^{(s)}_{j,\lambda_j})^{\otimes n_s}\,\pi_j(\dd\lambda_j)\right).
+\end{equation}
+In \eqref{eq:rhoj-def}, $P^{(s)}_j$ is the law with density $p^{(s)}_j$ and $Q^{(s)}_{j,\lambda_j}$ is the law with density
+$q^{(s)}_{j,\lambda_j}$.
+
+\paragraph{Within-cell affinity bound for a fixed count vector.}
+Fix a cell $j$ and integers $n_1,\ldots,n_S\ge 0$, and let $n:=n_1+\cdots+n_S$.
+We claim that
+\begin{equation}
+\label{eq:within-cell-affinity-bound}
+1-\rho_j(n_1,\ldots,n_S)\;\le\;\frac{1}{2}\sum_{r=2}^{n}\binom{n}{r} b^r
+=\frac{1}{2}\Bigl\{(1+b)^{n}-1-nb\Bigr\}.
+\end{equation}
+\emph{Proof of \eqref{eq:within-cell-affinity-bound}.}
+Let $\mathbb{P}_j$ and $\overline{\mathbb{Q}}_j$ denote the within-cell baseline and mixture laws, respectively, where
+\[
+\mathbb{P}_j:=\bigotimes_{s=1}^S (P^{(s)}_j)^{\otimes n_s},
+\qquad
+\overline{\mathbb{Q}}_j:=\int \bigotimes_{s=1}^S (Q^{(s)}_{j,\lambda_j})^{\otimes n_s}\,\pi_j(\dd\lambda_j).
+\]
+\emph{Remark.} Fix $j$. For each $s$ and $x\in\mathcal{X}^{(s)}_j$, Assumption (A.1)(ii) and \eqref{eq:centering-single-sample} give
+$p^{(s)}_j(x)=\int q^{(s)}_{j,\lambda_j}(x)\,\pi_j(\dd\lambda_j)$. Since the integrand is nonnegative, this implies
+$p^{(s)}_j(x)=0\Rightarrow q^{(s)}_{j,\lambda_j}(x)=0$ for $\pi_j$-a.e.\ $\lambda_j$, hence $\overline{\mathbb{Q}}_j\ll \mathbb{P}_j$.
+Therefore the likelihood ratio $L_j$ defined below exists $\mathbb{P}_j$-a.s., is nonnegative, and satisfies $\mathbb{E}_{\mathbb{P}_j}[L_j]=1$.
+
+Let $\nu_j$ be any $\sigma$-finite measure dominating both $\mathbb{P}_j$ and $\overline{\mathbb{Q}}_j$ and let
+$L_j:=\dd\overline{\mathbb{Q}}_j/\dd\mathbb{P}_j$ denote the likelihood ratio (which exists $\mathbb{P}_j$-a.s. by absolute continuity).
+
+First note the elementary inequality
+\begin{equation}
+\label{eq:sqrt-ineq}
+\sqrt{1+y}\ \ge\ 1+\frac{y}{2}-\frac{y^2}{2}\qquad\text{for all }y\ge -1.
+\end{equation}
+To verify \eqref{eq:sqrt-ineq}, first note that if $y\ge 2$ then
+$1+\frac{y}{2}-\frac{y^2}{2}\le 0$, while $\sqrt{1+y}\ge 0$, so the inequality holds.
+Now assume $y\in[-1,2]$. In this range, both sides of \eqref{eq:sqrt-ineq} are nonnegative, so we may square them.
+A direct expansion yields
+\[
+(1+y)-\left(1+\frac{y}{2}-\frac{y^2}{2}\right)^2
+=\frac{y^2}{4}(y+1)(3-y)\ \ge\ 0
+\qquad\text{for all }y\in[-1,2],
+\]
+which proves \eqref{eq:sqrt-ineq}.
+Apply \eqref{eq:sqrt-ineq} with $y=L_j-1$ (note that $L_j\ge 0$ implies $y\ge -1$). Since $\mathbb{E}_{\mathbb{P}_j}[L_j]=1$,
+we obtain
+\begin{equation}
+\label{eq:affinity-chi2-ineq}
+\rho_j(n_1,\ldots,n_S)=\mathbb{E}_{\mathbb{P}_j}[\sqrt{L_j}]
+\ge 1-\frac{1}{2}\mathbb{E}_{\mathbb{P}_j}\bigl[(L_j-1)^2\bigr]
+=1-\frac{1}{2}\Bigl(\mathbb{E}_{\mathbb{P}_j}[L_j^2]-1\Bigr).
+\end{equation}
+
+Next we bound $\mathbb{E}_{\mathbb{P}_j}[L_j^2]$.
+Write $\lambda$ for $\lambda_j$ to simplify notation.
+For each $s$ and $\lambda$, let $r^{(s)}_\lambda(x):=q^{(s)}_{j,\lambda}(x)/p^{(s)}_j(x)$ be the within-cell density ratio.
+Then, by definition of $\overline{\mathbb{Q}}_j$,
+\[
+L_j(\mathbf{x})
+=\int \prod_{s=1}^S\prod_{i=1}^{n_s} r^{(s)}_\lambda(x^{(s)}_i)\,\pi_j(\dd\lambda).
+\]
+Using Tonelli (nonnegative integrands) and independence under $\mathbb{P}_j$ gives
+\begin{align}
+\label{eq:Lj2-expansion-1}
+\mathbb{E}_{\mathbb{P}_j}[L_j^2]
+&=\mathbb{E}_{\mathbb{P}_j}\left[\left(\int \prod_{s=1}^S\prod_{i=1}^{n_s} r^{(s)}_\lambda(X^{(s)}_i)\,\pi_j(\dd\lambda)\right)
+\left(\int \prod_{s=1}^S\prod_{i=1}^{n_s} r^{(s)}_{\lambda'}(X^{(s)}_i)\,\pi_j(\dd\lambda')\right)\right]\\
+&=\iint \mathbb{E}_{\mathbb{P}_j}\left[\prod_{s=1}^S\prod_{i=1}^{n_s} r^{(s)}_\lambda(X^{(s)}_i)\,r^{(s)}_{\lambda'}(X^{(s)}_i)\right]\pi_j(\dd\lambda)\pi_j(\dd\lambda')\nonumber\\
+&=\iint \prod_{s=1}^S \left(\int r^{(s)}_\lambda(x)\,r^{(s)}_{\lambda'}(x)\,p^{(s)}_j(x)\,\mu_s(\dd x)\right)^{n_s}\pi_j(\dd\lambda)\pi_j(\dd\lambda').\nolinebreak\nonumber
+\end{align}
+For each $s$, define
+\[
+D_s(\lambda,\lambda'):=\int \bigl(r^{(s)}_\lambda(x)-1\bigr)\bigl(r^{(s)}_{\lambda'}(x)-1\bigr)\,p^{(s)}_j(x)\,\mu_s(\dd x).
+\]
+Since $\int (r^{(s)}_\lambda-1)p^{(s)}_j\,\dd\mu_s= \int (q^{(s)}_{j,\lambda}-p^{(s)}_j)\,\dd\mu_s=0$, we have
+\begin{equation}
+\label{eq:inner-prod-1plusD}
+\int r^{(s)}_\lambda r^{(s)}_{\lambda'}\,p^{(s)}_j\,\dd\mu_s
+=1 + D_s(\lambda,\lambda').
+\end{equation}
+Moreover, by Cauchy--Schwarz and the definition of $b$ in \eqref{eq:def-b}, for every $s$ and all $\lambda,\lambda'$,
+\begin{equation}
+\label{eq:Ds-bound-by-b}
+\begin{aligned}
+|D_s(\lambda,\lambda')|
+&\le
+\left(\int (r^{(s)}_\lambda-1)^2\,p^{(s)}_j\,\dd\mu_s\right)^{1/2}\\
+&\qquad\times
+\left(\int (r^{(s)}_{\lambda'}-1)^2\,p^{(s)}_j\,\dd\mu_s\right)^{1/2}\\
+&\le b.
+\end{aligned}
+\end{equation}
+Finally, Assumption (A.2) implies that
+\[
+\int r^{(s)}_\lambda(x)\,\pi_j(\dd\lambda)=1
+\qquad\text{for $\mu_s$-a.e.\ $x\in\mathcal{X}^{(s)}_j$,}
+\]
+and hence, by Fubini,
+\[
+\iint D_s(\lambda,\lambda')\,\pi_j(\dd\lambda)\pi_j(\dd\lambda')=0.
+\]
+
+Plugging \eqref{eq:inner-prod-1plusD} into \eqref{eq:Lj2-expansion-1}, we obtain
+\begin{equation}
+\label{eq:Lj2-expansion-2}
+\mathbb{E}_{\mathbb{P}_j}[L_j^2]
+=\iint \prod_{s=1}^S \bigl(1+D_s(\lambda,\lambda')\bigr)^{n_s}\,\pi_j(\dd\lambda)\pi_j(\dd\lambda').
+\end{equation}
+Expand each factor via the binomial theorem:
+\[
+\bigl(1+D_s(\lambda,\lambda')\bigr)^{n_s}=\sum_{k_s=0}^{n_s}\binom{n_s}{k_s}D_s(\lambda,\lambda')^{k_s}.
+\]
+Multiplying these expansions over $s$ yields
+\[
+\prod_{s=1}^S \bigl(1+D_s\bigr)^{n_s}
+=\sum_{k_1=0}^{n_1}\cdots\sum_{k_S=0}^{n_S}\left(\prod_{s=1}^S\binom{n_s}{k_s}\right)\prod_{s=1}^S D_s^{k_s}.
+\]
+Taking expectation with respect to $\pi_j(\dd\lambda)\pi_j(\dd\lambda')$ and using that $\mathbb{E}[D_s]=0$ shows that all terms
+with total degree $k_1+\cdots+k_S=1$ vanish. Therefore, using \eqref{eq:Ds-bound-by-b} and absolute values,
+\begin{align}
+\label{eq:Lj2-bound}
+\mathbb{E}_{\mathbb{P}_j}[L_j^2]-1
+&\le \sum_{r=2}^{n}\ \sum_{\substack{k_1,\ldots,k_S\ge 0:\\ k_1+\cdots+k_S=r}}\left(\prod_{s=1}^S\binom{n_s}{k_s}\right)b^{r}.\nolinebreak
+\end{align}
+The inner sum is the coefficient of $t^r$ in $\prod_{s=1}^S(1+t)^{n_s}=(1+t)^{n}$, and hence equals $\binom{n}{r}$.
+Thus \eqref{eq:Lj2-bound} implies
+\[
+\mathbb{E}_{\mathbb{P}_j}[L_j^2]-1\le \sum_{r=2}^{n}\binom{n}{r}b^{r}.
+\]
+Plugging this into \eqref{eq:affinity-chi2-ineq} yields \eqref{eq:within-cell-affinity-bound}. This completes the proof of
+\eqref{eq:within-cell-affinity-bound}. \hfill $\blacksquare$
+
+\paragraph{Bound the total affinity loss by summing over cells.}
+Returning to \eqref{eq:rho-factorized} and using $0\le \rho_j(\cdot)\le 1$, we have the elementary inequality
+\begin{equation}
+\label{eq:prod-lower-bound}
+1-\prod_{j=1}^m \rho_j \le \sum_{j=1}^m (1-\rho_j),
+\end{equation}
+which holds for any numbers $\rho_j\in[0,1]$. Taking expectations in \eqref{eq:prod-lower-bound} and using \eqref{eq:rho-factorized} gives
+\[
+1-\rho(\mathbb{P},\overline{\mathbb{Q}})
+\le \sum_{j=1}^m \mathbb{E}\bigl[\,1-\rho_j(N_{1,j},\ldots,N_{S,j})\,\bigr].
+\]
+Applying \eqref{eq:within-cell-affinity-bound} with $n=M_j$ yields
+\begin{equation}
+\label{eq:affinity-loss-sum}
+1-\rho(\mathbb{P},\overline{\mathbb{Q}})
+\le \frac{1}{2}\sum_{j=1}^m \mathbb{E}\Bigl[\,(1+b)^{M_j}-1-M_j b\,\Bigr].
+\end{equation}
+
+\noindent\textit{Remark (notation).} $M$ is a deterministic auxiliary quantity denoting the partition count specified by its construction, which may vary with sample size, or a locally specified direction norm. In Corollary~\ref{cor:ham-sandwich-implication}: $M=2^m$ for the given positive integer $m$, and the partition has exactly $M$ blocks. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $M=2^r$ for an integer $r\ge1$ counts the ATE blocks, giving $M/2$ pairs and $M/2$ sign coordinates. In Lemma~\ref{lemma:hellinger-bound-ate}: $M\ge\max\{n,2Cn^2/(c^4\delta)\}$, where $C$ is the constant specified in the statement. In Corollary~\ref{cor:ham-sandwich}: $M=2^r$ is the number of cells equalizing the training, target, and slicing weights. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:case1-asymptotic-separation}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: The appendix lower-bound construction sets $\delta_\xi=(2\xi-1)^2/4$, $m=2^{\lceil\log_2\max\{2N,2eN^2/\delta_\xi\}\rceil}$, and $M=2m$, so $M$ counts cells and $m$ counts pairs. In Theorem~\ref{thm:plm-numerator}: The proof chooses a power of two $M$ and constructs $2M$ blocks, hence $M$ pairs and $M$ sign coordinates; it takes $M\ge\max\{n,en^2/(2\delta_\xi)\}$. In Corollary~\ref{cor:bump-invariance}: In the choice of the reduced radius, $M=\|D_0\|_{\mathcal T}$ with $D_0=(G_0,K_0)$; it is a fixed nonnegative direction norm.
+
+
+We now bound each expectation in \eqref{eq:affinity-loss-sum}. For each fixed $j$, note that for each sample $s$,
+$N_{s,j}$ has a $\mathrm{Binomial}(n_s,p_{s,j})$ distribution under $\mathbb{P}$. Moreover, because the $S$ samples are independent,
+the random variables $(N_{s,j})_{s=1}^S$ are independent for each fixed $j$, and therefore so are the $(1+b)^{N_{s,j}}$.
+Consequently,
+\begin{align}
+\label{eq:mgf-Mj}
+\mathbb{E}\bigl[(1+b)^{M_j}\bigr]
+&=\mathbb{E}\Bigl[\prod_{s=1}^S (1+b)^{N_{s,j}}\Bigr]
+=\prod_{s=1}^S \mathbb{E}\bigl[(1+b)^{N_{s,j}}\bigr]
+=\prod_{s=1}^S (1+p_{s,j}b)^{n_s}.
+\end{align}
+Also, $\mathbb{E}[M_j]=\sum_{s=1}^S n_s p_{s,j}$.
+
+Define $m_j:=\sum_{s=1}^S n_s p_{s,j}$ and $x_j:=b m_j$. Then by \eqref{eq:mgf-Mj} and the inequality
+$\log(1+u)\le u$ for $u>-1$,
+\begin{equation}
+\label{eq:exp-bound-Mj}
+\mathbb{E}\bigl[(1+b)^{M_j}\bigr]
+=\prod_{s=1}^S (1+p_{s,j}b)^{n_s}
+\le \exp\left(\sum_{s=1}^S n_s p_{s,j}b\right)
+=\exp(x_j).
+\end{equation}
+Moreover, by \eqref{eq:hellinger-assumption-A}, we have
+\begin{equation}
+\label{eq:xj-bound-by-A}
+0\le x_j=b m_j \le b\cdot n_{\mathrm{tot}}\cdot p_{\max} \le A.
+\end{equation}
+For $x\ge 0$, the Taylor remainder formula implies
+\begin{equation}
+\label{eq:exp-remainder-bound}
+e^x-1-x \le \frac{x^2}{2}e^x.
+\end{equation}
+Indeed, $e^x=1+x+\frac{x^2}{2}e^\xi$ for some $\xi\in[0,x]$, so $e^x-1-x=\frac{x^2}{2}e^\xi\le \frac{x^2}{2}e^x$.
+Combining \eqref{eq:exp-bound-Mj}, \eqref{eq:exp-remainder-bound}, and \eqref{eq:xj-bound-by-A} yields
+\[
+\mathbb{E}\Bigl[(1+b)^{M_j}-1-M_j b\Bigr]
+=\mathbb{E}\bigl[(1+b)^{M_j}\bigr]-1-x_j
+\le e^{x_j}-1-x_j
+\le \frac{x_j^2}{2}e^{x_j}
+\le \frac{e^A}{2}x_j^2
+=\frac{e^A}{2}b^2 m_j^2.
+\]
+Plugging this bound into \eqref{eq:affinity-loss-sum} gives
+\begin{equation}
+\label{eq:affinity-loss-prelim}
+1-\rho(\mathbb{P},\overline{\mathbb{Q}})
+\le \frac{e^A}{4}b^2\sum_{j=1}^m m_j^2.
+\end{equation}
+
+Finally, we bound $\sum_{j=1}^m m_j^2$. Since $m_j\ge 0$ and $\sum_{j=1}^m m_j=\sum_{s=1}^S n_s\sum_{j=1}^m p_{s,j}=n_{\mathrm{tot}}$, we have
+\[
+\sum_{j=1}^m m_j^2 \le \Bigl(\max_{1\le j\le m}m_j\Bigr)\sum_{j=1}^m m_j
+=\Bigl(\max_{1\le j\le m}m_j\Bigr)\,n_{\mathrm{tot}}.
+\]
+Moreover, $m_j=\sum_{s=1}^S n_s p_{s,j}\le (\sum_{s=1}^S n_s)\,p_{\max}=n_{\mathrm{tot}}p_{\max}$, so $\max_j m_j\le n_{\mathrm{tot}}p_{\max}$ and therefore
+\begin{equation}
+\label{eq:mu-sum-squares-bound}
+\sum_{j=1}^m m_j^2 \le n_{\mathrm{tot}}^2 p_{\max}.
+\end{equation}
+Combining \eqref{eq:affinity-loss-prelim} and \eqref{eq:mu-sum-squares-bound} yields
+\[
+1-\rho(\mathbb{P},\overline{\mathbb{Q}})
+\le \frac{e^A}{4}b^2\,n_{\mathrm{tot}}^2\,p_{\max}.
+\]
+Finally, using \eqref{eq:H2-vs-affinity}, we obtain
+\[
+H^2(\mathbb{P},\overline{\mathbb{Q}})
+=2-2\rho(\mathbb{P},\overline{\mathbb{Q}})
+\le 2\{1-\rho(\mathbb{P},\overline{\mathbb{Q}})\}
+\le \frac{e^A}{2}b^2\,n_{\mathrm{tot}}^2\,p_{\max},
+\]
+which is exactly \eqref{eq:hellinger-bound-multisample} with $C(A)=e^A/2$.
+\end{proof}
+
+\begin{remark}
+\label{rem:hellinger-multisample}
+When $S=1$, Theorem~\ref{thm:semi-param-thm} reduces to the usual one-sample hypercube bound
+(cf. the simplified form of \citet[Theorem 2.1]{robins2009semiparametric} used in earlier drafts).
+The multi-sample formulation is needed in covariate-shift settings, where one observes multiple independent samples
+(e.g., a training sample and a target sample) whose component distributions may both vary under the local alternatives.
+\end{remark}
+
+Finally, we use the following theorem from \citet[Theorem 2.15]{tsybakov2008introduction}, which gives a lower bound based on the Hellinger distance. It is reproduced here for the reader's convenience.
+
+\begin{theorem}[Lower bound via fuzzy hypotheses]
+\label{fuzzy-thm}
+\label{fano-method}
+\label{thm:fano-method}
+(\cite{tsybakov2008introduction}, Theorem 2.15) Let $\pi$ be a probability distribution on a set (measure space) of
+distributions $\mathcal{P}$ with common support $\gX$, which induces the mixture distribution
+$$
+Q_1(A)=\int Q^{\otimes n}(A)\,\pi(\dd Q), \quad \forall A \subset \gX^n.
+$$
+Suppose that there exist $P\in\mathcal{P}$ and a functional $T: \mathcal{P}\mapsto\mathbb{R}$ satisfying
+\begin{equation}
+\label{fano:separation-condition}
+T(P)\leq c, \quad \pi(\{Q: T(Q) \geq c+2s\})=1
+\end{equation}
+for some $s>0$. If $H^2\left(P^{\otimes n}, Q_1\right) \leq \delta<2$, then
+\[
+\inf_{\hat{T}:\,\gX^n\mapsto\mathbb{R}} \sup_{P' \in \mathcal{P}}
+P'\left[\left|\hat{T}(X_1,\ldots,X_n)-T(P')\right|\geq s\right]
+\geq \frac{1-\sqrt{\delta(1-\delta / 4)}}{2}.
+\]
+\end{theorem}
+
+\noindent\textit{Remark.} For every $P'\in\mathcal P$, the probability $P'[|\hat T(X_1,\ldots,X_n)-T(P')|\ge s]$ means $(P')^{\otimes n}[|\hat T(X_1,\ldots,X_n)-T(P')|\ge s]$.
+
+
+
+The testing reduction in Theorem~\ref{thm:fano-method} applies to any observation vector. In the covariate-shift proofs, take one observation to be the full joint sample with law $P^{\otimes N}\otimes Q^{\otimes N}$, and apply the theorem with its displayed sample-size parameter equal to one. A tail lower bound strictly exceeding $1-\xi$ gives a lower bound on the $\xi$-quantile. This convention is used throughout.

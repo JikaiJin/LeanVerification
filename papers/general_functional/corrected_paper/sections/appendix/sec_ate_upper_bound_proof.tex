@@ -1,0 +1,81 @@
+We prove the high-probability bound by decomposing the error into a sampling term and a bias term.
+
+\paragraph{Reduce to bounding a sampling term and a bias term.}
+Write
+\[
+\psi_{\ate}\big(o;\hat g,\hat m\big)
+:=
+\hat g(1,x)-\hat g(0,x)
+\;+\;
+\frac{d-\hat m(x)}{\hat m(x)\,(1-\hat m(x))}\Big(y-\hat g(d,x)\Big),
+\qquad o=(x,d,y),
+\]
+so that $\hat\theta^{\ate}=\frac1n\sum_{i=1}^n \psi_{\ate}(O_i;\hat g,\hat m)$.
+Let
+\[
+\bar\theta^{\ate}:=\E\big[\psi_{\ate}(O;\hat g,\hat m)\big],
+\]
+where the expectation is under the true data-generating distribution $P_0$.
+Then
+\[
+|\hat\theta^{\ate}-\theta^{\ate}|
+\le
+\big|\hat\theta^{\ate}-\bar\theta^{\ate}\big|
+\;+\;
+\big|\bar\theta^{\ate}-\theta^{\ate}\big|.
+\]
+
+\paragraph{Bound the sampling term.}
+Since $|Y|\le G$ a.s., we have $|g_0(d,x)|=|\E[Y\mid D=d,X=x]|\le G$.
+Define the clipped estimator $\tilde g(d,x):=\min\{G,\max\{-G,\hat g(d,x)\}\}$. Since $g_0(d,x)\in[-G,G]$, clipping cannot increase
+$\|\hat g(d,X)-g_0(d,X)\|_{P_X,2}$, so we may replace $\hat g$ by $\tilde g$ and (by abuse of notation) continue to write $\hat g$, with $|\hat g(d,x)|\le G$ for all $(d,x)$.
+Under $c\le \hat m(x)\le 1-c$, we have $\hat m(x)(1-\hat m(x))\ge c(1-c)$ and $|d-\hat m(x)|\le 1$, hence
+\[
+\big|\psi_{\ate}(O;\hat g,\hat m)\big|
+\le
+2G+\frac{2G}{c(1-c)}
+:\;B.
+\]
+Conditioning on the nuisance estimates under sample splitting (so that the evaluation sample is independent of $\hat g,\hat m$),
+the summands $\psi_{\ate}(O_i;\hat g,\hat m)$ are i.i.d.\ with mean $\bar\theta^{\ate}$ and are bounded in $[-B,B]$.
+(Under $K$-fold cross-fitting, the same bound follows by applying Hoeffding's inequality within each fold conditional on the fold-specific nuisance fits, and taking a union bound over folds.)
+Hoeffding's inequality therefore implies that for any $\delta\in(0,1)$,
+\[
+\big|\hat\theta^{\ate}-\bar\theta^{\ate}\big|
+\le
+B\,\sqrt{2\log(2/\delta)}\,n^{-1/2}
+\qquad\text{with probability at least }1-\delta.
+\]
+
+\paragraph{Bound the bias term.}
+Let $m_0(x)=\E[D\mid X=x]$ and $g_0(d,x)=\E[Y\mid D=d,X=x]$.
+A direct conditional expectation calculation yields
+\[
+\bar\theta^{\ate}-\theta^{\ate}
+=
+\E\left[
+\frac{m_0(X)-\hat m(X)}{\hat m(X)}\Big(g_0(1,X)-\hat g(1,X)\Big)
+\;+\;
+\frac{m_0(X)-\hat m(X)}{1-\hat m(X)}\Big(g_0(0,X)-\hat g(0,X)\Big)
+\right].
+\]
+Using $c\le \hat m(X)\le 1-c$ and Cauchy--Schwarz,
+\[
+\big|\bar\theta^{\ate}-\theta^{\ate}\big|
+\le
+\frac{1}{c}\,\|m_0(X)-\hat m(X)\|_{P_X,2}\Big(\|g_0(1,X)-\hat g(1,X)\|_{P_X,2}+\|g_0(0,X)-\hat g(0,X)\|_{P_X,2}\Big)
+\le
+\frac{2}{c}\,\eps_{n,m}\eps_{n,g}.
+\]
+
+\textit{Conclusion.}
+Combining the sampling and bias bounds and absorbing constants into $C_\delta$ yields
+$
+|\hat\theta^{\ate}-\theta^{\ate}|
+\le
+C_\delta\big(\eps_{n,m}\eps_{n,g}+n^{-1/2}\big)
+$
+with probability at least $1-\delta$, as claimed.
+
+\noindent\textit{Remark (notation).} $C_\delta>0$ is a constant in a probability bound indexed by the fixed tolerance $\delta$; its value is local to the bound in which it occurs. In Theorem~\ref{thm:upper-bound-general}: One may take $C_\delta=(2/\delta)^{1/2}$. In Theorem~\ref{thm:ate-upper-bound}: $C_\delta$ may also depend on the fixed outcome bound $G$ and overlap constant $c$.
+

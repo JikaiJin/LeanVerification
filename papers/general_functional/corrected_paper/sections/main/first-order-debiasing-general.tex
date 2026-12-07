@@ -1,0 +1,259 @@
+
+In this section, we present the generic debiased estimator and its error bound (Theorem~\ref{thm:upper-bound-general})
+in the general setting described in Section \ref{sec:intro}.
+We then isolate the special ``affine-score'' case, in which the quadratic term $\eps_{N,\gamma}^2$ disappears and
+the error becomes purely doubly robust. This affine case coincides with the \emph{mixed bias property} discussed in
+Section~\ref{subsec:mixed-bias} and eventually leads to a different optimal error rate, as we will see in
+Theorem~\ref{thm:main-mixed-bias}.
+
+\noindent\textit{Remark (notation).} $N$ is deterministic: unadorned $N$ denotes sample size, while the locally defined $N(x;P)$ denotes a population numerator function. In Theorem~\ref{thm:eqd}: In the derivative calculation, $N(x;P)=\partial_{x_1}(w(x)p_X(x))$ and $D(x;P)=p(x,\gamma(x;P))$, so $\alpha(x;P)=N(x;P)/D(x;P)$; this $N(x;P)$ is unrelated to sample size. $\eps_{N,\gamma}$ is a supplied nonnegative numerical $L^2(P_Z)$ error radius for $\gamma(\cdot;P)$, indexed by $N$ and measured under the training marginal of the law being compared with the supplied fit or anchor. In Theorem~\ref{thm:upper-bound-general}: $\eps_{N,\gamma}\leq r_{\rho,2}$ and $\|\hat\gamma(Z)-\gamma(Z;P_0)\|_{P_{0,Z},2}\leq\eps_{N,\gamma}$. In Lemma~\ref{lemma:anchoring}: The fitted nuisance satisfies $\|\hat\gamma-\gamma(\cdot;\hat P)\|_{\hat P_Z,2}\leq\eps_{N,\gamma}/(2\sqrt B)$; the anchored comparison class uses radius $\eps_{N,\gamma}/2$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Lemma~\ref{lemma:parametric-rootn}: The radius tends to zero and satisfies $\eps_{N,\gamma}\geq c_{\min}N^{-1/2}$ for all sufficiently large $N$, with fixed $c_{\min}>0$. In Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:case1-asymptotic-separation}: The case restriction is $\eps_{N,\gamma}\leq\eps_{N,\alpha}$, and the tolerances tend to zero. In Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: The case restriction is $\eps_{N,\alpha}<\eps_{N,\gamma}$, and the tolerances tend to zero. In Theorem~\ref{thm:att}: The radius tends to zero and is at least $c_{\min}N^{-1/2}$ for fixed $c_{\min}>0$. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Theorem~\ref{thm:lod}, Theorem~\ref{thm:eqd}: With sample size written $n$, the radius $\eps_{n,\gamma}$ tends to zero and satisfies $\eps_{n,\gamma}\ge c_{\min}n^{-1/2}$ for all sufficiently large $n$, with fixed $c_{\min}>0$.
+
+
+
+Let $\mathcal H\subseteq L^2(P_Z)$ be a dense linear domain on which $m_1$ is defined; for derivative targets it consists of functions with the required weak derivatives. We require the integrated functional to have a bounded linear extension to $L^2(P_Z)$, and require the true and fitted nuisances to belong to $\mathcal H$.
+Assume that the linear functional $\gamma\mapsto \E_{Q}[m_1(Z,\gamma)]$ is continuous on $L^2(P_Z)$. Equivalently,
+there exists a function $\nu_m(\cdot;P,Q)\in L^2(P_Z)$ such that for any $\gamma\in L^2(P_Z)$,
+\begin{equation}
+    \label{eq:riesz-representer}
+    \E_{Q}\big[ m_1\big(Z,\gamma\big) \big] = \E_P \big[ \gamma(Z)\,\nu_m(Z;P,Q) \big].
+\end{equation}
+
+\noindent\textit{Remark (notation).} $\mathcal H\subseteq L^2(P_Z)$ is a dense linear domain for the pointwise map $m_1(z,\cdot)$ containing the true and fitted nuisances, with the required weak derivatives for derivative targets, while the integrated functional has a bounded linear extension to $L^2(P_Z)$.
+
+
+We think of $\nu_m(\cdot;P,Q)$ as the ``cross-population Riesz weight'' representing the linear functional
+$\gamma\mapsto \E_{Q}[m_1(Z,\gamma)]$ under the $L^2(P_Z)$ inner product.
+This identity is the direct analogue of the key representer condition used in the DML literature \citep{chernozhukov2018double} and still works in the presence of covariate shift \citep{chernozhukov2023automatic},
+
+\paragraph{Generalized regression for $\gamma$ and the score $\rho$.}
+The nuisance $\gamma(\cdot;P)$ is defined via generalized regression, i.e.\ as a pointwise minimizer of an expected
+loss \eqref{eq:generalized-regression-formula} under the \emph{training} law $P$. By first-order optimality,
+\begin{equation}
+\label{eq:first-order-optimality-cond}
+    \E_P\big[\rho\big(O,\gamma(Z;P)\big)\mid Z \big] = 0,
+\end{equation}
+Here $\rho$ is a fixed choice of sign of the loss derivative, or of its subgradient for quantile loss; its sign is used consistently in the definition of $\alpha$.
+
+\paragraph{The weighted Riesz identity and the auxiliary nuisance $\alpha$.}
+Assuming the derivative $\nu_\rho(z;P)$ defined below exists and is nonzero, we define the auxiliary nuisance
+\opt{opt-arxiv}{\begin{equation}
+    \label{eq:weighted-riesz}
+    \nu_{\rho}(z;P) := \frac{\dd}{\dd a} \E_P\big[\rho\big(O,\gamma(Z;P)+a\big)\mid Z=z \big]\Big|_{a=0}\quad \text{and}\quad
+    \alpha(z;P,Q) = -\frac{\nu_m(z;P,Q)}{\nu_{\rho}(z;P)}.
+\end{equation}}
+\opt{opt-or}{
+\begin{equation}
+    \label{eq:weighted-riesz}
+    \begin{aligned}
+        \nu_{\rho}(z;P) &:= \frac{\dd}{\dd a} \E_P\big[\rho\big(O,\gamma(Z;P)+a\big)\mid Z=z \big]\Big|_{a=0},\\
+        \alpha(z;P,Q) &:= -\frac{\nu_m(z;P,Q)}{\nu_{\rho}(z;P)}.
+    \end{aligned}
+\end{equation}
+}
+The definition of $\alpha$ is chosen so that the first-order sensitivity of the debiased estimator to
+$\gamma$-perturbations cancels. Note that, unlike in the single-distribution setting, $\alpha(\cdot;P,Q)$ depends on
+both the training law $P$ (through $\nu_\rho$) and the target law $Q$ (through $\nu_m$).
+
+\noindent\textit{Remark (notation).} $\nu_\rho(z;P)=\left.\frac{\dd}{\dd a}\E_P[\rho(O,\gamma(Z;P)+a)\mid Z=z]\right|_{a=0}$ is a population conditional-mean derivative indexed by the training law $P$. In Theorem~\ref{thm:upper-bound-general}: The remainder bound uses $\nu_\rho(\cdot;P_0)$. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Theorem~\ref{thm:lod}: $\nu_\rho(z;P)\equiv-1$ for the score specified in the example. In Theorem~\ref{thm:att}: $\nu_\rho(x;P)=-(1-\pi(x;P))$. In Theorem~\ref{thm:eqd}: $\nu_\rho(x;P)=f_{Y\mid X=x}(\gamma(x;P))=p(x,\gamma(x;P))/p_X(x)$.
+
+
+\paragraph{The first-order debiased estimator.}
+Given black-box estimators $\hat{\gamma},\hat{\alpha}$ for $\gamma(\cdot;P_0)$ and $\alpha(\cdot;P_0,Q_0)$, the
+(debiased / orthogonal) estimator is
+\begin{equation}
+    \label{eq:dml-estimator}
+    \hat{\chi}
+    =
+    \frac{1}{N}\sum_{i=1}^N m_1\big(Z_i,\hat{\gamma}\big)
+    +
+    \frac{1}{N}\sum_{t=1}^N \hat{\alpha}(Z_t)\,\rho\big(O_t,\hat{\gamma}(Z_t)\big).
+\end{equation}
+In practice $\hat\gamma,\hat\alpha$ are obtained by sample splitting / cross-fitting; we suppress these details
+since our focus is on the error scaling in $(\eps_{N,\gamma},\eps_{N,\alpha})$. The following theorem provides an upper bound on this scaling and the proof can be found in Section \ref{sec:proof:upper-bound-general}.
+
+\noindent\textit{Remark (notation).} $\eps_{N,\alpha}$ is a supplied nonnegative numerical $L^2(P_Z)$ error radius for $\alpha(\cdot;P,Q)$, indexed by $N$ and measured under the training marginal of the law being compared with the supplied fit or anchor. In Theorem~\ref{thm:upper-bound-general}: $\|\hat\alpha(Z)-\alpha(Z;P_0,Q_0)\|_{P_{0,Z},2}\leq\eps_{N,\alpha}$. In Lemma~\ref{lemma:anchoring}: The fitted nuisance satisfies $\|\hat\alpha-\alpha(\cdot;\hat P,\hat Q)\|_{\hat P_Z,2}\leq\eps_{N,\alpha}/(2\sqrt B)$; the anchored comparison class uses radius $\eps_{N,\alpha}/2$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Lemma~\ref{lemma:parametric-rootn}: The radius tends to zero and satisfies $\eps_{N,\alpha}\geq c_{\min}N^{-1/2}$ for all sufficiently large $N$, with fixed $c_{\min}>0$. In Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:case1-asymptotic-separation}: The case restriction is $\eps_{N,\gamma}\leq\eps_{N,\alpha}$, and the tolerances tend to zero. In Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: The case restriction is $\eps_{N,\alpha}<\eps_{N,\gamma}$, and the tolerances tend to zero. In Theorem~\ref{thm:att}: The radius tends to zero and is at least $c_{\min}N^{-1/2}$ for fixed $c_{\min}>0$. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Theorem~\ref{thm:lod}, Theorem~\ref{thm:eqd}: With sample size written $n$, the radius $\eps_{n,\alpha}$ tends to zero and satisfies $\eps_{n,\alpha}\ge c_{\min}n^{-1/2}$ for all sufficiently large $n$, with fixed $c_{\min}>0$.
+
+
+\begin{theorem}[Generic first-order debiasing upper bound under covariate shift]
+\label{thm:upper-bound-general}
+Suppose that $|\hat{\alpha}(z)|\leq A$, $|\alpha(z;P_0,Q_0)|\leq A$ and $|m_1(z,\hat{\gamma})|\leq C_m$ are uniformly bounded for $z\in\gZ$.
+Assume that the fitted score has a bounded second moment,
+$\|\rho(O,\hat\gamma(Z))\|_{P_0,2}\le C_{\rho,0}$.
+Writing $\bar\rho(z,a)=\E_{P_0}[\rho(O,a)\mid Z=z]$, assume
+\[
+|\bar\rho(z,a)-\bar\rho(z,a')|\le C_{\rho,1}|a-a'|
+\]
+on an interval containing the true and fitted nuisance values, for almost every $z$.
+These conditions allow discontinuous individual scores, including quantile scores.
+Finally, assume there exist constants $C_{\rho,2}\ge0$ and $r_{\rho,2}>0$ such that for any admissible $\tilde{\gamma}\in L^2(P_{0,Z})$
+satisfying $\|\tilde{\gamma}(Z)-\gamma(Z;P_0)\|_{P_{0,Z},2} \leq r_{\rho,2}$,
+\opt{opt-arxiv}{
+\begin{equation}
+    \label{eq:def-2nd-order-effect-rho-equiv}
+    \begin{aligned}
+        \E_{P_0}\Bigg[
+        \Bigg|
+        \E_{P_0}\Big[
+        &\rho\big(O,\tilde{\gamma}(Z)\big)-\rho\big(O,\gamma(Z;P_0)\big)\\
+        &\quad-\nu_{\rho}(Z;P_0)\big(\tilde{\gamma}(Z)-\gamma(Z;P_0)\big)
+        \,\Big|\, Z
+        \Big]
+        \Bigg|
+        \Bigg]
+        &\leq
+        C_{\rho,2} \big\|\tilde{\gamma}(Z)-\gamma(Z;P_0)\big\|_{P_{0,Z},2}^2.
+    \end{aligned}
+\end{equation}
+}
+\opt{opt-or}{
+\begin{equation}
+    \label{eq:def-2nd-order-effect-rho-equiv}
+    \begin{aligned}
+        \E_{P_0}\Bigg[
+        \Bigg|
+        \E_{P_0}\Big[
+        \rho\big(O,\tilde{\gamma}(Z)\big)-\rho\big(O,\gamma(Z;P_0)\big)
+        -\nu_{\rho}(Z;P_0)\big(\tilde{\gamma}(Z)-\gamma(Z;P_0)\big)
+        \,\Big|\, Z
+        \Big]
+        \Bigg|
+        \Bigg]
+        \leq
+        C_{\rho,2} \big\|\tilde{\gamma}(Z)-\gamma(Z;P_0)\big\|_{P_{0,Z},2}^2.
+    \end{aligned}
+\end{equation}
+}
+Suppose $\eps_{N,\gamma}\le r_{\rho,2}$ and the nuisance estimators satisfy
+\[
+\begin{aligned}
+\|\hat{\gamma}(Z)-\gamma(Z;P_0)\|_{P_{0,Z},2}&\leq \eps_{N,\gamma},\\
+\|\hat{\alpha}(Z)-\alpha(Z;P_0,Q_0)\|_{P_{0,Z},2}&\leq \eps_{N,\alpha}.
+\end{aligned}
+\]
+If they are constructed in a way such that the evaluation samples used in \eqref{eq:dml-estimator} are independent of $(\hat{\gamma},\hat{\alpha})$ (by sample splitting), then for any $\delta>0$ there exists $C_{\delta}>0$ such that
+\opt{opt-arxiv}{
+\begin{equation}
+    \label{eq:upper-bound-general}
+    |\hat{\chi}-\chi(P_0,Q_0)|
+    \leq
+    C_{\delta}\Big(
+    C_{\rho,1}\eps_{N,\gamma}\eps_{N,\alpha}
+    + A\,C_{\rho,2}\eps_{N,\gamma}^2
+    + (C_m + A\,C_{\rho,0})N^{-1/2}
+    \Big)
+\end{equation}
+}
+\opt{opt-or}{
+\begin{equation}
+    \label{eq:upper-bound-general}
+    \begin{aligned}
+    |\hat{\chi}-\chi(P_0,Q_0)|
+    \leq\;
+    C_{\delta}\Big(
+    C_{\rho,1}\eps_{N,\gamma}\eps_{N,\alpha}
+    + A\,C_{\rho,2}\eps_{N,\gamma}^2
+    + (C_m + A\,C_{\rho,0})N^{-1/2}
+    \Big).
+    \end{aligned}
+\end{equation}
+}
+with probability at least $1-\delta$.
+In particular, if $\rho(o,\gamma)$ is affine in $\gamma$, then the conditional remainder in
+\eqref{eq:def-2nd-order-effect-rho-equiv} vanishes (so one may take $C_{\rho,2}=0$) and
+\eqref{eq:upper-bound-general} reduces to
+\opt{opt-arxiv}{
+\begin{equation}
+    \label{upper-bound-affine}
+    |\hat{\chi}-\chi(P_0,Q_0)|
+    \leq
+    C_{\delta}\Big(
+    C_{\rho,1}\eps_{N,\gamma}\eps_{N,\alpha}
+    + (C_m + A\,C_{\rho,0})N^{-1/2}
+    \Big).
+\end{equation}
+}
+\opt{opt-or}{
+\begin{equation}
+    \label{upper-bound-affine}
+    \begin{aligned}
+    |\hat{\chi}-\chi(P_0,Q_0)|
+    \leq\;
+    C_{\delta}\Big(
+    C_{\rho,1}\eps_{N,\gamma}\eps_{N,\alpha}
+    + (C_m + A\,C_{\rho,0})N^{-1/2}
+    \Big).
+    \end{aligned}
+\end{equation}
+}
+
+\emph{Additional condition.} $N\ge1$.
+\end{theorem}
+
+\noindent\textit{Remark.} For each training law $P$, fix one conditional distribution $K_P(z,\mathrm{d}w)$ of $W$ given $Z=z$. We evaluate every parameterized conditional expectation using this same kernel, including after substituting a measurable argument $a=h(Z)$: \[ \E_P[\rho(O,a)\mid Z=z] =\int \rho((z,w),a)\,K_P(z,\mathrm{d}w), \qquad \E_P[\rho\{O,h(Z)\}\mid Z=z] =\int \rho\{(z,w),h(z)\}\,K_P(z,\mathrm{d}w). \] These conditional integrals are required to be finite and well-defined on the stated argument domains where they are used. The nuisance $\gamma(\cdot;P)$ is the specified minimizing function over the original full space $L^2(\mu_Z)$, and $\gamma(z;P)$ denotes its value at $z$. As already adopted by the author, the selected minimizing expected loss is finite, while competing expected losses may be infinite. Signed losses are allowed: their expected losses are interpreted when defined, excluding an undefined difference of two infinite parts; the selected minimizer has finite positive and negative loss parts. This convention does not assert independent existence or uniqueness of a minimizer and does not restrict the loss to be nonnegative. For $P_{0,Z}$-almost every $z$, the displayed inequality holds for every pair $a,a'$ in an interval containing both $\gamma(z;P_0)$ and $\hat\gamma(z)$, with the same constant $C_{\rho,1}$. The function $\gamma(\cdot;P)\in L^2(\mu_Z)$ is the specified minimizer of $\E_P[\ell(O,\gamma)]$, and $\gamma(z;P)$ is its value at $z$; its positive and negative loss parts have finite expectations, while competing expected losses may be infinite but must be defined. Losses may be signed, and no independent existence or uniqueness assertion is imposed. In equation \eqref{eq:riesz-representer}, $\gamma$ is an arbitrary test function: the identity holds on $\mathcal H$ and, with the integrated functional interpreted through its bounded linear extension, on all of $L^2(P_Z)$. The moment equation means $\E_P[\rho(O,\gamma(Z;P))\mid Z]=0$ $P$-almost surely, equivalently that the corresponding fixed-kernel integral is zero for $P_Z$-almost every $z$.
+
+\noindent\textit{Remark (notation).} $A$ is local notation, and its separately introduced meanings are independent. In Theorem~\ref{thm:upper-bound-general}: $A\ge0$ bounds both $|\hat\alpha(z)|$ and $|\alpha(z;P_0,Q_0)|$ uniformly over $z\in\gZ$. In Theorem~\ref{semi-param-thm}: $A>0$ is an occupancy bound satisfying $n_{\mathrm{tot}}p_{\max}\max\{1,b\}\le A$, with $C(A)=\exp(A)/2$ available in the conclusion. In Lemma~\ref{lemma:hellinger-bound-ate}: $A=2c^{-2}$ is the occupancy constant used when invoking the hypercube-mixture bound. In Lemma~\ref{lemma:case1-hellinger-bound}: $A=1$ is the occupancy constant used in the two-sample mixture calculation. In Theorem~\ref{fuzzy-thm}: $A$ is an arbitrary measurable event in $\gX^n$ in $Q_1(A)=\int Q^{\otimes n}(A)\,\pi(\dd Q)$. In Corollary~\ref{cor:ham-sandwich-implication}: $A$ is a measurable set in the definition $\mu_r(A)=\mu(A\cap\hat B_r)$. In Theorem~\ref{thm:att}: In the local mixed-curvature calculation, $A:=\hat p(x,0,1)$, $B:=\hat p(x,0,0)$, and $S:=A+B$. In Theorem~\ref{thm:ds}: $A$ and $B$ are disjoint measurable subsets of a set $S$ on which $f_2-f_1$ has one nonzero sign, with $\int_A\hat p(x,\cdot)\,\dd\mu_{\gX}(x)>0$ and $\int_B\hat p(x,\cdot)\,\dd\mu_{\gX}(x)>0$. In Theorem~\ref{thm:lod}: $A$ is either $A_+=\{x:g(1,x;\hat P)>1/2\}$ or $A_-=\{x:g(1,x;\hat P)<1/2\}$, chosen with $\hat P_X(A)>0$. $C_{\rho,1}$ is a nonnegative constant satisfying $|\bar\rho(z,a)-\bar\rho(z,a')|\le C_{\rho,1}|a-a'|$ on an interval containing $\gamma(z;P_0)$ and $\hat\gamma(z)$, for $P_{0,Z}$-almost every $z$. $r_{\rho,2}>0$ is a fixed radius of the $L^2(P_{0,Z})$ ball centered at $\gamma(\cdot;P_0)$ on which the conditional score remainder bound is required uniformly over admissible comparison functions. $\tilde\gamma$ denotes a measurable comparison function on the covariate space, not the fitted nuisance $\hat\gamma$ or the population solution $\gamma(\cdot;P)$. In Theorem~\ref{thm:upper-bound-general}: $\tilde\gamma$ ranges over every admissible element of $L^2(P_{0,Z})$ satisfying $\|\tilde\gamma(Z)-\gamma(Z;P_0)\|_{P_{0,Z},2}\le r_{\rho,2}$. In Theorem~\ref{thm:lod}: In the conditional score calculation, $\tilde\gamma:\gX\times\{0,1\}\to\R$ is any measurable function; it is not restricted to an $L^2(P_{0,Z})$ ball. The conditional score mean vanishes precisely at the log-odds regression.
+
+
+For a fixed number of cross-fitting folds, apply the theorem within each fold conditional on that fold's nuisance fits, then take a union bound. Constants may depend on the fixed number of folds.
+The probability bound is conditional on independent nuisance fits satisfying the stated conditions; if their guarantees hold with probability $1-\eta$, the unconditional probability is at least $1-\delta-\eta$.
+For LOD we clip fitted log-odds to a fixed interval containing the truth.
+For EQD we use fitted quantile functions bounded in $[0,1]$ with bounded $x_1$ derivative. Such fits can be obtained by $L^2(\mu_X)$ projection onto the closed convex class with these bounds. When the covariate density is bounded above and away from zero, this projection preserves the nuisance error rate up to a constant because the true quantile function belongs to the class and the two $L^2$ norms are equivalent. Clipping $\hat\alpha$ likewise preserves its error bound. These operations give a bounded $m_1(Z,\hat\gamma)$; the quantile score itself is bounded, and its conditional mean has the required Taylor expansion under the density conditions below.
+
+\noindent\textit{Remark (notation).} $\eta$ has the meaning assigned by its local definition, with scalar uses distinguished from the map $\eta(z;P,Q)$ and the indexed scale $\eta_n$. In Theorem~\ref{thm:lod}: $\eta\in(0,1/2)$ is the fixed overlap constant satisfying $\eta\le\pi(x;\hat P),g(d,x;\hat P)\le1-\eta$ for the stated covariates and treatments. In Lemma~\ref{lemma:bump-derivative}: The notation $\eta(z;P,Q)$ in the explanatory sentence is a placeholder for the map being evaluated along the original path, namely $\gamma$ or $\alpha$ in the displayed modulation identities; the $Q$ argument is ignored for $\gamma$. In Lemma~\ref{lemma:bumped-slice}: $\eta$ is a map satisfying $\eta(z_1,z_2;P,Q)=\Gamma_\eta(z_1,p_{z_1},q_{z_1})(z_2)$, with the directional differentiability required separately by each derivative assertion. In Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:case1-asymptotic-separation}: $\eta=\min\{1,I_1/[8(L_{\chi,2}+1)]\}$ is the positive balancing constant used in $b=\min\{\eps_{N,\gamma}/C_\eta,\eta a\}$. In Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: In the affine-score Case 2 construction, the balancing constant has the same definition with $I_2$ in place of $I_1$, and $b=\min\{\eps_{N,\alpha}/C_\eta,\eta a\}$. In Theorem~\ref{thm:plm-numerator}: The proof uses the indexed scalar $\eta_n=c_\xi/\sqrt n$ in the densities $\hat p\pm\eta_n h$ of a parametric submodel. In Lemma~\ref{lem:alpha-invariant-perturbation}: $\eta$ is the real perturbation scale in $p+\eta\bar\delta$, restricted to values for which this expression is a density; it is unrelated to the overlap and balancing constants.
+
+
+Theorem~\ref{thm:upper-bound-general} shows that first-order debiasing yields a \emph{structure-agnostic} error bound:
+up to the sampling term $N^{-1/2}$, the dominant contribution is either the product
+$\eps_{N,\gamma}\eps_{N,\alpha}$ (the doubly robust rate) or, in the presence of curvature in the score, the additional
+$\eps_{N,\gamma}^2$ term. Under the stated local regularity and nondegeneracy conditions, our main theorems prove matching minimax lower bounds in terms of the nuisance estimation errors.
+
+\subsection{The doubly robust regime and the mixed bias property}
+\label{subsec:mixed-bias}
+
+Theorem~\ref{thm:upper-bound-general} distinguishes two regimes: an \emph{affine-score} regime with doubly robust rate
+$\eps_{N,\gamma}\eps_{N,\alpha}$, and a general regime with an extra $\eps_{N,\gamma}^2$ term.
+We now explain the structural reason behind the affine-score regime. In this case the target functional admits a
+\emph{second} linear representation in terms of the auxiliary nuisance $\alpha$. For affine scores this representation gives the mixed bias property of \cite{rotnitzky2021characterization}, which supplies the cancellation used in the product-rate upper and lower bounds.
+
+\medskip
+
+Suppose that $\rho(o,\gamma)$ is affine in $\gamma$, i.e.\ there exist measurable functions $\rho_0,\rho_1:\gO\to\R$ such that
+\begin{equation}
+    \label{eq:mixed-bias}
+    \rho(o,\gamma)=\rho_0(o)+\rho_1(o)\gamma.
+\end{equation}
+Then the conditional first-order condition \eqref{eq:first-order-optimality-cond} becomes
+$\E_P[\rho_0(O)\mid Z] + \E_P[\rho_1(O)\mid Z]\,\gamma(Z;P)=0$, hence
+\[
+\gamma(z;P)=-\frac{\E_P[\rho_0(O)\mid Z=z]}{\E_P[\rho_1(O)\mid Z=z]}
+\qquad\text{and}\qquad
+\nu_{\rho}(z;P)=\E_P[\rho_1(O)\mid Z=z],
+\]
+provided the denominator is nonzero.
+
+Since $\alpha(z;P,Q)=-\nu_m(z;P,Q)/\nu_{\rho}(z;P)$, we have $\nu_m(z;P,Q)=-\alpha(z;P,Q)\nu_{\rho}(z;P)$ and therefore
+\begin{align*}
+\chi(P,Q)
+&=\E_Q\big[m_1(Z,\gamma(\cdot;P))\big]
+ =\E_P\big[\gamma(Z;P)\nu_m(Z;P,Q)\big]
+ = -\E_P\big[\gamma(Z;P)\alpha(Z;P,Q)\nu_{\rho}(Z;P)\big] \\
+&= \E_P\Big[\alpha(Z;P,Q)\,\E_P[\rho_0(O)\mid Z]\Big]
+ = \E_P\big[\rho_0(O)\,\alpha(Z;P,Q)\big],
+\end{align*}
+where the last step uses that $\alpha(Z;P,Q)$ is $Z$-measurable.
+Thus $\chi(P,Q)$ can also be written as the expectation of a linear functional of $\alpha$ (under the \emph{training} law):
+\begin{equation}
+    \label{eq:expectation-m2}
+    \chi(P,Q) = \E_{P} \Big[ m_2\big(O,\alpha(Z;P,Q)\big)  \Big],
+    \qquad
+    m_2(o,h):=\rho_0(o)\,h.
+\end{equation}
+Indeed, for fixed fitted nuisances, the population bias of \eqref{eq:dml-estimator} is exactly
+\[
+\E_P\!\left[\rho_1(O)\{\hat\alpha(Z)-\alpha(Z;P,Q)\}
+\{\hat\gamma(Z)-\gamma(Z;P)\}\right].
+\]
+This is the \emph{mixed bias property}. In this regime the score has zero curvature in the $\gamma$ direction,
+which is why the $\eps_{N,\gamma}^2$ term vanishes in Theorem~\ref{thm:upper-bound-general}.
+Our lower-bound Theorem~\ref{thm:main-mixed-bias} shows that the remaining doubly robust rate
+$\eps_{N,\gamma}\eps_{N,\alpha}$ is minimax optimal.

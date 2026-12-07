@@ -1,0 +1,346 @@
+{
+  "slug": "general_functional",
+  "dir": "bundle",
+  "paper": {
+    "dir": "corrected_paper",
+    "main": "main_arxiv.tex",
+    "pdf": "main_arxiv.pdf",
+    "pages": 154,
+    "compile": {
+      "status": "passed",
+      "tool": "pdflatex",
+      "reason": ""
+    }
+  },
+  "todo": {
+    "total": 33,
+    "blocking": 0
+  },
+  "lean": {
+    "files": 471,
+    "toolkit_modules": [
+      "Toolkit.Foundations.Statistics.Estimation.TwoFuzzyHypotheses"
+    ],
+    "requires": [
+      {
+        "name": "Causalean",
+        "form": "git",
+        "git": "https://github.com/Jiyuan-Tan/CausalSmith",
+        "rev": "a7085d88d2e4b30003db7097ca374f4718da0f01"
+      },
+      {
+        "name": "HamSandwich",
+        "form": "vendored",
+        "path": "vendor/HamSandwich"
+      },
+      {
+        "name": "StatLean",
+        "form": "vendored",
+        "path": "vendor/StatLean"
+      },
+      {
+        "name": "mathlib",
+        "form": "git",
+        "git": "https://github.com/leanprover-community/mathlib4",
+        "rev": "db584cd6d46c92f209a44c0f1c829460d327499d"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "manifest": false,
+    "check": "Check.lean",
+    "self_contained": {
+      "ok": true,
+      "problems": []
+    },
+    "base": [
+      {
+        "name": "Causalean",
+        "public_git": "https://github.com/Jiyuan-Tan/CausalSmith",
+        "public_rev": "a7085d88d2e4b30003db7097ca374f4718da0f01",
+        "uncommitted": 0,
+        "changed": [],
+        "local_rev": "a7085d88d2e4b30003db7097ca374f4718da0f01",
+        "files": {
+          "Causalean/Mathlib/MeasureTheory/FinsetValues.lean": "1768856222aee0b5ba181e358871a48fc0833475",
+          "Causalean/Mathlib/MeasureTheory/IntegralBind.lean": "07b8658b3029a4d202e9cb1edbac9d9ddcd0aaf9",
+          "Causalean/Mathlib/Probability/Independence/Conditional/Transport/AeRetraction.lean": "6d499bde983c53bd88c9a7f6cfb4f83e4cda36ce",
+          "Causalean/Mathlib/Probability/Kernel/GraphMapProd.lean": "b74ab52fef2d9380f124958239efd89910a3ab95",
+          "Causalean/Mathlib/Probability/Poisson/FinitePartition/Basic.lean": "d12ffe992ef5b6b1a8c7b98cfab002daa9427bdd",
+          "Causalean/Mathlib/Probability/Poisson/FinitePartition/IIDPoisson.lean": "50d7050e058f4c91e4a45d8d434fa901181125fe",
+          "Causalean/Mathlib/Probability/ProductAbsolutelyContinuous.lean": "99ea8cc4f6c2d04828bc0dbc2dc4d0d8fc45a641",
+          "Causalean/PO/Core/Regime.lean": "e20695f72d84b7f95f6dd1f67f42e0065841e2d2",
+          "Causalean/PO/Core/System.lean": "0ec43803a0ce35f8833107cf51496cb99875cf08",
+          "Causalean/Stat/Minimax/AbsoluteFuzzyTesting.lean": "f3ff3e50c3b802830d5f8b3829ee7f73ebf99979",
+          "Causalean/Stat/Minimax/ChiSquared.lean": "b51177c622bf885e765011a89a84408cc789a054",
+          "Causalean/Stat/Minimax/HellingerAffinity.lean": "ec3a50a3e782e7801bf6c72f4b56072129dd983a",
+          "Causalean/Stat/Minimax/LeCam.lean": "ed7709125c808731a047a161d96a44baf9064d6b",
+          "Causalean/Stat/Minimax/MarkovKernelTransport.lean": "84295d4609526bbb90f3aee0ea953798778fae87",
+          "Causalean/Stat/Minimax/MinimaxRisk.lean": "716f4707cf504caaab5bc67df46724c1e4a8e47d",
+          "Causalean/Stat/Minimax/MinimaxValue.lean": "2b415425ba4486834956c7fd260489001da9d841",
+          "Causalean/Stat/Minimax/Mixture.lean": "55545451832d8f764fac6820517aec48d48f0f99",
+          "Causalean/Stat/Minimax/Scheffe.lean": "419a8a5dfec35e4a97dd34eb7a9475e42dabb6ae",
+          "Causalean/Stat/Minimax/SharpHellinger.lean": "d21fc5081cb739a9131d923d5060a330ecaabfb4",
+          "Causalean/Stat/Minimax/TotalVariation.lean": "e74dc9adb4f7001ade92fcba09827e4878c95b80",
+          "Causalean/Stat/Sample.lean": "04083e8b79ea8d0669f52e44dbc37bba46b88d9d",
+          "Causalean/Stat/Sample/PiTransport.lean": "9f795270a69f6944b0238c4cc2a6b06562141a84",
+          "Causalean/Tactic/Attr.lean": "ea7f7d8d1320b7b0e491af41e84f3acc9d904099",
+          "Causalean/Tactic/IntegralLinearity.lean": "f4eac70bc1f97bcc31431e164cd7f4ad61219ec3"
+        },
+        "status": "same",
+        "detail": "built against a local copy of Causalean (its commit a7085d88d2e4): 24 file(s) of it are reached, recorded by content hash in `built-against.json`. Each has the content it has at the public revision a7085d88d2e4 this bundle requires (compared in the local repository)"
+      }
+    ],
+    "warnings": [],
+    "notes": []
+  },
+  "page": "page/page.json",
+  "f4_seal": {
+    "code": "af216e08957b46653953c3788000a457f564f13bed36c7d208bf603cb6557487",
+    "problems": [],
+    "reviews": "f4_reviews.log"
+  },
+  "names": {
+    "thm:theorem-1": "Theorem (Informal minimax structure-agnostic rates)",
+    "thm:ate-upper-bound": "Theorem 3.1",
+    "thm:ate-only": "Theorem 3.2",
+    "thm:upper-bound-general": "Theorem 4.1",
+    "lem:anchoring": "Lemma 5.1",
+    "prop:main-asmp-suff-cond": "Proposition 5.1",
+    "thm:main-mixed-bias": "Theorem 6.1",
+    "thm:main": "Theorem 6.2",
+    "thm:ate": "Theorem 7.1",
+    "thm:att": "Theorem 7.2",
+    "thm:wad": "Theorem 7.3",
+    "thm:ape": "Theorem 7.4",
+    "thm:plm-numerator": "Theorem 7.5",
+    "thm:ds": "Theorem 7.6",
+    "thm:lod": "Theorem 7.7",
+    "thm:eqd": "Theorem 7.8",
+    "thm:semi-param-thm": "Theorem A.1",
+    "thm:fuzzy-thm": "Theorem A.2",
+    "thm:ham-sandwich": "Theorem B.1",
+    "thm:cor-ham-sandwich-implication": "Corollary B.1",
+    "lem:bump-derivative": "Lemma B.1",
+    "lem:cor-fix-2bba4a01": "Corollary B.1.1",
+    "thm:cor-bump-invariance": "Corollary B.3",
+    "lem:mixture-dist-equal": "Lemma D.1",
+    "lem:inside-uncertainty-set": "Lemma D.2",
+    "lem:hellinger-bound-ate": "Lemma D.3",
+    "lem:ate-separation": "Lemma D.4",
+    "prop:compute-2nd-order-differential": "Proposition E.1",
+    "lem:bumped-slice": "Lemma F.1",
+    "thm:cor-ham-sandwich": "Corollary F.1",
+    "lem:case1-bump-perturbations-feasible": "Lemma F.2",
+    "lem:case1-hellinger-bound": "Lemma F.3",
+    "lem:case1-functional-value-gap": "Lemma F.4",
+    "lem:parametric-rootn": "Lemma F.5",
+    "lem:case1-asymptotic-separation": "Lemma F.6",
+    "lem:case2-quadratic-gap": "Lemma F.7",
+    "lem:case2-asymptotic-separation": "Lemma F.8",
+    "prop:eqd-feasible-perturbation": "Proposition G.1",
+    "lem:eqd-gamma-bound": "Lemma G.1",
+    "lem:eqd-gamma-x1-derivative": "Lemma G.2",
+    "lem:alpha-invariant-perturbation": "Lemma G.3",
+    "thm:cor-eqd-alpha-invariant-perturbation": "Corollary G.1"
+  },
+  "todo_items": [
+    {
+      "group": "numbering",
+      "file": "sections/appendix/sec_technical_lemmas.tex",
+      "line": 210,
+      "text": "Lemma B.1: the replaced text had 2 numbered display(s), the correction has 0: equation numbers after this point shift"
+    },
+    {
+      "group": "numbering",
+      "file": "sections/appendix/sec_technical_lemmas.tex",
+      "line": 289,
+      "text": "Corollary B.1.1: it is a new numbered `corollary`: the numbers of the results after it that share its counter shift by one"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 21,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 23,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 24,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 24,
+      "text": "`\\ref{#2}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 25,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 25,
+      "text": "`\\ref{#2}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 25,
+      "text": "`\\ref{#3}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 25,
+      "text": "`\\ref{#4}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 27,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 29,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 31,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 31,
+      "text": "`\\ref{#2}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 33,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 33,
+      "text": "`\\ref{#2}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 33,
+      "text": "`\\ref{#3}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 37,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 39,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 41,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 43,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 45,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 45,
+      "text": "`\\ref{#2}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 47,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 49,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 50,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 50,
+      "text": "`\\ref{#2}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 51,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 51,
+      "text": "`\\ref{#2}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 53,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 55,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 56,
+      "text": "`\\ref{#1}` does not resolve"
+    },
+    {
+      "group": "references-original",
+      "file": "math_commands.tex",
+      "line": 56,
+      "text": "`\\ref{#2}` does not resolve"
+    }
+  ]
+}

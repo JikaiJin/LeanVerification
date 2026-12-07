@@ -1,0 +1,512 @@
+\subsection{Problem set-up and main assumptions}
+\label{subsec:main-asmp}
+
+Our goal is to understand the best possible (minimax) accuracy for estimating a semiparametric functional \eqref{eq:parameter-of-interest} when the underlying data-generating mechanisms are only partially
+identified through first-stage nuisance estimates. As in the ATE analysis, we work in a deliberately
+\emph{structure-agnostic} fashion: we treat the first-stage learners as black boxes, and we quantify their quality only
+through $L^2$-type error tolerances.
+
+In this section we formalize the general lower bound framework by specifying
+(i) the risk criterion and the data-generating experiment,
+(ii) the uncertainty set of distribution pairs compatible with given nuisance-error tolerances, and
+(iii) the regularity and curvature conditions under which our lower-bound constructions operate.
+
+\begin{figure}[!htbp]
+\vspace{-140pt}
+\centering
+\begin{tikzpicture}[scale=1]
+%------------- geometry you can tweak -----------------
+\def\R{3}        % sphere radius
+\def\yc{1.4}     % vertical offset of sphere centre (|yc|<R)
+\def\f{0.35}     % foreshortening factor (perspective squish)
+\def\W{7}                     % half-width of the rhombus plane
+\pgfmathsetmacro{\H}{\W*\f}   % half-height (same foreshortening)
+\pgfmathsetmacro{\eps}{0.03}  % tiny shrink so circle never protrudes
+\pgfmathsetmacro{\aExact}{sqrt(\R*\R-\yc*\yc)}   % true circle radius
+\pgfmathsetmacro{\a}{\aExact-\eps}               % shrunken radius
+\pgfmathsetmacro{\b}{\f*\a}                      % foreshortened radius
+%------------------------------------------------------
+% handy path for the rhombus
+\def\Diamond{(-\W,0) -- (0,\H) -- (\W,0) -- (0,-\H) -- cycle}
+% 1)  BACK half of plane (above y=0) – light & behind sphere
+\begin{scope}
+  \clip (-\W,0) rectangle (\W,\H);
+  \fill[gray!25,opacity=0.30] \Diamond;
+\end{scope}
+% 2)  Sphere body (transparent so the cut is visible)
+\shade[ball color=white!90!black,opacity=0.25] (0,\yc) circle (\R);
+% 3)  FRONT half of plane (below y=0) – a bit darker & now **in front**
+\begin{scope}
+  \clip (-\W,-\H) rectangle (\W,0);
+  \fill[gray!55,opacity=0.30] \Diamond;
+\end{scope}
+% 4)  Intersection circle (slightly shrunken so no bleed)
+\fill[cyan!60,opacity=0.60] (0,0) ellipse ({\a} and {\b});
+\draw[thick]         (-\a,0) arc (180:360:{\a} and {\b}); % visible rim
+\draw[thick,dashed]   (\a,0) arc (  0:180:{\a} and {\b}); % hidden rim
+\draw[thin,gray] node[above left] {uncertainty set};
+% 5)  Redraw only the **upper** part of the sphere outline, so
+%     the lower rim stays masked by the plane front half
+\begin{scope}
+  \clip (-\W,0) rectangle (\W,4*\H);   % region y ≥ 0
+  \draw[thick] (0,\yc) circle (\R);
+\end{scope}
+% 6)  Plane outline & label (on top so edges are crisp)
+\draw[thin,gray] \Diamond node[above right] {feasible nuisance space};
+% 7)  Centres and dashed connector
+\draw[dashed] (0,\yc) -- (0,0);
+\fill (0,\yc) circle (2pt) node[above left=-1pt] {$\hat{h}$};
+\fill (0,0)   circle (2pt) node[right=4pt]       {$h(\cdot; \hat{P},\hat{Q})$};
+\end{tikzpicture}
+\caption{Schematic view of the \emph{anchored} analysis in the covariate-shift setting. The blue intersection represents the
+uncertainty set of feasible pairs compatible with the nuisance-error constraints.}
+\label{fig:anchoring-geometry}
+\end{figure}
+
+\paragraph{Target estimand.}
+Recall that we consider semiparametric functionals of the form
+\begin{equation}
+\label{eq:cs-target-functional}
+\chi(P,Q)
+~:=~
+\E_{Z\sim Q}\left[m_1\left(Z,\gamma(Z;P)\right)\right],
+\end{equation}
+where $P$ denotes a \emph{training} distribution for a generic observation $O=(Z,W)\in\gO$ and $Q$ denotes a
+(possibly different) \emph{target} distribution for covariates $Z\in\gZ$.\footnote{Throughout this section we
+take $\gZ=\gZ_1\times\gZ_2$ and $\gO=\gZ\times\gW$ as in Assumption~\ref{asmp:cond-prob-functional}.}
+We emphasize that while the experiment provides \emph{separate samples} from $P$ and $Q$, the underlying model
+class $\gP_0$ may impose \emph{coupling constraints} between them. Important special cases include:
+(i) \emph{no covariate shift}, where $Q$ equals the $Z$-marginal of $P$ (often written informally as ``$Q=P$''), and
+(ii) selection/conditioning operators such as ATT, where $Q$ is a conditional distribution derived from $P$, as shown in Example \ref{example:att}.
+Throughout, we work under the simplifying assumption that the training and target sample sizes are equal, and we write
+$\eps_{N,\gamma}$ and $\eps_{N,\alpha}$ for the nuisance-error tolerances of $\gamma$ and $\alpha$, respectively.
+
+\noindent\textit{Remark (notation).} $\gP_0$ is the model class of $\gM$-feasible pairs $(P,Q)$, meaning $P\ll\mu$, $p_{z_1}\in\gM$ for $\mu_{Z_1}$-almost every $z_1$, and $Q\ll\mu_Z$, together with the application's specified coupling restrictions. In Proposition~\ref{prop:main-asmp-suff-cond}: The model contains all $\gM$-feasible laws with $Q=P_Z$, without further model restrictions. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Theorem~\ref{thm:lod}, Theorem~\ref{thm:eqd}: The coupling is $Q=P_Z$. In Theorem~\ref{thm:att}: With $Z=X$ and $W=(D,Y)$, the coupling is $Q=P(X\in\cdot\mid D=1)$. $\gP$ is the collection determined by its supplied nuisance functions and tolerances, with both error norms evaluated under each candidate training marginal $P_Z$. $\gZ_1$ is the measurable coordinate space for $Z_1$ in $\gZ=\gZ_1\times\gZ_2$ and $\gO=\gZ_1\times\gZ_2\times\gW$, equipped with reference measure $\mu_{Z_1}$. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:att}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Theorem~\ref{thm:lod}: $\gZ_1=\gX$. In Theorem~\ref{thm:eqd}: $\gZ_1=\gX_{-1}$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Corollary~\ref{cor:ham-sandwich}: $(\gZ_1,\mu_{Z_1})$ is $10$-nondegenerate in the sense of Definition~\ref{def:nondegenerate}.
+
+
+\paragraph{Risk criterion.}
+For $\xi\in(0,1)$ and any collection $\mathcal{P}$ of candidate pairs $(P,Q)$, we define the minimax
+$\xi$-quantile risk as
+\begin{equation}
+\label{eq:cs-minimax-risk}
+\mathfrak{M}^{\chi}_{N,\xi}(\mathcal{P})
+~:=~
+\inf_{\hat\chi:\,\gO^N\times\gZ^N\to\mathbb{R}}
+\sup_{(P,Q)\in\mathcal{P}}
+Q_{P^{\otimes N}\otimes Q^{\otimes N},\,\xi}\left(\left|\hat\chi-\chi(P,Q)\right|\right),
+\end{equation}
+where $Q_{R,\xi}(\cdot)$ denotes the $\xi$-quantile under $R$. We take $\xi\in(1/2,1)$ in the lower bounds. Quantile risk avoids imposing tail assumptions on
+$\hat\chi-\chi(P,Q)$ and is convenient for the fuzzy-hypothesis arguments used in the proofs.
+We use the same letter $N$ for both the training and the target sample sizes.
+
+\subsubsection{Structure-agnostic uncertainty sets}
+
+As in our upper bound analysis, we treat first-stage nuisance estimators as
+black boxes and quantify their quality only through $L^2$-type error bounds. Let $\hat\gamma:\gZ\to\mathbb{R}$ and
+$\hat\alpha:\gZ\to\mathbb{R}$ denote (possibly data-dependent) estimators of the nuisance functions
+$\gamma(\cdot;P)$ and $\alpha(\cdot;P,Q)$.
+Given error tolerances $\eps_{N,\gamma}$ and $\eps_{N,\alpha}$, define the (data-dependent) collection of admissible
+distributional pairs by
+\begin{equation}
+\label{eq:cs-uncertainty-set-data}
+\gP\left(\hat\gamma,\hat\alpha;\,\eps_{N,\gamma},\eps_{N,\alpha}\right)
+:=
+\left\{
+(P,Q)\in\gP_0:
+\left\|\hat\gamma(Z)-\gamma(Z;P)\right\|_{P_Z,2}\le \eps_{N,\gamma},~
+\left\|\hat\alpha(Z)-\alpha(Z;P,Q)\right\|_{P_Z,2}\le \eps_{N,\alpha}
+\right\},
+\end{equation}
+where $P_Z$ is the $Z$-marginal of the training law $P$.
+
+As before, we lower bound the minimax risk by anchoring at a single feasible pair. In general, the first-stage
+nuisance estimates $\hat h$ (think $(\hat\gamma,\hat\alpha)$) need not be exactly induced by any feasible model pair.
+Given a sufficiently accurate feasible anchor and a uniform local density-ratio bound, Lemma~\ref{lemma:anchoring} transfers an anchored lower bound to the fitted-nuisance class, with a fixed reduction of the radii. This reduction is illustrated in Figure \ref{fig:anchoring-geometry}.
+
+\begin{lemma}[Anchoring to a feasible nuisance pair]
+\label{lemma:anchoring}
+Let $\gP_1\subseteq\gP_0$ and suppose that $\dd P_Z/\dd\hat P_Z\le B$ for every $(P,Q)\in\gP_1$, for a fixed $B\ge1$.
+Suppose there exists $(\hat P,\hat Q)\in\gP_0$ such that
+\[
+\|\hat\gamma-\gamma(\cdot;\hat P)\|_{\hat P_Z,2}\le\frac{\eps_{N,\gamma}}{2\sqrt B},
+\qquad
+\|\hat\alpha-\alpha(\cdot;\hat P,\hat Q)\|_{\hat P_Z,2}\le\frac{\eps_{N,\alpha}}{2\sqrt B}.
+\]
+Then
+\[
+\mathfrak M^\chi_{N,\xi}\!\left(\gP_1\cap\gP(\hat\gamma,\hat\alpha;\eps_{N,\gamma},\eps_{N,\alpha})\right)
+\ge
+\mathfrak M^\chi_{N,\xi}\!\left(\gP_1\cap
+\gP(\gamma(\cdot;\hat P),\alpha(\cdot;\hat P,\hat Q);\eps_{N,\gamma}/2,\eps_{N,\alpha}/2)\right).
+\]
+\end{lemma}
+
+\noindent\textit{Remark.} For $\xi\in(0,1)$, $Q_{R,\xi}(U)=\inf\{u\in\R:R(U\le u)\ge\xi\}$.
+
+\noindent\textit{Remark (notation).} $\hat P$ denotes the training-law anchor used as the reference law for a nuisance neighborhood or a perturbation path. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $\hat P$ is the binary candidate law corresponding to $\hat m,\hat g$ and uniform $X$ on $[0,1]^K$, with density $\hat p(x,d,y)=\hat m(x)^d\{1-\hat m(x)\}^{1-d}\hat g(d,x)^y\{1-\hat g(d,x)\}^{1-y}$ relative to Lebesgue measure times counting measures. In Lemma~\ref{lemma:anchoring}: $\hat P$ is the training component of a feasible pair $(\hat P,\hat Q)\in\gP_0$ whose induced nuisances approximate the supplied fits: $\|\hat\gamma-\gamma(\cdot;\hat P)\|_{\hat P_Z,2}\le\eps_{N,\gamma}/(2\sqrt B)$ and $\|\hat\alpha-\alpha(\cdot;\hat P,\hat Q)\|_{\hat P_Z,2}\le\eps_{N,\alpha}/(2\sqrt B)$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: The neighborhood is centered at a feasible pair $(\hat P,\hat Q)\in\gP_0$, with the convention $\hat\gamma=\gamma(\cdot;\hat P)$ and $\hat\alpha=\alpha(\cdot;\hat P,\hat Q)$. In Theorem~\ref{thm:plm-numerator}: $\hat P\in\mathcal P_{\mathrm{PLM}}$ is a PLM anchor with uniform $X$ on $[0,1]^K$ and binary $T,Y$; the neighborhood is centered at $g(\cdot;\hat P)$ and $q(\cdot;\hat P)$. $\hat Q$ is the target component of the feasible anchor pair $(\hat P,\hat Q)\in\gP_0$; its relation to $\hat P$ is the coupling imposed by the model class. In Proposition~\ref{prop:main-asmp-suff-cond}, Theorem~\ref{thm:ate}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Theorem~\ref{thm:lod}, Theorem~\ref{thm:eqd}: The no-shift coupling gives $\hat Q=\hat P_Z$. In Theorem~\ref{thm:att}: Here $Z=X$ and $\hat Q=\hat P(X\in\cdot\mid D=1)$, the treated-covariate law. The proof's constructed training perturbations leave this conditional law unchanged, so their target perturbations are zero. $\mathfrak M^{\chi}_{N,\xi}(\mathcal P)$ is the population minimax absolute-error quantile risk for a specified candidate class $\mathcal P$, sample size $N\geq1$, and quantile level $\xi\in(0,1)$; the notation with subscript $n$ uses $n$ in place of $N$. In Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}: The class written as a class of laws $P$ is interpreted through the no-shift pairs $(P,P_Z)$ in the general risk definition. In Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}, Lemma~\ref{lemma:parametric-rootn}: The lower-bound quantile level satisfies $\xi\in(1/2,1)$. $\gP_1\subseteq\gP_0$ is a subclass of candidate pairs for which every training marginal satisfies $P_Z\ll\hat P_Z$ and $dP_Z/d\hat P_Z\le B$ for the common fixed bound $B\ge1$. $B$ denotes a deterministic auxiliary object defined locally in its passage, with its type and value determined by that local definition. In Lemma~\ref{lemma:anchoring}: $B\ge1$ is a fixed uniform bound with $P_Z\ll\hat P_Z$ and $dP_Z/d\hat P_Z\le B$ for every $(P,Q)\in\gP_1$, interpreted $\hat P_Z$-almost everywhere. In Theorem~\ref{thm:ate-upper-bound}: In the proof's sampling bound, $B:=2G+2G/\{c(1-c)\}$ bounds $|\psi_{\ate}(O;\hat g,\hat m)|$. In Theorem~\ref{thm:ate}: In the perturbation construction, $B\subseteq\gX$ is a fixed measurable set with $0<\mu_{\gX}(B)<1$, used to define $\varphi(x):=\mathbf{1}\{x\in B\}-\mathbf{1}\{x\notin B\}$. In Theorem~\ref{thm:att}: In the initial perturbation construction, $B\subseteq\gX$ is measurable with $0<\mu_{\gX}(B)<1$ and defines $\varphi(x):=\mathbf{1}\{x\in B\}-\hat P(X\in B\mid D=0)$; in the subsequent pointwise two-parameter calculation, $B$ or $B(X)$ instead denotes $\hat p(x,0,0)$ or $\hat p(X,0,0)$, while the final reference to a set having positive measure uses the earlier set meaning. In Theorem~\ref{thm:ds}: In the perturbation proof, $B$ is one of two disjoint measurable subsets $A,B\subseteq S$, where $f_2-f_1$ has a constant nonzero sign, and $\int_B\hat p(x,\cdot)\,d\mu_{\gX}(x)>0$. In Corollary~\ref{cor:bump-invariance}: In the centered simple-function approximation, $B=\|R\|\|\ell\|$ is a finite nonnegative constant, where $\ell$ is the two-component centering map and $R$ is its chosen linear right inverse on its range.
+
+
+\begin{proof}
+For a pair in the class on the right, the density-ratio bound gives
+\[
+\|\gamma(\cdot;P)-\hat\gamma\|_{P_Z,2}
+\le \|\gamma(\cdot;P)-\gamma(\cdot;\hat P)\|_{P_Z,2}
++\sqrt B\,\|\gamma(\cdot;\hat P)-\hat\gamma\|_{\hat P_Z,2}
+\le \eps_{N,\gamma}.
+\]
+The same argument applies to $\alpha$. Thus the class on the right is contained in the class on the left, and monotonicity of minimax risk proves the claim.
+\end{proof}
+
+In what follows we fix such an anchor pair $(\hat P,\hat Q)$ and focus on the risk over the anchored class
+$\gM((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha})$.
+For notational simplicity we also set
+\[
+\hat\gamma(\cdot):=\gamma(\cdot;\hat P),
+\qquad
+\hat\alpha(\cdot):=\alpha(\cdot;\hat P,\hat Q),
+\]
+so that the nuisance constraints are centered at the anchor.
+
+\subsubsection{Technical assumptions}
+
+We now state the main conditions needed for establishing our general lower bounds.
+
+\begin{assumption}[Bounded densities]
+\label{asmp:density-bounded}
+The anchor pair $(\hat P,\hat Q)$ is absolutely continuous with respect to dominating measures $\mu$ on $\gO$
+and $\mu_Z$ on $\gZ$, with densities $\hat p:=d\hat P/d\mu$ and $\hat q:=d\hat Q/d\mu_Z$ satisfying, for some
+constants $0<b_0\le b_1<\infty$,
+\[
+b_0\le \hat p(o)\le b_1 \ \ \text{for $\mu$-a.e.\ $o\in\gO$},
+\qquad
+b_0\le \hat q(z)\le b_1 \ \ \text{for $\mu_Z$-a.e.\ $z\in\gZ$}.
+\]
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $\hat p=d\hat P/d\mu$ denotes the joint anchor density on $\gO$. In Proposition~\ref{prop:main-asmp-suff-cond}: The notation $\hat p(w\mid z)$ denotes the conditional density $\hat p(z,w)/\hat p_Z(z)$, where $\hat p_Z(z)=\int\hat p(z,w)\,\dd\mu_W(w)$, wherever this denominator is positive; it is this conditional density that enters $d_{\mathsf{c},\infty}$. In Theorem~\ref{thm:eqd}, Lemma~\ref{lem:eqd-gamma-bound}, Lemma~\ref{lem:eqd-gamma-x1-derivative}, Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: Here $\hat p(x,y)$ is the joint density of $(X,Y)$ satisfying Assumption~\ref{asmp:eqd-density}, including its positive density bounds and derivative budgets. Its mixed derivatives $\partial_{x_1}^a\partial_y^b\hat p$ are bounded, and for each fixed $x_{-1}\in\gX_{-1}$ the maps $(x_1,y)\mapsto\partial_{x_1}^a\partial_y^b\hat p(x_{-1},x_1,y)$ are continuous on $[0,1]^2$ for $a\in\{0,1\}$ and $0\le b\le3$. The conditional density is $\hat p(x,y)/\hat p_X(x)$, with $\hat p_X(x)=\int_0^1\hat p(x,u)\,\dd u$. $\hat q$ is anchor-derived notation whose density or regression meaning is locally specified. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Theorem~\ref{thm:att}, Lemma~\ref{lemma:bump-derivative}, Proposition~\ref{prop:compute-2nd-order-differential}, Lemma~\ref{lemma:bumped-slice}, Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:parametric-rootn}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: $\hat q=\dd\hat Q/\dd\mu_Z$ is the anchor target density, understood up to $\mu_Z$-almost-everywhere equality; it is not the training marginal density unless the model imposes that coupling. In Theorem~\ref{thm:plm-numerator}: In the PLM perturbation proof, $\hat q(x)=q(x;\hat P)=\E_{\hat P}[Y\mid X=x]$ is the anchor outcome regression on $\gX=[0,1]^K$, not a target density; the overlap condition gives $c\leq\hat q(x)\leq1-c$. $b_0$ is a positive constant with $0<b_0\le b_1<\infty$ bounding both anchor densities below: $b_0\le\hat p(o)$ for $\mu$-almost every $o\in\gO$ and $b_0\le\hat q(z)$ for $\mu_Z$-almost every $z\in\gZ$. $b_1$ is a finite constant with $0<b_0\le b_1<\infty$ bounding both anchor densities: $\hat p(o)\le b_1$ for $\mu$-almost every $o\in\gO$ and $\hat q(z)\le b_1$ for $\mu_Z$-almost every $z\in\gZ$.
+
+
+Assumption~\ref{asmp:density-bounded} requires that the anchor training and target laws admit densities (with respect to
+the chosen dominating measures) that are uniformly bounded above and away from zero.
+
+\begin{definition}[Nondegenerate measure space]
+\label{def:nondegenerate}
+We say that a measure space $(\mathcal{Z},\mu)$ is $K$-nondegenerate if there exist bounded
+$\mu$-measurable functions $f_1,\ldots,f_K$ on $\mathcal{Z}$ such that for any
+$(\lambda_1,\ldots,\lambda_K)\neq 0$,
+\[
+  \mu\Big(\Big\{ z\in \mathcal{Z} : \sum_{k=1}^K \lambda_k f_k(z)=0\Big\}\Big)=0.
+\]
+\end{definition}
+
+\noindent\textit{Remark (notation).} $\mathcal Z$ is the underlying set of the arbitrary measure space $(\mathcal Z,\mu)$ to which the definition of $K$-nondegeneracy is applied. In Proposition~\ref{prop:main-asmp-suff-cond}: For the assumed $3$-nondegeneracy of the outcome space, $\mathcal Z=\gW$ and the measure is $\mu_{\gW}$. $f_k$, $1\le k\le K$, are existentially chosen bounded measurable functions on the measure space being tested for nondegeneracy, where $K$ is the size of that family. In Proposition~\ref{prop:main-asmp-suff-cond}: The functions used in the proof are $f_1,f_2,f_3$ on $(\gW,\mu_{\gW})$, witnessing its $3$-nondegeneracy. $\lambda$ has the locally defined meaning specified below, with its coefficient, mixture, scaling, and univariate-function uses distinguished. In Proposition~\ref{prop:main-asmp-suff-cond}: In the invoked nondegeneracy definition, $(\lambda_1,\ldots,\lambda_K)$ ranges over every nonzero real coefficient vector for the $K$ functions in that definition. In Theorem~\ref{thm:ham-sandwich}, Corollary~\ref{cor:ham-sandwich-implication}: In the nondegeneracy condition, $(\lambda_0,\ldots,\lambda_q)$ is an arbitrary nonzero vector in $\R^{q+1}$. In Theorem~\ref{semi-param-thm}: $\lambda=(\lambda_1,\ldots,\lambda_m)\in\Lambda_1\times\cdots\times\Lambda_m$ indexes the component laws and is integrated against $\pi=\pi_1\otimes\cdots\otimes\pi_m$; in the within-cell second-moment calculation, the bare symbol $\lambda$ abbreviates the single coordinate $\lambda_j\in\Lambda_j$, integrated against $\pi_j$. In Theorem~\ref{thm:ate-only}, Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:inside-uncertainty-set}, Lemma~\ref{lemma:hellinger-bound-ate}, Lemma~\ref{lemma:ate-separation}: $\lambda\in\{-1,+1\}^{M/2}$ indexes the ATE alternatives; the mixing measure $\pi$ is uniform on this hypercube, while assertions about individual alternatives hold for each fixed sign vector. In Lemma~\ref{lemma:bumped-slice}, Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:case1-asymptotic-separation}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: $\lambda\in\{-1,1\}^m$ supplies one sign for each pair in the $M=2m$ cell construction; the lower-bound mixtures use the uniform sign distribution. In Theorem~\ref{thm:plm-numerator}: $\lambda=(\lambda_1,\ldots,\lambda_M)\in\{-1,+1\}^M$ indexes the $M$ paired blocks in the proof, with the uniform hypercube distribution used in the mixture. In Theorem~\ref{thm:ape}: In the proof's construction of $g_1$, $\lambda>0$ is a deterministic scale chosen small enough that $\|g_1\|_{\mu,\infty}$ is uniformly bounded and $\hat p+t g_1\ge0$ for all $|t|\le c_t$. In Lemma~\ref{lem:alpha-invariant-perturbation}: $\lambda$ is the deterministic function on $[r_\ell,r_u]$ given by $\lambda(y)=(p(y)-p(y_q))/\int_{y_q}^{y}p(z)\,\dd z$ for $y\ne y_q$, with $\lambda(y_q)=p'(y_q)/p(y_q)$. In Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: For each fixed $x$, the univariate quotient construction is applied to $p_x(y)=\hat p(x,y)/\hat p_X(x)$ with $y_q=\gamma(x;\hat P)$; its $\lambda$ is the corresponding deterministic function of $y$, including the derivative-ratio value at $y_q$. $f_1$ denotes a fixed bounded measurable function on the measure space specified by its local definition. In Proposition~\ref{prop:main-asmp-suff-cond}: $f_1$ is the first of three bounded $\mu_W$-measurable functions on $\gW$ chosen from Definition~\ref{def:nondegenerate}; every nonzero linear combination of these three functions has a $\mu_W$-null zero set. In Theorem~\ref{thm:ds}: $f_1=dF_1/d\mu_{\gX}$ is the known covariate density, with $f_1\ge0$, $\int_{\gX}f_1\,\dd\mu_{\gX}=1$, and $|f_1(x)|\le C_F$ for all $x\in\gX$. In Theorem~\ref{thm:ham-sandwich}, Corollary~\ref{cor:ham-sandwich-implication}: $f_1:\gZ\to\R$ belongs to the bounded $\mu$-measurable family $f_0,\ldots,f_q$, whose every nonzero linear combination has a $\mu$-null zero set; it is present when $q\ge1$. $k$ is local notation: its signed target-density use is distinct from its locally bound integer-index uses. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Theorem~\ref{thm:eqd}, Lemma~\ref{lemma:bump-derivative}, Proposition~\ref{prop:compute-2nd-order-differential}, Lemma~\ref{lemma:bumped-slice}, Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:parametric-rootn}, Lemma~\ref{lemma:case1-asymptotic-separation}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: In target-direction notation, $k=\dd K/\dd\mu_Z$; for a feasible joint perturbation, $k\in L^\infty(\mu_Z)$ and $\int_{\gZ}k\,\dd\mu_Z=0$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: In $(G_k^\psi,K_k^\psi)$ in the two-step feasibility assumption, $k\in\{0,1\}$ indexes the two direction pairs. In Theorem~\ref{thm:eqd}: In $\partial_y^k h$, $\partial_y^k p$, and $C_{Y,k}$, $k\in\{1,2\}$ is the derivative order. In the target-direction norm, $k=\dd K/\dd\mu_Z$ and $\|K\|_{\mathcal T}=\|k\|_\infty+\|\partial_{x_1}k\|_\infty$.
+
+
+\begin{assumption}[Nondegenerate slicing covariate]
+\label{asmp:cond-space-nontrivial}
+Let $K^*:=10$. The measure space $(\gZ_1,\mu_{Z_1})$ is $K^*$-nondegenerate
+(Definition~\ref{def:nondegenerate}).
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $Z_1\in\gZ_1$ is the first covariate component in $Z=(Z_1,Z_2)$ and $O=(Z_1,Z_2,W)$, indexing the density slices. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:att}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}: $Z_1=X$. In Theorem~\ref{thm:eqd}: $Z_1=X_{-1}\in\gX_{-1}$. $\mu_{Z_1}$ is the reference-measure factor on $\gZ_1$ in $\mu=\mu_{Z_1}\otimes\mu_{Z_2}\otimes\mu_W$ and $\mu_Z=\mu_{Z_1}\otimes\mu_{Z_2}$. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:att}: $\mu_{Z_1}=\mu_{\gX}$ is the uniform distribution on $\gX$. In Theorem~\ref{thm:eqd}: $\mu_{Z_1}=\mu_{\gX_{-1}}$ is the uniform distribution on $\gX_{-1}$, corresponding to $Z_1=X_{-1}$.
+
+
+Assumption~\ref{asmp:cond-space-nontrivial} requires that $(\gZ_1,\mu_{Z_1})$ admits enough ``degrees of freedom''. A sufficient condition in our applications
+is that $\gZ_1\subset\mathbb{R}^d$ and $\mu_{Z_1}$ has a density on a set with non-empty interior (e.g., one may take
+$f_k$ as coordinate monomials up to the required order).
+
+
+\begin{assumption}[Conditional-density factorization and orthogonal-score objects]
+\label{asmp:cond-prob-functional}
+Let $\gO=\gZ_1\times\gZ_2\times \gW$ and write $O=(Z_1,Z_2,W)$, $Z=(Z_1,Z_2)$.
+Let $\mu=\mu_{Z_1}\otimes\mu_{Z_2}\otimes\mu_W$ and $\mu_Z=\mu_{Z_1}\otimes\mu_{Z_2}$.
+Let $\gM$ be a convex set of $\mu_{Z_2}\otimes\mu_W$-integrable functions.
+
+\begin{enumerate}
+\item Local dependence on conditional slices.
+For each training law $P$ with density $p$ and each $z_1\in\gZ_1$, define the slice
+$p_{z_1}(z_2,w):=p(z_1,z_2,w)$.
+For each target law $Q$ with density $q$ and each $z_1\in\gZ_1$, define the slice
+$q_{z_1}(z_2):=q(z_1,z_2)$.
+There exist mappings
+\[
+\Gamma_\gamma:\gZ_1\times\gM\to L^2(\mu_{Z_2}),\qquad
+\Gamma_\alpha:\gZ_1\times\gM\times L^1(\mu_{Z_2})\to L^2(\mu_{Z_2})
+\]
+such that, for every admissible $(P,Q)\in\gP_0$ with $p_{z_1}\in\gM$ for $\mu_{Z_1}$-a.e.\ $z_1$ and $q_{z_1}\in L^1(\mu_{Z_2})$,
+\[
+\gamma(z_1,z_2;P)=\Gamma_\gamma(z_1,p_{z_1})(z_2),
+\qquad
+\alpha(z_1,z_2;P,Q)=\Gamma_\alpha(z_1,p_{z_1},q_{z_1})(z_2).
+\]
+
+\item Linear functional and (cross-)Riesz representers.
+There exists a mapping $m_1:\gZ\times\mathcal H\to \mathbb{R}$ which is linear in its second argument and a
+measurable function $\nu_\rho(\cdot;P)$ such that the (cross-population) Riesz identity
+\eqref{eq:riesz-representer} and weighted Riesz identity \eqref{eq:weighted-riesz} hold, with a representer
+$\nu_m(\cdot;P,Q)$ that may depend on both $P$ and $Q$, and with
+\[
+\alpha(z;P,Q)=-\frac{\nu_m(z;P,Q)}{\nu_\rho(z;P)}.
+\]
+In particular, the target functional \eqref{eq:cs-target-functional} can be written as
+$\chi(P,Q)=\E_{Z\sim Q}[m_1(Z,\gamma(Z;P))]$.
+All expectations in these identities and in the mixed-bias representation are absolutely integrable.
+\item The target has a slice-integral representation
+\begin{equation}\label{eq:target-slice-integral}
+\chi(P,Q)=\int_{\gZ_1}\Phi(z_1,p_{z_1},q_{z_1})\,\dd\mu_{Z_1}(z_1).
+\end{equation}
+The first two derivatives of $\Phi$ along the feasible directions below have integrable dominating functions, so that they may be passed under the integral. The dependence on $z_1$ may include known weights. This condition concerns the integrated target and includes the nonlocal linear map in the distribution-shift example.
+\end{enumerate}
+\end{assumption}
+
+\noindent\textit{Remark.} For each training law $P$, fix one conditional distribution $K_P(z,\mathrm{d}w)$ of $W$ given $Z=z$. We evaluate every parameterized conditional expectation using this same kernel, including after substituting a measurable argument $a=h(Z)$: \[ \E_P[\rho(O,a)\mid Z=z] =\int \rho((z,w),a)\,K_P(z,\mathrm{d}w), \qquad \E_P[\rho\{O,h(Z)\}\mid Z=z] =\int \rho\{(z,w),h(z)\}\,K_P(z,\mathrm{d}w). \] These conditional integrals are required to be finite and well-defined on the stated argument domains where they are used.
+
+\noindent\textit{Remark (notation).} $Z_2\in\gZ_2$ is the remaining covariate component in $Z=(Z_1,Z_2)$ and $O=(Z_1,Z_2,W)$, with its coordinates specified by the application. In Theorem~\ref{thm:ate}: $Z_2=D\in\{0,1\}$. In Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}: $Z_2=D\in[0,1]$. In Theorem~\ref{thm:att}, Theorem~\ref{thm:ds}: $Z_2$ is empty: there is no remaining covariate coordinate, and $Z=Z_1=X$. In Theorem~\ref{thm:eqd}: $Z_2=X_1\in[0,1]$. $\gZ_2$ is the measurable space of the remaining covariate coordinate in $\gZ=\gZ_1\times\gZ_2$ and $\gO=\gZ_1\times\gZ_2\times\gW$, with reference-measure factor $\mu_{Z_2}$. $\mu_{Z_2}$ is the reference-measure factor on $\gZ_2$ in the product dominations $\mu=\mu_{Z_1}\otimes\mu_{Z_2}\otimes\mu_W$ and $\mu_Z=\mu_{Z_1}\otimes\mu_{Z_2}$. $p_{z_1}$ is the unnormalized section $p_{z_1}(z_2,w)=p(z_1,z_2,w)$ of the joint training density; for admissible training laws it belongs to $\gM\subseteq L^1(\mu_{Z_2}\otimes\mu_W)$ for $\mu_{Z_1}$-almost every $z_1$. $q_{z_1}$ is the unnormalized section $q_{z_1}(z_2)=q(z_1,z_2)$ of the joint target density, interpreted as an element of $L^1(\mu_{Z_2})$ for $\mu_{Z_1}$-almost every $z_1$. $\Gamma_\gamma:\gZ_1\times\gM\to L^2(\mu_{Z_2})$ is the slice map representing the training nuisance through the unnormalized training section $p_{z_1}$, with no target-slice argument; its representation is used on admissible sections for $\mu_{Z_1}$-almost every $z_1$. $\Gamma_\alpha$ is a fixed map of $z_1$ and the unnormalized joint-density slices $p_{z_1},q_{z_1}$, whose representation of $\alpha$ applies for admissible pairs with $p_{z_1}\in\gM$ for $\mu_{Z_1}$-almost every $z_1$ and $q_{z_1}\in L^1(\mu_{Z_2})$. $\Phi$ denotes a deterministic map specified by its local definition. In Theorem~\ref{thm:ham-sandwich}: $\Phi:S^q\to\R^q$ is defined by $\Phi(\alpha)=(\Phi_1(\alpha),\ldots,\Phi_q(\alpha))$, where $\Phi_j(\alpha)=\int_{\gZ}\operatorname{sgn}(h_\alpha(z))w_j(z)\,d\mu(z)$ for $j=1,\ldots,q$, and $S^q=\{\alpha\in\R^{q+1}:\|\alpha\|_2=1\}$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Lemma~\ref{lemma:bump-derivative}, Proposition~\ref{prop:compute-2nd-order-differential}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: $\Phi(z_1,p_{z_1},q_{z_1})$ is the real-valued slice integrand satisfying $\chi(P,Q)=\int_{\gZ_1}\Phi(z_1,p_{z_1},q_{z_1})\,\dd\mu_{Z_1}(z_1)$. Its explicit $z_1$ dependence may include known weights, and its first two derivatives along the specified feasible directions admit integrable dominating functions.
+
+
+Assumption~\ref{asmp:cond-prob-functional}(1) formalizes that the training nuisance $\gamma$ is a ``conditional''
+functional: for each fixed $Z_1=z_1$, the function $z_2\mapsto \gamma(z_1,z_2;P)$ depends on $P$ only through the slice
+$p_{z_1}(z_2,w)=p(z_1,z_2,w)$. The same is true for $\alpha$, except that in the covariate-shift setting $\alpha$ may
+also depend on the corresponding target slice $q_{z_1}(z_2)=q(z_1,z_2)$. This setup covers many familiar nuisances (e.g., outcome
+regressions and propensities) that are computed by conditioning on part of the covariates.
+
+
+\begin{definition}[Feasible training laws and feasible covariate-shift pairs]
+\label{def:feasible-pair}
+In the setup of Assumption~\ref{asmp:cond-prob-functional}, we call a training distribution $P$ on $\gO$ \emph{$\gM$-feasible}
+if $P\ll\mu$ and $p_{z_1}\in\gM$ for $\mu_{Z_1}$-a.e.\ $z_1\in\gZ_1$. We call a pair $(P,Q)$ \emph{$\gM$-feasible} if $P$ is
+$\gM$-feasible and $Q\ll\mu_Z$.
+\end{definition}
+
+The model class $\gP_0$ consists of $\gM$-feasible pairs, with the coupling restrictions specified for the application. Known weights may enter the slice maps through their explicit $z_1$ argument.
+
+The role of $\gM$ is to encode any regularity restrictions needed to make the nuisances well-defined (e.g., overlap or
+boundedness of denominators). Importantly, $\gM$ is a \emph{local} constraint: it must hold slice-by-slice in $z_1$.
+
+
+We now formally define distributional perturbations that are allowed in our setting, where the model class $\gP_0$ may impose
+\emph{coupling constraints} between the training law $P$ and the target law $Q$ (e.g.\ $Q=P_Z$ in the no-shift case, or
+conditioning/selection operators such as the ATT in Example \ref{example:att}).
+A \emph{training perturbation} $G$ is a finite signed measure on $\gO$ with $G(\gO)=0$ and $G\ll \mu$, and we write
+$P+tG$ for the signed measure with density $p+t g$ with respect to $\mu$ whenever $g=\dd G/\dd\mu$ exists.
+A \emph{target perturbation} $K$ is a finite signed measure on $\gZ$ with $K(\gZ)=0$ and $K\ll \mu_Z$, and we write
+$Q+tK$ analogously.
+
+\begin{definition}[Feasible joint perturbations]
+\label{def:joint-perturbation}
+Fix an anchor pair $(\hat P,\hat Q)\in\gP_0$.
+A pair $(G,K)$ of signed measures, with $G$ on $\gO$ and $K$ on $\gZ$, is called a \emph{feasible joint perturbation}
+(at $(\hat P,\hat Q)$, relative to $\gP_0$) if:
+\begin{enumerate}
+\item $G(\gO)=0$, $K(\gZ)=0$, and $G\ll\mu$, $K\ll\mu_Z$ with essentially bounded densities; and
+\item there exists $r_{G,K}>0$ such that for all $t\in[-r_{G,K},r_{G,K}]$,
+\[
+(\hat P+tG,\hat Q+tK)\in \gP_0,
+\qquad
+d_{\mu,\infty}(\hat P+tG,\hat P)<\infty,
+\qquad
+d_{\mu_Z,\infty}(\hat Q+tK,\hat Q)<\infty,
+\]
+so that $(\hat P+tG,\hat Q+tK)$ remains absolutely continuous with respect to $(\mu,\mu_Z)$ and stays within the local
+neighborhood on which Assumption~\ref{asmp:regularity} applies.
+\end{enumerate}
+\end{definition}
+
+\noindent\textit{Remark (notation).} $r_{G,K}$ is a chosen positive two-sided path radius for the specified feasible joint perturbation at the specified anchor, relative to $\gP_0$.
+
+
+\begin{definition}[$Z_1$-modulation closure of a feasible joint perturbation]
+\label{def:z1-modulation-closure}
+Fix an anchor pair $(\hat P,\hat Q)\in\gP_0$ and let $(G,K)$ be a feasible joint perturbation at $(\hat P,\hat Q)$ in
+the sense of Definition~\ref{def:joint-perturbation}.
+For any measurable $\psi:\gZ_1\to\R$ with $\|\psi\|_{\infty}<\infty$, define the \emph{$Z_1$-modulated} signed measures
+$(G^\psi,K^\psi)$ by
+\[
+\frac{\dd G^\psi}{\dd\mu}(o):=\psi(z_1)\,\frac{\dd G}{\dd\mu}(o),
+\qquad
+\frac{\dd K^\psi}{\dd\mu_Z}(z):=\psi(z_1)\,\frac{\dd K}{\dd\mu_Z}(z).
+\]
+We say that $(G,K)$ is \emph{$Z_1$-modulation closed at $(\hat P,\hat Q)$} if there exists
+$r_{G,K}^{\mathrm{mod}}>0$ such that for every $\psi$ with $\|\psi\|_{\infty}\le 1$ satisfying the centering
+conditions $G^\psi(\gO)=0$ and $K^\psi(\gZ)=0$, we have
+\[
+(\hat P+tG^\psi,\hat Q+tK^\psi)\in \gP_0
+\qquad\text{for all }t\in[-r_{G,K}^{\mathrm{mod}},r_{G,K}^{\mathrm{mod}}].
+\]
+\end{definition}
+
+\noindent\textit{Remark (notation).} For a feasible joint perturbation $(G,K)$ and a bounded measurable function $\psi:\gZ_1\to\R$, $G^\psi$ is the signed measure defined by $\dd G^\psi/\dd\mu(o)=\psi(z_1)\dd G/\dd\mu(o)$; its total mass need not vanish without a centering condition. $K^\psi$ is the signed target direction defined by $\dd K^\psi/\dd\mu_Z(z)=\psi(z_1)\,\dd K/\dd\mu_Z(z)$ for the specified bounded measurable modulation. In Theorem~\ref{thm:att}: For the constructed lower-bound directions, $K_0=K_1=L_0=L_1=0$, and their modulated target directions are also zero. $r_{G,K}^{\mathrm{mod}}$ is a chosen positive radius for the specified direction pair and anchor, common to all centered modulations bounded by one.
+
+
+\begin{remark}[No-shift coupling]
+In the no-shift model class where $Q=P_Z$, feasible joint perturbations necessarily satisfy $K=G_Z$.
+For any $\psi$ as above, the marginalization commutes with $Z_1$-modulation, i.e.\ $(G^\psi)_Z=K^\psi$.
+Thus, once the centering condition $G^\psi(\gO)=0$ holds (equivalently $K^\psi(\gZ)=0$), the pair
+$(\hat P+tG^\psi,\hat Q+tK^\psi)$ automatically satisfies the coupling constraint $Q_t=(P_t)_Z$ for sufficiently
+small $|t|$.
+\end{remark}
+
+In coupled models, it is generally \emph{not} possible to perturb $P$ while keeping $Q$ fixed. Accordingly, all
+directional derivatives in the lower bound will be taken along feasible \emph{joint} perturbations $(G,K)$.
+
+We use a norm $\|\cdot\|_{\mathcal T}$ on training and target directions that dominates the corresponding density supremum norms. It satisfies
+\[
+\|G^\psi\|_{\mathcal T}\le\|\psi\|_\infty\|G\|_{\mathcal T},
+\qquad
+\|K^\psi\|_{\mathcal T}\le\|\psi\|_\infty\|K\|_{\mathcal T}
+\]
+for modulation by bounded functions of $Z_1$; it may include derivatives in the remaining coordinates. We write
+$\|(G,K)\|_{\mathcal T}:=\|G\|_{\mathcal T}+\|K\|_{\mathcal T}$.
+For the examples without derivative constraints, density supremum norms suffice; the derivative-constrained examples use the additional derivative norms specified in their proofs.
+
+\noindent\textit{Remark (notation).} $\mathcal T$ labels the chosen direction norm, which may include derivatives in the remaining coordinates and whose finite-norm directions are the domain of the stated regularity bounds.
+
+
+\begin{assumption}[Uniform smoothness on a local neighborhood]
+\label{asmp:regularity}
+There exist positive finite constants $r,c_t,L_1,L_2,L_{\chi,2},L_{\chi,3}$ with the following properties on the feasible neighborhood
+\[
+d_{\mu,\infty}(P,\hat P)\le r,\qquad d_{\mu_Z,\infty}(Q,\hat Q)\le r.
+\]
+All nuisance norms below use $\hat P_Z$. The directional derivatives with respect to $(P,Q)$ and their bounds are taken along directions of finite $\mathcal T$-norm. Every displayed path is required to remain in this neighborhood and in $\gP_0$; bounds apply for $|t|\|(G,K)\|_{\mathcal T}\le c_t$.
+\begin{enumerate}
+\item The maps $\gamma$ and $\alpha$ are twice directionally differentiable, with linear first derivatives and bilinear second derivatives. For $D_i=(G_i,K_i)$,
+\begin{equation}\label{eq:asmp-regularity-derivative-bounded}
+\begin{aligned}
+\|\gamma'_P[G_i]\|_\infty+\|\alpha'_{(P,Q)}[D_i]\|_\infty
+&\le L_1\|D_i\|_{\mathcal T},\\
+\|\gamma''_P[G_0,G_1]\|_\infty+
+\|\alpha''_{(P,Q)}[D_0,D_1]\|_\infty
+&\le L_2\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}.
+\end{aligned}
+\end{equation}
+\item The nuisance Taylor remainders are bounded by
+\[
+\|\gamma(P+tG)-\gamma(P)-t\gamma'_P[G]\|_{\hat P_Z,2}
++\|\alpha(P+tG,Q+tK)-\alpha(P,Q)-t\alpha'_{(P,Q)}[G,K]\|_{\hat P_Z,2}
+\le L_2t^2\|(G,K)\|_{\mathcal T}^2.
+\]
+\item The changes in either first derivative along a direction $D_0$ are bounded by
+$L_1|t|\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}$.
+\item The target is twice differentiable. Its second derivative is bounded by
+$L_{\chi,2}\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}$, and along any feasible segment,
+\[
+|\chi''(P+tG,Q+tK)[D_0,D_1]-\chi''(P,Q)[D_0,D_1]|
+\le L_{\chi,3}|t|\|(G,K)\|_{\mathcal T}\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}.
+\]
+In particular, Taylor's theorem gives a first-order remainder at most
+$L_{\chi,2}t^2\|(G,K)\|_{\mathcal T}^2$.
+\end{enumerate}
+We use $\chi'_{(P,Q)}(P,Q)[G,K]$ for the first directional derivative.
+\end{assumption}
+
+\noindent\textit{Remark.} The first and second directional derivatives of $\gamma$ and $\alpha$ along the stated feasible directions of finite $\mathcal T$-norm are taken in $L^2(\hat P_Z)$. For $D_i=(G_i,K_i)$ on the prescribed feasible paths, $\max\big\{\|\gamma'_{P+tG_0}[G_1]-\gamma'_P[G_1]\|_\infty,\|\alpha'_{(P+tG_0,Q+tK_0)}[D_1]-\alpha'_{(P,Q)}[D_1]\|_\infty\big\}\le L_1|t|\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}$. The target has first and mixed second directional derivatives along the prescribed feasible joint paths; for $D_i=(G_i,K_i)$ and a feasible local two-parameter path, $\chi''(P,Q)[D_0,D_1]=\left.\frac{\partial^2}{\partial s\,\partial t}\chi(P+sG_0+tG_1,Q+sK_0+tK_1)\right|_{s=t=0}$.
+
+\noindent\textit{Remark (notation).} $G_0$ denotes a locally specified zero-mass signed training direction dominated by $\mu$, with essentially bounded density; the subscript alone does not impose $\gamma$-invariance. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Corollary~\ref{cor:bump-invariance}: $G_0$ is the training component of the pair supplied by Assumption~\ref{asmp:main}, and $\gamma(\cdot;\hat P+tG_0)=\gamma(\cdot;\hat P)$ for every $|t|\le c_t$. Its pair is $Z_1$-modulation closed. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: $(G_0,K_0)$ has finite $\mathcal T$-norm, is fixed in the fixed-anchor asymptotics, and satisfies the two-step feasibility and nonzero mixed-curvature conditions with $(G_1,K_1)$. In Theorem~\ref{thm:ate}: $\dd G_0=g_0\,\dd\mu$, where $g_0(x,1,y)=\varphi(x)\hat p(x,1,y)$ and $g_0(x,0,y)=-\varphi(x)\hat p(x,1,\cdot)\hat p(x,0,y)/\hat p(x,0,\cdot)$. In Theorem~\ref{thm:att}: $\dd G_0=g_0\,\dd\mu$, where $g_0(x,d,y)=\varphi(x)\hat p(x,0,y)\1\{d=0\}$ and $\E_{\hat P}[\varphi(X)\mid D=0]=0$. In Theorem~\ref{thm:wad}: $\dd G_0=g_0\,\dd\mu$, where $g_0(x,d,y)=\varphi(d)\hat p(x,d,y)/\hat p(x,d,\cdot)$ and $\int_0^1\varphi(d)\,\dd d=0$. In Theorem~\ref{thm:ape}: $\dd G_0=g_0\,\dd\mu$, where $g_0(x,d,y)=\phi(d)\hat p(x,d,y)/\hat p(x,d,\cdot)$ and $\phi$ is the fixed centered smooth function chosen in the proof. In Theorem~\ref{thm:ds}: $\dd G_0=g_0\,\dd\mu$, where $g_0(x,y)=\zeta(x)\hat p(x,y)$ and $\int\zeta(x)\hat p(x,\cdot)\,\dd\mu_{\gX}(x)=0$. In Theorem~\ref{thm:lod}: $\dd G_0=\phi_0\,\dd\mu$, where $\phi_0(x,1,y)=\delta_0\hat p(x,1,y)$ and $\phi_0(x,0,y)=-\delta_0\hat p_{1\cdot}(x)\hat p(x,0,y)/\hat p_{0\cdot}(x)$, with fixed sufficiently small $\delta_0>0$. In Theorem~\ref{thm:eqd}: $\dd G_0=g_0\,\dd\mu$, where $g_0$ is the displayed piecewise polynomial: writing $\gamma=\gamma(x;\hat P)$, it equals $-\tfrac14[1-140(y/\gamma)^3(1-y/\gamma)^3]$ for $0\le y\le\gamma$ and $-\tfrac14[1-140((y-\gamma)/(1-\gamma))^3(1-(y-\gamma)/(1-\gamma))^3]$ for $\gamma<y\le1$. Its integral on each side of $\gamma$ is zero. In Lemma~\ref{lemma:bumped-slice}: In the mixed second-derivative identity, $(G_0,K_0)$ and $(G_1,K_1)$ are arbitrary feasible pairs with a feasible two-parameter path; $G_0$ need not be invariant. In Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-functional-value-gap}: The invariant pair $(G_0,K_0)$ has been rescaled to $\mathcal T$-norm at most one. $G_1$ denotes a locally specified training direction, with $G_1(\gO)=0$, $G_1\ll\mu$, and essentially bounded density; different application proofs choose different such measures. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: $G_1$ is the training component of the fixed finite-$\mathcal T$-norm pair $(G_1,K_1)$, which is $Z_1$-modulation closed and satisfies two-step feasibility with $(G_0,K_0)$ and $\chi''(\hat P,\hat Q)[(G_0,K_0),(G_1,K_1)]\neq0$. In Theorem~\ref{thm:ate}: $\dd G_1=g_1\,\dd\mu$, where $g_1(x,1,1)=\varphi(x)\hat p(x,1,\cdot)$, $g_1(x,1,0)=-\varphi(x)\hat p(x,1,\cdot)$, and $g_1(x,0,1)=g_1(x,0,0)=0$. In Theorem~\ref{thm:att}: $\dd G_1=g_1\,\dd\mu$, where $g_1(x,d,y)=\varphi(x)\hat p(x,0,0)\1\{d=0\}\{\1\{y=1\}-\1\{y=0\}\}$. In Theorem~\ref{thm:wad}: $\dd G_1=g_1\,\dd\mu$, where $g_1(x,d,1)=\varphi(d)\hat p(x,d,\cdot)$ and $g_1(x,d,0)=-\varphi(d)\hat p(x,d,\cdot)$. In Theorem~\ref{thm:ape}: $\dd G_1=g_1\,\dd\mu$, where $g_1(x,d,1)=\psi(x,d)$, $g_1(x,d,0)=-\psi(x,d)$, and $\psi(x,d)=\lambda\big(\phi\{\tau^{-1}(d)\}\hat p(x,d,\cdot)-\phi(d)\hat p\{x,\tau^{-1}(d),\cdot\}\big)$, with fixed sufficiently small $\lambda>0$. In Theorem~\ref{thm:ds}: $\dd G_1=g_1\,\dd\mu$, where $g_1(x,y)=(-1)^y\zeta(x)$. In Theorem~\ref{thm:lod}: $\dd G_1=\phi_1\,\dd\mu$, where $\phi_1(x,1,1)=\delta_1 b(x)\hat p(x,1,0)$, $\phi_1(x,1,0)=-\delta_1 b(x)\hat p(x,1,0)$, and $\phi_1(x,0,y)=0$, with the fixed set indicator $b$ and sufficiently small $\delta_1>0$ chosen in the proof. In Theorem~\ref{thm:eqd}: $\dd G_1=g_1\,\dd\mu$, where $g_1(x,y)=\kappa I_{2,\varepsilon}(x)b_{\gamma(x)}(y)$, $\gamma(x)=\gamma(x;\hat P)$, $I_{2,\varepsilon}$ is the displayed convolution of $I_2$ in $x_1$, and $b_\gamma$ is the displayed piecewise cubic function. A single fixed sufficiently small bandwidth and a nonzero sufficiently small $\kappa$ are chosen; $G_1$ has zero $X$-marginal. In Lemma~\ref{lemma:bumped-slice}: $G_1$ is the training component of an arbitrary feasible pair $(G_1,K_1)$ whose two-parameter path with $(G_0,K_0)$ is feasible near the anchor; no companion-curvature condition is imposed in this identity. In Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-functional-value-gap}: The fixed pairs have been rescaled to $\mathcal T$-norm at most one, and the sign of $(G_1,K_1)$ is reversed if necessary so that $I_1=\chi''(\hat P,\hat Q)[(G_0,K_0),(G_1,K_1)]>0$. $L_1$ is overloaded between a positive finite numerical smoothness constant and a signed target direction, each fixed once its defining inputs are fixed. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Theorem~\ref{thm:att}, Lemma~\ref{lemma:bump-derivative}, Corollary~\ref{cor:bump-invariance}, Proposition~\ref{prop:compute-2nd-order-differential}, Lemma~\ref{lemma:bumped-slice}, Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:parametric-rootn}, Lemma~\ref{lemma:case1-asymptotic-separation}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: In regularity bounds and in $C_\eta=8(L_1+L_2+1)$, $L_1$ is the numerical constant satisfying $\|\gamma'_P[G_i]\|_\infty+\|\alpha'_{(P,Q)}[D_i]\|_\infty\le L_1\|D_i\|_{\mathcal T}$ and bounding changes in either first derivative by $L_1|t|\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}$ on the prescribed local paths. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Lemma~\ref{lemma:bumped-slice}: In a direction pair $(H_1,L_1)$, $L_1$ is a target signed measure on $\gZ$, with zero total mass and density relative to $\mu_Z$; it is distinct from the numerical regularity constant with the same notation. In Theorem~\ref{thm:att}: In the constructed direction pair $(H_1,L_1)$, $L_1=0$ because the selected target law is unchanged along the training perturbations. $L_2>0$ is a fixed finite constant uniform over the feasible density neighborhood of radius $r$, bounding $\|\gamma''_P[G_0,G_1]\|_\infty+\|\alpha''_{(P,Q)}[D_0,D_1]\|_\infty$ by $L_2\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}$ and the sum of the two first-order nuisance remainders in $L^2(\hat P_Z)$ by $L_2t^2\|(G,K)\|_{\mathcal T}^2$, on admissible paths with $|t|\|(G,K)\|_{\mathcal T}\le c_t$. $L_{\chi,2}>0$ is a fixed finite constant, uniform over the feasible density neighborhood of radius $r$, bounding $|\chi''(P,Q)[D_0,D_1]|$ by $L_{\chi,2}\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}$; on admissible segments with $|t|\|(G,K)\|_{\mathcal T}\le c_t$, it also bounds the first-order target remainder by $L_{\chi,2}t^2\|(G,K)\|_{\mathcal T}^2$. $L_{\chi,3}>0$ is a fixed finite constant, uniform over the feasible density neighborhood of radius $r$, such that $|\chi''(P+tG,Q+tK)[D_0,D_1]-\chi''(P,Q)[D_0,D_1]|\le L_{\chi,3}|t|\|(G,K)\|_{\mathcal T}\|D_0\|_{\mathcal T}\|D_1\|_{\mathcal T}$ for finite-norm directions along admissible segments with $|t|\|(G,K)\|_{\mathcal T}\le c_t$. $c_t$ denotes a positive finite local path constant, fixed for the paths and inputs under consideration; separate local constructions need not use the same numerical value. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Lemma~\ref{lemma:bump-derivative}, Proposition~\ref{prop:compute-2nd-order-differential}: In the regularity bounds, the path must stay in $\gP_0$ and the density neighborhood, and its parameter satisfies $|t|\|(G,K)\|_{\mathcal T}\le c_t$. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: In the invariant-direction assumption, $c_t$ bounds the invariance intervals by $|t|\le c_t$ and the centered modulated two-step rectangles by $|s|,|t|\le c_t$. In Corollary~\ref{cor:bump-invariance}: $c_t$ is the local path constant appearing in Assumptions~\ref{asmp:regularity} and~\ref{asmp:main}; there is a constant $\bar c_t\in(0,c_t]$, fixed with the anchor and direction pairs before the sample size, nuisance-error tolerances, and modulation function are chosen, such that both assumptions remain valid with the same direction pairs and constants after replacing $c_t$ by $\bar c_t$. For nonzero centered $\psi$, the modulated invariance interval is $|s|\le\|\psi\|_\infty^{-1}\min\{\bar c_t,r_{G_0,K_0}^{\mathrm{mod}}\}$. In Lemma~\ref{lemma:bumped-slice}: $c_t$ is the radius of the assumed invariance interval for the original direction; the bumped identity applies on this interval wherever the bumped segment is well-defined. In Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: $c_t$ is a constant for the constructed $\hat H_0$, uniform in $x$, such that the path is feasible and its density at $\gamma(x;\hat P+t\hat H_0)$ equals $\hat p(x,\gamma(x;\hat P))$ for all $|t|\le c_t$.
+
+
+Assumption~\ref{asmp:regularity} is a local smoothness condition: in a neighborhood of the anchor pair, the maps
+$P\mapsto \gamma(\cdot;P)$ and $(P,Q)\mapsto \alpha(\cdot;P,Q)$ admit second-order expansions along feasible perturbation
+paths, with remainders that are uniformly controlled. The same type of control is imposed directly on the target
+functional $\chi(P,Q)$. Intuitively, this means that small distributional changes lead to small and predictable changes in
+the nuisances and the estimand, with quadratic error bounds. Note that $\gamma$
+depends only on the training law, while $\alpha$ may depend on both the training and target laws through the
+cross-population Riesz object.
+
+We finally state the key assumption needed for our main results.
+
+\begin{assumption}[Invariant directions, non-degenerate curvature, and a feasible parametric direction]
+\label{asmp:main}
+We write
+\[
+\chi''(\hat P,\hat Q)[(G_0,K_0),(G_1,K_1)]
+\]
+for the mixed second derivative of the bivariate map $(P,Q)\mapsto \chi(P,Q)$ at $(\hat P,\hat Q)$ in directions
+$(G_0,K_0)$ and $(G_1,K_1)$.
+There exist feasible joint perturbations $(G_0,K_0)$, $(G_1,K_1)$, $(H_0,L_0)$, $(H_1,L_1)$ of finite $\mathcal T$-norm at $(\hat P,\hat Q)$
+and a constant $c_t>0$ such that:
+
+\begin{enumerate}
+\item (Invariant directions.)
+For all $|t|\le c_t$,
+\[
+\gamma(\cdot;\hat P+tG_0)=\gamma(\cdot;\hat P),
+\qquad
+\alpha(\cdot;\hat P+tH_0,\hat Q+tL_0)=\alpha(\cdot;\hat P,\hat Q).
+\]
+
+\item (Two-step feasibility along the lower-bound directions.)
+For every measurable $\psi:\gZ_1\to\R$ with $\|\psi\|_{\infty}\le 1$ such that the $Z_1$-modulated pairs
+$(G_k^\psi,K_k^\psi)$, $k\in\{0,1\}$, satisfy the centering conditions in Definition~\ref{def:z1-modulation-closure}, we have
+\[
+(\hat P+sG_0^\psi+tG_1^\psi,\ \ \hat Q+sK_0^\psi+tK_1^\psi)\in\gP_0
+\qquad\text{for all }|s|\le c_t,\ |t|\le c_t,
+\]
+where $(G_k^\psi,K_k^\psi)$ denotes the $Z_1$-modulation of $(G_k,K_k)$ by $\psi$.
+The same condition holds with $(H_k,L_k)$ in place of $(G_k,K_k)$.
+
+\item (Non-degenerate mixed curvature.)
+The mixed second derivatives satisfy
+\[
+\chi''(\hat P,\hat Q)[(G_0,K_0),(G_1,K_1)]\neq 0,
+\qquad
+\chi''(\hat P,\hat Q)[(H_0,L_0),(H_1,L_1)]\neq 0.
+\]
+
+\item (A feasible parametric direction for $\chi$.)
+There exists a feasible joint perturbation $(G_{\mathrm{LC}},K_{\mathrm{LC}})$ of finite $\mathcal T$-norm at $(\hat P,\hat Q)$ such that the
+first-order directional derivative of $(P,Q)\mapsto\chi(P,Q)$ along this direction is nonzero:
+\[
+\chi_{(P,Q)}'(\hat P,\hat Q)[G_{\mathrm{LC}},K_{\mathrm{LC}}]\neq 0,
+\]
+where $\chi_{(P,Q)}'(\hat P,\hat Q)[\cdot,\cdot]$ is defined in Assumption~\ref{asmp:regularity}(4).
+\end{enumerate}
+\end{assumption}
+
+\noindent\textit{Remark.} For each $|t|\le c_t$, both displayed nuisance invariance equalities hold as equalities in $L^2(\hat P_Z)$.
+
+\noindent\textit{Remark (notation).} $K_{\mathrm{LC}}$ is a fixed zero-mass signed target measure dominated by $\mu_Z$, with essentially bounded density, chosen jointly with $G_{\mathrm{LC}}$ as a locally feasible direction at the anchor. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: The pair $(G_{\mathrm{LC}},K_{\mathrm{LC}})$ is additionally $Z_1$-modulation closed at $(\hat P,\hat Q)$. In Theorem~\ref{thm:att}: $K_{\mathrm{LC}}=0$; the training density is $g_{\mathrm{LC}}(x,0,1)=\hat p(x,0,\cdot)$, $g_{\mathrm{LC}}(x,0,0)=-\hat p(x,0,\cdot)$, and zero on $D=1$, preserving the coupled target law. In Lemma~\ref{lemma:parametric-rootn}: The pair $D=(G_{\mathrm{LC}},K_{\mathrm{LC}})$ is normalized to have $\mathcal T$-norm at most one; the sample-size dependence enters through the step $t_N=c/\sqrt N$. $G_{\mathrm{LC}}$ is a fixed zero-mass signed training measure dominated by $\mu$, with essentially bounded density, chosen jointly with $K_{\mathrm{LC}}$ as a locally feasible direction at the anchor. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}: The pair $(G_{\mathrm{LC}},K_{\mathrm{LC}})$ is additionally $Z_1$-modulation closed at $(\hat P,\hat Q)$. In Lemma~\ref{lemma:parametric-rootn}: The pair $D=(G_{\mathrm{LC}},K_{\mathrm{LC}})$ is normalized to have $\mathcal T$-norm at most one; $D$ is fixed while the alternatives are $(\hat P,\hat Q)\pm(c/\sqrt N)D$. $L_0$ is the target component paired with $H_0$, a finite signed measure satisfying $L_0(\gZ)=0$ and $L_0\ll\mu_Z$, with its local choice constrained by feasibility of the joint path. In Proposition~\ref{prop:main-asmp-suff-cond}: $L_0=H_{0,Z}$ because the model imposes $Q=P_Z$. In Theorem~\ref{thm:att}: $L_0=0$: the constructed training perturbations leave $P(X\in\cdot\mid D=1)$ unchanged. In Theorem~\ref{thm:main-mixed-bias}, Theorem~\ref{thm:main}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: The selected pair satisfies $\alpha(\cdot;\hat P+tH_0,\hat Q+tL_0)=\alpha(\cdot;\hat P,\hat Q)$ for all sufficiently small $|t|$. In Lemma~\ref{lemma:bumped-slice}: In the second-difference calculation, $L_0$ is a generic target direction paired with $H_0$, subsequently instantiated by $K_{0,\lambda}$.
+
+
+Assumption~\ref{asmp:main} requires the existence, at the anchor, of feasible perturbation directions that keep the key
+nuisances fixed along small paths (invariance), while the target functional still exhibits a nonzero mixed second-order
+response when combining these directions (non-degenerate curvature). In addition, it posits the existence of a feasible
+direction along which the estimand varies to first order. 
+
+The following proposition gives a sufficient condition for invariant directions in a no-shift setting. The examples verify the target-curvature and parametric-direction conditions separately. The proof can be found in Section~\ref{sec:proof:main-asmp-suff-cond}.
+
+\begin{proposition}[Sufficient condition for invariant perturbations]
+\label{prop:main-asmp-suff-cond}
+Consider the no-shift model of all $\gM$-feasible laws with $Q=P_Z$, without further model restrictions, and assume that $\alpha(z;P)=\E_P[F_0(O)\mid Z=z]/\E_P[F_1(O)\mid Z=z]$ is uniformly bounded, where $F_i\in L^2(\gO)$ are bounded functions
+and the conditional expectations are well-defined with denominators bounded away from zero. Normalize $\mu_W$ to a probability measure, and assume the anchor marginal density $p_Z$ is bounded. Suppose further that for all $z\in\gZ$,
+\begin{equation}
+    \label{eq:non-affine}
+    \min_{a,b\in\R}\E_{\mu} \big[ (F_0(Z, W)-aF_1(Z, W)-b)^2 \mid Z = z \big] > c,
+\end{equation}
+for some constant $c>0$ (i.e., $F_0$ is not nearly affine in $F_1$ conditional on $Z$).
+If $(\gW,\mu_{\gW})$ is $3$-nondegenerate (cf.~Definition~\ref{def:nondegenerate}) and $\hat{P}$ is in the interior of $\gM$
+under the distance $d_{\mathsf{c},\infty}(\hat{P},P):=\sup_{o=(z,w)\in\gO}|\hat{p}(w\mid z)-p(w\mid z)|$,
+then there exists a $\gM$-feasible perturbation $H_0$ (with $L_0 = H_{0,Z}$) that satisfies Assumption~\ref{asmp:main}(1) for $\alpha$.
+The same invariance conclusion holds for $\gamma$ when it has the stated ratio representation.
+The nonzero target-curvature and parametric-direction conditions in Assumption~\ref{asmp:main} must be verified separately.
+\end{proposition}
+
+\noindent\textit{Remark.} For some $c_t>0$, every jointly measurable family $h_z$ satisfying $\int h_z\,\dd\mu_W=0$ and $\sup_z\|h_z\|_\infty\le1$ makes $\hat p(w\mid z)+t h_z(w)$ the conditional density of a $\gM$-feasible law with marginal $\hat P_Z$ whenever $|t|\le c_t$.
+
+\noindent\textit{Remark (notation).} $F_0:\gO\to\R$ is a fixed bounded function in $L^2(\gO)$, used through the conditional expectation $\E_P[F_0(O)\mid Z=z]$ in the numerator of the ratio representation, with the same function retained as $P$ varies. In Proposition~\ref{prop:main-asmp-suff-cond}: For every $z\in\gZ$, $\min_{a,b\in\R}\E_\mu[(F_0(Z,W)-aF_1(Z,W)-b)^2\mid Z=z]>c$ for a common $c>0$, with $\mu_W$ normalized to a probability measure. $F_1$ is a fixed object whose function or probability-law meaning is specified by the local definition. In Proposition~\ref{prop:main-asmp-suff-cond}: $F_1\in L^2(\gO)$ is a bounded function used in $\alpha(z;P)=\E_P[F_0(O)\mid Z=z]/\E_P[F_1(O)\mid Z=z]$, with the denominator bounded away from zero. In Theorem~\ref{thm:ds}: $F_1$ is a known probability distribution on $\gX$, with density $f_1$ with respect to $\mu_{\gX}$, and $F_1\ne F_2$.
+
+
+
+Finally, we define the anchored candidate class we will lower bound.
+\begin{equation}
+\label{eq:candidate-distribution}
+\gM\left((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha}\right)
+:=
+\left\{
+\begin{aligned}
+(P,Q)\in\gP_0:\quad&
+\|\gamma(\cdot;P)-\hat\gamma\|_{P_Z,2}\le\eps_{N,\gamma},\\
+&\|\alpha(\cdot;P,Q)-\hat\alpha\|_{P_Z,2}\le\eps_{N,\alpha}
+\end{aligned}
+\right\}.
+\end{equation}

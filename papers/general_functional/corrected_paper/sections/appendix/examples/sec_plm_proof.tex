@@ -1,0 +1,219 @@
+
+% ------------------------------------------------------------------
+%  Appendix: Proof of Theorem~\ref{thm:plm-numerator}
+% ------------------------------------------------------------------
+
+Write $O=(X,T,Y)$ with $X\in\gX=[0,1]^K$ and $(T,Y)\in\{0,1\}^2$, and let $\mu:=\mu_X\otimes\mu_{\{0,1\}}\otimes\mu_{\{0,1\}}$ where $\mu_X$ is Lebesgue measure on $\gX$ and $\mu_{\{0,1\}}$ is counting measure.
+Let $\hat P\in\mathcal P_{\mathrm{PLM}}$ be the anchor distribution in Section~\ref{subsec:ecc} with density $\hat p$.
+
+\textit{Reduce $\chi_{\ecc}$ to an affine-score functional.}
+Recall from \eqref{eq:ecc-plm-num} that
+\[
+\chi_{\ecc}(P)=\mathbb E_P\Big[(T-g(X;P))(Y-q(X;P))\Big].
+\]
+Using $\mathbb E_P[T-g(X;P)\mid X]=0$ and the law of total expectation,
+\begin{align}
+\chi_{\ecc}(P)
+&=\mathbb E_P\Big[(T-g(X;P))\,Y\Big]-\mathbb E_P\Big[(T-g(X;P))\,q(X;P)\Big]\notag\\
+&=\mathbb E_P[TY]-\mathbb E_P\Big[g(X;P)\,Y\Big]\label{eq:plm-num-decomp}\\
+&=\mathbb E_P[TY]-\widetilde\chi(P),\notag
+\end{align}
+where we define the auxiliary functional
+\[
+\widetilde\chi(P):=\mathbb E_P\big[Y\,g(X;P)\big]=\mathbb E_P\big[g(X;P)\,q(X;P)\big].
+\]
+We prove the lower bound for the full ECC functional directly. The density family below is centered at $\hat p$ and preserves the constant-effect model, even though it is generally nonlinear in its two scalar parameters. No affine-path condition from the general theorem is needed.
+
+\textit{PLM-preserving perturbation of anchor distribution.}
+We now construct a two-parameter family of \emph{PLM-feasible} perturbations of $\hat p$ that is compatible with the
+sign-flip hypercube construction used in the other examples.
+
+\smallskip
+\noindent\textit{(a) A $\pm1$ bump function.}
+Choose a power of two $M$ large enough as specified below.
+Apply Corollary~\ref{cor:ham-sandwich-implication} to the two weights
+$1$ and $s(x)\{1-2\hat g(x)\}$, where $s(x)=\sqrt{\hat g(x)\{1-\hat g(x)\}}$.
+This gives $2M$ equal-measure blocks $B_1,\ldots,B_{2M}$ that also equalize the second weight.
+For $\lambda=(\lambda_1,\dots,\lambda_M)\in\{-1,+1\}^M$, define
+\[
+\Delta(\lambda,x):=\sum_{j=1}^M \lambda_j\Big(\mathbf 1\{x\in B_{2j-1}\}-\mathbf 1\{x\in B_{2j}\}\Big),
+\]
+so that $\Delta(\lambda,x)\in\{-1,+1\}$ for all $x$ and hence $\Delta(\lambda,x)^2\equiv 1$.
+
+\smallskip
+\noindent\textit{(b) Define the perturbed density.}
+Let $\hat g(x):=g(x;\hat P)$ and $\hat q(x):=q(x;\hat P)$, and write
+\[
+s(x):=\sqrt{\hat g(x)\big(1-\hat g(x)\big)}.
+\]
+For scalars $u,v$ and each $\lambda$, define the constant
+\begin{equation}\label{eq:plm-pert-theta}
+\theta^{u,v}:=\frac{\hat\theta+u v}{1-u^2}.
+\end{equation}
+Define a density $p_{\lambda}^{u,v}$ on $\gO=\gX\times\{0,1\}^2$ by setting, for each $x\in\gX$,
+\begin{align}
+p_{\lambda}^{u,v}(x,1,1)
+&:=\hat p(x,1,1)+\Big(u\,\hat q(x)-v\,\hat g(x)+\theta^{u,v}u\big(1-2\hat g(x)\big)\Big)\,s(x)\,\Delta(\lambda,x),\label{eq:plm-pert-p11}\\
+p_{\lambda}^{u,v}(x,1,0)
+&:=\hat p(x,1,0)+\Big(u\,(1-\hat q(x))+v\,\hat g(x)-\theta^{u,v}u\big(1-2\hat g(x)\big)\Big)\,s(x)\,\Delta(\lambda,x),\label{eq:plm-pert-p10}\\
+p_{\lambda}^{u,v}(x,0,1)
+&:=\hat p(x,0,1)-\Big(u\,\hat q(x)+v\,(1-\hat g(x))+\theta^{u,v}u\big(1-2\hat g(x)\big)\Big)\,s(x)\,\Delta(\lambda,x),\label{eq:plm-pert-p01}\\
+p_{\lambda}^{u,v}(x,0,0)
+&:=\hat p(x,0,0)+\Big(u\,(\hat q(x)-1)+v\,(1-\hat g(x))+\theta^{u,v}u\big(1-2\hat g(x)\big)\Big)\,s(x)\,\Delta(\lambda,x).\label{eq:plm-pert-p00}
+\end{align}
+
+\smallskip
+\noindent\textit{(c) Validity as a density.}
+Summing~\eqref{eq:plm-pert-p11}--\eqref{eq:plm-pert-p00} over $(t,y)\in\{0,1\}^2$ cancels all perturbation terms, so for every $x$,
+\[
+\sum_{t,y}p_{\lambda}^{u,v}(x,t,y)=\sum_{t,y}\hat p(x,t,y)=\hat p_X(x).
+\]
+Since $\hat P$ has $X\sim\mathrm{Unif}(\gX)$, we have $\hat p_X(x)=1$ and thus $\int p_{\lambda}^{u,v}\,\dd\mu=1$.
+Moreover, by the bounded-density assumption in Theorem~\ref{thm:plm-numerator}, $\hat p(x,t,y)\ge c_0>0$ uniformly.
+Because $\hat g\in[c,1-c]$, we have $\sup_x s(x)\le 1/2$.
+Also, for $|u|\le 1/2$ we have $|\theta^{u,v}|\le 2(|\hat\theta|+|u v|)$, hence $|\theta^{u,v}|$ is bounded uniformly for small $|u|,|v|$.
+Consequently, there exists $\delta>0$ such that whenever $|u|,|v|\le \delta$ we have
+$|p_{\lambda}^{u,v}(x,t,y)-\hat p(x,t,y)|\le c_0/2$ for all $(x,t,y)$ and hence $p_{\lambda}^{u,v}(x,t,y)\ge 0$.
+Thus $p_{\lambda}^{u,v}$ is a valid joint density.
+
+\smallskip
+\noindent\textit{(d) Induced nuisance perturbations and invariance.}
+Let $P_{\lambda}^{u,v}$ denote the distribution with density $p_{\lambda}^{u,v}$.
+Summing~\eqref{eq:plm-pert-p11}--\eqref{eq:plm-pert-p10} over $y$ yields
+\[
+p_{\lambda}^{u,v}(x,1,\cdot)=\hat p(x,1,\cdot)+u\,s(x)\,\Delta(\lambda,x),
+\]
+and since $p_{\lambda}^{u,v}(x,\cdot,\cdot)=\hat p_X(x)=1$, we obtain
+\begin{equation}\label{eq:plm-nuis-g-pert}
+g(x;P_{\lambda}^{u,v})=\hat g(x)+u\,s(x)\,\Delta(\lambda,x).
+\end{equation}
+Similarly, summing~\eqref{eq:plm-pert-p11}--\eqref{eq:plm-pert-p01} over $t$ yields
+\[
+p_{\lambda}^{u,v}(x,\cdot,1)=\hat p(x,\cdot,1)-v\,s(x)\,\Delta(\lambda,x),
+\]
+so
+\begin{equation}\label{eq:plm-nuis-q-pert}
+q(x;P_{\lambda}^{u,v})=\hat q(x)-v\,s(x)\,\Delta(\lambda,x).
+\end{equation}
+In particular:
+\begin{itemize}
+\item (\emph{$\gamma$-invariance}) if $u=0$ then $g(\cdot;P_{\lambda}^{0,v})\equiv \hat g(\cdot)$ for all $v$;
+\item (\emph{$\alpha$-invariance}) if $v=0$ then $q(\cdot;P_{\lambda}^{u,0})\equiv \hat q(\cdot)$ for all $u$.
+\end{itemize}
+
+\smallskip
+\noindent\textit{(e) PLM feasibility (factorization check).}
+Define the induced conditional mean functions
+\[
+g_{\lambda}^{u}(x):=g(x;P_{\lambda}^{u,v}),\qquad q_{\lambda}^{v}(x):=q(x;P_{\lambda}^{u,v}),
+\qquad f_{\lambda}^{u,v}(x):=q_{\lambda}^{v}(x)-\theta^{u,v}g_{\lambda}^{u}(x).
+\]
+We now verify that, under $P_{\lambda}^{u,v}$, $Y\mid(T=t,X=x)$ is Bernoulli with mean $f_{\lambda}^{u,v}(x)+\theta^{u,v}t$.
+It suffices to show that the cell probability $p_{\lambda}^{u,v}(x,1,1)$ factorizes as
+\begin{equation}\label{eq:plm-factor-p11}
+p_{\lambda}^{u,v}(x,1,1)
+=
+g_{\lambda}^{u}(x)\Big(q_{\lambda}^{v}(x)+\theta^{u,v}\big(1-g_{\lambda}^{u}(x)\big)\Big),
+\end{equation}
+since then
+\[
+\mathbb P_{P_{\lambda}^{u,v}}(Y=1\mid T=1,X=x)
+=
+\frac{p_{\lambda}^{u,v}(x,1,1)}{p_{\lambda}^{u,v}(x,1,\cdot)}
+=
+q_{\lambda}^{v}(x)+\theta^{u,v}\big(1-g_{\lambda}^{u}(x)\big)
+=
+f_{\lambda}^{u,v}(x)+\theta^{u,v},
+\]
+and similarly $\mathbb P(Y=1\mid T=0,X=x)=f_{\lambda}^{u,v}(x)$.
+To prove~\eqref{eq:plm-factor-p11}, use~\eqref{eq:plm-nuis-g-pert}--\eqref{eq:plm-nuis-q-pert} to write
+$g_{\lambda}^{u}(x)=\hat g(x)+u s(x)\Delta(\lambda,x)$ and $q_{\lambda}^{v}(x)=\hat q(x)-v s(x)\Delta(\lambda,x)$.
+Expanding the right-hand side of~\eqref{eq:plm-factor-p11} and using $\Delta(\lambda,x)^2=1$ gives
+\begin{align*}
+&g_{\lambda}^{u}(x)\Big(q_{\lambda}^{v}(x)+\theta^{u,v}\big(1-g_{\lambda}^{u}(x)\big)\Big)\\
+&\qquad
+=
+\hat g(x)\Big(\hat q(x)+\hat\theta\big(1-\hat g(x)\big)\Big)
++\Big(u\,\hat q(x)-v\,\hat g(x)+\theta^{u,v}u\big(1-2\hat g(x)\big)\Big)s(x)\Delta(\lambda,x),
+\end{align*}
+where we used the identity $\theta^{u,v}(1-u^2)=\hat\theta+u v$ to simplify the $\Delta$-free term.
+Finally, since $\hat P$ is PLM with slope $\hat\theta$, we have
+$\hat p(x,1,1)=\hat g(x)\big(\hat q(x)+\hat\theta(1-\hat g(x))\big)$,
+and comparing with~\eqref{eq:plm-pert-p11} proves~\eqref{eq:plm-factor-p11}.
+Therefore $P_{\lambda}^{u,v}\in\mathcal P_{\mathrm{PLM}}$ with constant slope $\theta^{u,v}$.
+
+\smallskip
+\noindent\textit{(f) Matching the neighborhood radii.}
+Since $\Delta(\lambda,X)^2\equiv1$ and $X\sim\mathrm{Unif}(\gX)$, we have
+\[
+\begin{aligned}
+\|g(X;P_{\lambda}^{u,v})-\hat g(X)\|_{2}
+&=|u|\,\Big\{\mathbb E_{\mu_X}\big[\hat g(X)\big(1-\hat g(X)\big)\big]\Big\}^{1/2},\\
+\|q(X;P_{\lambda}^{u,v})-\hat q(X)\|_{2}
+&=|v|\,\Big\{\mathbb E_{\mu_X}\big[\hat g(X)\big(1-\hat g(X)\big)\big]\Big\}^{1/2}.
+\end{aligned}
+\]
+Thus, for any prescribed radii $\eps_{n,g},\eps_{n,q}$ we may choose $u,v$ of order $\eps_{n,g},\eps_{n,q}$ so that
+\[
+P_{\lambda}^{u,v}\in\gM_{\mathrm{PLM}}(\hat P;\eps_{n,g},\eps_{n,q}).
+\]
+
+\textit{Separation of the ECC functional.}
+Write
+\[
+S:=\E_{\mu_X}[s(X)^2]\ge c(1-c)>0,\qquad
+C_\lambda:=\E_{\mu_X}[s(X)\{1-2\hat g(X)\}\Delta(\lambda,X)]=0,
+\]
+where the last equality follows from the balanced pairing.
+The PLM identity is
+\[
+\chi_{\ecc}(P)=\theta(P)\E[g(X;P)\{1-g(X;P)\}].
+\]
+Using \eqref{eq:plm-nuis-g-pert} therefore gives
+\begin{align}
+\chi_{\ecc}(P_\lambda^{u,v})
+&=\theta^{u,v}\{(1-u^2)S+uC_\lambda\}\notag\\
+&=(\hat\theta+uv)S.\label{eq:plm-cross-deriv}
+\end{align}
+Thus every alternative differs from the anchor by exactly $uvS$.
+Choose $u=\eps_{n,g}$ and $v=\eps_{n,q}$.
+The nuisance errors in part (f) are at most half the corresponding radii.
+For a fixed sufficiently small $\eps_0$, all alternatives remain in the local positive-density class.
+
+\textit{Indistinguishability.}
+For fixed $u,v$, every cell density in \eqref{eq:plm-pert-p11}--\eqref{eq:plm-pert-p00} is the anchor plus a fixed function of $x,t,y$ times $\Delta$.
+Consequently its pointwise mixture mean is the anchor.
+The X-marginal is unchanged, each paired block has probability $1/M$, and its density depends only on the corresponding sign.
+Reduce $\eps_0$ so that the relative density changes are at most one half.
+Theorem~\ref{thm:semi-param-thm}, with one sample, then gives
+\[
+H^2\left(\hat P^{\otimes n},\E_\lambda[(P_\lambda^{u,v})^{\otimes n}]\right)
+\le \frac{en^2}{2M}.
+\]
+For $\xi\in(1/2,1)$ choose $\delta_\xi>0$ with
+$\{1-\sqrt{\delta_\xi(1-\delta_\xi/4)}\}/2>1-\xi$,
+and take $M\ge\max\{n,en^2/(2\delta_\xi)\}$.
+The fuzzy-hypothesis theorem with threshold $uvS/2$ yields the product lower bound
+$\Omega(\eps_{n,g}\eps_{n,q})$ for the $\xi$-quantile.
+
+\textit{A separate parametric submodel.}
+Define a signed density
+\[
+h(x,t,y):=(2t-1)(2y-1)s(x)^2,\qquad t,y\in\{0,1\},
+\]
+and let $P_\pm$ have densities $\hat p\pm\eta_n h$.
+The treatment and outcome marginals conditional on X are unchanged, so both nuisance errors are zero.
+The induced constant PLM slopes are $\hat\theta\pm\eta_n$, and the ECC separation is $2\eta_nS$.
+For $\eta_n=c_\xi/\sqrt n$, positivity and the elementary two-point Hellinger calculation give
+$H^2(P_+^{\otimes n},P_-^{\otimes n})\le Cc_\xi^2$.
+Choose $c_\xi$ small enough for the same strict testing bound.
+This proves the root-n lower bound for every positive pair of radii.
+Combining the two bounds by their maximum proves \eqref{eq:plm-num-lb}.
+
+For completeness, the sample-split estimator
+$n^{-1}\sum_i(T_i-\hat g(X_i))(Y_i-\hat q(X_i))$, with fits clipped to $[0,1]$, has bounded summands.
+Its population bias is
+$\E[(\hat g-g)(\hat q-q)]$ and is at most
+$\eps_{n,g}\eps_{n,q}$.
+Its sampling error is $O_P(n^{-1/2})$.
+Thus the displayed lower-bound rate is also achievable under the stated nuisance-error constraints.

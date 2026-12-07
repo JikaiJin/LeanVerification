@@ -1,0 +1,939 @@
+We apply Theorems~\ref{thm:main-mixed-bias} and \ref{thm:main} to the examples below. For expected conditional covariance under the partial linear restriction, we give a direct version of the same fuzzy-hypothesis argument.
+
+
+
+
+All quantile lower bounds in this section use $\xi\in(1/2,1)$.
+Unless explicitly stated otherwise, the nuisance-error radii tend to zero and are at least $c_{\min}n^{-1/2}$ for a fixed $c_{\min}>0$.
+Every candidate class is intersected with a fixed sufficiently small density-supremum neighborhood of its anchor, with densities bounded above and away from zero; the slice classes below include these same positive density bounds.
+Derivative budgets are fixed positive upper bounds, chosen with strict slack at the anchor.
+These local restrictions leave the nuisance functions unrestricted in the slicing coordinate $Z_1$.
+For no-shift examples take $Q=P_Z$ and $K=G_Z$; a lower bound with an additional independent sample from $P_Z$ also bounds the original one-sample experiment, which has less information.
+Continuous reference measures are uniform probability measures on the stated compact domains, and binary coordinates use counting measure.
+The PLM result below is proved directly and does not require the parametric lower floor on the radii.
+
+\subsection{Average treatment effect}
+
+We recover the rate of Theorem~\ref{thm:ate-only} from Theorem~\ref{thm:main-mixed-bias} in the present regime, where the nuisance-error radii are at least the parametric scale.
+Recall that in the ATE case, we are given observational data $\{(X_i,D_i,Y_i)\}_{i=1}^n$, where $X_i\in\R^K$ is the covariate, $D_i$ is a binary treatment variable and $Y_i=Y_i(D_i)$ is the corresponding binary outcome. The general theorem below uses a nonatomic slicing covariate space $\gX=\mathrm{supp}(X)$. Let $P_0$ be the ground-truth observation distribution, recall that under the conditional ignorability assumption, the ATE is identified as
+\begin{equation}
+    \notag
+    \chi_{\ate}(P_0) = \E_{P_0} \big[ g_0(1,X) - g_0(0,X)\big].
+\end{equation}
+
+Now we show how Theorem \ref{thm:main-mixed-bias} directly implies a lower bound for structure-agnostic estimation of ATE. Let $\mu$ be the product reference measure specified above, with $Z_1=X$, $Z_2=D$, and $W=Y$. For any distribution $P\ll \mu$, its density can be written as $p(x,d,y) := p_X(x) \pi(x;P)^d \big(1-\pi(x;P)\big)^{1-d} g(d,x;P)^y \big(1-g(d,x;P)\big)^{1-y}, $
+where $\pi(x;P)=\E_P[D\mid X=x]$ and $g(d,x;P)=\E_P[Y\mid X=x, D=d]$ are the nuisance functions under the distribution $P$. We then have the following theorem:
+
+\noindent\textit{Remark (notation).} $\pi$ denotes a deterministic population propensity function or a fixed mixing probability measure, as specified by the local notation. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:att}, Theorem~\ref{thm:lod}: $\pi(x;P)=\E_P[D\mid X=x]$ is the propensity under $P$, with domain $\gX$ and range $[0,1]$. In Theorem~\ref{semi-param-thm}: $\pi=\pi_1\otimes\cdots\otimes\pi_m$ is the fixed product probability measure on $\Lambda=\Lambda_1\times\cdots\times\Lambda_m$. In Theorem~\ref{fuzzy-thm}: $\pi$ is a fixed probability measure on the measurable collection $\mathcal P$ of candidate distributions with common support $\gX$. In Lemma~\ref{lemma:mixture-dist-equal}, Lemma~\ref{lemma:hellinger-bound-ate}: $\pi$ is the uniform probability measure on $\{-1,+1\}^{M/2}$ used to mix the ATE alternatives.
+
+
+\begin{theorem}[Average treatment effect (mixed-bias) lower bound]
+\label{thm:ate}
+    Let $c\in(0,\frac{1}{2})$ be some constant. Suppose that $\hat{P}$ satisfies:
+    \begin{enumerate}[(1).]
+        \item $c \leq \pi(x;\hat{P}), g(d,x;\hat{P}) \leq 1-c, \forall x\in\gX$, and
+        \item The marginal density of $\hat{P}$ on $\gX$, which we denote by $\hat{p}_{\gX}(\cdot)$, satisfies $l_{\hat{P}}\leq \hat{p}_{\gX} (x)\leq u_{\hat{P}}, \forall x\in\gX$ for some constants $l_{\hat{P}},u_{\hat{P}}>0$,
+    \end{enumerate}
+    and that $(\gX,\mu_{\gX})$ satisfies Assumption \ref{asmp:cond-space-nontrivial} with $\mu_{\gX}$ being the uniform distribution on $\gX$.
+    Let $Z_1=X$, $Z_2=D\in\{0,1\}$ and $W=Y\in\{0,1\}$.
+Take $\gM$ to be the convex class of positive density slices on $\{0,1\}^2$ with the local bounds above, and set
+\[
+\begin{aligned}
+\gamma(x,d;P)&=g(d,x;P),&
+\alpha(x,d;P)&=\frac{2d-1}{\pi(x;P)^d(1-\pi(x;P))^{1-d}},\\
+m_1(o,h)&=h(x,1)-h(x,0),&
+\rho(o,\gamma)&=y-\gamma(x,d).
+\end{aligned}
+\]
+Then Assumptions~\ref{asmp:cond-prob-functional} and \ref{asmp:regularity} hold.
+The perturbations constructed in the appendix satisfy Assumption~\ref{asmp:main}, with both required mixed second derivatives nonzero.
+Since $\rho$ is affine in $\gamma$, we can deduce from Theorem \ref{thm:main-mixed-bias} that
+    \begin{equation}
+        \notag
+        \mathfrak{M}_{n,\xi}^{\chi_{\ate}}\left(\gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha})\right) = \Omega\big( \eps_{n,\gamma}\eps_{n,\alpha}+{1}/{\sqrt{n}}\big),
+    \end{equation}
+    where by definition, we have $\gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha}) = \big\{ P\ll\mu : \|\gamma(Z;\hat{P})-\gamma(Z;P)\|_{P,2} \leq \eps_{n,\gamma}, \|\alpha(Z;\hat{P})-\alpha(Z;P)\|_{P,2} \leq \eps_{n,\alpha} \big\}.$
+
+\emph{Additional condition.} For every feasible $P$ with $d_{\mu,\infty}(P,\hat P)\le r=l_{\hat p}/2$, use $0<l_{\hat p}/2\le p\le u_{\hat p}+r<\infty$, $\mu$-almost everywhere.
+\end{theorem}
+
+\noindent\textit{Remark.} Unless explicitly stated otherwise, the nuisance-error radii tend to zero, their lower floors $\eps_{n,\gamma},\eps_{n,\alpha}\ge c_{\min}n^{-1/2}$ for a fixed $c_{\min}>0$ hold for all sufficiently large positive integers $n$, and every displayed $\Omega$ lower bound in this section is asserted only for all sufficiently large positive integers $n$. For every $(x,d)\in\gX\times\{0,1\}$, $c\leq\pi(x;\hat P)\leq1-c$ and $c\leq g(d,x;\hat P)\leq1-c$. Unless explicitly stated otherwise, $\eps_{n,\gamma},\eps_{n,\alpha}\to0$, the floors $\eps_{n,\gamma},\eps_{n,\alpha}\ge c_{\min}n^{-1/2}$ hold for all sufficiently large positive integers $n$, and the section's displayed $\Omega$ lower bounds are asserted for all sufficiently large positive integers $n$.
+
+\noindent\textit{Remark (notation).} $l_{\hat P}>0$ is a lower density bound associated with the anchor $\hat P$, with the density being bounded specified by the application. In Theorem~\ref{thm:ate}: $l_{\hat P}\le\hat p_{\gX}(x)$ for every $x\in\gX$, where $\hat p_{\gX}$ is the $X$-marginal density of $\hat P$. In Theorem~\ref{thm:ape}: In the proof, $l_{\hat P}\le\hat p(x,d,y)$ bounds the joint density relative to $\mu_{\gX}\otimes\mathrm{Leb}\otimes\mu_{\{0,1\}}$. In Theorem~\ref{thm:ds}: In the proof, $l_{\hat P}\le\hat p(x,y)$ bounds the joint density relative to $\mu_{\gX}\otimes\mu_{\{0,1\}}$. In Theorem~\ref{thm:eqd}, Proposition~\ref{prop:eqd-feasible-perturbation}, Lemma~\ref{lem:eqd-gamma-bound}, Lemma~\ref{lem:eqd-gamma-x1-derivative}, Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: $l_{\hat P}\le\hat p(x,y)$ for $\mu$-almost every $(x,y)\in\gX\times[0,1]$; this bounds the joint anchor density. In Proposition~\ref{prop:eqd-feasible-perturbation}: The candidate density has strict essential slack above $l_{\hat P}/2$, as encoded by $\Delta_P>0$. $u_{\hat P}>0$ is a finite upper density bound associated with the anchor $\hat P$, with the density being bounded specified by the application. In Theorem~\ref{thm:ate}: $\hat p_{\gX}(x)\le u_{\hat P}$ for every $x\in\gX$, where $\hat p_{\gX}$ is the $X$-marginal density of $\hat P$. In Theorem~\ref{thm:ape}: In the proof, $\hat p(x,d,y)\le u_{\hat P}$ bounds the joint density relative to $\mu_{\gX}\otimes\mathrm{Leb}\otimes\mu_{\{0,1\}}$. In Theorem~\ref{thm:ds}: In the proof, $\hat p(x,y)\le u_{\hat P}$ bounds the joint density relative to $\mu_{\gX}\otimes\mu_{\{0,1\}}$. In Theorem~\ref{thm:eqd}, Proposition~\ref{prop:eqd-feasible-perturbation}, Lemma~\ref{lem:eqd-gamma-bound}, Lemma~\ref{lem:eqd-gamma-x1-derivative}, Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: $\hat p(x,y)\le u_{\hat P}$ for $\mu$-almost every $(x,y)\in\gX\times[0,1]$; this bounds the joint anchor density. In Proposition~\ref{prop:eqd-feasible-perturbation}: The candidate density has strict essential slack below $2u_{\hat P}$, as encoded by $\Delta_P>0$.
+
+\noindent The proof is in Section~\ref{sec:proof:ate}.
+
+Theorem \ref{thm:ate} states that the minimax structure-agnostic rate for such type of distributions is lower-bounded by $\eps_{n,\gamma}\eps_{n,\alpha}+1/{\sqrt{n}}$ up to a constant factor. Compared with Theorem \ref{thm:ate-only}, the only difference is that here, the nuisances are chosen as $\gamma$ and $\alpha$ rather than $\gamma$ and $\pi$. However, they are equivalent up to a constant factor depending only on $c$ since
+\opt{opt-arxiv}{\begin{equation}
+    \begin{aligned}
+        &\quad \|\alpha(D,X;\hat{P})-\alpha(D,X;P)\|_{P,2}^2 \\
+        &= \E\bigg[ \pi(X;P)\bigg(\frac{1}{\pi(X;P)}-\frac{1}{\pi(X;\hat{P})}\bigg)^2 + (1-\pi(X;P))\bigg(\frac{1}{1-\pi(X;P)}-\frac{1}{1-\pi(X;\hat{P})}\bigg)^2 \bigg] \\
+        &= \E\bigg[ \bigg(\frac{1}{\pi(X;P)\pi(X;\hat{P})^2}+\frac{1}{(1-\pi(X;P))(1-\pi(X;\hat{P}))^2}\bigg) \big(\pi(X;P)-\pi(X;\hat{P})\big)^2 \bigg],
+    \end{aligned}
+\end{equation}}
+\opt{opt-or}{$\|\alpha(D,X;\hat{P})-\alpha(D,X;P)\|_{P,2}^2 = \E\big[ \big(\frac{1}{\pi(X;P)\pi(X;\hat{P})^2}+\frac{1}{(1-\pi(X;P))(1-\pi(X;\hat{P}))^2}\big) \big(\pi(X;P)-\pi(X;\hat{P})\big)^2 \big]$}
+so that, after reducing the local neighborhood to ensure candidate overlap $\pi(x;P)\in[c/2,1-c/2]$, these two error norms are equivalent up to constants depending on $c$. The joint-law regression norm is likewise equivalent to the two armwise norms under $P_X$. Hence
+we reproduce the lower bound for ATE directly by applying Theorem \ref{thm:main-mixed-bias}.
+
+
+\subsection{Average treatment effect on the treated}
+
+We next derive a structure-agnostic lower bound for the average treatment effect on the treated (ATT).
+Let $P_0$ denote the observational distribution of $O=(X,D,Y)$, where $X\in\gX$ is a vector of covariates,
+$D\in\{0,1\}$ is a binary treatment indicator, and $Y=Y(D)\in\{0,1\}$ is the observed outcome.
+Under conditional ignorability and overlap, the ATT is identified by
+\begin{equation}
+\label{eq:att-id}
+\theta_{\att}(P_0)
+~=~
+\E_{P_0}[Y\mid D=1]-\E_{P_0}\!\left[g_0(X)\mid D=1\right],
+\qquad
+g_0(x):=\E_{P_0}[Y\mid X=x,D=0].
+\end{equation}
+
+\noindent\textit{Remark (notation).} $\theta_{\att}(P)=\E_P[Y\mid D=1]-\E_P[\gamma(X;P)\mid D=1]$, where $\gamma(x;P)=\E_P[Y\mid X=x,D=0]$, so its representation using $\chi_{\att}(P,Q)$ takes $Q=P(X\in\cdot\mid D=1)$.
+
+
+To connect \eqref{eq:att-id} to our general covariate shift functional \eqref{eq:cs-target-functional}, define the
+training law $P$ as the joint law of $(X,D,Y)$ and define the target law $Q$ as the distribution of $X$ among
+treated units, i.e.\ $Q(\cdot)=P(X\in\cdot\mid D=1)$.\footnote{Equivalently, one may allow $Q$ to be any covariate
+distribution of interest and interpret $\E_{P_0}[g_0(X)\mid D=1]$ as $\E_{X\sim Q}[g_0(X)]$; the coupled choice
+$Q=P(\cdot\mid D=1)$ is the canonical ATT instance.}  Set $Z=X$ and $W=(D,Y)$ so that $O=(Z,W)$.
+Let $\gamma(\cdot;P)$ be the control regression $x\mapsto g_0(x)$, which can be characterized as the unique
+solution to the conditional moment restriction
+\begin{equation}
+\label{eq:att-gamma-moment}
+\E_P\!\left[(1-D)\{Y-\gamma(X)\}\mid X\right]=0.
+\end{equation}
+Define
+\begin{equation}
+\label{eq:att-cs-functional}
+\chi_{\att}(P,Q):=\E_{X\sim Q}\!\left[\gamma(X;P)\right],
+\end{equation}
+so that $\theta_{\att}(P_0)=\E_{P_0}[Y\mid D=1]-\chi_{\att}(P_0,Q_0)$ with $Q_0=P_0(\cdot\mid D=1)$.
+Since $\E_{P_0}[Y\mid D=1]$ is a regular (parametric-rate) functional of $P_0$, the structure-agnostic difficulty of
+ATT is governed by $\chi_{\att}$.
+
+\noindent\textit{Remark (notation).} $\chi_{\att}(P,Q)=\E_{X\sim Q}[\gamma(X;P)]$, where $\gamma(x;P)=\E_P[Y\mid X=x,D=0]$ is the control regression and $Q$ is a covariate law on $\gX$. In Theorem~\ref{thm:att}: $Q=P(X\in\cdot\mid D=1)$ and $\hat Q=\hat P(X\in\cdot\mid D=1)$.
+
+
+\begin{theorem}[Average treatment effect on the treated (mixed-bias) lower bound]
+\label{thm:att}
+Let $c\in(0,\frac{1}{2})$ be a constant. Take the coupled model $Q=P(X\in\cdot\mid D=1)$ and an anchor satisfying $\hat Q=\hat P(X\in\cdot\mid D=1)$, with:
+\begin{enumerate}[(1).]
+\item $c\le \pi(x;\hat P)\le 1-c$ and $c\le g(d,x;\hat P)\le 1-c$ for all $x\in\gX$ and $d\in\{0,1\}$, where
+$\pi(x;P)=\E_P[D\mid X=x]$ and $g(d,x;P)=\E_P[Y\mid X=x,D=d]$;
+\item the $X$-marginal densities of $\hat P$ and $\hat Q$ satisfy $0<l\le \hat p_{\gX}(x)\le u<\infty$ and
+$0<l\le \hat q_{\gX}(x)\le u<\infty$ for all $x\in\gX$ for some constants $l,u$; and
+\item $(\gX,\mu_{\gX})$ satisfies Assumption~\ref{asmp:cond-space-nontrivial}, where $\mu_{\gX}$ is the uniform
+distribution on $\gX$.
+\end{enumerate}
+Let $Z=X$, $W=(D,Y)$, define $m_1(z,h)=h(z)$ and $\rho(o,\gamma)=(1-d)(y-\gamma(x))$ for $o=(x,d,y)$.
+Let $\gamma(x;P)=\E_P[Y\mid X=x,D=0]$ and let
+\[
+\alpha(x;P,Q):=\frac{\dd Q}{\dd P_X}(x)\cdot\frac{1}{1-\pi(x;P)},
+\]
+where $P_X$ is the $X$-marginal of $P$. Then Assumptions \ref{asmp:density-bounded},
+\ref{asmp:cond-prob-functional}, and \ref{asmp:regularity} hold for the functional $\chi_{\att}$ in
+\eqref{eq:att-cs-functional}, and one can construct feasible perturbation pairs satisfying the invariance and
+non-degeneracy requirements of Assumption~\ref{asmp:main}. Moreover, $\rho$ is affine in $\gamma$ and
+$\chi_{\att}$ satisfies the mixed-bias property. Consequently, Theorem~\ref{thm:main-mixed-bias} implies that for
+any $\xi\in(1/2,1)$,
+\[
+\mathfrak{M}^{\chi_{\att}}_{N,\xi}\!\left(\gM\!\left((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha}\right)\right)
+~=~
+\Omega\!\left(\eps_{N,\gamma}\eps_{N,\alpha}+N^{-1/2}\right).
+\]
+In particular, the same lower bound holds for estimating $\theta_{\att}$ in \eqref{eq:att-id}, up to addition of the
+parametric term $N^{-1/2}$ coming from $\E_P[Y\mid D=1]$.
+\end{theorem}
+\noindent The proof is in Section~\ref{sec:proof:att}.
+
+
+\subsection{Weighted average derivative}
+\label{subsec:wad}
+
+When the treatment variable is continuous, the weighted average derivative (\wad) is a commonly considered parameter of interest in econometrics with applications in index models and demand analysis \citep{hardle1991empirical,powell1989semiparametric,newey1993efficiency,imbens2009identification}; see also \citet[Example 2]{chernozhukov2021automatic}  and \citet[Example 4]{rotnitzky2021characterization} for formal definitions. WAD can naturally be interpreted as the continuous version of the ATE. Given observational data $\{(X_i,D_i,Y_i)\}_{i=1}^n$ where $X_i\in\R^K$ is the covariate, $D_i$ is a real-valued treatment variable and $Y_i=Y_i(D_i)$ is the corresponding binary outcome. Define $g(x,d;P) = \E_P[Y\mid X=x, D=d]$. Suppose that $g$ is $\gC^1$ in $d$, then we are interested in estimating
+\begin{equation}
+    \chi_{\wad}(P) = \E_P\bigg[ \int \omega(u)\frac{\partial g(X,u;P)}{\partial u} \dd u \bigg],
+\end{equation}
+where $\omega\in C^1([0,1])$ is a known probability density function with $\omega(0)=\omega(1)=0$. Assuming that $\omega$ is continuously differentiable and has support on $(0,1)$, integration by parts implies that
+\opt{opt-arxiv}{
+\begin{equation}
+    \chi_{\wad}(P) = \E_P\bigg[ \int_0^1 s(u)g(x,u;P)\omega(u)\dd u \bigg] = \E\big[ s(U)g(X,U;P) \big],
+\end{equation}
+}
+\opt{opt-or}{
+\begin{equation}
+    \begin{aligned}
+        \chi_{\wad}(P) &= \E_P\bigg[ \int_0^1 s(u)g(x,u;P)\omega(u)\dd u \bigg] \\
+        &= \E\big[ s(U)g(X,U;P) \big],
+    \end{aligned}
+\end{equation}
+}
+where $s(u)=-\omega(u)^{-1}\omega'(u)$ and $U$ is a random variable independent of $O=(X,D,Y)$. The following theorem provides a lower bound for structure-agnostic estimation of \wad.
+
+\noindent\textit{Remark (notation).} $\omega\in C^1([0,1])$ is a known, fixed probability density with $\omega(0)=\omega(1)=0$ and support in $(0,1)$ as specified in the WAD definition; the quotient $s(u)=-\omega'(u)/\omega(u)$ is read where $\omega(u)>0$, and its weighted product is $s(u)\omega(u)=-\omega'(u)$ in the integral representation. $\chi_{\wad}(P)=\E_P[\int_0^1\omega(u)\partial_u g(X,u;P)\,\dd u]$, where $g(x,d;P)=\E_P[Y\mid X=x,D=d]$ is continuously differentiable in $d\in[0,1]$, equivalently $\chi_{\wad}(P)=-\E_P[\int_0^1\omega'(u)g(X,u;P)\,\dd u]$.
+
+
+\begin{theorem}[Weighted average derivative (mixed-bias) lower bound]
+\label{thm:wad}
+    Fix $C_d>0$ and suppose that the density $\hat{p}=\dd\hat{P}/\dd\mu$ satisfies: 
+    \begin{enumerate}[(1).]
+        \item For all $x\in\gX, y\in\gY$, $\hat{p}(x,d,y)$ is continuously differentiable in $d$ on $[0,1]$ with derivative uniformly bounded by $C_d$, and
+        \item There exists constants $l_{\hat{p}}, u_{\hat{p}}>0$ such that $l_{\hat{p}} \leq \hat{p}(x,d,y) \leq u_{\hat{p}}$ holds for all $(x,d,y)\in\gX\times\gD\times\gY$ except from a $\mu$-null subset,
+    \end{enumerate}
+    and that $(\gX,\mu_{\gX})$ satisfies Assumption \ref{asmp:cond-space-nontrivial}.
+    Let $Z_1=X\in\gX, Z_2=D\in\gD=[0,1], W=Y\in\gY=\{0,1\}$, $\gM$ be the set of all functions $h:\gD\times\gY\mapsto\R_{\geq 0}$ such that $h(d,y)$ is continuously differentiable in $d$ satisfying $|{\partial h}/{\partial d}|\leq 2C_d$. For all $\gM$-feasible distribution, we define $\gamma(z;P)=g(x,d;P)$ for $z=(x,d)$,
+    \[
+        m_1(o,h)=\int_0^1 s(u)h(x,u)\omega(u)\dd u,\quad \rho(o,\gamma)=y-\gamma(x,d),
+    \]
+    and
+    \[
+        \alpha(z;P)=-\frac{\omega'(d)}{p(d\mid x)}=\frac{s(d)\omega(d)}{p(d\mid x)}.
+    \]
+    Then Assumptions \ref{asmp:cond-prob-functional} and \ref{asmp:regularity} hold and there exists perturbations $G_i,H_i,i\in\{0,1\}$ that satisfy Assumption \ref{asmp:main} and that $\chi''_{\wad}(\hat{P})[G_0,G_1], \chi''_{\wad}[H_0,H_1]\neq 0$. Hence we can deduce from Theorem \ref{thm:main-mixed-bias} that
+    \begin{equation}
+        \notag
+        \mathfrak{M}_{n,\xi}^{\chi_{\wad}}\left(\gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha})\right) = \Omega\big( \eps_{n,\gamma}\eps_{n,\alpha}+{1}/{\sqrt{n}}\big),
+    \end{equation}
+    where by definition, we have $\gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha})= \Big\{ P\ll\mu : \|\gamma(Z;\hat{P})-\gamma(Z;P)\|_{P,2} \leq \eps_{n,\gamma}, \|\alpha(Z;\hat{P})-\alpha(Z;P)\|_{P,2} \leq \eps_{n,\alpha}$, and $\sup_{o=(x,d,y)\in\gO}\big|{\partial p(x,d,y)}/{\partial d}\Big| \leq 2C_d \big\}.$
+
+\emph{Additional condition.} Choose the existential regularity constant $L_1$ sufficiently large that $L_1\ge l_{\hat p}^{-1}+\|\omega'\|_\infty\big\{2l_{\hat p}^{-1}+4(u_{\hat p}+r)l_{\hat p}^{-2}\big\}$, where $r=l_{\hat p}/2$.
+\end{theorem}
+
+\noindent\textit{Remark.} The fixed positive derivative budgets have uniform strict slack: $\sup_{(x,d,y)\in\gX\times[0,1]\times\{0,1\}}|\partial_d\hat p(x,d,y)|<C_d$ in WAD, and $\max\{\|\partial_{x_1}\hat p\|_\infty/C_{X,1},\|\partial_y\hat p\|_\infty/C_{Y,1},\|\partial_y^2\hat p\|_\infty/C_{Y,2}\}<1$ in EQD, with the latter norms taken with respect to $\mu$. $\chi_{\wad}(P)=\E_P[\int_0^1\omega(u)\partial_u g(X,u;P)\,\dd u]$, where the inner integral is with respect to Lebesgue measure and the outer expectation uses the $X$-marginal of $P$.
+
+\noindent\textit{Remark (notation).} $\gD$ denotes the treatment support in the application currently under consideration. In Theorem~\ref{thm:ate-only}, Theorem~\ref{thm:ate}: $\gD=\{0,1\}$. In Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}: $\gD=[0,1]$. $\gY$ denotes the outcome support in the application currently under consideration. In Theorem~\ref{thm:ate-only}, Theorem~\ref{thm:ate}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}: $\gY=\{0,1\}$. In Theorem~\ref{thm:eqd}, Lemma~\ref{lem:eqd-gamma-bound}, Lemma~\ref{lem:eqd-gamma-x1-derivative}, Corollary~\ref{cor:eqd-alpha-invariant-perturbation}: $\gY=[0,1]$. $C_d>0$ is a fixed derivative budget, independent of sample size, with $|\partial_d\hat p(x,d,y)|\le C_d$ for all $x\in\gX$, $d\in[0,1]$, and $y\in\{0,1\}$, while admissible candidate density slices satisfy $|\partial_d p(x,d,y)|\le2C_d$.
+
+\noindent The proof is in Section~\ref{sec:proof:wad}.
+
+
+
+
+
+\subsection{Average policy effect}
+Assume that $D\in[0,1]$. We consider the average policy effect as in \citet{stock1989nonparametric}:
+\[
+  \chi_{\ape}(P)=\E\big[g\{X,\tau(D);P\}-g(X,D;P)\big],
+\]
+where $\tau:[0,1]\to[0,1]$ is a known counterfactual transformation. Throughout this example we assume that $\tau$ is a $C^1$-bijection of $[0,1]$ onto itself and that there exist constants $0<\underline\tau\le \overline\tau<\infty$ such that
+\[
+  \underline\tau\le |\tau'(d)|\le \overline\tau,\qquad \forall d\in[0,1],
+\]
+so that $\tau^{-1}$ is well-defined and Lipschitz. This estimand fits our framework by taking $Z_1=X$, $Z_2=D$, $W=Y$ and
+\[
+  m_1(o,h)=h\{x,\tau(d)\}-h(x,d),\qquad \rho(o,\gamma)=y-\gamma(x,d).
+\]
+The associated Riesz representer depends on the conditional density of $\tau(D)$ given $X$, which can be obtained by a change of variables.
+
+\noindent\textit{Remark (notation).} $\tau$ is the fixed known $C^1$-bijection of $[0,1]$ onto itself with the stated uniform derivative bounds, so its inverse $\tau^{-1}$ is well-defined and Lipschitz. In Theorem~\ref{thm:ape}: $\tau$ is not the identity map on $[0,1]$. $\chi_{\ape}(P)=\E_P[g\{X,\tau(D);P\}-g(X,D;P)]$, where $D\in[0,1]$, $g(x,d;P)=\E_P[Y\mid X=x,D=d]$, and the known map $\tau:[0,1]\to[0,1]$ is a $C^1$ bijection satisfying $0<\underline\tau\le|\tau'(d)|\le\overline\tau<\infty$ for all $d\in[0,1]$. In Theorem~\ref{thm:ape}: $\tau$ is not the identity, and $\|\alpha(\cdot;\hat P)\|_{\hat P_Z,2}>0$. $\underline\tau$ is a fixed positive constant satisfying $0<\underline\tau\le\overline\tau<\infty$ and $\underline\tau\le|\tau'(d)|$ for every $d\in[0,1]$. $\overline\tau$ is a fixed finite constant satisfying $0<\underline\tau\le\overline\tau$ and $|\tau'(d)|\le\overline\tau$ for every $d\in[0,1]$.
+
+
+\begin{theorem}[Average policy effect (mixed-bias) lower bound]\label{thm:ape}
+Let $Z_1=X$, $Z_2=D$, $W=Y\in\gY=\{0,1\}$, and let $\gM$ be the convex class of positive density slices on $\gD\times\gY$ with the local bounds above. For any $\gM$-feasible distribution $P$ with density $p$ (w.r.t.~$\mu_{\gX}\otimes\mathrm{Leb}\otimes\mu_{\{0,1\}}$), define
+\[
+  \begin{aligned}
+  \gamma(z;P) &= g(x,d;P),\\
+  \alpha(z;P) &= \frac{p_{\tau}(d\mid x)}{p(d\mid x)}-1,\\
+  m_1(o,h) &= h\{x,\tau(d)\}-h(x,d),\\
+  \rho(o,\gamma) &= y-\gamma(x,d),
+  \end{aligned}
+\]
+where $p(d\mid x)=p(x,d,\cdot)/p(x,\cdot,\cdot)$ is the conditional density of $D$ given $X=x$ and $p_{\tau}(\cdot\mid x)$ is the conditional density of $\tau(D)$ given $X=x$ (equivalently,
+$p_{\tau}(d\mid x)=p\{x,\tau^{-1}(d),\cdot\}/\{|\tau'|\{\tau^{-1}(d)\}p(x,\cdot,\cdot)\}$).
+Assume $\hat p$ is bounded above and away from zero, $(\gX,\mu_{\gX})$ satisfies Assumption~\ref{asmp:cond-space-nontrivial}, $\tau$ is not the identity, and $\|\alpha(\cdot;\hat P)\|_{\hat P_Z,2}>0$. Then Theorem \ref{thm:main-mixed-bias} implies that
+\[
+  \mathfrak M_{n,\xi}^{\chi_{\ape}}(\gM(\hat P;\eps_{n,\gamma},\eps_{n,\alpha}))\gtrsim \eps_{n,\gamma}\eps_{n,\alpha}+\frac{1}{\sqrt{n}},
+\]
+where by definition, we have $\gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha}) = \{ P\ll\mu : \|\gamma(Z;\hat{P})-\gamma(Z;P)\|_{P,2} \leq \eps_{n,\gamma}, \|\alpha(Z;\hat{P})-\alpha(Z;P)\|_{P,2} \leq \eps_{n,\alpha}\}.$
+
+\emph{Additional condition.} For every feasible $P$ with $d_{\mu,\infty}(P,\hat P)\le r=l_{\hat P}/2$, use $0<l_{\hat P}/2\le p\le u_{\hat P}+r<\infty$, $\mu$-almost everywhere.
+\end{theorem}
+
+\noindent\textit{Remark.} There exist constants $0<b_0\le b_1<\infty$ such that $b_0\le\hat p(o)\le b_1$ for $\mu$-almost every $o\in\gO$. For each candidate law $P$, $\chi_{\ape}(P)=\E_P\big[g\{X,\tau(D);P\}-g(X,D;P)\big]$, with $\tau$ fixed.
+
+\noindent\textit{Remark (notation).} $p_\tau(\cdot\mid x)$ is the conditional Lebesgue density of $\tau(D)$ given $X=x$ under the candidate law $P$, with $p_\tau(d\mid x)=p\{x,\tau^{-1}(d),\cdot\}/\{|\tau'|\{\tau^{-1}(d)\}p(x,\cdot,\cdot)\}$ for $d\in[0,1]$ wherever the conditional density is defined.
+
+\noindent The proof is in Section~\ref{sec:proof:ape}.
+
+\subsection{Expected conditional covariance}
+\label{subsec:ecc}
+
+We consider the DGP given in \eqref{model}, and the goal is to estimate the expected conditional covariance (\ecc), which is defined as
+
+\begin{equation}
+    \label{def:ecc}
+    \chi_{\ecc}(P) = \E_P \big[\mathrm{Cov}(D,Y\mid X)\big].
+\end{equation}
+
+In \citet{robins2009semiparametric}, the authors derive minimax rates for estimating ECC under Holder-smoothness assumptions on the nuisance functions $m,g$ and the CATE function. \citet{balakrishnan2023fundamental} considers a structure-agnostic setting as our paper and shows that the minimax rate scales as $\eps_{n,\gamma}\eps_{n,\alpha}+1/{\sqrt{n}}$. It is worth noticing that this rate applies to the fully nonparametric regression model \eqref{model}.
+One may wonder, however, if this rate is still optimal in a partial linear outcome model, \emph{i.e.,} if one additionally assumes that the treatment effect is \emph{constant} in $X$, namely
+\begin{equation}\label{eq:plm-model}
+Y=\theta_0 T+f_0(X)+\varepsilon,
+\qquad 
+\mathbb E[\varepsilon\mid X,T]=0,
+\qquad 
+X\in\gX=[0,1]^K,\ T\in\{0,1\},\ Y\in\{0,1\}.
+\end{equation}
+Let
+\[
+g(x;P):=\mathbb P_P(T=1\mid X=x),
+\qquad 
+q(x;P):=\mathbb E_P[Y\mid X=x].
+\]
+Then the ECC functional can be written as the residual-covariance numerator
+\begin{equation}\label{eq:ecc-plm-num}
+\chi_{\ecc}(P)=\mathbb E_P\Big[\mathrm{Cov}(T,Y\mid X)\Big]
+=\mathbb E_P\Big[(T-g(X;P))(Y-q(X;P))\Big].
+\end{equation}
+The next theorem shows that \emph{even under the PLM restriction} --- which is a strict submodel of \eqref{model} --- one cannot improve on the doubly robust rate in a structure-agnostic neighborhood.
+In this sense, it is strictly stronger than the ECC lower bound of \citet{balakrishnan2023fundamental}, which do not impose the partial linear assumption.
+
+\noindent\textit{Remark (notation).} $\varepsilon$ is a real-valued quantity whose residual or bandwidth meaning is specified by its local definition. In Theorem~\ref{thm:plm-numerator}: $\varepsilon=Y-\theta_0T-f_0(X)$ is the PLM residual satisfying $\mathbb E[\varepsilon\mid X,T]=0$. In Theorem~\ref{thm:eqd}: In the proof, $\varepsilon\in(0,1)$ is a deterministic smoothing bandwidth in $K_\varepsilon(u)=\varepsilon^{-1}K(u/\varepsilon)$ and the $x_1$-convolutions $I_{2,\varepsilon}$ and $I_{3,\varepsilon}$. It is chosen sufficiently small to make the respective displayed curvature integral nonzero or positive. $f_0$ is a deterministic real-valued function with the locally specified domain and role. In Theorem~\ref{thm:plm-numerator}: $f_0:\gX\to\mathbb R$ is the baseline regression function in equation~(\ref{eq:plm-model}), with $\gX=[0,1]^K$ and $\E_P[Y\mid X,T]=\theta_0T+f_0(X)$. In Theorem~\ref{thm:ham-sandwich}, Corollary~\ref{cor:ham-sandwich-implication}: $f_0:\gZ\to\mathbb R$ is bounded and $\mu$-measurable and belongs to the family $f_0,\dots,f_q$ satisfying $\mu(\{z:\sum_{i=0}^q\lambda_i f_i(z)=0\})=0$ for every nonzero coefficient vector $(\lambda_0,\dots,\lambda_q)$. $\mathbb P$ denotes a probability measure or its probability operator under the law indicated by the local notation. In Theorem~\ref{semi-param-thm}: $\mathbb P:=\bigotimes_{s=1}^S(P^{(s)})^{\otimes n_s}$ is the joint baseline probability measure on $\prod_{s=1}^S(\mathcal X^{(s)})^{n_s}$. In Theorem~\ref{thm:ate}: In expressions such as $\mathbb P(D=1\mid X=x)$, $\mathbb P$ is the probability operator under the candidate law $P$; in particular, $\mathbb P(D=1\mid X=x)=p(x,1,\cdot)/p_X(x)$. In Theorem~\ref{thm:plm-numerator}: The notation $\mathbb P_P$ denotes probability under the candidate law $P$, and $\mathbb P_{P_\lambda^{u,v}}$ denotes probability under that alternative; an omitted subscript in the adjoining conditional-probability calculation refers to the same alternative.
+
+
+Fix an anchor PLM distribution $\hat P$ such that $X\sim\mathrm{Unif}([0,1]^K)$ and $T,Y\in\{0,1\}$.
+For radii $\eps_{n,g},\eps_{n,q}>0$, define the PLM-restricted anchored neighborhood
+\[
+\gM_{\mathrm{PLM}}(\hat P;\eps_{n,g},\eps_{n,q})
+:=
+\Big\{P\in\mathcal P_{\mathrm{PLM}}:\ 
+\|g(X;P)-g(X;\hat P)\|_{P,2}\le \eps_{n,g},\ 
+\|q(X;P)-q(X;\hat P)\|_{P,2}\le \eps_{n,q}\Big\},
+\]
+where $\mathcal P_{\mathrm{PLM}}$ denotes the set of all distributions satisfying \eqref{eq:plm-model} with $X\sim\mathrm{Unif}([0,1]^K)$.
+
+\noindent\textit{Remark (notation).} $\mathcal P_{\mathrm{PLM}}$ consists of all laws of $(X,T,Y)$ with $X\sim\mathrm{Unif}([0,1]^K)$ and $T,Y\in\{0,1\}$ for which there exist a scalar $\theta_0$ and a function $f_0$ satisfying $Y=\theta_0T+f_0(X)+\varepsilon$ and $\E[\varepsilon\mid X,T]=0$; $\theta_0$ and $f_0$ may vary with the law, while $\theta_0$ is constant in $X$. $\gM_{\mathrm{PLM}}(\hat P;\eps_{n,g},\eps_{n,q})$ is the set of candidate PLM laws satisfying the two displayed nuisance bounds, both evaluated in the candidate-law $L^2(P)$ norm, with $g(x;P)=\mathbb P_P(T=1\mid X=x)$ and $q(x;P)=\E_P[Y\mid X=x]$. $\eps_{n,q}>0$ is a prescribed, possibly $n$-dependent radius bounding $\|q(X;P)-q(X;\hat P)\|_{P,2}$, where $q(x;P)=\E_P[Y\mid X=x]$. In Theorem~\ref{thm:plm-numerator}: $0<\eps_{n,q}\le\eps_0$ for all sufficiently large $n$, with no parametric lower floor imposed.
+
+
+\begin{theorem}[PLM expected conditional covariance (mixed-bias) lower bound]\label{thm:plm-numerator}
+Let $K\ge1$ and $\xi\in(1/2,1)$.
+Assume that $\hat P\in\mathcal P_{\mathrm{PLM}}$ satisfies:
+\begin{enumerate}[(1).]
+    \item (\emph{Overlap}) there exists $c\in(0,1/2)$ such that $c\le g(x;\hat P),q(x;\hat P)\le 1-c$ for all $x\in\gX$;
+    \item (\emph{Bounded density}) $\hat P$ satisfies Assumption~\ref{asmp:density-bounded}.
+\end{enumerate}
+Then
+\begin{equation}\label{eq:plm-num-lb}
+\mathfrak{M}_{n,\xi}^{\chi_{\ecc}}\Big(\gM_{\mathrm{PLM}}(\hat P;\eps_{n,g},\eps_{n,q})\Big)
+=
+\Omega\Big(\eps_{n,g}\eps_{n,q}+\frac{1}{\sqrt n}\Big),
+\end{equation}
+for all sufficiently large $n$ and all $0<\eps_{n,g},\eps_{n,q}\le\eps_0$, for a fixed sufficiently small $\eps_0>0$; no parametric lower floor is needed for these radii.
+\end{theorem}
+
+\noindent\textit{Remark.} Every displayed $\Omega$ lower bound in this examples section is asserted for all sufficiently large positive integers $n$. This convention applies also to the expected conditional covariance result under the partial linear restriction; no parametric lower floor on its nuisance-error radii is assumed. Equation~\eqref{eq:plm-model} is imposed separately under each candidate law $P$: there exist a real constant $\theta_0$ and a function $f_0$ satisfying the displayed equations $P$-almost surely, and these objects may vary with $P$.
+
+\noindent The proof is in Section~\ref{sec:proof:plm-numerator}.
+It applies the fuzzy-hypothesis method directly to a centered PLM-preserving density family. This direct argument accommodates the nonlinear constant-effect constraint without requiring affine two-step paths in that model.
+
+
+\begin{remark}[Connection to \citet{jin2025its} and the role of invariant perturbations]\label{rem:plm-jin2025its-connection}
+The lower bound proved above is obtained by constructing a local alternative family
+$\{P_\lambda\}$, subject to the
+\emph{invariant perturbation constraint} stated in Assumption~\ref{asmp:main}. Recently, \citet[Theorem~B.1]{jin2025its} established the optimal rate for estimating the
+PLM coefficient $\theta$ with binary treatment.while that result cannot be derived as a special case of Theorem~\ref{thm:main-mixed-bias}, it is worth noticing that the \emph{same} invariant
+perturbation construction idea can be used \emph{directly} to prove that lower bound. Hence, we believe that Assumption~\ref{asmp:main}
+could be a common backbone in establishing structure-agnostic minimax rates that may extend beyond the functionals covered by our main theorem.
+\end{remark}
+
+
+
+
+\subsection{Distribution shift}
+Let $\{O_i\}_{i=1}^n$ be i.i.d. observations, where $O_i=(X_i,Y_i)$, $X_i\in\gX$ and $Y_i\in\gY=\{0,1\}$. (For the lower bound it suffices to consider the binary-outcome case.) Let $F_1,F_2$ be two known distributions on $\gX$ with densities $f_1,f_2$ w.r.t.~$\mu_{\gX}$. Consider the distribution-shift estimand
+\[
+  \chi_{\dis}(P)=\int_{\gX}\gamma(x;P)\,\dd(F_2-F_1)(x),\qquad 
+  \gamma(x;P)=\E_P[Y\mid X=x].
+\]
+This estimand fits our framework by taking $Z_1=X$, $Z_2=\varnothing$, $W=Y$, with
+\[
+  m_1(o,h)=\int_{\gX}h(x)\{f_2(x)-f_1(x)\}\,\dd\mu_{\gX}(x),\qquad 
+  \rho(o,\gamma)=y-\gamma(x).
+\]
+
+\noindent\textit{Remark (notation).} $F_2$ is a known probability law on $\gX$, absolutely continuous with respect to $\mu_{\gX}$ with density $f_2$. In Theorem~\ref{thm:ds}: $F_2\ne F_1$. $f_2$ denotes a fixed bounded measurable function on the measure space specified by its local definition. In Proposition~\ref{prop:main-asmp-suff-cond}: $f_2$ is the second of three bounded $\mu_W$-measurable functions on $\gW$ chosen from Definition~\ref{def:nondegenerate}; every nonzero linear combination of these three functions has a $\mu_W$-null zero set. In Theorem~\ref{thm:ds}: $f_2=dF_2/d\mu_{\gX}$ is the known covariate density, with $f_2\ge0$, $\int_{\gX}f_2\,\dd\mu_{\gX}=1$, and $|f_2(x)|\le C_F$ for all $x\in\gX$.
+
+
+\begin{theorem}[Distribution shift (mixed-bias) lower bound]\label{thm:ds}
+Let $Z_1=X$, $Z_2=\varnothing$, $W=Y\in\gY=\{0,1\}$, and let $\gM$ be the set of all functions from $\gY$ to $\R_+$. For any $\gM$-feasible distribution $P$ with density $p$ (w.r.t.~$\mu_{\gX}\otimes\mu_{\{0,1\}}$), define
+\[
+  \gamma(x;P)=\frac{p(x,1)}{p(x,\cdot)},\qquad 
+  \alpha(x;P)=\frac{f_2(x)-f_1(x)}{f(x)}
+\]
+and
+\[
+    m_1(o,h)=\int_{\gX}h(x)\{f_2(x)-f_1(x)\}\,\dd\mu_{\gX}(x),\qquad 
+  \rho(o,\gamma)=y-\gamma(x),
+\]
+where $p(x,\cdot)=p(x,0)+p(x,1)$ and $f(x)=p(x,\cdot)$ is the marginal density of $X$ under $P$. Assume that $|f_1(x)|,|f_2(x)|\le C_F$ for all $x$ and let $\hat P$ satisfy Assumption \ref{asmp:density-bounded}. Assume $F_1\ne F_2$ and $(\gX,\mu_{\gX})$ satisfies Assumption~\ref{asmp:cond-space-nontrivial}. Then Theorem \ref{thm:main-mixed-bias} implies that
+\[
+  \mathfrak M_{n,\xi}^{\chi_{\dis}}(\gM(\hat P;\eps_{n,\gamma},\eps_{n,\alpha}))\gtrsim \eps_{n,\gamma}\eps_{n,\alpha}+\frac{1}{\sqrt{n}},
+\]
+where by definition, we have $\gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha}) = \Big\{ P\ll\mu : \|\gamma(Z;\hat{P})-\gamma(Z;P)\|_{P,2} \leq \eps_{n,\gamma}, \|\alpha(Z;\hat{P})-\alpha(Z;P)\|_{P,2} \leq \eps_{n,\alpha} \Big\}.$
+
+\emph{Additional condition.} In the verification of Assumption~\ref{asmp:regularity}, choose $0<r\le l_{\hat P}/4$.
+\end{theorem}
+
+\noindent\textit{Remark (notation).} $C_F$ is a fixed finite positive constant satisfying $|f_1(x)|,|f_2(x)|\le C_F$ for every $x\in\gX$.
+
+\noindent The proof is in Section~\ref{sec:proof:ds}.
+
+\subsection{Log-odds-difference}
+\label{subsec:lod}
+
+Let $O=(X,D,Y)\in \gO:=\gX\times\{0,1\}\times\{0,1\}$ where $X\in\gX:=[0,1]^K$, $D\in\{0,1\}$ is a binary treatment indicator, and $Y\in\{0,1\}$ is a binary response. We set $Z_1:=X$, $Z_2:=D$, $W:=Y$, and $Z:=(Z_1,Z_2)=(X,D)$. Let
+\[
+g(d,x;P):=\E_P[Y\mid D=d,X=x],\qquad \pi(x;P):=\E_P[D\mid X=x],
+\]
+and define the log-odds regression function
+\[
+\gamma(d,x;P):=\log\left(\frac{g(d,x;P)}{1-g(d,x;P)}\right),\qquad (d,x)\in\{0,1\}\times\gX.
+\]
+The log-odds-difference estimand is
+\[
+\chi_{\mathrm{LOD}}(P):=\E_P\big[\gamma(1,X;P)-\gamma(0,X;P)\big].
+\]
+Let $\Lambda(t):=(1+\exp(-t))^{-1}$ denote the logistic link and consider the generalized regression score
+\[
+\rho(o,\gamma):=\frac{y-\Lambda(\gamma)}{\Lambda(\gamma)\{1-\Lambda(\gamma)\}},\qquad o=(x,d,y).
+\]
+Then $\E_P[\rho\{O,\gamma(Z;P)\}\mid Z]=0$ and $\Lambda\{\gamma(d,x;P)\}=g(d,x;P)$. Moreover, one can verify that $\nu_\rho(z;P)\equiv -1$ and $\upsilon_\rho(z;P)=1-2g(z;P)$, where $g(z;P):=\E_P[Y\mid Z=z]$. Finally, the Riesz representer of $h\mapsto\E_P\{h(1,X)-h(0,X)\}$ is
+\[
+\nu_m(z;P)=\frac{d}{\pi(x;P)}-\frac{1-d}{1-\pi(x;P)},
+\]
+and hence $\alpha(z;P)=-\nu_m(z;P)/\nu_\rho(z;P)=\nu_m(z;P)$.
+
+\noindent\textit{Remark (notation).} $\upsilon_\rho(z;P)=\left.\frac{\dd^2}{\dd a^2}\E_P[\rho(O,\gamma(z;P)+a)\mid Z=z]\right|_{a=0}$ is a population function of $z$ and the training law $P$, wherever this derivative is defined. In Theorem~\ref{thm:ate}, Theorem~\ref{thm:wad}, Theorem~\ref{thm:ape}, Theorem~\ref{thm:ds}: $\upsilon_\rho(\cdot;P)\equiv0$ because the score is affine in its scalar regression argument. In Theorem~\ref{thm:lod}: $\upsilon_\rho(z;P)=1-2g(z;P)$, where $g(z;P)=\E_P[Y\mid Z=z]$. In Theorem~\ref{thm:eqd}: $\upsilon_\rho(x;P)=p_y'(x,\gamma(x;P))/p(x,\cdot)=\left.\partial_y f_{Y\mid X=x}(y)\right|_{y=\gamma(x;P)}$. The symbol $\Lambda$ is local notation for either the logistic link or the product parameter space of a mixture. In Theorem~\ref{thm:lod}: $\Lambda:\R\to(0,1)$ is the logistic link $\Lambda(t)=(1+\exp(-t))^{-1}$, with $\Lambda\{\gamma(d,x;P)\}=g(d,x;P)$. In Theorem~\ref{semi-param-thm}: $\Lambda=\Lambda_1\times\cdots\times\Lambda_m$ is the given product parameter space, equipped with the product probability measure $\pi=\pi_1\otimes\cdots\otimes\pi_m$; its elements are $\lambda=(\lambda_1,\ldots,\lambda_m)$.
+
+
+\begin{theorem}[Log-odds difference (non-affine) lower bound]
+\label{thm:lod}
+Fix $K\geq 1$ and let $\mu=\mu_X\otimes\mu_D\otimes\mu_Y$, where $\mu_X$ is Lebesgue measure on $\gX=[0,1]^K$ and $\mu_D,\mu_Y$ are counting measures on $\{0,1\}$. Let $\hat P\ll\mu$ with density $\hat p$ satisfying $0<p_{\mathrm{lb}}\leq \hat p\leq p_{\mathrm{ub}}<\infty$.
+Assume overlap: there exists $\eta\in(0,1/2)$ such that for $\hat P$-a.e. $x\in\gX$,
+\[
+\eta \leq \pi(x;\hat P)\leq 1-\eta,\qquad 
+\eta \leq g(d,x;\hat P)\leq 1-\eta,\quad d\in\{0,1\}.
+\]
+Assume also that $\hat P_X\{x:g(1,x;\hat P)\neq 1/2\}>0$ and that $(X,\mu_X)$ is $(K+1)$-nondegenerate.
+Then Assumptions \ref{asmp:density-bounded}, \ref{asmp:cond-prob-functional}, \ref{asmp:cond-space-nontrivial}, \ref{asmp:regularity}, and \ref{asmp:main} hold for the log-odds-difference estimand $\chi_{\mathrm{LOD}}$ defined above and, in addition, there exists an $\gM$-feasible perturbation direction $H_0$ such that $\chi_{\mathrm{LOD}}''(\hat P)[H_0,H_0]\neq 0$.
+Consequently,
+\[
+\inf_{\hat\chi}\sup_{P\in \gM(\hat P;\eps_{n,\gamma},\eps_{n,\alpha})}\E_P\big[|\hat\chi-\chi_{\mathrm{LOD}}(P)|\big]
+=\Omega\left(\eps_{n,\gamma}^2+\eps_{n,\gamma}\eps_{n,\alpha}+\frac{1}{\sqrt{n}}\right),
+\]
+where the infimum ranges over all estimators $\hat\chi$ based on $n$ i.i.d. observations from $P$.
+\end{theorem}
+
+\noindent\textit{Remark.} There exists $\eta\in(0,1/2)$ such that, for $\hat P_X$-a.e. $x\in\gX$, $\eta\leq\pi(x;\hat P)\leq1-\eta$ and $\eta\leq g(d,x;\hat P)\leq1-\eta$ for every $d\in\{0,1\}$. The measure space $(\gX,\mu_X)$, with $\gX=[0,1]^K$, is $(K+1)$-nondegenerate in the sense of Definition~\ref{def:nondegenerate}.
+
+\noindent\textit{Remark (notation).} $p_{\mathrm{lb}}$ is a strictly positive bound on the joint anchor density, satisfying $0<p_{\mathrm{lb}}\le\hat p(x,d,y)\le p_{\mathrm{ub}}<\infty$; it is not defined as the exact infimum. $p_{\mathrm{ub}}$ is a finite positive bound on the joint anchor density, satisfying $0<p_{\mathrm{lb}}\le\hat p(x,d,y)\le p_{\mathrm{ub}}<\infty$; it is not defined as the exact supremum.
+
+\noindent The proof is in Section~\ref{sec:proof:lod}.
+
+
+\subsection{Expected derivative of conditional quantiles}
+\label{subsec:eqd}
+
+Suppose that we have i.i.d. data $\{(X_i,Y_i)\}_{i=1}^n$ from some distribution $P$ where $X_i\in\gX\subseteq\R^K$ and $Y_i\in\gY\subseteq\R$. Suppose that $X_i=(X_{i,-1},X_{i,1})\in\gX_{-1}\times\gX_{1}$ where $X_{i,1}$ is a scalar variable of interest and $X_{i,-1}$ are the remaining control variables. For some fixed $q\in(0,1)$, let $\gamma(x;P)=\gQ_{q}(P(Y\mid X=x))$ be the $q$-th quantile of the conditional distribution of $Y$ given $X=x$, we are interested in estimating a weighted average of the partial derivative of $\gamma(x;P)$ in the direction of $x_1$
+\begin{equation}
+    \notag
+    \chi_{\eqd} = \E_P\bigg[ w(X)\frac{\partial \gamma(X;P)}{\partial x_1} \bigg]
+\end{equation}
+where $w(x)$ is a known weight function.
+%This parameter can be used to estimate the unconditional quantile partial effect (UQPE) which measures the change in the quantile of the outcome $Y$ given an infinitesimal counterfactual shift of the distribution of $X$ along $X_1$ \citep{firpo2009unconditional,sasaki2022unconditional}. 
+First-order debiasing estimators of $\chi_{\eqd}$ have been constructed in previous works \citep{chernozhukov2022automatic,sasaki2022unconditional}. To present our lower bound for estimating $\chi_{\eqd}$, we need a few more regularity assumptions:
+
+\noindent\textit{Remark (notation).} $\chi_{\eqd}(P)=\E_P[w(X)\partial_{x_1}\gamma(X;P)]$ is the population functional with $\gamma(x;P)=\gQ_q(P(Y\mid X=x))$ for the fixed level $q\in(0,1)$ and the known weight $w$.
+
+
+\begin{assumption}
+    \label{asmp:eqd-weight}
+    The weight is continuously differentiable in $x_1$, with $|w(x)|\leq W$ and $|{\partial w(x)}/{\partial x_1}|\leq C_{W,1}$. It satisfies $w(x_{-1},0)=w(x_{-1},1)=0$.
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $C_{W,1}$ bounds the derivative of the known weight in the distinguished coordinate $x_1$: $|\partial_{x_1}w(x)|\le C_{W,1}$.
+
+
+\begin{assumption}
+    \label{asmp:eqd-density}
+    The density function $\hat{p}(x,y)$ of $\hat{P}$ with respect to $\mu$ is differentiable in $y$ and twice differentiable in $x_1$. There exists constants $l_{\hat{P}},u_{\hat{P}}>0$ such that $l_{\hat{P}}\leq \hat{p}(x,y) \leq u_{\hat{P}}$ holds for all $(x,y)\in\gX\times\gY$ except from a $\mu$-null set. Choose fixed positive budgets $C_{X,1},C_{Y,1},C_{Y,2}$ bounding the corresponding derivatives of $\hat p$; these need not equal the actual derivative suprema. In addition, $\hat p$ has continuous bounded mixed derivatives $\partial_{x_1}^a\partial_y^b\hat p$ for $a\in\{0,1\}$ and $0\le b\le3$.
+\end{assumption}
+
+\noindent\textit{Remark.} For each fixed $x_{-1}\in\gX_{-1}$, the maps $(x_1,y)\mapsto\partial_{x_1}^a\partial_y^b\hat p(x_{-1},x_1,y)$ are continuous on $[0,1]^2$ for $a\in\{0,1\}$ and $0\le b\le3$.
+
+\noindent\textit{Remark (notation).} $C_{X,1}>0$ is a fixed budget satisfying $|\partial_{x_1}\hat p(x,y)|\le C_{X,1}$, and need not equal the supremum of that derivative. In Theorem~\ref{thm:eqd}, Proposition~\ref{prop:eqd-feasible-perturbation}: The candidate-density constraint is $|\partial_{x_1}p|\le 2C_{X,1}$. In the displayed uncertainty set and the feasibility calculation, $\partial_{x_1}p$ is a distributional derivative represented by an essentially bounded measurable function, and its bound holds $\mu$-almost everywhere. $C_{Y,1}>0$ is a chosen derivative budget satisfying $\|\partial_y\hat p\|_\infty\le C_{Y,1}$ on $\gX\times[0,1]$; it need not equal the derivative supremum. In Theorem~\ref{thm:eqd}: The allowed slices satisfy $|\partial_y h|\le 2C_{Y,1}$ with continuous first $y$-derivative. In the displayed uncertainty set, $\partial_y p$ is a distributional derivative represented by an essentially bounded measurable function satisfying $|\partial_y p|\le 2C_{Y,1}$ $\mu$-almost everywhere. In Proposition~\ref{prop:eqd-feasible-perturbation}: The candidate density satisfies strict essential slack $2C_{Y,1}-|\partial_y p|\ge\Delta_P>0$, with derivatives understood weakly and essential bounds taken relative to $\mu$. $C_{Y,2}>0$ is a fixed budget satisfying $|\partial_y^2\hat p(x,y)|\le C_{Y,2}$, and need not equal the supremum of that derivative. In Theorem~\ref{thm:eqd}, Proposition~\ref{prop:eqd-feasible-perturbation}: The candidate-density constraint is $|\partial_y^2p|\le 2C_{Y,2}$. In the displayed uncertainty set and the feasibility calculation, $\partial_y^2p$ is a distributional derivative represented by an essentially bounded measurable function, and its bound holds $\mu$-almost everywhere.
+
+
+\begin{theorem}[Expected derivative of conditional quantiles (non-affine) lower bound]
+    \label{thm:eqd}
+    Suppose that $K\geq 2$, Assumptions \ref{asmp:eqd-weight} and \ref{asmp:eqd-density} are satisfied, and $(\gX_{-1}, \mu_{\gX_{-1}})$ satisfies Assumption \ref{asmp:cond-space-nontrivial} with $\mu_{\gX_{-1}}$ be the uniform distribution on $\gX_{-1}$.
+    Let $Z_1=X_{-1}\in\gX_{-1}, Z_2=X_1\in\gX_1=[0,1], W=Y\in\gY=[0,1]$, $\gM$ be the convex class of positive integrable slices $h:\gX_1\times\gY\mapsto\R_+$ with the local density bounds above and continuous first $x_1$ and first two y-derivatives, such that $|{\partial h}/{\partial x_1}|\leq 2C_{X,1}$ and $|{\partial^k h}/{\partial y^k}|\leq 2C_{Y,k}, k\in\{1,2\}$.
+    For all $\gM$-feasible distributions, we define $\gamma(x;P)$ as above, $\alpha(x;P)=p(x,\gamma(x;P))^{-1}{\partial(w(x)p(x,\cdot))}/{\partial x_1}$, where $p$ is the density of $P$ and $p(x,\cdot)$ is the marginal density of $X$ under $P$,
+    \[
+    m_1(o,h)= w(x)\frac{\partial h(x)}{\partial x_1},\qquad
+    \rho(o,\gamma)=\mathbbm{1}\{y<\gamma(x)\}-q,
+    \]
+    \[
+    \nu_m(x;P)=-p(x,\cdot)^{-1}\frac{\partial (w(x)p(x,\cdot))}{\partial x_1},\quad
+    \nu_{\rho}(x;P)=\frac{p(x,\gamma(x;P))}{p(x,\cdot)},\quad
+    \upsilon_{\rho}(x;P)=\frac{p_y'(x,\gamma(x;P))}{p(x,\cdot)},
+    \]
+    for all $o=(x,y)$. Suppose that $\alpha(x;\hat{P})$ is not zero $\mu_X$-a.s. and $\mu_X\big(\big\{x:\alpha(x;\hat{P})\upsilon_{\rho}(x;\hat{P})\neq 0\big\}\big)>0$, then Assumptions \ref{asmp:cond-prob-functional} and \ref{asmp:regularity} hold and there exists perturbations $G_i,H_i,i\in\{0,1\}$ that satisfy Assumption \ref{asmp:main} and $\chi_{\eqd}''(\hat{P})[G_0,G_1], \chi_{\eqd}''(\hat{P})[H_0,H_0]\neq 0$. Hence we can deduce from Theorem \ref{thm:main} that
+    \[
+    \mathfrak{M}_{n,\xi}^{\chi_{\eqd}}\left(\gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha})\right)
+    = \Omega\Big( \eps_{n,\gamma}^2+\eps_{n,\gamma}\eps_{n,\alpha}+\frac{1}{\sqrt{n}}\Big),
+    \]
+    where
+    \[
+    \gM(\hat{P}; \eps_{n,\gamma},\eps_{n,\alpha})
+    = \Big\{ P\ll\mu : \begin{aligned}[t]
+    &\|\gamma(Z;\hat{P})-\gamma(Z;P)\|_{P,2} \leq \eps_{n,\gamma},\\
+    &\|\alpha(Z;\hat{P})-\alpha(Z;P)\|_{P,2}\leq \eps_{n,\alpha},\\
+    &\big|{\partial p(x,y)}/{\partial x_1}\big| \leq 2C_{X,1},\\
+    &\big|{\partial^k p(x,y)}/{\partial y^k}\big| \leq 2C_{Y,k},\qquad k=1,2
+    \end{aligned}\Big\}.
+    \]
+
+\emph{Additional condition.} The map $w:\gX_{-1}\times[0,1]\to\R$ is jointly measurable with respect to the product sigma-algebra underlying $\mu_X$.
+\end{theorem}
+
+\noindent\textit{Remark.} Let $Z_1=X_{-1}\in\gX_{-1}, Z_2=X_1\in\gX_1=[0,1], W=Y\in\gY=[0,1]$, $\gM$ be the convex class of positive integrable slices $h:\gX_1\times\gY\mapsto\R_+$ with the local density bounds above and first $x_1$ and first two $y$-derivatives whose maps $(x_1,y)\mapsto\partial_{x_1}h(x_1,y)$, $(x_1,y)\mapsto\partial_yh(x_1,y)$ and $(x_1,y)\mapsto\partial_y^2h(x_1,y)$ are jointly continuous on $[0,1]^2$, such that $|{\partial h}/{\partial x_1}|\leq 2C_{X,1}$ and $|{\partial^k h}/{\partial y^k}|\leq 2C_{Y,k}, k\in\{1,2\}$. In the displayed uncertainty set $\gM(\hat P;\eps_{n,\gamma},\eps_{n,\alpha})$, the candidate derivatives $\partial_{x_1}p$, $\partial_y p$ and $\partial_y^2p$ are distributional derivatives represented by essentially bounded measurable functions, and their displayed bounds hold $\mu$-almost everywhere. $\alpha(x;\hat P)\neq0$ for $\mu_X$-almost every $x\in\gX$. $\gamma(x;P)=\inf\{y\in\R:P(Y\leq y\mid X=x)\geq q\}$. For every $h\in\gM$, the local density bounds are $l_{\hat P}/2\leq h(x_1,y)\leq2u_{\hat P}$ on $[0,1]^2$. For $h=\dd H/\dd\mu$ and $k=\dd K/\dd\mu_Z$, all derivatives in the direction norms are weak derivatives, and every $\|\cdot\|_\infty$ is an essential supremum relative to $\mu$ for terms involving $h$ and to $\mu_Z$ for terms involving $k$.
+
+\begin{proof}
+We now verify the conditions needed to apply Theorem~\ref{thm:main} to the EQD functional in Theorem~\ref{thm:eqd} and then construct the perturbations required by Assumption~\ref{asmp:main}.
+
+For this application of Theorem~\ref{thm:main}, we use the smooth slice model specified in Theorem~\ref{thm:eqd}. The lower-bound alternatives have continuous first $x_1$ and first two $y$-derivatives on the slices and satisfy the density and derivative bounds verified below. Their classical derivatives represent the distributional derivatives and satisfy the same $\mu$-almost-everywhere bounds in the displayed uncertainty set. With the same nuisance functions and $L^2(P)$ error constraints, these alternatives are therefore contained in that candidate class. The minimax risk over the displayed class is at least its value over this subclass, so the same lower bound applies under the distributional reading.
+
+\paragraph{Verifying Assumption~\ref{asmp:density-bounded}.}
+Take $r:=l_{\hat P}/4$. If $d_{\mu,\infty}(P,\hat P)\le r$ and $\dd P/\dd\mu=p$, then
+$p(x,y)\ge \hat p(x,y)-r\ge 3l_{\hat P}/4$ and $p(x,y)\le \hat p(x,y)+r\le 2u_{\hat P}$ for $\mu$-a.e.\ $(x,y)$, so Assumption~\ref{asmp:density-bounded} holds.
+
+\paragraph{Verifying Assumption~\ref{asmp:cond-prob-functional}.}
+For EQD, the estimating equation uses
+$\rho(o,\gamma)=\mathbbm{1}\{y\le \gamma(x)\}-q$ with $z=x$ and $w=y$.
+Then $\E_P[\rho(O,\gamma)\mid X=x]=F_{Y\mid X=x}(\gamma(x))-q$, so we can take
+
+\[
+\nu_\rho(x;P)=f_{Y\mid X=x}(\gamma(x;P))=\frac{p(x,\gamma(x;P))}{p_X(x)}
+    \quad\text{and}\quad
+    \upsilon_\rho(x;P)=\partial_y f_{Y\mid X=x}(y)\big|_{y=\gamma(x;P)}
+    =
+    \frac{\partial_y p(x,\gamma(x;P))}{p_X(x)},
+\]
+
+where $p_X(x):=\int_0^1 p(x,y)\dd y$ is the marginal density of $X$.
+This is exactly the structure required by Assumption~\ref{asmp:cond-prob-functional}.
+
+\textit{Bounds for $\gamma(\cdot;\hat P)$ and its $x_1$-derivative.}
+We will repeatedly use that the conditional quantile stays away from the boundary and that it is differentiable in $x_1$ under Assumption~\ref{asmp:eqd-density}.
+
+\paragraph{Verifying Assumption~\ref{asmp:regularity}.}
+Fix $P$ in the $r$-neighborhood of $\hat P$ from Assumption~\ref{asmp:density-bounded} and write $p=\dd P/\dd\mu$.
+Use the direction norms
+
+\[
+\|H\|_{\mathcal T}=\|h\|_\infty+\|\partial_{x_1}h\|_\infty+
+\|\partial_yh\|_\infty+\|\partial_y^2h\|_\infty,\qquad
+\|K\|_{\mathcal T}=\|k\|_\infty+\|\partial_{x_1}k\|_\infty.
+\]
+
+Modulation in $Z_1=X_{-1}$ preserves these bounds.
+Let $H,H'$ be feasible directions with norms at most $C_P$.
+Thus every density derivative needed below is bounded by $C_P$, independently of the individual feasible radii.
+The strictly positive budgets in Assumption~\ref{asmp:eqd-density} imply positive slack at the anchor in \eqref{eq:eqd-perturbation-slack}.
+
+We now derive (and bound) the first and mixed second directional derivatives of $\gamma(\cdot;P)$ and $\alpha(\cdot;P)$.
+For each $x$, let
+
+\[
+p_X(x):=\int_0^1 p(x,u)\dd u,\qquad
+    h_X(x):=\int_0^1 h(x,u)\dd u,\qquad
+    h'_X(x):=\int_0^1 h'(x,u)\dd u,
+\]
+
+and define
+$A_x(y):=\int_0^y p(x,u)\dd u$ and $B_x(y):=\int_0^y h(x,u)\dd u$, $B_x'(y):=\int_0^y h'(x,u)\dd u$.
+
+For fixed $x$, $\gamma(x;P+tH)$ is defined implicitly by
+
+\[
+A_x(\gamma(x;P+tH))+tB_x(\gamma(x;P+tH)) = q\bigl(p_X(x)+t h_X(x)\bigr).
+\]
+
+Since $y\mapsto A_x(y)$ is continuously differentiable with derivative $p(x,y)$, and $p(x,\gamma(x;P))$ is bounded away from $0$
+uniformly in $x$ (by Assumption~\ref{asmp:density-bounded}), the implicit function theorem gives twice differentiability of
+$t\mapsto \gamma(x;P+tH)$ for $|t|\le r_P$ and yields the following standard formulas.
+
+\begin{equation}\label{eq:eqd-gamma-first-derivative}
+    \gamma_P'(x;P)[H]
+    =
+    -\frac{B_x(\gamma(x;P))-q h_X(x)}{p(x,\gamma(x;P))}.
+\end{equation}
+
+\begin{equation}\label{eq:eqd-gamma-second-derivative}
+    \gamma_P''(x;P)[H,H']
+    =
+    -\frac{
+        \partial_y p(x,\gamma)\,\gamma_P'(x;P)[H]\,\gamma_P'(x;P)[H']
+        + h(x,\gamma)\,\gamma_P'(x;P)[H']
+        + h'(x,\gamma)\,\gamma_P'(x;P)[H]
+    }{p(x,\gamma)},
+\end{equation}
+where $\gamma=\gamma(x;P)$.
+
+Since $|B_x(\gamma)-qh_X(x)|\le \int_0^\gamma |h|\dd u + q|h_X(x)|\le 2C_P$, we have
+$\|\gamma_P'(\cdot;P)[H]\|_\infty\lesssim C_P$ uniformly over such $H$.
+Similarly, using \eqref{eq:eqd-gamma-second-derivative}, the bounds on $\partial_y p$, and the already-derived bound on $\gamma_P'$,
+we obtain $\|\gamma_P''(\cdot;P)[H,H']\|_\infty\lesssim C_P^2$ uniformly over such $(H,H')$.
+
+Next, recall
+
+\[
+\alpha(x;P)=p(x,\gamma(x;P))^{-1}\partial_{x_1}\bigl(w(x)p_X(x)\bigr).
+\]
+
+Let $N(x;P):=\partial_{x_1}(w(x)p_X(x))$ and $D(x;P):=p(x,\gamma(x;P))$, so that $\alpha=N/D$.
+Then for any perturbation direction $H$,
+
+\[
+N_P'(x;P)[H] = \partial_{x_1}\bigl(w(x)h_X(x)\bigr),
+    \qquad
+    D_P'(x;P)[H]
+    =
+    h(x,\gamma)+\partial_y p(x,\gamma)\,\gamma_P'(x;P)[H].
+\]
+
+Therefore the first directional (G\^ateaux) derivative of $\alpha$ is
+\begin{equation}\label{eq:eqd-alpha-first-derivative}
+    \alpha_P'(x;P)[H]
+    =
+    \frac{\partial_{x_1}(w h_X)(x)}{p(x,\gamma)}
+    -
+    \alpha(x;P)\frac{h(x,\gamma)+\partial_y p(x,\gamma)\gamma_P'(x;P)[H]}{p(x,\gamma)}.
+\end{equation}
+
+For the second derivative, we additionally need the mixed second derivative of $D(x;P)$ along $(H,H')$.
+A direct differentiation of $D(s,t)=p+s h+t h'$ evaluated at $\gamma(x;P+sH+tH')$ yields
+\begin{equation}
+    \notag
+    \begin{aligned}
+        D_P''(x;P)[H,H']
+    & =
+    \partial_y p(x,\gamma)\,\gamma_P''(x;P)[H,H']
+    +
+    \partial_y^2 p(x,\gamma)\,\gamma_P'(x;P)[H]\,\gamma_P'(x;P)[H'] \\
+    &\quad
+    +
+    \partial_y h(x,\gamma)\,\gamma_P'(x;P)[H']
+    +
+    \partial_y h'(x,\gamma)\,\gamma_P'(x;P)[H].
+    \end{aligned}
+\end{equation}
+
+Using the quotient rule for mixed derivatives of $N/D$ (and that $N$ is linear in $p_X$),
+we obtain
+\begin{equation}\label{eq:eqd-alpha-second-derivative}
+\begin{aligned}
+    \alpha_P''(x;P)[H,H']
+    &=
+    -\frac{N_P'(x;P)[H]\,D_P'(x;P)[H'] + N_P'(x;P)[H']\,D_P'(x;P)[H]}{p(x,\gamma)^2}\\
+    &\quad
+    -\alpha(x;P)\frac{D_P''(x;P)[H,H']}{p(x,\gamma)}
+    +2\alpha(x;P)\frac{D_P'(x;P)[H]\,D_P'(x;P)[H']}{p(x,\gamma)^2}.
+\end{aligned}
+\end{equation}
+
+The positive density bounds and the direction norm bound every term in
+\eqref{eq:eqd-alpha-first-derivative}--\eqref{eq:eqd-alpha-second-derivative} by a constant times $C_P$ and $C_P^2$, respectively, uniformly on the local model.
+Integrating the bounded second derivatives along a feasible segment gives the nuisance remainders and first-derivative Lipschitz bounds in Assumption~\ref{asmp:regularity}.
+
+The boundary condition on $w$ gives
+
+\[
+\chi_{\eqd}(P)=-\int\partial_{x_1}\{w(x)p_X(x)\}\gamma(x;P)\,\dd\mu_X(x).
+\]
+
+This verifies both the Riesz identity and the slice-integral representation with slicing coordinate $X_{-1}$.
+Implicit differentiation once more in the density directions expresses the third derivative of gamma using only bounded $\partial_y^2p$, the already bounded first two derivatives of gamma, and bounded first y-derivatives of the direction densities.
+It is therefore bounded by a constant times the product of the three direction norms.
+The coefficient $\partial_{x_1}(wp_X)$ is linear in the density and has a bounded first density derivative in this norm.
+Differentiating the last integral gives a bounded third derivative of chi, hence its Hessian Lipschitz bound.
+These bounds justify differentiation under the slice integral and verify Assumption~\ref{asmp:regularity}(4).
+
+\paragraph{Constructing $(G_0,G_1)$ with $\gamma(\cdot;\hat P+tG_0)=\gamma(\cdot;\hat P)$ and $\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]\neq 0$.}
+Define
+
+\[
+r_\ell:=\frac{l_{\hat P}q}{4u_{\hat P}},
+    \qquad
+    r_u:=1-\frac{l_{\hat P}(1-q)}{4u_{\hat P}}.
+\]
+
+Then $\gamma(x;\hat P)\in[r_\ell,r_u]$ for all $x$ by Lemma~\ref{lem:eqd-gamma-bound}.
+
+Define $g_0(x,y)$ (for $x\in\gX$) by
+
+\[
+g_0(x,y)
+    :=
+    -\frac14\times
+    \begin{cases}
+        1-140\Bigl(\dfrac{y}{\gamma(x;\hat P)}\Bigr)^3\Bigl(1-\dfrac{y}{\gamma(x;\hat P)}\Bigr)^3, & 0\le y\le \gamma(x;\hat P),\\[1.25ex]
+        1-140\Bigl(\dfrac{y-\gamma(x;\hat P)}{1-\gamma(x;\hat P)}\Bigr)^3\Bigl(1-\dfrac{y-\gamma(x;\hat P)}{1-\gamma(x;\hat P)}\Bigr)^3, & \gamma(x;\hat P)<y\le 1.
+    \end{cases}
+\]
+
+A direct calculation (using $\int_0^1 v^3(1-v)^3\dd v=1/140$) shows that for each $x$:
+
+\[
+\int_0^{\gamma(x;\hat P)} g_0(x,u)\dd u = 0,
+    \qquad
+    \int_{\gamma(x;\hat P)}^1 g_0(x,u)\dd u = 0,
+    \qquad\text{and}\qquad
+    g_0(x,\gamma(x;\hat P))=-\frac14.
+\]
+
+In particular, $g_0(x,\cdot)$ integrates to $0$ over $[0,1]$, so $G_0$ does not change the marginal distribution of $X$.
+Let $G_0$ be the signed measure with density $g_0$ with respect to $\mu$.
+Using Lemmas~\ref{lem:eqd-gamma-bound} and~\ref{lem:eqd-gamma-x1-derivative}, $g_0$ and its required derivatives
+(first in $x_1$, first/second in $y$) are uniformly bounded, so $G_0$ is $\gM$-feasible by Proposition~\ref{prop:eqd-feasible-perturbation}.
+
+Moreover, for any sufficiently small $t$, the conditional CDF of $Y\mid X=x$ under $\hat P+tG_0$ at $y=\gamma(x;\hat P)$ satisfies
+
+\[
+F_{Y\mid X=x}^{\hat P+tG_0}(\gamma(x;\hat P))
+    =
+    \frac{\int_0^{\gamma(x;\hat P)}\bigl(\hat p(x,u)+t g_0(x,u)\bigr)\dd u}{\hat p_X(x)}
+    =
+    q+\frac{t}{\hat p_X(x)}\int_0^{\gamma(x;\hat P)} g_0(x,u)\dd u
+    =
+    q.
+\]
+
+Since the conditional density is bounded away from zero and $\hat P+tG_0$ remains $\gM$-feasible for all $|t|\le c_t$ for some $c_t>0$ (by Proposition~\ref{prop:eqd-feasible-perturbation}), the $q$-quantile is unique, hence
+$\gamma(x;\hat P+tG_0)=\gamma(x;\hat P)$ for all $x$ and all sufficiently small $t$.
+
+Next define
+
+\[
+A(x):=\partial_{x_1}\bigl(w(x)\hat p_X(x)\bigr),
+    \qquad
+    \gamma(x):=\gamma(x;\hat P),
+    \qquad
+    I_2(x):=\frac{A(x)\,g_0(x,\gamma(x))}{\hat p(x,\gamma(x))^2}.
+\]
+
+By assumption, $\mu_X(\{x:\alpha(x;\hat P)\neq 0\})>0$, and $g_0(x,\gamma(x))=-1/4$ with $\hat p(x,\gamma(x))>0$, so $\mu_X(\{x:I_2(x)\neq 0\})>0$.
+
+To construct a $\gM$-feasible $G_1$, we smooth $I_2$ in the $x_1$ coordinate. Let $K:\R\to\R$ be a fixed nonnegative $C^\infty$ kernel supported on $[-1,1]$ with $\int K=1$, and write $K_\varepsilon(u):=\varepsilon^{-1}K(u/\varepsilon)$.
+For $\varepsilon\in(0,1)$ define the (one-dimensional) convolution
+
+\[
+I_{2,\varepsilon}(x_1,x_{-1})
+    :=
+    \int_0^1 I_2(u,x_{-1})K_\varepsilon(x_1-u)\dd u.
+\]
+
+Then $I_{2,\varepsilon}$ is $C^1$ in $x_1$, with
+$\|I_{2,\varepsilon}\|_\infty\le \|I_2\|_\infty$ and
+$\|\partial_{x_1}I_{2,\varepsilon}\|_\infty\lesssim \varepsilon^{-1}\|I_2\|_\infty$.
+Moreover, $I_{2,\varepsilon}\to I_2$ in $L^2(\mu_X)$ as $\varepsilon\downarrow 0$.
+
+Define, for $\gamma\in(r_\ell,r_u)$, the $C^2$ function
+
+\[
+b_\gamma(y)
+    :=
+    \begin{cases}
+        \dfrac{4}{\gamma^4}(\gamma-y)^3, & 0\le y<\gamma,\\[1.25ex]
+        -\dfrac{4}{(1-\gamma)^4}(y-\gamma)^3, & \gamma\le y\le 1.
+    \end{cases}
+\]
+
+Then $\int_0^\gamma b_\gamma(y)\dd y=1$ and $\int_0^1 b_\gamma(y)\dd y=0$.
+
+For a constant $\kappa\neq 0$ (chosen small enough for feasibility), define
+
+\[
+g_1(x,y)
+    :=
+    \kappa\, I_{2,\varepsilon}(x)\,b_{\gamma(x)}(y),
+    \qquad\text{and let }G_1\text{ be the signed measure with density }g_1\text{ w.r.t.\ }\mu.
+\]
+
+By construction, $g_1(x,\cdot)$ integrates to $0$ over $[0,1]$, so $G_1$ preserves the $X$-marginal.
+Also, since $b_{\gamma(x)}$ has uniformly bounded $y$-derivatives up to order $2$ (because $\gamma(x)\in[r_\ell,r_u]$),
+and $x_1\mapsto I_{2,\varepsilon}(x)$ is $C^1$ with bounded derivative, it follows that $g_1$ has uniformly bounded
+first $x_1$-derivative and first/second $y$-derivatives.
+Thus $G_1$ is $\gM$-feasible by Proposition~\ref{prop:eqd-feasible-perturbation} (after taking $|\kappa|$ small enough).
+
+Finally, we compute $\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]$.
+Consider the two-parameter path $P_{s,t}:=\hat P+sG_0+tG_1$.
+Because both $G_0$ and $G_1$ preserve the $X$-marginal, the EQD Riesz representer
+
+\[
+\nu_m(x;P)= -p_X(x)^{-1}\partial_{x_1}\bigl(w(x)p_X(x)\bigr)
+\]
+
+is constant along $(s,t)$, and
+
+\[
+\chi_{\mathrm{eqd}}(P_{s,t})
+    =
+    \int \nu_m(x;\hat P)\,\gamma(x;P_{s,t})\,p_X(x)\dd\mu_X(x)
+    =
+    -\int A(x)\,\gamma(x;P_{s,t})\,\dd\mu_X(x).
+\]
+
+Therefore,
+
+\[
+\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]
+    =
+    -\int A(x)\,\gamma_P''(x;\hat P)[G_0,G_1]\,\dd\mu_X(x).
+\]
+
+Since $\gamma_P'(x;\hat P)[G_0]=0$ (because $\int_0^{\gamma(x)}g_0(x,u)\dd u=0$) and $\gamma_P'(x;\hat P)[G_1]=-\int_0^{\gamma(x)}g_1(x,u)\dd u\,/\,\hat p(x,\gamma(x))$,
+the mixed derivative formula \eqref{eq:eqd-gamma-second-derivative} gives
+
+\[
+\gamma_P''(x;\hat P)[G_0,G_1]
+    =
+    -\frac{g_0(x,\gamma(x))\,\gamma_P'(x;\hat P)[G_1]}{\hat p(x,\gamma(x))}
+    =
+    \frac{g_0(x,\gamma(x))}{\hat p(x,\gamma(x))^2}\int_0^{\gamma(x)}g_1(x,u)\dd u.
+\]
+
+By the defining property of $b_{\gamma(x)}$,
+
+\[
+\int_0^{\gamma(x)}g_1(x,u)\dd u
+    =
+    \kappa\,I_{2,\varepsilon}(x)\int_0^{\gamma(x)}b_{\gamma(x)}(u)\dd u
+    =
+    \kappa\,I_{2,\varepsilon}(x),
+\]
+
+and hence
+
+\[
+\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]
+    =
+    -\kappa\int I_2(x)\,I_{2,\varepsilon}(x)\,\dd\mu_X(x).
+\]
+
+Since $I_{2,\varepsilon}\to I_2$ in $L^2(\mu_X)$ and $\|I_2\|_{L^2(\mu_X)}^2>0$, the integral is nonzero for all sufficiently small $\varepsilon$.
+Choosing such an $\varepsilon$ and any $\kappa\neq 0$ therefore yields $\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]\neq 0$.
+
+\textit{Constructing $H_0$ with $\alpha(\cdot;\hat P+tH_0)=\alpha(\cdot;\hat P)$ and $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$.}
+We now construct a perturbation direction along which the ``regression'' $\alpha$ is invariant, but for which the second directional derivative of $\chi_{\mathrm{eqd}}$ is nonzero.
+
+We first give a one-dimensional lemma that allows us to perturb a density while keeping the density \emph{at the moving quantile} unchanged.
+(The smoothness assumptions ensure the resulting perturbations are $\gM$-feasible.)
+
+We now use $\hat H_0$ to build a perturbation $H_0$ that guarantees $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$.
+Because the X-marginal is fixed, alpha invariance means that
+$p_t(x,\gamma_t(x))$ is constant in t.
+Differentiating at zero gives
+$h_0(x,\gamma)+\partial_yp(x,\gamma)\gamma'_P[H_0]=0$.
+Substitution into \eqref{eq:eqd-gamma-second-derivative} yields
+$\gamma''_P[H_0,H_0]=(\partial_yp/p)(x,\gamma)\{\gamma'_P[H_0]\}^2$.
+Integration by parts therefore gives
+
+\[
+\chi_{\eqd}''(\hat P)[H_0,H_0]
+=-\E_{\hat P}\!\left[\alpha(X;\hat P)\upsilon_\rho(X;\hat P)
+\{\gamma'_P(X;\hat P)[H_0]\}^2\right].
+\]
+
+The moving-density identity supplies this second-derivative formula directly.
+Define, with $\gamma(x)=\gamma(x;\hat P)$,
+
+\[
+I_3(x):=\frac{\alpha(x;\hat P)\,\upsilon_\rho(x;\hat P)}{\hat p(x,\gamma(x))^2}.
+\]
+
+By assumption, $\mu_X(\{x:I_3(x)\neq 0\})>0$. Without loss of generality, suppose $\mu_X(\{x:I_3(x)>0\})>0$; otherwise use $-I_3$ in the cutoff construction below, which reverses the final sign and still gives a nonzero second derivative.
+Hence there exists $\delta_0>0$ with $\mu_X(\{x:I_3(x)\ge 4\delta_0\})>0$.
+
+As in the construction of $I_{2,\varepsilon}$, let $I_{3,\varepsilon}$ be the $x_1$-mollification of $I_3$:
+
+\[
+I_{3,\varepsilon}(x_1,x_{-1})
+    :=
+    \int_0^1 I_3(u,x_{-1})K_\varepsilon(x_1-u)\dd u.
+\]
+
+Let $\varphi:\R\to[0,1]$ be smooth, zero below $2\delta_0$ and one above $3\delta_0$.
+Since $I_{3,\varepsilon}\to I_3$ in $L^1$ and is uniformly bounded, the cutoff products converge in $L^1$:
+
+\[
+\int I_3\varphi(I_{3,\varepsilon})^2\hat p_X^3\,\dd\mu_X
+\longrightarrow
+\int I_3\varphi(I_3)^2\hat p_X^3\,\dd\mu_X>0.
+\]
+
+The limit is nonnegative everywhere and positive on $\{I_3\ge4\delta_0\}$.
+Fix $\varepsilon$ sufficiently small that the entire integral on the left is positive.
+Define $s(x):=\varphi(I_{3,\varepsilon}(x))$ and set
+
+\[
+h_0(x,y)
+    :=
+    \frac{s(x)\,\hat h_0(x,y)}{\int |s(x)\hat h_0(x,y)|\,\dd\mu(x,y)}.
+\]
+
+Let $H_0$ be the signed measure with density $h_0$ w.r.t.\ $\mu$.
+Because $s$ is $C^1$ in $x_1$ (as a smooth function of $I_{3,\varepsilon}$) and bounded by $1$,
+$h_0$ has bounded first $x_1$-derivative and bounded first/second $y$-derivatives, so $H_0$ is $\gM$-feasible by Proposition~\ref{prop:eqd-feasible-perturbation}.
+Moreover, since $h_0(x,\cdot)$ is just a (possibly $x$-dependent) scalar multiple of $\hat h_0(x,\cdot)$, the density-at-quantile property in Corollary~\ref{cor:eqd-alpha-invariant-perturbation} implies that $\alpha(x;\hat P+tH_0)=\alpha(x;\hat P)$ for all $x$ and all $|t|\le c_t^{(H)}$ for some $c_t^{(H)}>0$ (for instance, one may take $c_t^{(H)}:=c_t\int |s\hat h_0|\,\dd\mu$, where $c_t$ is the constant from Corollary~\ref{cor:eqd-alpha-invariant-perturbation}).
+Thus Assumption~\ref{asmp:main} holds with $H_1=H_0$.
+
+Finally, we show $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$.
+Because $\int_0^1 h_0(x,u)\dd u=0$, \eqref{eq:eqd-gamma-first-derivative} gives
+
+\[
+\gamma_P'(x;\hat P)[H_0]
+    =
+    -\frac{\int_0^{\gamma(x)} h_0(x,u)\dd u}{\hat p(x,\gamma(x))}
+    =
+    -\frac{s(x)\,\hat p_X(x)}{\hat p(x,\gamma(x))\int |s\hat h_0|\,\dd\mu}.
+\]
+
+Therefore,
+
+\[
+\chi_{\mathrm{eqd}}''(\hat P)[H_0]
+    =
+    -\frac{1}{\bigl(\int |s\hat h_0|\,\dd\mu\bigr)^2}
+    \int_{\gX}
+        I_3(x)\,s(x)^2\,\hat p_X(x)^3\,\dd\mu_X(x).
+\]
+
+Here we used $\int f(x)\dd\hat P(x,y)=\int f(x)\hat p_X(x)\dd\mu_X(x)$ for any integrable function $f$.
+The whole integral is strictly positive by the preceding choice of $\varepsilon$.
+Hence $\chi_{\mathrm{eqd}}''(\hat P)[H_0]<0$, completing the construction.
+
+All constructed directions have bounded $\mathcal T$-norms and zero X-marginal.
+The positive derivative budgets give a common feasible radius by Proposition~\ref{prop:eqd-feasible-perturbation}; the same radius, reduced by a fixed factor, works for two-step rectangles and every bounded $X_{-1}$-modulation.
+The no-shift target directions are zero for these constructions.
+For the parametric direction take $G_{\mathrm{LC}}=G_1$.
+In addition to the nonzero mixed derivative, the mollifier bandwidth can be chosen so that
+
+\[
+\chi'_{\eqd}(\hat P)[G_1]
+=\kappa\int\frac{A(x)}{\hat p(x,\gamma(x))}I_{2,\varepsilon}(x)\,\dd\mu_X(x)\ne0,
+\]
+
+because its limit is
+$-\kappa\int A(x)^2/[4\hat p(x,\gamma(x))^3]\,\dd\mu_X(x)\ne0$.
+Choose a single fixed bandwidth small enough for both nonzero limits.
+This verifies the separate parametric-direction condition as well as modulation closure.
+
+Together with the construction of $(G_0,G_1)$ above, this verifies Assumption~\ref{asmp:main} and the non-degeneracy conditions
+$\chi_{\mathrm{eqd}}''(\hat P)[G_0,G_1]\neq 0$ and $\chi_{\mathrm{eqd}}''(\hat P)[H_0]\neq 0$, so Theorem~\ref{thm:main} yields Theorem~\ref{thm:eqd}.
+\end{proof}
+
+\noindent The proof is in Section~\ref{sec:proof:eqd}.

@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Causalean",
+    "public_git": "https://github.com/Jiyuan-Tan/CausalSmith",
+    "public_rev": "a7085d88d2e4b30003db7097ca374f4718da0f01",
+    "uncommitted": 0,
+    "local_rev": "a7085d88d2e4b30003db7097ca374f4718da0f01",
+    "files": {
+      "Causalean/Mathlib/MeasureTheory/FinsetValues.lean": "1768856222aee0b5ba181e358871a48fc0833475",
+      "Causalean/Mathlib/MeasureTheory/IntegralBind.lean": "07b8658b3029a4d202e9cb1edbac9d9ddcd0aaf9",
+      "Causalean/Mathlib/Probability/Independence/Conditional/Transport/AeRetraction.lean": "6d499bde983c53bd88c9a7f6cfb4f83e4cda36ce",
+      "Causalean/Mathlib/Probability/Kernel/GraphMapProd.lean": "b74ab52fef2d9380f124958239efd89910a3ab95",
+      "Causalean/Mathlib/Probability/Poisson/FinitePartition/Basic.lean": "d12ffe992ef5b6b1a8c7b98cfab002daa9427bdd",
+      "Causalean/Mathlib/Probability/Poisson/FinitePartition/IIDPoisson.lean": "50d7050e058f4c91e4a45d8d434fa901181125fe",
+      "Causalean/Mathlib/Probability/ProductAbsolutelyContinuous.lean": "99ea8cc4f6c2d04828bc0dbc2dc4d0d8fc45a641",
+      "Causalean/PO/Core/Regime.lean": "e20695f72d84b7f95f6dd1f67f42e0065841e2d2",
+      "Causalean/PO/Core/System.lean": "0ec43803a0ce35f8833107cf51496cb99875cf08",
+      "Causalean/Stat/Minimax/AbsoluteFuzzyTesting.lean": "f3ff3e50c3b802830d5f8b3829ee7f73ebf99979",
+      "Causalean/Stat/Minimax/ChiSquared.lean": "b51177c622bf885e765011a89a84408cc789a054",
+      "Causalean/Stat/Minimax/HellingerAffinity.lean": "ec3a50a3e782e7801bf6c72f4b56072129dd983a",
+      "Causalean/Stat/Minimax/LeCam.lean": "ed7709125c808731a047a161d96a44baf9064d6b",
+      "Causalean/Stat/Minimax/MarkovKernelTransport.lean": "84295d4609526bbb90f3aee0ea953798778fae87",
+      "Causalean/Stat/Minimax/MinimaxRisk.lean": "716f4707cf504caaab5bc67df46724c1e4a8e47d",
+      "Causalean/Stat/Minimax/MinimaxValue.lean": "2b415425ba4486834956c7fd260489001da9d841",
+      "Causalean/Stat/Minimax/Mixture.lean": "55545451832d8f764fac6820517aec48d48f0f99",
+      "Causalean/Stat/Minimax/Scheffe.lean": "419a8a5dfec35e4a97dd34eb7a9475e42dabb6ae",
+      "Causalean/Stat/Minimax/SharpHellinger.lean": "d21fc5081cb739a9131d923d5060a330ecaabfb4",
+      "Causalean/Stat/Minimax/TotalVariation.lean": "e74dc9adb4f7001ade92fcba09827e4878c95b80",
+      "Causalean/Stat/Sample.lean": "04083e8b79ea8d0669f52e44dbc37bba46b88d9d",
+      "Causalean/Stat/Sample/PiTransport.lean": "9f795270a69f6944b0238c4cc2a6b06562141a84",
+      "Causalean/Tactic/Attr.lean": "ea7f7d8d1320b7b0e491af41e84f3acc9d904099",
+      "Causalean/Tactic/IntegralLinearity.lean": "f4eac70bc1f97bcc31431e164cd7f4ad61219ec3"
+    },
+    "status": "same"
+  }
+]

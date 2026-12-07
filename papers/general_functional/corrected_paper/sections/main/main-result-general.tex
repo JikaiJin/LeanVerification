@@ -1,0 +1,126 @@
+
+\subsection{Main lower bound results}
+\label{subsec:main-results-lowerbound}
+
+We now state the minimax lower bounds for the covariate shift functional \eqref{eq:cs-target-functional} over the
+anchored, structure-agnostic uncertainty set \eqref{eq:candidate-distribution}. Recall that we observe an i.i.d.\
+training sample of size $N$ from $P$ and an independent i.i.d.\ target sample of size $N$ from $Q$.
+Throughout these theorems, $\eps_{N,\gamma},\eps_{N,\alpha}\to0$.
+Constants in $\Omega(\cdot)$ may depend on $\xi,c_{\min}$, the anchor and the fixed perturbations, but not on $N$ or the nuisance-error radii.
+The anchor is fixed throughout the asymptotics. A sequence of anchors is covered when the regularity bounds and the absolute values of the required nonzero derivatives hold uniformly.
+
+\noindent\textit{Remark (notation).} $c_{\min}>0$ is independent of sample size and both nuisance-error radii and supplies their common eventual lower bound $\eps_{N,\gamma},\eps_{N,\alpha}\ge c_{\min}N^{-1/2}$, with sample size denoted by $n$ in the examples; constants in $\Omega(\cdot)$ may depend on $c_{\min}$.
+
+
+\begin{theorem}[Mixed-bias lower bound under covariate shift]
+\label{thm:main-mixed-bias}
+Assume \ref{asmp:density-bounded}, \ref{asmp:cond-space-nontrivial}, \ref{asmp:cond-prob-functional},
+\ref{asmp:regularity}, and \ref{asmp:main} hold for some joint perturbations $(G_0,K_0)$, $(G_1,K_1)$, $(H_0,L_0)$,
+$(H_1,L_1)$, and $(G_{\mathrm{LC}},K_{\mathrm{LC}})$.
+Assume in addition that each of these perturbation pairs is $Z_1$-modulation closed at $(\hat P,\hat Q)$ in the sense
+of Definition~\ref{def:z1-modulation-closure}.
+In addition, assume that the mapping $\gamma\mapsto\rho(o,\gamma)$ is affine in $\gamma$.
+Assume further that the nuisance-error tolerances are not smaller than the parametric scale: there exists a constant
+$c_{\min}>0$ such that, for all sufficiently large $N$,
+\[
+\eps_{N,\gamma}\ge c_{\min}N^{-1/2}
+\qquad\text{and}\qquad
+\eps_{N,\alpha}\ge c_{\min}N^{-1/2}.
+\]
+
+Then for any $\xi\in(1/2,1)$, there exists a constant $\delta>0$ (depending only on the constants in the
+assumptions) such that, for all sufficiently large $N$,
+\[
+\mathfrak{M}^{\chi}_{N,\xi}\left(\gM\left((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha}\right)\right)
+~=~
+\Omega\left(\eps_{N,\gamma}\,\eps_{N,\alpha}+N^{-1/2}\right).
+\]
+
+\emph{Additional condition.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged.
+\end{theorem}
+
+\begin{theorem}[Non-affine lower bound under covariate shift]
+\label{thm:main}
+Assume \ref{asmp:density-bounded}, \ref{asmp:cond-space-nontrivial}, \ref{asmp:cond-prob-functional},
+\ref{asmp:regularity}, and \ref{asmp:main} hold for some joint perturbations $(G_0,K_0)$, $(G_1,K_1)$, $(H_0,L_0)$,
+$(H_1,L_1)$, and $(G_{\mathrm{LC}},K_{\mathrm{LC}})$.
+Assume in addition that each of these perturbation pairs is $Z_1$-modulation closed at $(\hat P,\hat Q)$ in the sense
+of Definition~\ref{def:z1-modulation-closure}.
+Assume further that the nuisance-error tolerances are not smaller than the parametric scale: there exists a constant
+$c_{\min}>0$ such that, for all sufficiently large $N$,
+\[
+\eps_{N,\gamma}\ge c_{\min}N^{-1/2}
+\qquad\text{and}\qquad
+\eps_{N,\alpha}\ge c_{\min}N^{-1/2}.
+\]
+Assume further that 
+\begin{equation}
+    \label{eq:nonaffine-extra-asmp}
+    \chi''(\hat P,\hat Q)[(H_0,L_0),(H_0,L_0)]\neq 0.
+\end{equation}
+Then for any $\xi\in(1/2,1)$, there exists a constant $\delta>0$ such that, for all sufficiently large $N$,
+\[
+\mathfrak{M}^{\chi}_{N,\xi}\left(\gM\left((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha}\right)\right)
+~=~
+\Omega\left(\eps_{N,\gamma}\,\eps_{N,\alpha}+\eps_{N,\gamma}^2+N^{-1/2}\right).
+\]
+
+\emph{Additional condition.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged.
+\end{theorem}
+
+Compared with Theorem~\ref{thm:main-mixed-bias}, the lower bound in Theorem~\ref{thm:main} contains the additional
+term $\eps_{N,\gamma}^2$. This term is the price of curvature: it is driven by the second-order response of the
+functional along $\gamma$-directions that are compatible with the nuisance-error constraints.
+When $\rho$ is affine in $\gamma$, this curvature vanishes and one necessarily has $\chi''(\hat{P})[(H_0,L_0),(H_0,L_0)]=0$
+(by the representation \eqref{eq:expectation-m2}, which is affine along an $\alpha$-invariant path), which is why the affine-score regime is covered separately by
+Theorem~\ref{thm:main-mixed-bias}.
+Theorem~\ref{thm:main} matches the generic upper bound in Theorem~\ref{thm:upper-bound-general} and shows that, in the
+absence of the mixed-bias structure, achieving pure double robustness is fundamentally impossible in a
+structure-agnostic sense.
+
+\subsection{Proof overview}
+\label{subsec:proof-sketch}
+
+\paragraph{Overview.}
+The proof has two main components:
+(i) a fuzzy-hypothesis lower bound that reduces minimax risk to constructing a family of local alternatives with
+small pairwise divergences, and
+(ii) a second-order Taylor analysis showing that the parameter separation between null and alternatives scales as
+$\eps_{N,\gamma}\eps_{N,\alpha}$ (and, in the non-affine case, $\eps_{N,\gamma}^2$) while staying inside the uncertainty set.
+
+\medskip
+
+\paragraph{Method of fuzzy hypotheses.}
+We use the method of fuzzy hypotheses \citep{robins2009semiparametric,kennedy2022minimax,balakrishnan2023fundamental}.
+One constructs a null distribution (the anchor $\hat P$) and a carefully designed mixture of alternatives
+$\{P_{\lambda}\}$ such that:
+\begin{itemize}
+\item (\emph{Indistinguishability}) the average $\chi^2$ or KL divergence between the null and the mixture is bounded,
+so that no estimator can reliably identify which hypothesis generated the data; and
+\item (\emph{Separation}) the parameter values $\chi(P_{\lambda})$ differ from $\chi(\hat P)$ by at least a target amount.
+\end{itemize}
+
+\paragraph{Two-step perturbations and second-order separation.}
+The alternatives $P_{\lambda}$ are built as \emph{two-step} local perturbations of $\hat P$.
+The first step moves along an invariant direction for either $\gamma$ or $\alpha$ (Assumption~\ref{asmp:main}(1)),
+so that the corresponding nuisance remains exactly unchanged and the alternative stays inside the uncertainty set.
+The second step is chosen to (i) satisfy the remaining nuisance-error constraint and (ii) create a nontrivial
+second-order change in $\chi$ (Assumption~\ref{asmp:main}(3)).
+The sizes of the two steps are calibrated as
+\[
+\text{(first step)}\asymp \max\{\eps_{N,\gamma},\eps_{N,\alpha}\},
+\qquad
+\text{(second step)}\asymp \min\{\eps_{N,\gamma},\eps_{N,\alpha}\},
+\]
+so that the resulting parameter shift is of order $\eps_{N,\gamma}\eps_{N,\alpha}$ when the score is affine.
+
+\paragraph{Why the $\eps_{N,\gamma}^2$ term appears in the non-affine case?}
+If $\rho$ is not affine, the target may have nonzero quadratic curvature along an $\alpha$-invariant path. In this case the Taylor expansion of
+$\chi(P_{\lambda})$ can contain a pure $\eps_{N,\gamma}^2$ term (formalized via the condition $\chi''(\hat P)[H_0,H_0]\neq 0$).
+This is precisely the mechanism behind Theorem~\ref{thm:main}.
+
+\paragraph{The role of the mixed-bias property.}
+When $\rho$ is affine, the curvature term disappears and one can symmetrically control the second-order expansion so that
+the leading term is always $\eps_{N,\gamma}\eps_{N,\alpha}$.
+This corresponds to the mixed-bias representation discussed in Section~\ref{subsec:mixed-bias} and yields
+Theorem~\ref{thm:main-mixed-bias}.

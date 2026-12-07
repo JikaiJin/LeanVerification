@@ -1,0 +1,528 @@
+
+\section{Proofs of Theorems~\ref{thm:main-mixed-bias} and \ref{thm:main}}
+\label{sec:proof-main-thms}
+\label{subsec:main-proof}
+
+Throughout this section we work on the anchored class
+$\gM((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha})$ defined in \eqref{eq:candidate-distribution}.
+We write
+\[
+\hat\gamma(\cdot):=\gamma(\cdot;\hat P),
+\qquad
+\hat\alpha(\cdot):=\alpha(\cdot;\hat P,\hat Q),
+\qquad
+\hat p:=d\hat P/d\mu,
+\qquad
+\hat q:=d\hat Q/d\mu_Z.
+\]
+All derivatives of $\gamma$ that appear below are directional (G\^ateaux) derivatives with respect to the \emph{training} law $P$,
+as in Assumption~\ref{asmp:regularity}.
+Derivatives of $\alpha$ and of the target functional $\chi(P,Q)$ are taken along \emph{feasible joint perturbations}
+of $(P,Q)$ (cf.~Assumptions~\ref{asmp:regularity}--\ref{asmp:main}).
+Throughout, a ``directional derivative'' is meant in the G\^ateaux sense (hence linear in the direction argument), and a
+``mixed second directional derivative'' is bilinear in its direction arguments.
+
+We observe an i.i.d.\ training sample $(O_t)_{t=1}^N\sim P$ and an independent i.i.d.\ target sample
+$(Z_i)_{i=1}^N\sim Q$.
+In the lower bound constructions below we perturb $P$ and $Q$ \emph{jointly} according to the feasible perturbation
+pairs provided by Assumption~\ref{asmp:main}. Consequently, we work with the full experiment
+$P^{\otimes N}\otimes Q^{\otimes N}$, and we must control divergences between \emph{joint} product measures.
+
+We split the argument into two cases depending on the relative sizes of $\eps_{N,\gamma}$ and $\eps_{N,\alpha}$.
+Case~1 yields the mixed-bias (product) separation $\Omega(\eps_{N,\gamma}\eps_{N,\alpha})$.
+Case~2 handles the regime $\eps_{N,\alpha}<\eps_{N,\gamma}$:
+for Theorem~\ref{thm:main-mixed-bias} (which assumes the mixed-bias property) we obtain the product rate by swapping
+the roles of $\gamma$ and $\alpha$, whereas for Theorem~\ref{thm:main} (non-affine $\rho$) we obtain the larger
+quadratic separation $\Omega(\eps_{N,\gamma}^2)$.
+
+\subsubsection{Auxiliary constructions}
+
+\paragraph{Bumps and bumped perturbations.}
+Let $m\ge 1$ and set $M:=2m$.
+Given a partition $\{\mathcal{X}_j\}_{j=1}^M$ of $\gZ_1$ and a vector $\lambda\in\{-1,1\}^m$, define the paired bump
+\[
+\Delta(\lambda,z_1)
+:=\sum_{i=1}^m \lambda_i\Big(\mathbf{1}\{z_1\in \mathcal{X}_{2i-1}\}-\mathbf{1}\{z_1\in \mathcal{X}_{2i}\}\Big),
+\qquad z_1\in\gZ_1.
+\]
+Note that $\Delta(\lambda,z_1)\in\{-1,1\}$ and $\Delta(\lambda,z_1)^2\equiv 1$.
+Given a training perturbation $G$ with density $g=\dd G/\dd\mu$, define its bumped version $G_\lambda$ by
+$\dd G_\lambda/\dd\mu := g_\lambda$, where $g_\lambda(o):=\Delta(\lambda,z_1)\,g(o)$.
+Given a target perturbation $K$ with density $k=\dd K/\dd\mu_Z$, define its bumped version $K_\lambda$ by
+$\dd K_\lambda/\dd\mu_Z := k_\lambda$, where $k_\lambda(z):=\Delta(\lambda,z_1)\,k(z)$.
+In coupled model classes $\gP_0$, multiplying a feasible direction by a bounded $Z_1$-measurable factor need not
+preserve feasibility.
+Accordingly, our lower bound constructions only apply bumping to perturbation pairs that are $Z_1$-modulation closed
+(Definition~\ref{def:z1-modulation-closure}); combined with the centering equalities enforced by the ham-sandwich
+partition, this guarantees that the bumped pairs remain feasible joint perturbations.
+
+\noindent\textit{Remark (notation).} Given a training perturbation $G$ with density $g=\dd G/\dd\mu$ and the fixed paired partition defining $\Delta$, $G_\lambda$ is the signed measure on $\gO$ with $\dd G_\lambda/\dd\mu(o)=\Delta(\lambda,z_1)g(o)$, indexed by $\lambda\in\{-1,1\}^m$. Given a target perturbation $K$ with density $k=\dd K/\dd\mu_Z$ and the fixed paired partition defining $\Delta$, $K_\lambda$ is the signed measure on $\gZ$ with $\dd K_\lambda/\dd\mu_Z(z)=\Delta(\lambda,z_1)k(z)$, indexed by $\lambda\in\{-1,1\}^m$.
+
+
+\begin{lemma}[Effect of bumping on slice-based maps]
+\label{lemma:bumped-slice}
+Suppose $\eta$ satisfies the slice dependence in Assumption~\ref{asmp:cond-prob-functional}(1), i.e.\ there exists a
+map $\Gamma_\eta$ such that
+\[
+\eta(z_1,z_2;P,Q)=\Gamma_\eta(z_1,p_{z_1},q_{z_1})(z_2),
+\]
+with the understanding that $\Gamma_\eta$ may ignore its second argument for objects (like $\gamma$) that only
+depend on $P$.
+Let $(G,K)$ be a feasible joint perturbation at $(\hat P,\hat Q)$ with densities $g=\dd G/\dd\mu$ and
+$k=\dd K/\dd\mu_Z$, and define $(G_\lambda,K_\lambda)$ as above.
+Then for all $t$ such that $(\hat P+tG_\lambda,\hat Q+tK_\lambda)$ is well-defined,
+\[
+(\hat p+t g_\lambda)_{z_1}
+~=~
+\hat p_{z_1}+t\,\Delta(\lambda,z_1)\,g_{z_1},
+\qquad
+(\hat q+t k_\lambda)_{z_1}
+~=~
+\hat q_{z_1}+t\,\Delta(\lambda,z_1)\,k_{z_1}.
+\]
+In particular:
+\begin{enumerate}
+\item If $\eta(\cdot;\hat P+tG,\hat Q+tK)=\eta(\cdot;\hat P,\hat Q)$ for all $|t|\le c_t$, then also
+$\eta(\cdot;\hat P+tG_\lambda,\hat Q+tK_\lambda)=\eta(\cdot;\hat P,\hat Q)$ for all $|t|\le c_t$.
+\item If $\eta$ is directionally (G\^ateaux) differentiable at $(\hat P,\hat Q)$ along feasible joint perturbations, with derivative denoted by
+$\eta_{(P,Q)}'$, then
+\[
+\eta_{(P,Q)}'(\cdot;\hat P,\hat Q)[G_\lambda,K_\lambda]
+~=~
+\Delta(\lambda,\cdot)\,\eta_{(P,Q)}'(\cdot;\hat P,\hat Q)[G,K],
+\]
+where $\Delta(\lambda,\cdot)$ is understood as a function of $z=(z_1,z_2)$ via its dependence on $z_1$.
+For objects depending only on $P$ (such as $\gamma$), the identity specializes to
+$\gamma_P'(\cdot;\hat P)[G_\lambda]=\Delta(\lambda,\cdot)\,\gamma_P'(\cdot;\hat P)[G]$.
+\item If $\eta$ is twice directionally (G\^ateaux) differentiable at $(\hat P,\hat Q)$ along feasible joint perturbations, with second
+derivative $\eta_{(P,Q)}''(\cdot;\hat P,\hat Q)$, then for any two feasible perturbations
+$(G_0,K_0)$ and $(G_1,K_1)$ whose two-parameter path is feasible near the anchor,
+\[
+\eta_{(P,Q)}''(\cdot;\hat P,\hat Q)[G_{0,\lambda},K_{0,\lambda};\,G_{1,\lambda},K_{1,\lambda}]
+=
+\Delta(\lambda,\cdot)^2\,\eta_{(P,Q)}''(\cdot;\hat P,\hat Q)[G_0,K_0;\,G_1,K_1].
+\]
+For objects depending only on $P$ (such as $\gamma$), this specializes to
+\[
+\gamma_P''(\cdot;\hat P)[G_{0,\lambda},G_{1,\lambda}]
+=\Delta(\lambda,\cdot)^2\,\gamma_P''(\cdot;\hat P)[G_0,G_1].
+\]
+\end{enumerate}
+
+\emph{Additional conditions.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged. In the derivative assertions there exists $r>0$ such that $(\hat P+tG_\lambda,\hat Q+tK_\lambda)\in\gP_0$ for $|t|\le r$, and, in part (3), $(\hat P+sG_{0,\lambda}+tG_{1,\lambda},\hat Q+sK_{0,\lambda}+tK_{1,\lambda})\in\gP_0$ for $|s|,|t|\le r$.
+\end{lemma}
+
+\noindent\textit{Remark.} For objects depending only on $P$, $\Gamma_\eta(z_1,p_{z_1},q_{z_1})$ is independent of the target-density argument $q_{z_1}$ on admissible slices. For objects depending only on $P$, the density argument ignored by $\Gamma_\eta(z_1,p_{z_1},q_{z_1})$ is $q_{z_1}$. At each fixed $z$, twice directional differentiability means the expansion $\eta(z;\hat P+tG,\hat Q+tK)=\eta(z;\hat P,\hat Q)+t\eta'_{(P,Q)}(z;\hat P,\hat Q)[G,K]+\tfrac12t^2\eta''_{(P,Q)}(z;\hat P,\hat Q)[G,K;G,K]+o(t^2)$ along feasible directions, with linear first derivative and symmetric bilinear second derivative.
+
+\noindent\textit{Remark (notation).} $\eta_{(P,Q)}'(z;\hat P,\hat Q)[G,K]=\lim_{t\to0}\{\eta(z;\hat P+tG,\hat Q+tK)-\eta(z;\hat P,\hat Q)\}/t$ denotes the joint directional derivative, when it exists, along a feasible signed training and target perturbation $(G,K)$ at the anchor. $\Gamma_\eta$ is a deterministic representation map taking $z_1$ and the density slices $p_{z_1}(z_2,w)=p(z_1,z_2,w)$ and $q_{z_1}(z_2)=q(z_1,z_2)$ to the function $z_2\mapsto\eta(z_1,z_2;P,Q)$, on the admissible slice domain.
+
+
+\begin{proof}
+Fix $\lambda\in\{-1,1\}^m$ and write $\psi_\lambda(z_1):=\Delta(\lambda,z_1)\in\{-1,1\}$.
+By definition of bumping,
+\[
+g_\lambda(o)=\psi_\lambda(z_1)\,g(o),
+\qquad
+k_\lambda(z)=\psi_\lambda(z_1)\,k(z).
+\]
+Therefore, for every $z_1\in\gZ_1$ and every $t$ for which the perturbed densities are well-defined,
+taking $z_1$-slices yields
+\[
+(\hat p+t g_\lambda)_{z_1}
+=\hat p_{z_1}+t\,\psi_\lambda(z_1)\,g_{z_1}
+=\hat p_{z_1}+t\,\Delta(\lambda,z_1)\,g_{z_1},
+\qquad
+(\hat q+t k_\lambda)_{z_1}
+=\hat q_{z_1}+t\,\psi_\lambda(z_1)\,k_{z_1}
+=\hat q_{z_1}+t\,\Delta(\lambda,z_1)\,k_{z_1},
+\]
+which proves the first display.
+
+\medskip
+Next we record the basic $Z_1$-modulation identity that underlies Lemma~B.1 and Corollary~B.2.
+See Lemma~\ref{lemma:bump-derivative} and Corollary~\ref{cor:bump-invariance}.
+Fix $z=(z_1,z_2)\in\gZ$ and let $t$ be such that $(\hat P+tG_\lambda,\hat Q+tK_\lambda)$ is well-defined.
+Define
+\[
+s:=t\,\psi_\lambda(z_1)=t\,\Delta(\lambda,z_1),
+\qquad\text{so that}\qquad |s|=|t|.
+\]
+Using the slice representation $\eta(z;P,Q)=\Gamma_\eta(z_1,p_{z_1},q_{z_1})(z_2)$ together with the slice identities above,
+we obtain
+\begin{align*}
+\eta(z;\hat P+tG_\lambda,\hat Q+tK_\lambda)
+&=\Gamma_\eta\big(z_1,(\hat p+t g_\lambda)_{z_1},\,(\hat q+t k_\lambda)_{z_1}\big)(z_2)\\
+&=\Gamma_\eta\big(z_1,\hat p_{z_1}+t\psi_\lambda(z_1)g_{z_1},\,\hat q_{z_1}+t\psi_\lambda(z_1)k_{z_1}\big)(z_2)\\
+&=\Gamma_\eta\big(z_1,\hat p_{z_1}+s g_{z_1},\,\hat q_{z_1}+s k_{z_1}\big)(z_2)\\
+&=\Gamma_\eta\big(z_1,(\hat p+s g)_{z_1},\,(\hat q+s k)_{z_1}\big)(z_2)\\
+&=\eta(z;\hat P+sG,\hat Q+sK).
+\end{align*}
+We will use this identity repeatedly.
+
+\medskip
+\noindent\textbf{(1) Invariance.}
+Assume $\eta(\cdot;\hat P+tG,\hat Q+tK)=\eta(\cdot;\hat P,\hat Q)$ for all $|t|\le c_t$.
+Fix $z=(z_1,z_2)\in\gZ$ and fix any $t$ with $|t|\le c_t$ such that $(\hat P+tG_\lambda,\hat Q+tK_\lambda)$
+is well-defined. Set $s=t\psi_\lambda(z_1)$, so $|s|=|t|\le c_t$.
+By the assumed invariance along $(G,K)$,
+\[
+\eta(z;\hat P+sG,\hat Q+sK)=\eta(z;\hat P,\hat Q).
+\]
+Applying the modulation identity above yields
+\[
+\eta(z;\hat P+tG_\lambda,\hat Q+tK_\lambda)=\eta(z;\hat P,\hat Q).
+\]
+Since $z$ was arbitrary, this proves $\eta(\cdot;\hat P+tG_\lambda,\hat Q+tK_\lambda)=\eta(\cdot;\hat P,\hat Q)$
+for all $|t|\le c_t$ (whenever the bumped segment is well-defined), exactly as in Corollary~B.2.
+
+\medskip
+\noindent\textbf{(2) First-derivative scaling.}
+Assume $\eta$ is directionally (G\^ateaux) differentiable at $(\hat P,\hat Q)$ along feasible joint perturbations, with derivative
+$\eta'_{(P,Q)}(\cdot;\hat P,\hat Q)$.
+Fix $z=(z_1,z_2)\in\gZ$ and abbreviate $\psi:=\psi_\lambda(z_1)=\Delta(\lambda,z_1)\in\{-1,1\}$.
+By definition of the directional derivative and the modulation identity established above,
+\begin{align*}
+\eta'_{(P,Q)}(z;\hat P,\hat Q)[G_\lambda,K_\lambda]
+&=\lim_{t\to 0}\frac{\eta(z;\hat P+tG_\lambda,\hat Q+tK_\lambda)-\eta(z;\hat P,\hat Q)}{t}\\
+&=\lim_{t\to 0}\frac{\eta(z;\hat P+t\psi\,G,\hat Q+t\psi\,K)-\eta(z;\hat P,\hat Q)}{t}.
+\end{align*}
+Let $s=t\psi$. Then $t=s/\psi$ and $t\to 0$ iff $s\to 0$, hence
+\begin{align*}
+\eta'_{(P,Q)}(z;\hat P,\hat Q)[G_\lambda,K_\lambda]
+&=\lim_{s\to 0}\frac{\eta(z;\hat P+sG,\hat Q+sK)-\eta(z;\hat P,\hat Q)}{s/\psi}\\
+&=\psi\lim_{s\to 0}\frac{\eta(z;\hat P+sG,\hat Q+sK)-\eta(z;\hat P,\hat Q)}{s}\\
+&=\psi\,\eta'_{(P,Q)}(z;\hat P,\hat Q)[G,K]\\
+&=\Delta(\lambda,z_1)\,\eta'_{(P,Q)}(z;\hat P,\hat Q)[G,K].
+\end{align*}
+Viewing $\Delta(\lambda,z_1)$ as the function $\Delta(\lambda,\cdot)$ of $z=(z_1,z_2)$ through its dependence on $z_1$
+gives the asserted identity
+\(
+\eta'_{(P,Q)}(\cdot;\hat P,\hat Q)[G_\lambda,K_\lambda]
+=
+\Delta(\lambda,\cdot)\,\eta'_{(P,Q)}(\cdot;\hat P,\hat Q)[G,K].
+\)
+If $\eta$ depends only on $P$ (e.g.\ $\eta=\gamma$), the same argument applies with $K\equiv 0$, yielding
+$\gamma_P'(\cdot;\hat P)[G_\lambda]=\Delta(\lambda,\cdot)\,\gamma_P'(\cdot;\hat P)[G]$.
+
+\medskip
+\noindent\textbf{(3) Second-derivative scaling.}
+Assume $\eta$ is twice directionally (G\^ateaux) differentiable at $(\hat P,\hat Q)$ along feasible joint perturbations, with
+second derivative $\eta''_{(P,Q)}(\cdot;\hat P,\hat Q)$.
+Fix $z=(z_1,z_2)\in\gZ$ and set $\psi:=\psi_\lambda(z_1)=\Delta(\lambda,z_1)$.
+Fix two feasible perturbations $(G_0,K_0)$ and $(G_1,K_1)$.
+For $t$ sufficiently close to $0$, the two-step feasibility condition makes all pairs below well-defined.
+
+We will use the standard second-difference characterization of the bilinear mixed second directional derivative:
+for any two direction pairs $(H_0,L_0)$ and $(H_1,L_1)$,
+\begin{equation}\label{eq:second-difference-fr}
+\begin{aligned}
+\eta''_{(P,Q)}(z;\hat P,\hat Q)[H_0,L_0;\,H_1,L_1]
+&=
+\lim_{t\to 0}
+\frac{1}{t^2}\Big[
+\eta\big(z;\hat P+t(H_0+H_1),\,\hat Q+t(L_0+L_1)\big)
+-\eta\big(z;\hat P+tH_0,\,\hat Q+tL_0\big)\\
+&\qquad
+-\eta\big(z;\hat P+tH_1,\,\hat Q+tL_1\big)
++\eta(z;\hat P,\hat Q)
+\Big].
+\end{aligned}
+\end{equation}
+For completeness, \eqref{eq:second-difference-fr} follows by applying the second-order directional expansion
+to the three perturbations $(H_0+H_1,L_0+L_1)$, $(H_0,L_0)$, and $(H_1,L_1)$, and then subtracting:
+the $O(t)$ terms cancel by linearity of $\eta'_{(P,Q)}$, while the $O(t^2)$ terms reduce to
+$t^2\,\eta''_{(P,Q)}(z;\hat P,\hat Q)[H_0,L_0;\,H_1,L_1]$ by bilinearity of $\eta''_{(P,Q)}$, leaving an $o(t^2)$ remainder.
+
+Apply \eqref{eq:second-difference-fr} with $(H_j,L_j)=(G_{j,\lambda},K_{j,\lambda})$, $j\in\{0,1\}$.
+Using linearity of bumping, $G_{0,\lambda}+G_{1,\lambda}=(G_0+G_1)_\lambda$ and $K_{0,\lambda}+K_{1,\lambda}=(K_0+K_1)_\lambda$.
+Then, applying the modulation identity to each of the three perturbed terms gives, with $s=t\psi$,
+\begin{align*}
+&\eta\big(z;\hat P+t(G_{0,\lambda}+G_{1,\lambda}),\,\hat Q+t(K_{0,\lambda}+K_{1,\lambda})\big)
+=\eta\big(z;\hat P+s(G_0+G_1),\,\hat Q+s(K_0+K_1)\big),\\
+&\eta\big(z;\hat P+tG_{0,\lambda},\,\hat Q+tK_{0,\lambda}\big)
+=\eta\big(z;\hat P+sG_0,\,\hat Q+sK_0\big),\\
+&\eta\big(z;\hat P+tG_{1,\lambda},\,\hat Q+tK_{1,\lambda}\big)
+=\eta\big(z;\hat P+sG_1,\,\hat Q+sK_1\big).
+\end{align*}
+Substituting these identities into \eqref{eq:second-difference-fr} yields
+\begin{align*}
+&\eta''_{(P,Q)}(z;\hat P,\hat Q)[G_{0,\lambda},K_{0,\lambda};\,G_{1,\lambda},K_{1,\lambda}]\\
+&\qquad=
+\lim_{t\to 0}\frac{1}{t^2}\left[
+\begin{aligned}[t]
+&\eta\big(z;\hat P+s(G_0+G_1),\,\hat Q+s(K_0+K_1)\big)
+-\eta\big(z;\hat P+sG_0,\,\hat Q+sK_0\big)\\
+&\quad
+-\eta\big(z;\hat P+sG_1,\,\hat Q+sK_1\big)
++\eta(z;\hat P,\hat Q)
+\end{aligned}
+\right].
+\end{align*}
+Since $s=t\psi$, we have $t^2=s^2/\psi^2$, and $t\to 0$ iff $s\to 0$. Therefore
+\begin{align*}
+&\eta''_{(P,Q)}(z;\hat P,\hat Q)[G_{0,\lambda},K_{0,\lambda};\,G_{1,\lambda},K_{1,\lambda}]\\
+&\qquad=
+\psi^2
+\lim_{s\to 0}\frac{1}{s^2}\left[
+\begin{aligned}[t]
+&\eta\big(z;\hat P+s(G_0+G_1),\,\hat Q+s(K_0+K_1)\big)
+-\eta\big(z;\hat P+sG_0,\,\hat Q+sK_0\big)\\
+&\quad
+-\eta\big(z;\hat P+sG_1,\,\hat Q+sK_1\big)
++\eta(z;\hat P,\hat Q)
+\end{aligned}
+\right]\\
+&\qquad=
+\psi^2\,\eta''_{(P,Q)}(z;\hat P,\hat Q)[G_0,K_0;\,G_1,K_1]\\
+&\qquad=
+\Delta(\lambda,z_1)^2\,\eta''_{(P,Q)}(z;\hat P,\hat Q)[G_0,K_0;\,G_1,K_1].
+\end{align*}
+Interpreting $\Delta(\lambda,z_1)^2$ as $\Delta(\lambda,\cdot)^2$ via $z=(z_1,z_2)$ gives the asserted function identity.
+The specialization to objects depending only on $P$ (such as $\gamma$) follows by taking $K_0\equiv K_1\equiv 0$.
+\end{proof}
+
+
+\paragraph{Derivative weights and partitions.}
+For a joint direction $D=(G,K)$, let
+\[
+v_D(z_1):=\Phi'(z_1,\hat p_{z_1},\hat q_{z_1})[g_{z_1},k_{z_1}].
+\]
+Assumption~\ref{asmp:cond-prob-functional}(3) gives
+\begin{equation}\label{eq:slice-chi-modulation}
+\chi'(\hat P,\hat Q)[D^\psi]=\int\psi v_D\,\dd\mu_{Z_1},\qquad
+\chi''(\hat P,\hat Q)[D_0^\psi,D_1^\psi]
+=\int\psi^2\Phi''[D_0,D_1]\,\dd\mu_{Z_1}.
+\end{equation}
+In particular the second expression equals $\chi''[D_0,D_1]$ for sign-valued $\psi$.
+These identities follow by differentiation of the slice integral; they do not require multiplication by $\psi$ to commute with $m_1$.
+
+\begin{corollary}[Ham-sandwich partition for training and target weights]
+\label{cor:ham-sandwich}
+Let $M=2^r$. Given $L$ integrable training weights, $K$ integrable target weights, and $J$ integrable weights on $\gZ_1$, with $L+K+J\le9$, there is a partition into $M$ cells equalizing all their integrals. In particular,
+\begin{align}
+\int\psi_\ell(o)\mathbf1_{\mathcal X_j}(z_1)\,\dd\mu(o)&=M^{-1}\int\psi_\ell\,\dd\mu,\label{eq:hs-training}\\
+\int\varphi_k(z)\mathbf1_{\mathcal X_j}(z_1)\,\dd\mu_Z(z)&=M^{-1}\int\varphi_k\,\dd\mu_Z.\label{eq:hs-target}
+\end{align}
+\end{corollary}
+\begin{proof}
+Integrate the training and target weights over their remaining coordinates. Apply Corollary~\ref{cor:ham-sandwich-implication} on $\gZ_1$ to the resulting $L+K+J$ weights; Assumption~\ref{asmp:cond-space-nontrivial} provides the required nondegenerate family.
+\end{proof}
+
+Fix $\xi\in(1/2,1)$ and set
+\[
+\delta_\xi=(2\xi-1)^2/4,\qquad
+m=2^{\lceil\log_2\max\{2N,2eN^2/\delta_\xi\}\rceil},\qquad M=2m.
+\]
+Then
+\begin{equation}\label{eq:testing-quantile-slack}
+b(\delta_\xi):=\frac{1-\sqrt{\delta_\xi(1-\delta_\xi/4)}}2>1-\xi.
+\end{equation}
+We rescale each of the fixed perturbation pairs to have $\mathcal T$-norm at most one.
+This preserves invariance and nonzero curvature, after reducing the common feasible radius.
+Set $C_\eta=8(L_1+L_2+1)$. All fixed radii below are reduced, if necessary, to lie below $1,r/4,b_0/4,c_t/4$ and the relevant modulation and two-step radii.
+
+\noindent\textit{Remark (notation).} $\delta_\xi$ is a fixed positive testing tolerance chosen as a function of the fixed quantile level $\xi$. In Lemma~\ref{lemma:case1-bump-perturbations-feasible}, Lemma~\ref{lemma:case1-hellinger-bound}, Lemma~\ref{lemma:case1-functional-value-gap}, Lemma~\ref{lemma:parametric-rootn}, Lemma~\ref{lemma:case1-asymptotic-separation}, Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: $\delta_\xi=(2\xi-1)^2/4$ for $\xi\in(1/2,1)$. In Theorem~\ref{thm:plm-numerator}: The proof chooses $\delta_\xi>0$ satisfying $\{1-\sqrt{\delta_\xi(1-\delta_\xi/4)}\}/2>1-\xi$; it does not prescribe the value $(2\xi-1)^2/4$.
+
+
+\subsubsection{Case 1: $\eps_{N,\gamma}\le\eps_{N,\alpha}$}
+Write $D_i=(G_i,K_i)$, $i=0,1$, and reverse $D_1$ if necessary so that
+$I_1=\chi''(\hat P,\hat Q)[D_0,D_1]>0$.
+Choose
+\begin{equation}\label{eq:def-tilde-eps-case1}
+a=\tilde\eps_{N,\alpha}=\min\{\eps_{N,\alpha}/C_\eta,a_0\},\qquad
+b=\tilde\eps_{N,\gamma}=\min\{\eps_{N,\gamma}/C_\eta,\eta a\},
+\end{equation}
+where
+$\eta=\min\{1,I_1/[8(L_{\chi,2}+1)]\}$ and
+$a_0\le I_1/[16(L_{\chi,3}+1)]$ is a fixed radius as above.
+Since the tolerances tend to zero, $a\asymp\eps_{N,\alpha}$ and
+$b\asymp\eps_{N,\gamma}$.
+
+Use Corollary~\ref{cor:ham-sandwich} with training weights
+$\hat p,g_0,g_1$, target weights $\hat q,k_0,k_1$, and slice weights $v_{D_0},v_{D_1}$.
+There are eight weights. The paired bump $\Delta_\lambda$ then centers each modulated direction and both first derivatives. Define
+\begin{equation}\label{eq:case1-alternatives}
+(\hat P_\lambda,\hat Q_\lambda)
+=(\hat P,\hat Q)+aD_0^{\Delta_\lambda}+bD_1^{\Delta_\lambda}.
+\end{equation}
+
+\begin{lemma}[Case 1: feasibility]\label{lemma:case1-bump-perturbations-feasible}
+For all sufficiently large $N$, these alternatives belong to the anchored candidate class, and their training and target density distances from the anchor are at most $r/2$.
+
+\emph{Additional condition.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged.
+\end{lemma}
+\begin{proof}
+Every modulated direction has zero mass by the partition identities. Assumption~\ref{asmp:main}(2) gives joint feasibility of the two-step rectangle.
+Density distances are at most $a+b\le2a_0$, and the density ratios to the anchors are at most two.
+At the intermediate pair $(\hat P,\hat Q)+aD_0^{\Delta_\lambda}$, gamma is unchanged by Lemma~\ref{lemma:bumped-slice}.
+Taylor expansion in the second step therefore gives
+\[
+\|\hat\gamma_\lambda-\hat\gamma\|_{\hat P_Z,2}\le (L_1+L_2)b\le\eps_{N,\gamma}/8.
+\]
+A direct expansion along $aD_0^{\Delta_\lambda}+bD_1^{\Delta_\lambda}$ gives
+\[
+\|\hat\alpha_\lambda-\hat\alpha\|_{\hat P_Z,2}
+\le L_1(a+b)+L_2(a+b)^2
+\le(2L_1+4L_2)a\le\eps_{N,\alpha}/2.
+\]
+The density-ratio bound multiplies either norm by at most $\sqrt2$, leaving strict slack for the required candidate-law norms.
+\end{proof}
+
+\begin{lemma}[Case 1: Hellinger bound]\label{lemma:case1-hellinger-bound}
+For the uniform mixing measure $\hat\Pi$ on $\{-1,1\}^m$,
+\[
+H^2\left(\hat P^{\otimes N}\otimes\hat Q^{\otimes N},
+\E_{\hat\Pi}[\hat P_\lambda^{\otimes N}\otimes\hat Q_\lambda^{\otimes N}]\right)
+\le\delta_\xi.
+\]
+
+\emph{Additional condition.} $N\ge1$.
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:semi-param-thm} to the $m$ paired cells and the two independent samples.
+The partition equalizes anchor cell probabilities to $1/m$ and centers every perturbation on each cell.
+On paired cell $i$ the density depends only on $\lambda_i$, and its average equals the anchor density.
+The relative density change is at most $(a+b)/b_0\le1/2$, so the theorem's constant $b$ is at most one.
+Thus its occupancy condition holds with $A=1$, since $2N/m\le1$, and its Hellinger bound is at most $2eN^2/m\le\delta_\xi$.
+\end{proof}
+
+\begin{lemma}[Case 1: functional separation]\label{lemma:case1-functional-value-gap}
+Uniformly in $\lambda$, for all sufficiently large $N$,
+\[
+\chi(\hat P_\lambda,\hat Q_\lambda)-\chi(\hat P,\hat Q)\ge I_1ab/4.
+\]
+
+\emph{Additional condition.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged.
+\end{lemma}
+\begin{proof}
+Let $f_\lambda(s,t)=\chi((\hat P,\hat Q)+sD_0^{\Delta_\lambda}+tD_1^{\Delta_\lambda})$.
+The partition and \eqref{eq:slice-chi-modulation} give
+$f_{\lambda,s}(0,0)=f_{\lambda,t}(0,0)=0$ and
+$f_{\lambda,st}(0,0)=I_1$.
+Gamma invariance makes $f_\lambda(s,0)$ affine in $s$, because only the outer target law changes while gamma stays fixed. Hence $f_\lambda(s,0)=f_\lambda(0,0)$.
+The fundamental theorem of calculus gives the exact identity
+\[
+f_\lambda(a,b)-f_\lambda(0,0)
+=f_\lambda(0,b)-f_\lambda(0,0)
++\int_0^a\int_0^b f_{\lambda,st}(s,t)\,\dd t\,\dd s.
+\]
+The first term has absolute value at most $L_{\chi,2}b^2$.
+Assumption~\ref{asmp:regularity}(4) bounds the difference between the integrand and $I_1$ by $L_{\chi,3}(s+t)$.
+Consequently
+\[
+f_\lambda(a,b)-f_\lambda(0,0)
+\ge I_1ab-L_{\chi,2}b^2-2L_{\chi,3}a_0ab
+\ge I_1ab/2,
+\]
+by the choices of $\eta,a_0$. All bounds are uniform in the signs and in the partition size, since modulation preserves the direction-norm bounds.
+\end{proof}
+
+\begin{lemma}[A parametric $N^{-1/2}$ lower bound]\label{lemma:parametric-rootn}
+Under Assumptions~\ref{asmp:density-bounded}, \ref{asmp:regularity}, and \ref{asmp:main}(4), and the tolerance floor in the main theorems,
+\[
+\mathfrak M^\chi_{N,\xi}(\gM((\hat P,\hat Q);\eps_{N,\gamma},\eps_{N,\alpha}))
+\gtrsim N^{-1/2}.
+\]
+
+\emph{Additional condition.} The admissible-presentation and law-indexed nuisance-class convention alongside Assumption~\ref{asmp:cond-prob-functional} applies also to the parametric nuisance paths and uncertainty-set errors in this lemma. Use the same fixed slice maps and selected measurable output versions on admissible presentations. Where a pointwise path formula requires representatives, use one common compatible anchor-and-direction presentation constructed for the stated path, not independently chosen versions at each time. The represented nuisance classes and their actual probability-law paths remain the same; no assertion is made that every arbitrary almost-everywhere equivalent raw affine input belongs to the raw slice class.
+\end{lemma}
+
+\noindent\textit{Remark.} $\xi\in(1/2,1)$ is fixed and $\delta_\xi=(2\xi-1)^2/4$.
+
+\begin{proof}
+Let $D=(G_{\mathrm{LC}},K_{\mathrm{LC}})$ have norm at most one and
+$d=\chi'(\hat P,\hat Q)[D]\ne0$. Take the two feasible pairs
+$(P_\pm,Q_\pm)=(\hat P,\hat Q)\pm t_ND$, with $t_N=c/\sqrt N$.
+For a sufficiently small fixed $c>0$, nuisance Taylor bounds give errors under $\hat P_Z$ at most
+$(L_1+L_2)c/\sqrt N$ for both nuisances. Since the perturbed density ratios are at most two, choosing
+$c<c_{\min}/[4(L_1+L_2+1)]$ puts both pairs strictly inside the candidate class.
+Their target separation is at least $|d|t_N$ for all large $N$.
+If $g,k$ are the direction densities, positivity of the anchor gives
+\[
+H^2(P_+^{\otimes N}\otimes Q_+^{\otimes N},
+P_-^{\otimes N}\otimes Q_-^{\otimes N})
+\le C_{\mathrm{LC}}Nt_N^2,
+\qquad
+C_{\mathrm{LC}}=\frac4{b_0}\left(\int g^2\,\dd\mu+\int k^2\,\dd\mu_Z\right)<\infty.
+\]
+Reduce $c$ so that this is at most $\delta_\xi$.
+Apply Theorem~\ref{thm:fano-method} to the two joint observation laws, with target separation $2s_N$, where
+$s_N=\tfrac12|\chi(P_+,Q_+)-\chi(P_-,Q_-)|\gtrsim N^{-1/2}$.
+The worst-case probability of error at least $s_N$ exceeds $1-\xi$ by \eqref{eq:testing-quantile-slack}, so the worst-case $\xi$-quantile is at least $s_N$.
+\end{proof}
+
+\noindent\textit{Remark (notation).} $t_N$ is a positive deterministic path step indexed by the sample size $N$. In Lemma~\ref{lemma:parametric-rootn}: $t_N=c/\sqrt N$, where $c>0$ is fixed and sufficiently small for feasibility, nuisance tolerances, and the Hellinger bound. In Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: $t_N=\min\{\eps_{N,\gamma}/C_\eta,t_0\}$ for the alternatives $(P_\lambda,Q_\lambda)=(\hat P,\hat Q)+t_ND^{\Delta_\lambda}$, with fixed sufficiently small $t_0>0$.
+
+
+\begin{lemma}[Case 1: minimax lower bound]\label{lemma:case1-asymptotic-separation}
+In Case 1, the minimax $\xi$-quantile risk is
+$\Omega(\eps_{N,\gamma}\eps_{N,\alpha}+N^{-1/2})$.
+
+\emph{Additional condition.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged.
+\end{lemma}
+\begin{proof}
+The preceding feasibility, Hellinger and separation lemmas apply the fuzzy-hypothesis theorem on the full joint observation space. Its error probability exceeds $1-\xi$, giving risk at least a constant times $ab$.
+Combine this with Lemma~\ref{lemma:parametric-rootn} and
+$\max\{u,v\}\ge(u+v)/2$.
+\end{proof}
+
+\subsubsection{Case 2: $\eps_{N,\alpha}<\eps_{N,\gamma}$}
+When the score is affine, use $D_i=(H_i,L_i)$ with
+$I_2=\chi''[D_0,D_1]>0$, reversing $D_1$ if needed.
+Choose $a=\min\{\eps_{N,\gamma}/C_\eta,a_0\}$ and
+$b=\min\{\eps_{N,\alpha}/C_\eta,\eta a\}$, with the same restrictions on $a_0,\eta$ using $I_2$.
+Balance the eight weights $\hat p,h_0,h_1,\hat q,l_0,l_1,v_{D_0},v_{D_1}$ and form the same two-step alternatives.
+Alpha is invariant in the first step, so its error is at most $(L_1+L_2)b$; the gamma error is at most
+$L_1(a+b)+L_2(a+b)^2$. The same strict margins and density-ratio conversion prove membership.
+The Hellinger argument is unchanged.
+By the mixed-bias representation \eqref{eq:expectation-m2},
+$\chi(\hat P+sH_0^\Delta,\hat Q+sL_0^\Delta)
+=\E_{\hat P+sH_0^\Delta}[\rho_0(O)\hat\alpha(Z)]$,
+which is affine in $s$ and constant after first-derivative balancing.
+The rectangle-integral argument therefore gives separation at least $I_2ab/4$.
+The fuzzy-hypothesis and parametric bounds prove
+$\Omega(\eps_{N,\gamma}\eps_{N,\alpha}+N^{-1/2})$, completing Theorem~\ref{thm:main-mixed-bias}.
+
+For Theorem~\ref{thm:main}, let $D=(H_0,L_0)$ and
+$I_3=\chi''[D,D]\ne0$.
+Balance training weights $\hat p,h_0$, target weights $\hat q,l_0$, and the slice weight $v_D$.
+For a fixed sufficiently small $t_0>0$, put
+$t_N=\min\{\eps_{N,\gamma}/C_\eta,t_0\}$ and define
+$(P_\lambda,Q_\lambda)=(\hat P,\hat Q)+t_ND^{\Delta_\lambda}$.
+
+\noindent\textit{Remark (notation).} In the quadratic-separation notation, $I_3=\chi''(\hat P,\hat Q)[(H_0,L_0),(H_0,L_0)]$ is a fixed nonzero scalar independent of $N$ and $\lambda$; the later notation $I_3(x)$ denotes the separate local function $\alpha(x;\hat P)\upsilon_\rho(x;\hat P)/\hat p(x,\gamma(x;\hat P))^2$. $t_0>0$ is a fixed local radius, independent of the sample size. In Lemma~\ref{lemma:case2-quadratic-gap}, Lemma~\ref{lemma:case2-asymptotic-separation}: $t_0$ caps $t_N=\min\{\eps_{N,\gamma}/C_\eta,t_0\}$ and is chosen sufficiently small for the uniform quadratic separation and candidate-class membership. In Theorem~\ref{thm:att}: $t_0$ is a local radius for $P_t=\hat P+tG$ ensuring $S_t(x)=p_{0,\cdot,t}(x)\ge b_0/2$ for all $x$ and $|t|\le t_0$, using $\|g\|_{\mu,\infty}\le1$.
+
+
+\begin{lemma}[Case 2: quadratic functional separation]\label{lemma:case2-quadratic-gap}
+Uniformly in $\lambda$, for sufficiently small fixed $t_0$,
+\[
+\operatorname{sign}(I_3)\{\chi(P_\lambda,Q_\lambda)-\chi(\hat P,\hat Q)\}
+\ge |I_3|t_N^2/4.
+\]
+\end{lemma}
+\begin{proof}
+The balanced first derivative is zero, and \eqref{eq:slice-chi-modulation} makes the second derivative $I_3$.
+The Hessian Lipschitz bound gives the uniform Taylor remainder
+\[
+\chi(P_\lambda,Q_\lambda)-\chi(\hat P,\hat Q)
+=\tfrac12 I_3t_N^2+R_\lambda,\qquad |R_\lambda|\le L_{\chi,3}t_N^3/6.
+\]
+Take $t_0$ small enough to absorb this remainder.
+\end{proof}
+
+\begin{lemma}[Case 2: minimax lower bound]\label{lemma:case2-asymptotic-separation}
+In the non-affine Case 2 the minimax risk is
+$\Omega(\eps_{N,\gamma}^2+N^{-1/2})$.
+
+\emph{Additional condition.} Nuisances are law-indexed equivalence classes in their stated spaces: $\gamma(\cdot;P)\in L^2(\mu_Z)$ and $\alpha(\cdot;P,Q)\in L^2(P_Z)$. On local regularity and invariance domains, reference-measure or anchor $L^2$ versions are used only where the existing density bounds or regularity hypotheses establish them; no global $L^2(\mu_Z)$ condition is imposed on $\alpha$ outside those domains. The fixed slice maps are used on admissible density presentations and give the same nuisance classes for different admissible presentations of the same laws. A selected statistical density is not required to agree pointwise with every other density of that law. When a pointwise path formula requires a representative, use one common compatible anchor presentation $(p_0,q_0)$ and density direction $(g_0,k_0)$, equal almost everywhere to the specified anchor and signed-density representatives. This presentation is constructed and shown admissible on the entire stated original path interval and on every stated centered bounded modulation interval before the multiplier and time are varied; it is not chosen separately at each evaluation. Apply the same fixed slice maps and selected output representatives to $p_0+t g_0,q_0+t k_0$ and to $p_0+s\psi g_0,q_0+s\psi k_0$. Their outputs represent the actual law-indexed nuisance classes for each fixed path time; identical raw slice arguments give identical selected output values. Pointwise scalar derivative formulas, when such derivatives exist, refer to this same compatible version family. Statistical derivatives are derivatives of the actual law-indexed $L^2$ curves, and their representative identities hold almost everywhere. The original literal affine densities $\hat p+tg,\hat q+tk$ and $\hat p+s\psi g,\hat q+s\psi k$ remain density representations of those same actual laws on the full stated intervals; this does not assert that arbitrary such raw presentations belong to the raw slice class. Statistical targets, uncertainty sets, norms, risks, and all stated radii are unchanged.
+\end{lemma}
+\begin{proof}
+Alpha is exactly invariant, and the gamma Taylor bound and density-ratio conversion give membership for sufficiently small $t_0$.
+The preceding two-sample mixture calculation again gives Hellinger distance squared at most $\delta_\xi$.
+Apply the testing theorem to $\operatorname{sign}(I_3)\chi$, and combine with the parametric lemma.
+Since $\eps_{N,\alpha}<\eps_{N,\gamma}$, the product term is at most $\eps_{N,\gamma}^2$.
+In Case 1 the reverse inequality bounds $\eps_{N,\gamma}^2$ by the product.
+Thus the two cases prove exactly
+$\Omega(\eps_{N,\gamma}\eps_{N,\alpha}+\eps_{N,\gamma}^2+N^{-1/2})$,
+as stated in Theorem~\ref{thm:main}.
+\end{proof}
