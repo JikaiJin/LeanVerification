@@ -1,0 +1,271 @@
+\section{Setup}\label{sec:setup}
+
+In this section, we introduce the setup on which our theory is built. We
+begin by describing the data-generating process and the doubly robust learner,
+and then define the structure-agnostic minimax risk, which is our main object
+of study.
+
+\medskip\noindent\textbf{Observation model.}
+We observe i.i.d.\ copies $Z_i=(X_i,D_i,Y_i)$, $i=1,\ldots,n$, of
+$Z=(X,D,Y)$, where $X\in\gX\subset\R^d$ ($d\ge1$) is a covariate vector,
+$D\in\{0,1\}$ is a binary treatment and $Y$ is the outcome. Write
+$m_0(x)=\E[D\mid X=x]$ for the propensity score and
+$g_0(a,x)=\E[Y\mid D=a,X=x]$ for the outcome regression, so that
+\begin{equation}
+    \label{model}
+    \begin{aligned}
+        Y &= g_0(D,X) + U, &&\E[U\mid D,X]=0, \\
+        D &= m_0(X) + V, &&\E[V\mid X]=0.
+    \end{aligned}
+\end{equation}
+We write $P_X$ for the law of $X$, $P_{DX}$ for the law of $(D,X)$,
+$\gZ=\gX\times\{0,1\}\times\gY$ for the sample space and $P_{m,g}$ for the law
+of one observation.
+
+\noindent\textit{Remark (notation).} $P_{m,g}$ denotes the population law of one observation $Z=(X,D,Y)$ in the observational model under consideration, with propensity $m$ and outcome regression $g$. In Lemma~\ref{lem:bernoulli-kl}: $P_{m,g}$ is the binary-outcome law with $X\sim\operatorname{Uniform}([0,1]^d)$, $D\mid X\sim\operatorname{Bernoulli}(m(X))$, and $Y\mid D=a,X\sim\operatorname{Bernoulli}(g(a,X))$; the comparison law $P_{m,g'}$ has the same covariate law and propensity. $U=Y-g_0(D,X)$ is the observation-model residual, with $\E[U\mid D,X]=0$.
+
+
+\begin{assumption}[Unconfoundedness]\label{asmp:unconfoundedness}
+The potential outcomes satisfy consistency,
+$Y=D Y(1)+(1-D)Y(0)$, and $(Y(1),Y(0))\perp D\mid X$.
+\end{assumption}
+
+\noindent\textit{Remark.} $Y=D Y(1)+(1-D)Y(0)$ almost surely.
+
+
+\begin{assumption}[Constant overlap]
+\label{asmp:constant-overlap}
+There exists a constant $c_o\in(0,1/2)$ such that $c_o\le m_0(x)\le 1-c_o$ a.s.
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $c_o\in(0,1/2)$ satisfies $c_o\le m_0(x)\le1-c_o$ for $P_X$-almost every $x$. In Theorem~\ref{thm:lr-rkhs-upper}, Proposition~\ref{prop:lr-blp-upper}, Lemma~\ref{lem:master}: $c_o$ is known to the learner and is used to clip propensity predictions to $[c_o,1-c_o]$. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: The application of the DR-learner upper bound takes $c_o=c$. $c$ is a deterministic positive constant whose meaning is fixed by its local definition. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-rkhs-lower}, Proposition~\ref{prop:rkhs-sampling-lb}, Proposition~\ref{prop:rkhs-confidence-lb}, Theorem~\ref{thm:lr-rkhs-matching-lower}, Theorem~\ref{thm:lr-blp-minimax}, Proposition~\ref{prop:lr-blp-nuisance-lb}, Proposition~\ref{prop:lr-blp-sampling-lb}, Corollary~\ref{cor:lr-blp-product}, Corollary~\ref{cor:l2-nuisance-lb}, Corollary~\ref{cor:matching-rates-rkhs}, Corollary~\ref{cor:l4-rates}, Corollary~\ref{cor:l4-weakest}, Lemma~\ref{lemma:nuisance-radius-1}, Lemma~\ref{prop:lambda-avg-1}, Lemma~\ref{lem:generic-product-lower}, Lemma~\ref{lem:bernoulli-kl}, Lemma~\ref{lem:sampling-families}, Lemma~\ref{lem:confidence-two-point}: When referring to the structure-agnostic local class, $c\in(0,1/4)$ is its fixed range margin, and the supplied reference functions satisfy $2c\le\bar m,\bar g(0,\cdot),\bar g(1,\cdot)\le1-2c$. In Lemma~\ref{lem:ell-properties}: In the proof of the upper bound for $b\ge1$, $c=1+\log b\ge1$. In Proposition~\ref{prop:gauss-spectrum}, Proposition~\ref{prop:gauss-interpolation}: $c$ denotes a positive bound constant that may depend on the fixed $d$ and $\sigma$, rather than the local-class margin. In Lemma~\ref{cor:vector-bernstein-iid}: In the moment-generating-function argument, $c$ is a positive numerical constant specifying the range $|t|\le c/A$.
+
+
+Together, Assumptions~\ref{asmp:unconfoundedness}
+and~\ref{asmp:constant-overlap} identify the CATE from the observed-data
+regression \citep{rosenbaum1983central}:
+$\theta_0(x)=\E[Y(1)-Y(0)\mid X=x]=g_0(1,x)-g_0(0,x)$ for $P_X$-a.e.\ $x$.
+
+\medskip\noindent\textbf{Target and loss.}
+Throughout, $\gH\subset L_2(P_X)$ is a closed convex target class,
+$\Pi_\gH$ is the $L_2(P_X)$-projection onto $\gH$, and
+$\theta_0^\gH:=\Pi_\gH\theta_0$ is the projected CATE target. It is
+characterized by the variational inequality
+\begin{equation}\label{eq:proj-variational}
+\big\langle \theta_0-\theta_0^\gH,\ \theta-\theta_0^\gH\big\rangle_{L_2(P_X)}\le 0,
+\qquad \forall \theta\in\gH.
+\end{equation}
+For $f,g\in L_2(P_X)$, the projected distance is
+$\dist_{\gH}(f,g):=\|\Pi_\gH f-\Pi_\gH g\|_{P_X,2}$. In particular, for $\gH$-valued
+estimators $\dist_{\gH}(\hat\theta,\theta_0)=\|\hat\theta-\theta_0^\gH\|_{P_X,2}$.
+Measuring error relative to $\theta_0^\gH$ separates the estimation error from
+the approximation bias $\theta_0-\theta_0^\gH$.
+We consider two families of target classes: RKHS balls in
+Section~\ref{sec:rkhs} and linear classes in Section~\ref{sec:linear}. Both
+are commonly used in the literature as the space onto which the CATE is
+projected \citep{semenova2021debiased,nie2021quasi,foster2023orthogonal}.
+
+\medskip\noindent\textbf{The doubly robust learner.}
+We now describe the cross-fitted DR-learner. It first builds a pseudo-outcome
+from nuisance estimates fitted on held-out folds, and then regresses this
+pseudo-outcome on $X$ over $\gH$. Write the Riesz representer as $a_0(D,X)=\tfrac{D}{m_0(X)}-\tfrac{1-D}{1-m_0(X)}$
+and the doubly robust pseudo-outcome as
+$Y_{\mathrm{DR}}(Z;g,a)=g(1,X)-g(0,X)+a(D,X)(Y-g(D,X))$. At the true
+nuisances, $\E[Y_{\mathrm{DR}}(Z;g_0,a_0)\mid X]=\theta_0(X)$.
+Fix $L\ge 1$ and a deterministic partition of $\{1,\dots,n\}$ into folds
+$I_1,\dots,I_L$ with sizes differing by at most one. For each $k$, nuisance
+estimates $(\hat g^{(-k)},\hat m^{(-k)})$ are trained on the observations
+outside $I_k$. When $L=1$, they are deterministic functions supplied to the
+learner. We assume throughout that each prediction is jointly measurable in
+its training observations and its evaluation point, so that the
+pseudo-outcomes are random variables. The learner clips these estimates to
+the ranges of the functions they estimate. For this purpose we assume that
+the outcome lies almost surely in a known interval $[Y_{\min},Y_{\max}]$ of
+length $M_Y:=Y_{\max}-Y_{\min}$, and that the overlap constant $c_o$ of
+Assumption~\ref{asmp:constant-overlap} is known. The clipped estimates are
+\[
+\hat m_c(x):=\min\{\max(\hat m(x),c_o),1-c_o\},\qquad
+\hat g_c(a,x):=\min\{\max(\hat g(a,x),Y_{\min}),Y_{\max}\}.
+\]
+The learner then forms the weight
+$\hat a(D,X):=D/\hat m_c(X)-(1-D)/(1-\hat m_c(X))$, so that
+$\|\hat a\|_{\infty}\le 1/c_o$ and $\|\hat g_c-g_0\|_{\infty}\le M_Y$.
+From now on $\hat m$, $\hat g$ and $\hat a$ denote these clipped objects. The
+cross-fitted DR-learner is a minimizer
+\begin{equation}
+    \label{eq:general-dr}
+    \hat\theta\in\arg\min_{\theta\in\gH}\; \frac1n\sum_{k=1}^L\sum_{i\in I_k}\big(Y_{\mathrm{DR}}(Z_i; \hat g^{(-k)},\hat a^{(-k)})-\theta(X_i)\big)^2.
+\end{equation}
+For an RKHS ball the minimum is attained, by weak compactness of $\gH$ and
+weak continuity of point evaluations. We assume throughout that the minimizer
+is chosen as a measurable function of the data, so that the error of
+$\hat\theta$ is a random variable.
+When fold indexing is immaterial we write $(\hat g,\hat a)$ for a generic
+out-of-fold pair.
+
+\noindent\textit{Remark (notation).} $I_1,\ldots,I_L$ form a deterministic partition of $\{1,\ldots,n\}$ with sizes differing by at most one, and $I_k$ denotes its evaluation fold for $1\le k\le L$. For $k\in\{1,\ldots,L\}$, $\hat g^{(-k)}$ denotes the clipped outcome-regression prediction for fold $I_k$, with arguments $(a,x)\in\{0,1\}\times\gX$, jointly measurable in its training observations and evaluation point. For $k\in\{1,\ldots,L\}$, $\hat m^{(-k)}:\gX\to[c_o,1-c_o]$ denotes the clipped propensity prediction for fold $I_k$, jointly measurable in its training observations and evaluation point. For $k\in\{1,\ldots,L\}$, $\hat a^{(-k)}$ is the weight formed from the clipped propensity estimate for fold $I_k$, is jointly measurable in its training observations and evaluation point, and satisfies $\|\hat a^{(-k)}\|_\infty\le1/c_o$. $\hat g$ denotes the clipped outcome prediction $\hat g_c(a,x)=\min\{\max(\hat g(a,x),Y_{\min}),Y_{\max}\}$, with values in $[Y_{\min},Y_{\max}]$ for $a\in\{0,1\}$; fold superscripts are suppressed when immaterial. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: For the DR-learner used in the minimax upper bound, $\hat g=\bar g$ and $L=1$; reference-margin bounds make clipping leave $\bar g$ unchanged. $\hat m$ denotes the clipped propensity prediction $\hat m_c(x)=\min\{\max(\hat m(x),c_o),1-c_o\}$; fold superscripts are suppressed when immaterial. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: For the DR-learner used in the minimax upper bound, $\hat m=\bar m$ and $L=1$; reference-margin bounds make clipping leave $\bar m$ unchanged. $\hat a(d,x)=d/\hat m(x)-(1-d)/(1-\hat m(x))$ uses the clipped propensity, for $d\in\{0,1\}$ and $x\in\gX$, and satisfies $\|\hat a\|_\infty\le1/c_o$; fold superscripts are suppressed when immaterial. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: For the DR-learner used in the minimax upper bound, $L=1$ and $\hat a(d,x)=d/\bar m(x)-(1-d)/(1-\bar m(x))$. $Y_{\min}$ is the lower endpoint of the known interval $[Y_{\min},Y_{\max}]$ containing $Y$ almost surely. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: The application of the DR-learner upper bound uses $Y_{\min}=0$. $Y_{\max}$ is the upper endpoint of the known interval $[Y_{\min},Y_{\max}]$ containing $Y$ almost surely. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: The application of the DR-learner upper bound uses $Y_{\max}=1$. $\hat g_c(a,x):=\min\{\max(\hat g(a,x),Y_{\min}),Y_{\max}\}$ for $a\in\{0,1\}$ and $x\in\gX$, where the right-hand $\hat g$ denotes the prediction before clipping; subsequently $\hat g$ denotes this clipped function. $M_Y:=Y_{\max}-Y_{\min}$ is the length of the known interval containing $Y$ almost surely. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: The application of the DR-learner upper bound uses $[Y_{\min},Y_{\max}]=[0,1]$, hence $M_Y=1$. $I$ denotes a deterministic linear operator whose domain, codomain and action are specified by its local use. In Proposition~\ref{prop:lr-blp-upper}: $I=I_{d_\eta}$ is the identity matrix on $\R^{d_\eta}$. In Proposition~\ref{prop:sobolev-cube}, a result cited in the proof of Proposition~\ref{prop:sobolev-cube}: $I:H\to L_2(P_X)$ is the canonical embedding, sending $f$ to its $P_X$-equivalence class, with $T_K=II^*$.
+
+
+\begin{assumption}[Nuisance error radii]
+\label{asmp:nuisance-error}
+Fix $r\in[1,\infty]$. There is an event $\mathcal E_{\rm nuis}$ of probability
+at least $1-\delta_{\rm nuis}$ on which the nuisance estimates satisfy
+\begin{equation}\label{eq:lr-nuisance-event}
+ \max_{k\le L}\max_{a\in\{0,1\}}\|\hat g^{(-k)}(a,\cdot)-g_0(a,\cdot)\|_{P_X,r}
+       \le\varepsilon_g,
+ \qquad
+ \max_{k\le L}\|\hat m^{(-k)}-m_0\|_{P_X,r}\le\varepsilon_m .
+\end{equation}
+The error radii $\varepsilon_g,\varepsilon_m\ge0$ are nonrandom.
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $\delta_{\rm nuis}$ is a nonrandom failure-probability bound satisfying $\Pbb(\mathcal E_{\rm nuis})\ge1-\delta_{\rm nuis}$, with the convention $\delta_{\rm nuis}=0$ when $L=1$ and the supplied nuisance functions satisfy the required inequalities. $\delta\in(0,1)$ is the chosen failure-probability parameter for the concentration bound being applied. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-blp-minimax}: The upper-bound proof applies the corresponding learner bound with $\delta=\gamma$.
+
+
+When $L=1$ the nuisance functions are deterministic,
+so~\eqref{eq:lr-nuisance-event} either holds or fails with certainty. In this
+case we take $\delta_{\rm nuis}=0$.
+
+The conditional bias of the pseudo-outcome is a product of the propensity
+error and a weighted sum of the outcome errors, as the following lemma shows.
+
+\begin{lemma}[Mixed bias]\label{lem:mixed-bias}
+Hold a nuisance pair $(\hat g,\hat m)$ fixed, and put
+$\nu_g=\hat g-g_0$ and $\nu_a=\hat a-a_0$. Then
+\begin{equation}\label{eq:exact-bias}
+\begin{aligned}
+ b(X)&:=\E[Y_{\rm DR}(Z;\hat g,\hat a)\mid X]-\theta_0(X)
+ =-\E[\nu_a(D,X)\nu_g(D,X)\mid X]\\
+ &=\{\hat m(X)-m_0(X)\}\Bigl\{\frac{\nu_g(1,X)}{\hat m(X)}
+     +\frac{\nu_g(0,X)}{1-\hat m(X)}\Bigr\}.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\noindent\textit{Remark.} For each fixed $(\hat g,\hat m)$, all equalities in \eqref{eq:exact-bias} hold $P_X$-almost surely.
+
+
+\begin{proof}
+Write $\hat g=g_0+\nu_g$ and $\hat a=a_0+\nu_a$. Since
+$\E[Y-g_0(D,X)\mid D,X]=0$, the conditional mean of the pseudo-outcome is
+$\theta_0+\nu_g(1,X)-\nu_g(0,X)-\E[a_0\nu_g\mid X]-\E[\nu_a\nu_g\mid X]$, and
+$\E[a_0\nu_g\mid X]=\nu_g(1,X)-\nu_g(0,X)$ because $\E[D\mid X]=m_0(X)$. This
+gives the first equality. For the second,
+$\nu_a(1,X)=(m_0-\hat m)/(\hat m m_0)$ and
+$\nu_a(0,X)=(m_0-\hat m)/\{(1-\hat m)(1-m_0)\}$, and averaging over $D$ given $X$
+gives the displayed product.
+\end{proof}
+
+\begin{remark}[Neyman orthogonality]
+The population squared loss of the
+pseudo-outcome has a vanishing first-order derivative in the nuisance
+direction at $(g_0,a_0)$, and its second-order term is the mixed bias, which
+contains no squared error of a single nuisance
+\citep{chernozhukov2018double,rotnitzky2021characterization,foster2023orthogonal}.
+\end{remark}
+
+\subsection{The structure-agnostic minimax framework}
+
+We now define the minimax risk by which we evaluate estimators. We follow the
+structure-agnostic framework of \citet{balakrishnan2023fundamental} and
+\citet{jin2024structure}, in which the nuisance functions are constrained only
+through the accuracy of their estimates. Concretely, the learner is supplied
+with deterministic nuisance predictions $(\bar g,\bar m)$, which we call the
+reference pair, together with their error radii
+$(\varepsilon_g,\varepsilon_m)$ in a fixed $L_r(P_X)$ norm, $r\in[2,\infty]$.
+For simplicity, in the structure-agnostic setting we consider uniform
+covariates, $P_X=\operatorname{Uniform}([0,1]^d)$, and binary outcomes.
+The DR-learner upper bounds of Sections~\ref{sec:rkhs} and~\ref{sec:linear}
+are more general:
+they hold for general bounded outcomes and, for linear classes, for general
+covariate distributions $P_X$.
+
+\noindent\textit{Remark (notation).} $\bar g$ is the supplied reference outcome-regression function, with $2c\le\bar g(a,\cdot)\le1-2c$ $P_X$-almost surely for $a\in\{0,1\}$ under the reference-margin assumption. In Proposition~\ref{prop:rkhs-sampling-lb}: The reference outcome difference $\bar\theta=\bar g(1,\cdot)-\bar g(0,\cdot)$ satisfies $\|\bar\theta\|_H\le R-\rho_H$ for a fixed $\rho_H\in(0,R]$. $\bar m$ is the supplied reference propensity function, with $2c\le\bar m\le1-2c$ $P_X$-almost surely under the reference-margin assumption.
+
+
+Fix $c\in(0,1/4)$. For a reference pair $(\bar g,\bar m)$ and error radii
+$\varepsilon_g,\varepsilon_m\ge0$, define the local class
+\begin{equation}\label{local-set-2}
+\begin{split}
+ \gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m)=\bigl\{(m,g):\;&
+ P_X=\operatorname{Uniform}([0,1]^d),\quad
+ D\mid X\sim\operatorname{Bernoulli}(m(X)),\\
+ &Y\mid D=a,X\sim\operatorname{Bernoulli}(g(a,X)),\\
+ &\max_{a\in\{0,1\}}\|g(a,\cdot)-\bar g(a,\cdot)\|_r\le\varepsilon_g,
+ \quad\|m-\bar m\|_r\le\varepsilon_m,\\
+ &c\le m,g(0,\cdot),g(1,\cdot)\le1-c\quad P_X\text{-a.s.}\bigr\}.
+\end{split}
+\end{equation}
+The joint density with respect to the product of $P_X$ and counting
+measure on $\{0,1\}\times\{0,1\}$ is
+$p_{m,g}(x,a,y)=m(x)^a(1-m(x))^{1-a}g(a,x)^y(1-g(a,x))^{1-y}$.
+Each $(m,g)\in\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m)$ induces a
+valid potential-outcomes law satisfying
+Assumptions~\ref{asmp:unconfoundedness} and~\ref{asmp:constant-overlap}, the
+latter with overlap constant $c_o=c$,
+by drawing $Y(a)\mid X\sim\operatorname{Bernoulli}(g(a,X))$ independently of $D$
+given $X$.
+
+\noindent\textit{Remark (notation).} $p_{m,g}(x,a,y)=m(x)^a(1-m(x))^{1-a}g(a,x)^y(1-g(a,x))^{1-y}$, for $(x,a,y)\in[0,1]^d\times\{0,1\}\times\{0,1\}$, is the density of $P_{m,g}$ with respect to the product of $P_X$ and counting measure on $\{0,1\}\times\{0,1\}$. $\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m)$ is the local class defined by the supplied reference pair and radii, with all nuisance-error norms taken in $L_r(P_X)$ and the range constraints imposed $P_X$-almost surely. In Corollary~\ref{cor:l4-weakest}: At $(\bar g,\bar m)=(\bar g_\circ,\bar m_\circ)$ the same definition is used for $r\in[1,4)$, including $1\le r<2$. $s$ is local deterministic notation whose smoothness, norm-exponent, amplitude, threshold, and integration-variable uses are distinct. In Theorem~\ref{thm:lr-rkhs-upper}, Proposition~\ref{prop:lr-blp-upper}, Lemma~\ref{lem:master}: In the fold nuisance inequalities, $s\in[1,r]$ is a norm exponent, with $2^{1/\infty}:=1$; the RKHS upper-bound proof applies these inequalities at $s=\bar r$. In Proposition~\ref{prop:sobolev-as-propTI}, Proposition~\ref{prop:sobolev-cube}, Proposition~\ref{prop:periodic-sobolev}, Proposition~\ref{prop:tiled-packet}, a result cited in the proof of Proposition~\ref{prop:sobolev-cube}: In the Sobolev notation, $s>d/2$ is the fixed smoothness parameter, with $p=d/(2s)$ where that relation is used; in the periodic case of the disjoint-localization construction, $\alpha=s$. In Lemma~\ref{lem:confidence-two-point}: In the proof, $x=4\gamma(1-\gamma)$ and $s=\min\{\varepsilon_g/B_\infty,\tfrac12\sqrt{\log(1/x)/n}\}$ is the nonnegative amplitude of $f=sh_0$, so that $\|f\|_2=s$. In Lemma~\ref{lem:generic-product-lower}: In the implication $P(W\ge s)>\gamma\Rightarrow\gQ_{P,1-\gamma}(W)\ge s$, $s$ is a real threshold. In Proposition~\ref{prop:gauss-flat-family}: In equation~\eqref{eq:fejer-integrals}, $s\in\R$ is a dummy integration variable.
+
+
+\begin{assumption}[Reference margin]\label{asmp:estimator-bounded}
+The reference functions satisfy
+$2c\le\bar m,\bar g(0,\cdot),\bar g(1,\cdot)\le1-2c$ almost surely.
+\end{assumption}
+
+We let $\mathcal C$ be any family of reference pairs satisfying
+Assumption~\ref{asmp:estimator-bounded} that contains the constant pair
+$\bar m_\circ\equiv\tfrac12$,
+$\bar g_\circ(0,\cdot)=\bar g_\circ(1,\cdot)\equiv\tfrac12$. We write
+$\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m)$ for the local class of this
+constant pair.
+
+\noindent\textit{Remark (notation).} $\mathcal C$ is a supplied family of reference pairs $(\bar g,\bar m)$ satisfying $2c\le\bar m,\bar g(0,\cdot),\bar g(1,\cdot)\le1-2c$ $P_X$-almost surely and containing $(\bar g_\circ,\bar m_\circ)$ with $\bar m_\circ\equiv\tfrac12$ and $\bar g_\circ(0,\cdot)=\bar g_\circ(1,\cdot)\equiv\tfrac12$. $\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m)=\gF^{(r)}_{\bar g_\circ,\bar m_\circ}(\varepsilon_g,\varepsilon_m)$, equivalently written $\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)$, is the local nuisance class centered at the constant reference pair. In Corollary~\ref{cor:l4-weakest}: $r\in[1,4)$; for $1\le r<2$, the class is defined by the same constraints in equation~\eqref{local-set-2}, using this $L_r(P_X)$ norm.
+
+
+Let $\gQ_{P,u}(W)=\inf\{t:P(W\le t)\ge u\}$.
+For a fixed reference pair and its local class, define
+\begin{equation}\label{ATE-minimax-risk}
+ \mathfrak M_{n,\gamma}(\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m))
+ =\inf_{\hat\theta}\sup_{(m,g)\in\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m)}
+ \gQ_{P_{m,g}^{\otimes n},1-\gamma}
+ \!\left(\dist_\gH(\hat\theta,\theta_0)\right).
+\end{equation}
+Here $\hat\theta=\hat\theta(Z_1,\ldots,Z_n;\bar g,\bar m)$ may use the
+reference pair, as well as the known design, class, and error radii.
+The global structure-agnostic minimax risk evaluates a single procedure
+uniformly over $(\bar g,\bar m)\in\mathcal C$:
+\begin{equation}\label{eq:sa-global-risk}
+\begin{aligned}
+ \mathfrak M^{{\rm sa},(r)}_{n,\gamma}(\varepsilon_g,\varepsilon_m)
+ &:=\inf_{\hat\theta}\sup_{(\bar g,\bar m)\in\mathcal C}
+ \sup_{(m,g)\in\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m)}
+ \gQ_{P_{m,g}^{\otimes n},1-\gamma}\\
+ &\hspace{3em}\left(\dist_\gH\bigl(\hat\theta(Z_1,\ldots,Z_n;\bar g,\bar m),
+                           \theta_0\bigr)\right).
+\end{aligned}
+\end{equation}
+
+\noindent\textit{Remark (notation).} $u$ is locally bound notation whose domain is specified by the quantile, function constraint, integral, or directional supremum in which it occurs. In Theorem~\ref{thm:lr-rkhs-upper}: In the proof's H\"older inequalities, $u$ is a generic scalar function on the nuisance-error domain, instantiated by either nuisance-error factor; it is not a probability level. In Lemma~\ref{lem:critical-radii}: In the Gaussian spectral-tail calculation, $u$ is a real integration variable introduced by $y=u^d$, with $u\in[J^{1/d},\infty)$. In Lemma~\ref{lemma:nuisance-radius-1}, Lemma~\ref{prop:lambda-avg-1}, Lemma~\ref{lemma:ate-case1-hellinger-bound}, Lemma~\ref{lem:generic-product-lower}, Proposition~\ref{prop:lr-blp-nuisance-lb}: In the symmetric nuisance construction, $u:[0,1]^d\to\mathbb R$ is bounded and measurable, with $\|u\|_r\le\varepsilon_m/2$ and $\|u\|_\infty\le c/4$; in the pointwise sign-average calculation, $u$ abbreviates $u(x)$. In Theorem~\ref{thm:lr-rkhs-lower}: The proof constructs $u=(\varepsilon_m/2)|h|^{1/2}/\||h|^{1/2}\|_r$ from a bounded nonzero function $h$, and chooses $h$ so that $\|u\|_\infty\le c/4$. In Theorem~\ref{thm:lr-blp-minimax}, Proposition~\ref{prop:lr-blp-upper}, Proposition~\ref{prop:lr-blp-comparison}, Corollary~\ref{cor:lr-blp-product}: In $\mathfrak P_{\eta,r}(\varepsilon_m,\varepsilon_g;M_m,M_g)$, $u$ is a bounded measurable scalar function with $\|u\|_r\le\varepsilon_m$ and $\|u\|_\infty\le M_m$, with these bounds replaced by the displayed arguments whenever the functional is evaluated at other arguments. In Theorem~\ref{thm:lr-blp-minimax}, Proposition~\ref{prop:lr-blp-upper}, Proposition~\ref{prop:lr-blp-sampling-lb}, Corollary~\ref{cor:lr-blp-product}: In the directional feature bounds, including Assumption~\ref{asmp:eta-tails} and the definition of $K_4$, $u\in\mathbb R^{d_\eta}$ is a unit vector. In Corollary~\ref{cor:lr-blp-product}: The lower-bound proof additionally chooses the scalar function $u=(\varepsilon_m/2)|\psi|^{1/2}/\|\psi\|_{r/2}^{1/2}$, where $\psi=(e_1^\top Z_\eta)\mathbf1\{|e_1^\top Z_\eta|\le M\}$. In Lemma~\ref{cor:vector-bernstein-iid}: $u\in\mathbb R^k$ is a unit direction; the proof first fixes it and then ranges over a finite net of the unit sphere. In a result cited in the proof of Proposition~\ref{prop:lr-blp-upper}: In Assumption~\ref{asmp:eta-tails}, $u\in\R^{d_\eta}$ ranges over deterministic unit directions in the supremum $\sup_{\|u\|_2=1}\|\langle u,Z_\eta\rangle\|_{\psi_2}$. In a result cited in the proof of Lemma~\ref{cor:vector-bernstein-iid}: $u\in\R^k$ is a fixed deterministic unit direction in the scalar variables $u^\top W_i$. $\gamma\in(0,1/2)$ is a deterministic failure-probability parameter, corresponding to quantile level $1-\gamma$ when a minimax quantile is used. In Proposition~\ref{prop:rkhs-confidence-lb}, Lemma~\ref{lem:confidence-two-point}: $0<\gamma\le1/16$, and the lower-bound constants are independent of $\gamma$. In Theorem~\ref{thm:lr-rkhs-matching-lower}: $\gamma$ ranges over $(0,\gamma_1]$ with $\gamma_1$ fixed; $c_1,\varepsilon_0,n_0$ are chosen uniformly over that range. $\mathfrak M_{n,\gamma}$ is the deterministic local minimax quantile functional for a supplied reference pair, with the quantile evaluated under $P_{m,g}^{\otimes n}$ and the estimator allowed to depend on that reference pair, the known design, class, and error radii. In Theorem~\ref{thm:lr-rkhs-matching-lower}: In the proof, the notation $\mathfrak M_{n,\gamma}$ without an argument denotes $\mathfrak M_{n,\gamma}(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m))$. $\mathfrak M^{{\rm sa},(r)}_{n,\gamma}(\varepsilon_g,\varepsilon_m)$ is a deterministic minimax quantile risk whose infimum is over a single procedure allowed to use the supplied reference pair, known design, target class, and error radii, uniformly over all reference pairs in $\mathcal C$.
+
+
+The reference pair also gives a simple estimator that does not use the data.
+Let $\theta_{\rm ref}:=\Pi_\gH\{\bar g(1,\cdot)-\bar g(0,\cdot)\}$ be the
+projection of its outcome difference. By nonexpansiveness of $\Pi_\gH$ and
+$\|\cdot\|_2\le\|\cdot\|_r$,
+\begin{equation}\label{eq:reference-upper}
+ \dist_\gH(\theta_{\rm ref},\theta_0)
+ \le2\max_{a\in\{0,1\}}\|g(a,\cdot)-\bar g(a,\cdot)\|_2\le2\varepsilon_g .
+\end{equation}
+This estimator matters when $\varepsilon_g$ is small. If $\varepsilon_g$ is
+below the error bound of the DR-learner, then by~\eqref{eq:reference-upper}
+returning $\theta_{\rm ref}$ gives a guarantee that is at least as good, up to
+a constant factor. For this reason, the minimax procedures of
+Sections~\ref{sec:rkhs} and~\ref{sec:linear} choose between
+$\theta_{\rm ref}$ and the
+DR-learner by comparing $\varepsilon_g$ with the error bound of the
+DR-learner.
+
+\noindent\textit{Remark (notation).} $\theta_{\rm ref}=\Pi_\gH\{\bar g(1,\cdot)-\bar g(0,\cdot)\}$ is a deterministic element of $\gH$ for the supplied reference pair and does not use the observations.
+

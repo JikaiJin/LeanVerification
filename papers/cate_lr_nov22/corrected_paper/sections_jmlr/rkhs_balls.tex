@@ -1,0 +1,373 @@
+\section{Minimax rates for RKHS balls}\label{sec:rkhs}
+
+In this section, we present our main results for the first family of target
+classes, which consists of balls in an RKHS. These results are the minimax
+rates under $L_r$ nuisance control for every $r\in[2,\infty]$. We first recall
+the spectral notation and introduce the quantities that appear in the rates.
+We then describe the two kinds of RKHS balls that we consider, together with
+the conditions on the kernel under which our rates hold. Lastly, we state the
+minimax theorem, and then the upper and lower bounds from which it follows.
+The upper bounds are proved in Section~\ref{sec:upper-bound}, and the lower
+bounds and the minimax theorem in Appendix~\ref{sec:proofs}.
+
+Let $H$ be a separable RKHS on $[0,1]^d$ with continuous kernel $K$ that is
+not identically zero. Since
+$K$ is continuous on the compact cube, $\kappa:=\sup_x\sqrt{K(x,x)}$ is
+finite. We take
+\begin{equation}\label{eq:def-constained-rkhs}
+ \gH=H_R:=\{f\in H:\|f\|_H\le R\},\qquad R>0,
+\end{equation}
+so that $\sup_{f\in H_R}\|f\|_\infty\le\kappa R$. Let $(\lambda_j,\phi_j)$
+denote the positive eigenvalues, in nonincreasing order, and the corresponding
+$L_2(P_X)$-orthonormal eigenfunctions of the integral operator
+$T_Kf=\int K(\cdot,x')f(x')\,\mathrm dP_X(x')$. By Mercer's theorem, every $f\in H$ has the
+expansion $f=\sum_j\beta_j\phi_j$, with $\|f\|_2^2=\sum_j\beta_j^2$ and
+$\|f\|_H^2=\sum_j\beta_j^2/\lambda_j$.
+
+\noindent\textit{Remark (notation).} The notation $H$ denotes the locally specified RKHS except when explicitly assigned $H=\operatorname{Ham}(\hat\omega,\omega)$, in which case it denotes that integer count. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-rkhs-upper}, Theorem~\ref{thm:lr-rkhs-lower}, Proposition~\ref{prop:rkhs-sampling-lb}, Proposition~\ref{prop:rkhs-confidence-lb}, Theorem~\ref{thm:lr-rkhs-matching-lower}, Corollary~\ref{cor:l2-nuisance-lb}, Corollary~\ref{cor:matching-rates-rkhs}, Corollary~\ref{cor:l4-rates}, Corollary~\ref{cor:l4-weakest}, Lemma~\ref{lem:sampling-families}: In the Gaussian case, $H$ is the RKHS of $K_\sigma$ restricted to $[0,1]^d$; otherwise it is the RKHS specified by the polynomial-spectrum setup. In Lemma~\ref{lem:ti-rkhs-norm}: $H(K)$ denotes the RKHS of the whole-space kernel on $\R^d$. In Proposition~\ref{prop:TI-packet}, Proposition~\ref{prop:sobolev-as-propTI}: $H(K)$ is the RKHS on $\R^d$, and $H_\Omega$ is the restricted RKHS on $\Omega$, with $\|f\|_{H_\Omega}=\inf\{\|F\|_{H(K)}:F|_\Omega=f\}$. In Proposition~\ref{prop:sobolev-cube}: $H=H_\Omega$ for $\Omega=(0,1)^d$, identified with its continuous representatives on the cube. In Proposition~\ref{prop:tiled-packet}: In case (i), $H=H_\Omega$ is the restricted translation-invariant RKHS; in case (ii), $H$ is the periodic Sobolev space with smoothness $s=\alpha$. In Proposition~\ref{prop:gauss-spectrum}: The function space is $H_\sigma$, the RKHS of the Gaussian kernel restricted to the cube. In Lemma~\ref{lem:hypercube-prob}: In the proof, $H=\operatorname{Ham}(\hat\omega,\omega)\in\{0,\ldots,J\}$ is the number of coordinates where the selected vertex differs from the target vertex; it is not a function space. $K$ is the continuous real-valued reproducing kernel on the domain specified in its local setup. In Proposition~\ref{prop:rkhs-confidence-lb}, Lemma~\ref{lem:crit-spectral}, Lemma~\ref{lem:localized-rkhs-packing}, Lemma~\ref{lem:bounded-eigen-interp}, Lemma~\ref{lem:measurability}, a result cited in the proof of Proposition~\ref{prop:sobolev-cube}: $K$ is the continuous, not identically zero kernel on $[0,1]^d$ from the RKHS setup. In Lemma~\ref{lem:ti-rkhs-norm}, Proposition~\ref{prop:TI-packet}, Proposition~\ref{prop:sobolev-as-propTI}: $K:\R^d\times\R^d\to\R$ satisfies $K(x,y)=\Phi(x-y)$; $H(K)$ is its whole-space RKHS, whereas $H_\Omega$ is the RKHS of its restriction to $\Omega\times\Omega$. In Proposition~\ref{prop:tiled-packet}: In case (i), $K$ is the whole-space translation-invariant kernel, and $H=H_\Omega$ uses its restriction to $\Omega\times\Omega$. In Proposition~\ref{prop:gauss-spectrum}: The notation $T_K$ denotes the integral operator of $K_\sigma(x,y)=\exp\{-\|x-y\|^2/(2\sigma^2)\}$ restricted to the cube. $\kappa=\sup_{x\in[0,1]^d}\sqrt{K(x,x)}$ is a fixed finite positive constant determined by the continuous, nonzero kernel $K$ on the cube. $\phi_j$ is an $L_2(P_X)$-orthonormal eigenfunction of $T_Kf=\int K(\cdot,x')f(x')\,\mathrm dP_X(x')$, paired with the positive eigenvalue $\lambda_j$ in nonincreasing eigenvalue order; the index runs over the positive Mercer spectrum. In Lemma~\ref{lem:bounded-eigen-interp}: The additional hypothesis is $B_\phi:=\sup_j\|\phi_j\|_\infty<\infty$.
+
+
+We next introduce the quantities that appear in the rates. For $r\ge2$ put
+\[
+ \bar r:=\min\{r,4\},\qquad \alpha_r:=\frac4{\bar r}-1,\qquad
+ q:=\varepsilon_g\varepsilon_m,
+\]
+and let $\varepsilon_-:=\min\{\varepsilon_g,\varepsilon_m\}$ and
+$\varepsilon_+:=\max\{\varepsilon_g,\varepsilon_m\}$.
+The index $\alpha_r$ measures how far the norm is from $L_4$: it decreases
+from one at $r=2$ to zero for $r\ge4$.
+
+\noindent\textit{Remark (notation).} For $r\in[2,\infty]$, $\bar r=\min\{r,4\}\in[2,4]$, including $\bar r=4$ at $r=\infty$.
+
+
+We consider two kinds of RKHS balls. In the first, the eigenvalues
+$\lambda_j$ decay polynomially. The second uses the Gaussian kernel.
+
+\subsection{RKHS balls with polynomial spectrum}\label{subsec:rkhs-poly}
+
+In the polynomial-spectrum case we assume the following.
+
+\begin{assumption}[Polynomial spectral upper bound]\label{asmp:capacity-cond}
+For some $p\in(0,1)$ and $C_\lambda<\infty$,
+$\lambda_j\le C_\lambda j^{-1/p}$ for all $j\ge1$.
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $j$ is a locally bound nonnegative integer, with its starting value and upper bound supplied by the indexed object, sum, or explicit assignment. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-rkhs-upper}, Proposition~\ref{prop:rkhs-sampling-lb}, Theorem~\ref{thm:lr-rkhs-matching-lower}, Corollary~\ref{cor:matching-rates-rkhs}, Corollary~\ref{cor:l4-rates}, Lemma~\ref{lem:critical-radii}, Lemma~\ref{lem:sampling-families}, Lemma~\ref{lem:bounded-eigen-interp}, Lemma~\ref{lem:lattice-count}, Proposition~\ref{prop:sobolev-cube}, Proposition~\ref{prop:periodic-sobolev}: As a spectral or lattice enumeration index, $j\ge1$; any truncation to finitely many terms retains the bound stated in that sum. In Proposition~\ref{prop:tiled-packet}: In the Sobolev-norm proof, $j\ge0$ is first an integer exponent; when $\alpha$ is noninteger, it is chosen as $j=\lfloor\alpha\rfloor$. In Lemma~\ref{lem:gauss-feature-tail}: In $0\le\alpha_j\le m$, $j\in\{1,\ldots,d\}$ indexes a coordinate. In Proposition~\ref{prop:gauss-spectrum}: In $\lambda_j$, $j\ge1$ is the ordered spectral index; in the one-dimensional Hilbert matrix $(H_m)_{ij}=1/(i+j+1)$, $0\le j<m$ is a matrix index. In Lemma~\ref{lem:weighted-poly}: The one-dimensional polynomial degree satisfies $0\le j\le m$ in the finite Legendre sums. In Lemma~\ref{lem:fejer-kernel}, Proposition~\ref{prop:gauss-flat-family}: The Chebyshev and cosine degree satisfies $0\le j\le2m-2$ in the finite expansions; the separate sum over distances in the supremum-norm proof uses $j\ge1$. In Lemma~\ref{cor:vector-bernstein-iid}: In the moment bound $\E|V|^j\le2j!A^j$, $j\ge1$ is the integer moment order. In Lemma~\ref{lem:hypercube-prob}: $j\in\{1,\ldots,J\}$ indexes a hypercube coordinate. $C_\lambda$ is a finite positive spectral bound constant, independent of $j$ and $n$, such that $\lambda_j\le C_\lambda j^{-1/p}$ for every $j\ge1$.
+
+
+\begin{assumption}[Two-sided polynomial spectrum]\label{asmp:capacity-two-sided}
+There are $0<c_\lambda\le C_\lambda<\infty$ and $p\in(0,1)$ such that
+$c_\lambda j^{-1/p}\le\lambda_j\le C_\lambda j^{-1/p}$ for every $j\ge1$.
+\end{assumption}
+
+\begin{assumption}[$L_\infty$--$L_2$ interpolation]\label{asmp:l-infty}
+For the exponent $p$ of Assumption~\ref{asmp:capacity-cond} there is
+$C_\infty<\infty$ such that
+$\|f\|_\infty\le C_\infty\|f\|_H^{p}\|f\|_2^{1-p}$ for every $f\in H$.
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $C_\infty$ is a finite positive constant, uniform over $f\in H$, such that $\|f\|_\infty\le C_\infty\|f\|_H^p\|f\|_2^{1-p}$ for every $f\in H$, with the same $p$ as in the polynomial spectral upper bound. In Lemma~\ref{lem:bounded-eigen-interp}: $C_\infty$ can be chosen to depend only on $B_\phi,C_\lambda,p$.
+
+
+Assumptions~\ref{asmp:capacity-cond}--\ref{asmp:l-infty} are standard
+conditions in the theory of kernel regression.
+Assumption~\ref{asmp:capacity-cond} is the usual bound on the decay of the
+eigenvalues
+\citep{caponnetto2007optimal,steinwart2009optimal,mendelson2010regularization,fischer2020sobolev}.
+Assumption~\ref{asmp:capacity-two-sided} strengthens it to a two-sided bound,
+which \citet{fischer2020sobolev} also assume in order to prove lower bounds.
+Assumption~\ref{asmp:l-infty} is the interpolation inequality that
+\citet{steinwart2009optimal} assume in addition to the eigenvalue decay, with
+their exponent taken equal to $p$. Two results clarify what it requires.
+First, it follows from Assumption~\ref{asmp:capacity-cond} when the
+eigenfunctions $\phi_j$ are uniformly bounded
+\citep[Lemma~5.1]{mendelson2010regularization}. Second, it is equivalent to a
+continuous embedding of the real interpolation space $[L_2(P_X),H]_{p,1}$ into
+the bounded functions \citep{steinwart2009optimal}. This embedding is slightly
+weaker than the embedding condition of \citet{fischer2020sobolev}, which in
+turn implies eigenvalue decay of the same order.
+
+These assumptions hold in the following common cases. The main example is a
+Sobolev space of smoothness $s>d/2$ on a bounded domain, when $P_X$ has a
+density bounded above and below. For domains with smooth boundary,
+\citet{fischer2020sobolev} show that the eigenvalues satisfy the two-sided
+bound of Assumption~\ref{asmp:capacity-two-sided} with $p=d/(2s)$. For integer
+$s$ on a Euclidean ball, \citet{steinwart2009optimal} show that the
+interpolation inequality of Assumption~\ref{asmp:l-infty} holds with the same
+$p$. A second example is a periodic kernel $K(x,y)=k(x-y)$ under the uniform
+distribution. Its eigenfunctions are trigonometric and hence uniformly bounded
+\citep{mendelson2010regularization}, so Assumption~\ref{asmp:l-infty} follows
+from Assumption~\ref{asmp:capacity-cond} by the first result above.
+
+The lower bounds use two further mild conditions on localized functions in
+the unit ball of $H$ (Assumptions~\ref{asmp:localized-packet}
+and~\ref{asmp:tiled-packet} in Appendix~\ref{app:poly-rkhs}), both of which
+hold for Sobolev and Mat\'ern spaces on the cube and for periodic Sobolev
+spaces.
+
+For a fixed ball radius $R>0$, the sampling and nuisance terms in the
+polynomial-spectrum case are
+\begin{equation}\label{eq:general-poly-nuisance}
+ S_{\rm poly}=R^{p/(1+p)}n^{-1/(2(1+p))},\qquad
+ N_{{\rm poly},r}
+ =\min\Bigl\{\varepsilon_-\varepsilon_+^{\bar r/2-1},\,
+ R^{p\alpha_r/(1+p\alpha_r)}q^{1/(1+p\alpha_r)}\Bigr\}.
+\end{equation}
+When $q=0$ we set $N_{{\rm poly},r}=0$. The first entry of the minimum
+combines the $L_r$ error radii with the sup-norm bounds on the nuisances. The
+second reflects how large $\|f\|_{\bar r/(\bar r-2)}$ can be relative to
+$\|f\|_2$ for $f$ in the RKHS ball. When $r\ge4$, both entries reduce to $q$.
+
+\noindent\textit{Remark (notation).} $S_{\rm poly}=R^{p/(1+p)}n^{-1/(2(1+p))}$ is deterministic, with $R>0$ and $p\in(0,1)$ fixed as the positive integer $n$ varies. For $r\in[2,\infty]$ and fixed $R>0$, $N_{{\rm poly},r}=\min\{\varepsilon_-\varepsilon_+^{\bar r/2-1},R^{p\alpha_r/(1+p\alpha_r)}q^{1/(1+p\alpha_r)}\}$ when $q>0$, and $N_{{\rm poly},r}=0$ when $q=0$.
+
+
+\subsection{Gaussian RKHS balls}\label{subsec:rkhs-gauss}
+
+The second kind of RKHS ball uses the Gaussian kernel
+$K_\sigma(x,y)=\exp\{-\|x-y\|^2/(2\sigma^2)\}$, restricted to the cube. The
+Gaussian case needs no assumptions, because we verify the required properties
+directly in Appendix~\ref{app:gauss-rkhs}. The logarithmic scale of the
+Gaussian kernel is
+\begin{equation}\label{eq:gauss-scale}
+ \ell(t)=1+\frac{\log(e+t)}{\log(e+\log(e+t))},\qquad t\ge0 .
+\end{equation}
+It is nondecreasing and satisfies $\ell(bz)\asymp\ell(z)$ for each fixed $b>0$
+(Lemma~\ref{lem:ell-properties}). For a fixed ball radius $R>0$,
+the sampling and nuisance terms in the Gaussian case are
+\begin{equation}\label{eq:general-gauss-nuisance}
+ S_{\rm gau}=n^{-1/2}\ell(nR^2)^{d/2},\qquad
+ N_{{\rm gau},r}
+ =\min\Bigl\{\varepsilon_-\varepsilon_+^{\bar r/2-1},\,
+ q\,\ell(R/q)^{d\alpha_r}\Bigr\}.
+\end{equation}
+When $q=0$ we set $N_{{\rm gau},r}=0$. The two entries of the minimum have the
+same roles as in the polynomial-spectrum case, and both reduce to $q$ when
+$r\ge4$.
+
+\noindent\textit{Remark (notation).} $\sigma>0$ is the bandwidth in $K_\sigma(x,y)=\exp\{-\|x-y\|^2/(2\sigma^2)\}$ and is held fixed as the sample size, polynomial degree, and spectral index vary. $S_{\rm gau}=n^{-1/2}\ell(nR^2)^{d/2}$ is deterministic, with $R>0$ and dimension $d$ fixed as the positive integer $n$ varies. For $r\in[2,\infty]$ and fixed $R>0$, $N_{{\rm gau},r}=\min\{\varepsilon_-\varepsilon_+^{\bar r/2-1},q\ell(R/q)^{d\alpha_r}\}$ when $q>0$, and $N_{{\rm gau},r}=0$ when $q=0$.
+
+
+\subsection{Main results}\label{subsec:rkhs-results}
+
+\begin{theorem}[Minimax rates under $L_r$ nuisance control]\label{thm:lr-minimax}
+Fix $r\in[2,\infty]$, $R>0$, $\gamma\in(0,1/2)$, $c\in(0,1/4)$ and the
+kernel parameters, take $\gH=H_R$, and let $\mathcal C$ be a family of
+reference pairs as in Section~\ref{sec:setup}. Consider one of the following
+cases.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Polynomial-spectrum case. Assumptions~\ref{asmp:capacity-cond}
+and~\ref{asmp:l-infty} hold, together with either
+Assumption~\ref{asmp:tiled-packet}, or $r=2$ and
+Assumptions~\ref{asmp:localized-packet}
+and~\ref{asmp:capacity-two-sided}, all with the same $p$. Put
+$S_n=S_{\rm poly}$ and $N_r=N_{{\rm poly},r}$.
+\item Gaussian case. $H$ is the RKHS of $K_\sigma$ on $[0,1]^d$. Put
+$S_n=S_{\rm gau}$ and $N_r=N_{{\rm gau},r}$.
+\end{enumerate}
+For all sufficiently large $n$ and all sufficiently small
+$\varepsilon_g,\varepsilon_m\ge0$,
+\begin{equation}\label{eq:lr-minimax}
+ \mathfrak M^{{\rm sa},(r)}_{n,\gamma}(\varepsilon_g,\varepsilon_m)
+ \asymp\min\{\varepsilon_g,\,S_n+N_r\}.
+\end{equation}
+The upper bound is attained by the procedure that returns $\theta_{\rm ref}$
+when $\varepsilon_g\le S_n+N_r$ and otherwise runs the
+DR-learner~\eqref{eq:general-dr} with the reference pair as its nuisances
+($L=1$). The DR-learner alone attains~\eqref{eq:lr-minimax} whenever
+$\varepsilon_g\ge c_0S_n$ for a fixed $c_0>0$. The constants depend on the
+fixed kernel, $R,r,c,\gamma,c_0$ and the constants in the assumptions.
+\end{theorem}
+
+\noindent\textit{Remark (notation).} $S_n$ is the deterministic sampling term, equal to $S_{\rm poly}$ in the polynomial-spectrum case and $S_{\rm gau}$ in the Gaussian case, with $R>0$ and the kernel parameters fixed as $n$ varies. For $r\in[2,\infty]$, $N_r=N_{{\rm poly},r}$ in the polynomial-spectrum case and $N_r=N_{{\rm gau},r}$ in the Gaussian case. In Corollary~\ref{cor:l4-weakest}: $N_r$ is used for $2\le r<4$; for $1\le r<2$, the argument uses the lower bound at index $2$, without defining $N_r$ below $2$. $c_0$ is a deterministic positive constant, with independent meanings in the minimax comparisons and the Sobolev construction. In Theorem~\ref{thm:lr-minimax}: $c_0>0$ is the fixed comparison factor in $\varepsilon_g\ge c_0S_n$; the rate constants may depend on it. In Theorem~\ref{thm:lr-rkhs-matching-lower}: $c_0>0$ is the fixed comparison factor in $\varepsilon_g\ge c_0\{S_n+\sqrt{\log(1/\gamma)/n}\}$. In Theorem~\ref{thm:lr-blp-minimax}: $c_0>0$ is the fixed comparison factor in $\varepsilon_g\ge c_0\sqrt{d_\eta/n}$; the rate constants may depend on it. In Proposition~\ref{prop:tiled-packet}: In the proof, $c_0>0$ is chosen with $c_0^2C'\le1$ to normalize $h_k=c_0\eps^{\alpha-d/2}\varphi_k$, independently of $\eps$ and $k$.
+
+
+The upper bound in Theorem~\ref{thm:lr-minimax} follows from the
+guarantee for the DR-learner in Theorem~\ref{thm:lr-rkhs-upper} below, together
+with the bound~\eqref{eq:reference-upper} for $\theta_{\rm ref}$. The lower
+bound follows from separate lower bounds for the nuisance term
+(Theorem~\ref{thm:lr-rkhs-lower}) and for the sampling term
+(Proposition~\ref{prop:rkhs-sampling-lb}). Appendix~\ref{subsec:minimax-proofs}
+combines them. We begin with the upper bound.
+
+\begin{theorem}[DR-learner under $L_r$ nuisance control]
+\label{thm:lr-rkhs-upper}
+Let $r\in[2,\infty]$, and assume that
+Assumptions~\ref{asmp:unconfoundedness}, \ref{asmp:constant-overlap}
+and~\ref{asmp:nuisance-error} hold and that the outcome lies in an interval of
+length $M_Y$. Let $P_X$ be uniform on
+$[0,1]^d$ and $\gH=H_R$. In the polynomial-spectrum case assume
+Assumptions~\ref{asmp:capacity-cond} and~\ref{asmp:l-infty}, and put
+$(S_n,N_r)=(S_{\rm poly},N_{{\rm poly},r})$. In the Gaussian case let $H$ be
+the RKHS of $K_\sigma$ on $[0,1]^d$, and put
+$(S_n,N_r)=(S_{\rm gau},N_{{\rm gau},r})$. For all $n\ge n_0$ and
+$0<\delta<1$, the cross-fitted DR-learner satisfies, with probability at least
+$1-\delta-\delta_{\rm nuis}$,
+\begin{equation}\label{eq:lr-final-rate}
+ \|\hat\theta-\theta_0^\gH\|_2
+ \le C\left\{S_n+\sqrt{\frac{\log(8L/\delta)}n}+N_r\right\}.
+\end{equation}
+The constants $C,n_0$ depend only on
+the fixed kernel, $R,L,c_o,M_Y,r$ and the constants in the assumptions.
+\end{theorem}
+
+\noindent\textit{Remark.} On $\mathcal E_{\rm nuis}$, the four displayed bounds hold for every $k\in\{1,\ldots,L\}$ and every $s\in[1,r]$, with $2^{1/\infty}:=1$.
+
+\noindent\textit{Remark (notation).} $n_0$ is a deterministic sample-size threshold chosen separately for each result, rather than a common threshold shared throughout the paper. In Theorem~\ref{thm:lr-minimax}: The threshold may depend on the fixed kernel, $R,r,c,\gamma,c_0$ and assumption constants, uniformly over the reference pairs and laws. In Theorem~\ref{thm:lr-rkhs-upper}: $n_0$ depends only on the fixed kernel, $R,L,c_o,M_Y,r$ and assumption constants, and is independent of $\delta$. In Proposition~\ref{prop:rkhs-sampling-lb}: $n_0$ may depend on the fixed kernel, $r,c,R,\gamma$, assumption constants and $\rho_H$, and works for every $\varepsilon_g>0$ and $\varepsilon_m\ge0$. In Theorem~\ref{thm:lr-rkhs-matching-lower}: $n_0$ may depend on the fixed kernel, $R,r,c,\gamma_1$ and assumption constants, but not on $\gamma\in(0,\gamma_1]$. In Proposition~\ref{prop:lr-blp-sampling-lb}: The sample-size requirement is $n\ge n_0d_\eta$; the proof permits choosing $n_0\ge b_0^{-2}=2K_4$. In Lemma~\ref{lem:critical-radii}: $n_0$ is chosen for the applicable fixed kernel and ball radius, uniformly over $0<\delta<1$. In Lemma~\ref{lem:sampling-families}: $n_0$ depends on the fixed kernel, the constants of the cited assumptions and $R_*$, with the requirement $n\ge n_0$.
+
+
+We next turn to the lower bounds, starting with the nuisance term. This
+bound already holds at the constant reference pair. In the
+polynomial-spectrum case it uses Assumption~\ref{asmp:localized-packet}, which
+requires the unit ball of $H$ to contain localized functions at every small
+scale: for each small $\tau$ there is $h$ with $\|h\|_H\le1$,
+$\|h\|_2\asymp\tau$, $\|h\|_1\asymp\tau^{1+p}$ and
+$\|h\|_\infty\lesssim\tau^{1-p}$. For Sobolev and Mat\'ern spaces on the cube
+and for periodic Sobolev spaces, a rescaled smooth bump is such a function
+(Propositions~\ref{prop:sobolev-cube} and~\ref{prop:periodic-sobolev}).
+
+\noindent\textit{Remark (notation).} $\tau$ is a positive scalar parameter whose role and admissible range are local to the construction in which it occurs. In Proposition~\ref{prop:lr-blp-upper}, a result cited in the proof of Proposition~\ref{prop:lr-blp-upper}: $\tau>0$ is the Bernstein deviation parameter; the uniform Gram-matrix bound chooses $\tau=d_\eta\log9+\log(4/\delta)$. In Theorem~\ref{thm:lr-minimax}, Theorem~\ref{thm:lr-rkhs-lower}, Proposition~\ref{prop:rkhs-sampling-lb}, Theorem~\ref{thm:lr-rkhs-matching-lower}, Corollary~\ref{cor:l2-nuisance-lb}, Corollary~\ref{cor:matching-rates-rkhs}, Corollary~\ref{cor:l4-rates}, Corollary~\ref{cor:l4-weakest}, Lemma~\ref{lem:sampling-families}, Proposition~\ref{prop:TI-packet}, Proposition~\ref{prop:periodic-sobolev}, Proposition~\ref{prop:tiled-packet}: In the polynomial localization assumptions and constructions, $\tau\in(0,\tau_0]$ is a localization scale, with witness $L_2(P_X)$ norm comparable to $\tau$. In Theorem~\ref{thm:lr-rkhs-lower}: For polynomial spectrum and $2\le r\le4$, choose $\tau=A\max\{\varepsilon_+^{r/(2p)},(q/R)^{1/(1+p\alpha_r)}\}$ with a large fixed $A$; for $4<r\le\infty$, the polynomial witness is taken at $\tau_0$. In Lemma~\ref{lem:sampling-families}: In case (b), $\tau=A_0n_*^{-1/(2(1+p))}$, where $n_*=nR_*^2$ and $A_0$ is a large fixed constant; $n$ is sufficiently large that $\tau\le\tau_0$ and $c_N\tau^{-2p}\ge1$. In Proposition~\ref{prop:TI-packet}, Proposition~\ref{prop:tiled-packet}: The localization scale is $\tau=\eps^\alpha$. In Proposition~\ref{prop:periodic-sobolev}: The localization scale is $\tau=\eps^s$. $h$ is a chosen nonzero bounded function in $H$; its choice may depend on the approximation parameters of the construction. In Theorem~\ref{thm:lr-rkhs-lower}: For polynomial spectrum and $2\le r\le4$, $h$ is a witness at $\tau=A\max\{\varepsilon_+^{r/(2p)},(q/R)^{1/(1+p\alpha_r)}\}$, with $\|h\|_H\le1$, $\|h\|_2\asymp\tau$, $\|h\|_1\asymp\tau^{1+p}$, and $\|h\|_\infty\lesssim\tau^{1-p}$. For Gaussian $H$ and $2\le r\le4$, $h=F_m$, where $m=\lfloor\min\{a\ell(R/q),b\varepsilon_+^{-r/(2d)}\}\rfloor\ge2$; it is not asserted to lie in the unit RKHS ball. For $4<r\le\infty$, the polynomial witness is chosen at $\tau_0$ and the Gaussian choice is $F_2$, independently of the error radii.
+
+
+\begin{theorem}[Nuisance lower bounds]
+\label{thm:lr-rkhs-lower}
+Fix $d\ge1$, $r\in[2,\infty]$, $\gamma\in(0,1/2)$, $R>0$ and
+$c\in(0,1/4)$, and take $\gH=H_R$. In the polynomial-spectrum case assume
+Assumption~\ref{asmp:localized-packet} and put $N_r=N_{{\rm poly},r}$. In the
+Gaussian case put $N_r=N_{{\rm gau},r}$. For every $n\ge1$ and all
+sufficiently small $\varepsilon_g,\varepsilon_m>0$,
+\[
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)\bigr)
+ \ge c_rN_r .
+\]
+The constant and the threshold on the error radii depend on the fixed class and on
+$R,r,c,\gamma$.
+\end{theorem}
+
+\noindent\textit{Remark (notation).} $\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)=\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m)=\gF^{(r)}_{\bar g_\circ,\bar m_\circ}(\varepsilon_g,\varepsilon_m)$, the local nuisance class centered at the constant reference pair. In Corollary~\ref{cor:l4-weakest}: $r\in[1,4)$; for $1\le r<2$, the class is defined by the same constraints in equation~\eqref{local-set-2}, using this $L_r(P_X)$ norm. $c_r>0$ is a deterministic nuisance lower-bound constant depending on the fixed class and $R,r,c,\gamma$, uniform over $n\ge1$ and sufficiently small positive error radii. In Corollary~\ref{cor:l4-weakest}: For $2\le r<4$ the proof uses $c_r$ directly; for $1\le r<2$ it uses the $r=2$ lower bound and its constant $c_2$ through inclusion of the local classes.
+
+
+The proof is given in Appendix~\ref{subsec:lb-main}. It builds perturbations
+of the propensity score and of the outcome regressions from two localized
+functions $u$ and $v$, multiplied by random signs on a partition of $[0,1]^d$.
+The partition is fine enough that $n$ covariates rarely share a cell, while the
+CATE shifts by $-2uv$ for every sign pattern.
+
+The minimax rate also contains the sampling term $S_n$. The lower bound for
+this term requires the following condition on the reference pair.
+
+\begin{assumption}[Interior reference target]
+\label{asmp:projection-nondegenerate}
+The outcome difference of the reference pair $\bar\theta=\bar g(1,\cdot)-\bar g(0,\cdot)$
+satisfies $\|\bar\theta\|_H\le R-\rho_H$ for a fixed $\rho_H\in(0,R]$.
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $\rho_H\in(0,R]$ is a fixed constant satisfying $\|\bar g(1,\cdot)-\bar g(0,\cdot)\|_H\le R-\rho_H$. In Theorem~\ref{thm:lr-minimax}: In the lower-bound proof, the constant reference pair has $\bar g(0,\cdot)=\bar g(1,\cdot)\equiv\tfrac12$, and $\rho_H=R$ is used. $\rho>0$ is the radius used to localize functions by their $L_2(P_X)$ norm. In Lemma~\ref{lem:master}: In the foldwise concentration argument, $\rho=\rho_{n,\delta}=\rho_n+\sqrt{C_0\log(8L/\delta)/n}$.
+
+
+The constant pair satisfies this assumption with $\rho_H=R$.
+
+\begin{proposition}[Sampling lower bound under $L_r$ nuisance control]
+\label{prop:rkhs-sampling-lb}
+Fix $r\in[2,\infty]$ and $\gamma\in(0,1/2)$, take $\gH=H_R$, and let the
+reference pair satisfy Assumptions~\ref{asmp:estimator-bounded}
+and~\ref{asmp:projection-nondegenerate}. In the polynomial-spectrum case assume
+Assumption~\ref{asmp:tiled-packet}, or $r=2$ and
+Assumption~\ref{asmp:capacity-two-sided}. In the Gaussian case let $H$ be the
+RKHS of $K_\sigma$ on $[0,1]^d$. There is $n_0$ such that for all $n\ge n_0$
+and all $\varepsilon_g>0$, $\varepsilon_m\ge0$,
+\begin{align}
+ \mathfrak M_{n,\gamma}(\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m))
+ &\gtrsim\min\{\varepsilon_g,\rho_H^{p/(1+p)}n^{-1/(2(1+p))}\},
+ &&\text{polynomial spectrum},\label{eq:rkhs-sampling-lb-poly}\\
+ \mathfrak M_{n,\gamma}(\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m))
+ &\gtrsim\min\{\varepsilon_g,n^{-1/2}\ell(n\rho_H^2)^{d/2}\},
+ &&\text{Gaussian}.\label{eq:rkhs-sampling-lb-gauss}
+\end{align}
+The constants depend on the fixed kernel, $r,c,R,\gamma$ and the constants in
+the assumptions, and $n_0$ depends also on $\rho_H$.
+\end{proposition}
+
+The proof is given in Appendix~\ref{app:localized-rkhs-packing-pf}. It uses a
+different submodel from the nuisance lower bound, in which the propensity
+score and the control-arm regression stay at the reference and only the
+treated-arm regression is perturbed. Under $L_r$ nuisance
+control these perturbations must also be small in $L_r$, so for $r>2$ we build
+them from functions whose signed sums have supremum norm comparable to their
+$L_2$ norm. For polynomial spectra these are disjoint translates of a
+localized function. Assumption~\ref{asmp:tiled-packet} requires such
+translates to be nearly orthogonal in $H$, and it implies
+Assumption~\ref{asmp:localized-packet}. It holds for the same spaces
+(Proposition~\ref{prop:tiled-packet}). For the Gaussian
+kernel they are polynomials localized at separated interior points of the cube
+(Proposition~\ref{prop:gauss-flat-family}).
+
+The next proposition shows that the confidence term
+$\sqrt{\log(8L/\delta)/n}$ in~\eqref{eq:lr-final-rate} is inevitable.
+
+\begin{proposition}[Lower bound for the confidence term]
+\label{prop:rkhs-confidence-lb}
+Fix $r\in[2,\infty]$, $R>0$ and $c\in(0,1/4)$, and take $\gH=H_R$. For all
+$n\ge1$, $\gamma\in(0,1/16]$, $\varepsilon_m\ge0$ and all sufficiently small
+$\varepsilon_g\ge0$,
+\[
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)\bigr)
+ \gtrsim\min\Bigl\{\varepsilon_g,\,\sqrt{\frac{\log(1/\gamma)}n}\Bigr\}.
+\]
+The constant and the bound on $\varepsilon_g$ depend on the fixed kernel, $R$
+and $c$, but not on $\gamma$.
+\end{proposition}
+
+The proof is given in Appendix~\ref{subsec:matching-lower-proof}. It is a
+standard two-point argument, in the high-probability form of
+\citet[Corollary~6]{ma2024high}. We compare the constant pair with a single
+alternative that shifts only the treated-arm regression, by a function of
+$L_2$ norm $s$. When $s\lesssim\sqrt{\log(1/\gamma)/n}$, no estimator can
+separate the two laws with probability $1-\gamma$. The term $\varepsilon_g$
+appears because the alternative must stay in the local class, so the shift has
+$L_r$ norm at most $\varepsilon_g$ and therefore $s\le\varepsilon_g$.
+
+Combining Theorem~\ref{thm:lr-rkhs-lower} with
+Propositions~\ref{prop:rkhs-sampling-lb} and~\ref{prop:rkhs-confidence-lb}
+gives a lower bound with the same three terms as the upper
+bound~\eqref{eq:lr-final-rate}.
+
+\begin{theorem}[Lower bound matching Theorem~\ref{thm:lr-rkhs-upper}]
+\label{thm:lr-rkhs-matching-lower}
+Fix $r\in[2,\infty]$, $R>0$, $c\in(0,1/4)$, $\gamma_1\in(0,1/2)$ and $c_0>0$,
+take $\gH=H_R$, and let case (i) or (ii) of Theorem~\ref{thm:lr-minimax} hold,
+with its $S_n$ and $N_r$. There are constants $c_1,\varepsilon_0,n_0>0$ such
+that for all $n\ge n_0$, $\gamma\in(0,\gamma_1]$ and
+$\varepsilon_g,\varepsilon_m\in[0,\varepsilon_0]$,
+\begin{equation}\label{eq:lr-matching-lower-min}
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)\bigr)
+ \ge c_1\Bigl[\min\Bigl\{\varepsilon_g,\,
+ S_n+\sqrt{\frac{\log(1/\gamma)}n}\Bigr\}+N_r\Bigr].
+\end{equation}
+In particular, if $\varepsilon_g\ge c_0\{S_n+\sqrt{\log(1/\gamma)/n}\}$, then
+\begin{equation}\label{eq:lr-matching-lower}
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)\bigr)
+ \ge c_1\min\{1,c_0\}\left\{S_n+\sqrt{\frac{\log(1/\gamma)}n}+N_r\right\}.
+\end{equation}
+The constants depend on the fixed kernel, $R,r,c,\gamma_1$ and the constants
+in the assumptions, but not on $\gamma$.
+\end{theorem}
+
+\noindent\textit{Remark.} In the polynomial-spectrum case, Assumptions~\ref{asmp:capacity-cond} and~\ref{asmp:l-infty} hold together with either Assumption~\ref{asmp:tiled-packet}, or $r=2$ and Assumptions~\ref{asmp:localized-packet} and~\ref{asmp:capacity-two-sided}, all with the same $p$, and $(S_n,N_r)=(S_{\rm poly},N_{{\rm poly},r})$; in the Gaussian case, $H$ is the RKHS of $K_\sigma$ on $[0,1]^d$ and $(S_n,N_r)=(S_{\rm gau},N_{{\rm gau},r})$.
+
+\noindent\textit{Remark (notation).} $c_1$ denotes a deterministic positive lower-bound constant local to its occurrence, rather than one common constant across the paper. In Theorem~\ref{thm:lr-minimax}: $c_1$ is the sampling lower-bound constant in $c_1\min\{\varepsilon_g,S_n\}$, with dependence permitted on the fixed problem parameters, including the fixed $\gamma$, but not on $n$ or the error radii. In Theorem~\ref{thm:lr-rkhs-matching-lower}: $c_1$ is uniform over $n\ge n_0$, $0<\gamma\le\gamma_1$ and $\varepsilon_g,\varepsilon_m\in[0,\varepsilon_0]$; it may depend on the fixed kernel, $R,r,c,\gamma_1$ and assumption constants, but not on $\gamma$. The proof takes the smaller of $\min\{c_2,c_3\}/3$ and $c_2/\{2(1+C_S)\}$. In Proposition~\ref{prop:sobolev-as-propTI}: $c_1$ satisfies $c_1\|f\|_{H^s(\Omega)}\le\|f\|_{H_\Omega}$ for every $f\in H^s(\Omega)$, with $0<c_1\le c_2<\infty$. In Proposition~\ref{prop:gauss-spectrum}: $c_1$ is the prefactor in $c_1e^{-C_1j^{1/d}\log(e+j)}\le\lambda_j$ for every $j\ge1$; it may depend on the fixed $d,\sigma$. In Proposition~\ref{prop:gauss-flat-family}: In the proof, $c_1:=e^{-1/\sigma^2}\sin(\pi/8)(2/\pi)^8$ is the lower bound on each diagonal entry $G_{kk}$ of the one-dimensional Gram matrix. $\varepsilon_0$ is a deterministic positive threshold, independent of $n$ and of the error radii, whose choice is local to each result. In Theorem~\ref{thm:lr-rkhs-matching-lower}: $\varepsilon_0$ bounds both $\varepsilon_g$ and $\varepsilon_m$ and may depend on the fixed kernel, $R,r,c,\gamma_1$ and assumption constants, but not on $\gamma\in(0,\gamma_1]$. In Proposition~\ref{prop:lr-blp-sampling-lb}: The proof chooses $\varepsilon_0=b_0c_\star\bar K_r$, where $b_0=(2K_4)^{-1/2}$ and $c_\star=\tfrac12\min\{\tfrac14,\tfrac12-c\}$; it bounds only $\varepsilon_g$, while $\varepsilon_m\ge0$ is unrestricted.
+
+
+Theorem~\ref{thm:lr-rkhs-matching-lower} shows that the upper bound of
+Theorem~\ref{thm:lr-rkhs-upper} is tight in all three of its terms, including
+the confidence term. To see this, take $\delta=\gamma$. Every law in
+$\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)$ satisfies the hypotheses of
+Theorem~\ref{thm:lr-rkhs-upper} with the reference pair as nuisances, $L=1$ and
+$\delta_{\rm nuis}=0$. The $(1-\gamma)$-quantile of the DR-learner's loss is
+therefore at most $C\{S_n+\sqrt{\log(8/\gamma)/n}+N_r\}$. This matches the right
+side of~\eqref{eq:lr-matching-lower} up to constants. Hence, once
+$\varepsilon_g\ge c_0\{S_n+\sqrt{\log(1/\gamma)/n}\}$, the DR-learner attains the
+minimax $(1-\gamma)$-quantile up to a constant factor that does not depend on
+$\gamma$. For every $\varepsilon_g$, returning $\theta_{\rm ref}$ when
+$\varepsilon_g\le S_n+\sqrt{\log(1/\gamma)/n}+N_r$ and the DR-learner otherwise
+attains~\eqref{eq:lr-matching-lower-min} up to constants, by the argument in
+the proof of Theorem~\ref{thm:lr-minimax}.

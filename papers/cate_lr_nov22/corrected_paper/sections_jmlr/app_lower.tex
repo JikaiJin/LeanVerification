@@ -1,0 +1,976 @@
+\section{Proofs of the lower bounds and of the minimax rates}\label{sec:proofs}
+
+This appendix first proves the lower-bound results of
+Sections~\ref{sec:rkhs} and~\ref{sec:linear}: Theorem~\ref{thm:lr-rkhs-lower},
+Proposition~\ref{prop:rkhs-sampling-lb} and
+Propositions~\ref{prop:lr-blp-nuisance-lb}--\ref{prop:lr-blp-comparison}. It
+then combines them with the upper bounds of
+Section~\ref{sec:upper-bound} to prove the minimax rates,
+Theorems~\ref{thm:lr-minimax} and~\ref{thm:lr-blp-minimax}. Finally, it
+proves Proposition~\ref{prop:rkhs-confidence-lb} and combines the three
+lower bounds for RKHS balls into
+Theorem~\ref{thm:lr-rkhs-matching-lower}.
+
+We use two standard techniques. The nuisance lower bounds compare one
+reference law with a mixture of alternatives, which is a version of Le Cam's
+method. The sampling lower bounds use Assouad's hypercube argument
+(Lemma~\ref{lem:hypercube-prob}). Both are described in \citet{yu1997assouad}
+and \citet[Chapter~2]{tsybakov2008introduction}. Throughout,
+$\operatorname{TV}(P,Q)=\sup_A|P(A)-Q(A)|$ denotes the total variation
+distance.
+
+\noindent\textit{Remark (notation).} The probability-measure and geometric-cube uses of $Q$ are separate local objects. In Lemma~\ref{fano-method}, Lemma~\ref{lemma:ate-case1-hellinger-bound}, Lemma~\ref{lem:confidence-two-point}, Lemma~\ref{lem:hypercube-prob}: In the total variation convention, $Q$ is a probability measure on the common measurable space of the two laws being compared; this space may be the whole sample space rather than $\gZ$. In Proposition~\ref{prop:tiled-packet}: In the proof, $Q=q_0+[0,L]^d\subset\operatorname{int}(\Omega)$ is a fixed cube used to place the bumps; in case (ii), $Q=[1/4,3/4]^d$.
+
+
+\subsection{Testing a reference against a mixture}\label{subsec:proof-prelim}
+
+The first lemma is the testing bound behind all our nuisance lower bounds.
+It applies when every alternative has the same target, so that the
+alternatives can be replaced by their mixture.
+
+\begin{lemma}[Mixture testing]
+\label{fano-method}
+Let $P_0$ and $P_\varsigma$, $\varsigma\in S$, be laws of one observation,
+and let $\pi$ be a probability measure on the index set $S$. Suppose that
+$P_0$ has target $T_0$ and that every $P_\varsigma$ has the same target
+$T_1$, where $T_0$ and $T_1$ are points of a metric space with metric
+$\mathsf d$ and $\mathsf d(T_0,T_1)\ge2\Delta_0$. Put
+$Q_n=\int P_\varsigma^{\otimes n}\,\mathrm d\pi(\varsigma)$. Then every
+estimator $\hat T$ based on $n$ observations satisfies
+\[
+ \max\Bigl\{P_0^{\otimes n}\{\mathsf d(\hat T,T_0)\ge\Delta_0\},\;
+ \sup_{\varsigma\in S}P_\varsigma^{\otimes n}\{\mathsf d(\hat T,T_1)\ge\Delta_0\}\Bigr\}
+ \ge\frac{1-\operatorname{TV}(P_0^{\otimes n},Q_n)}2.
+\]
+
+\emph{Additional condition.} For every measurable sample event $A$, the function $\varsigma\mapsto P_\varsigma^{\otimes n}(A)$ is $\pi$-measurable.
+\end{lemma}
+
+\noindent\textit{Remark (notation).} $\varsigma$ indexes the alternative law $P_\varsigma$, with index domain specified by the alternative family. In Lemma~\ref{fano-method}: $\varsigma\in S$ is an arbitrary alternative-law index, and $\pi$ is the probability measure used to integrate over it. In Lemma~\ref{lemma:nuisance-radius-1}, Lemma~\ref{prop:lambda-avg-1}, Lemma~\ref{lemma:ate-case1-hellinger-bound}, Lemma~\ref{lem:generic-product-lower}: $\varsigma=(\varsigma_1,\ldots,\varsigma_N)\in\{-1,1\}^N$ indexes the cellwise nuisance perturbations; $\mathbb E_\varsigma$ averages uniformly over these $2^N$ vectors. $P_\varsigma$ denotes the law of one observation indexed by $\varsigma$, before taking a product law or averaging over indices. In Lemma~\ref{lemma:nuisance-radius-1}, Lemma~\ref{prop:lambda-avg-1}, Lemma~\ref{lemma:ate-case1-hellinger-bound}, Lemma~\ref{lem:generic-product-lower}: $P_\varsigma=P_{m_\varsigma,g_\varsigma}$ for $\varsigma\in\{-1,1\}^N$, where $m_\varsigma=\tfrac12+u\Delta_\varsigma$, $g_\varsigma(0,\cdot)=\tfrac12+(\tfrac12+u\Delta_\varsigma)v\Delta_\varsigma$, and $g_\varsigma(1,\cdot)=\tfrac12+(\tfrac12-u\Delta_\varsigma)v\Delta_\varsigma$, with $\Delta_\varsigma(x)=\sum_{j=1}^N\varsigma_j\mathbf1\{x\in B_j\}$ and the constraints of~\eqref{eq:lr-lower-constraints}. The symbol $\pi$ has separate local meanings as a probability measure in mixture notation and as the usual mathematical constant in analytic formulas. In Lemma~\ref{fano-method}: $\pi\in\mathcal P(S)$ is the probability measure used to mix the product laws $P_\varsigma^{\otimes n}$. In Lemma~\ref{lem:ti-rkhs-norm}, Proposition~\ref{prop:TI-packet}, Proposition~\ref{prop:sobolev-as-propTI}, Proposition~\ref{prop:sobolev-cube}, Proposition~\ref{prop:periodic-sobolev}, Proposition~\ref{prop:tiled-packet}, Lemma~\ref{lem:fejer-kernel}, Proposition~\ref{prop:gaussian-packet}, Proposition~\ref{prop:gauss-flat-family}: $\pi$ is the usual positive mathematical constant, including in Fourier normalization factors, trigonometric arguments, and periods. $\Delta_0$ is a nonnegative separation threshold satisfying $2\Delta_0\le\mathsf d(T_0,T_1)$; equality is not required. In Lemma~\ref{lem:generic-product-lower}: $2\Delta_0=\|\Pi_\gH(2uv)\|_2$. In Lemma~\ref{lem:confidence-two-point}: $2\Delta_0=s$, for the single alternative $P_1$ constructed in the proof. $Q_n=\int P_\varsigma^{\otimes n}\,\mathrm d\pi(\varsigma)$ is a probability law of the entire sample, obtained by mixing product laws over one common alternative index. In Lemma~\ref{lemma:ate-case1-hellinger-bound}, Lemma~\ref{lem:generic-product-lower}: $Q_n=\mathbb E_\varsigma P_\varsigma^{\otimes n}=2^{-N}\sum_{\varsigma\in\{-1,1\}^N}P_\varsigma^{\otimes n}$ for the alternatives defined by eq:cate-main-construction. $\hat T$ denotes an estimator based on the observed sample, taking values in the space of the target being estimated. In Lemma~\ref{lem:generic-product-lower}: In the mixture-testing application, $\hat T=\Pi_\gH\hat\theta$ is the projected estimator, with targets $0$ and $-\Pi_\gH(2uv)$ in the $L_2(P_X)$ metric. In Proposition~\ref{prop:rkhs-sampling-lb}: $\hat T$ is an estimator of the CATE before projection; the regression estimator used in the reduction is $\hat f=\Pi_\gH\hat T-\bar\theta$.
+
+
+\begin{proof}
+Let $A$ be the event $\{\mathsf d(\hat T,T_0)\ge\Delta_0\}$. On its
+complement, the triangle inequality gives
+$\mathsf d(\hat T,T_1)>2\Delta_0-\Delta_0=\Delta_0$. Hence
+$P_\varsigma^{\otimes n}\{\mathsf d(\hat T,T_1)\ge\Delta_0\}\ge
+P_\varsigma^{\otimes n}(A^c)$ for every $\varsigma$, and integrating over
+$\pi$ shows that the supremum in the statement is at least $Q_n(A^c)$. The
+sum of the two terms in the maximum is therefore at least
+\[
+ P_0^{\otimes n}(A)+Q_n(A^c)\ge1-\operatorname{TV}(P_0^{\otimes n},Q_n),
+\]
+and the larger of the two terms is at least half of this sum.
+\end{proof}
+
+\subsection{Symmetric nuisance perturbations}\label{subsec:lb-main}
+
+In this subsection, we construct the alternatives used in all nuisance lower
+bounds. We perturb the constant reference pair by two functions $u$ and $v$,
+multiplied by random signs, so that the CATE shifts by $-2uv$ for every sign
+pattern. The result is the general lower bound of
+Lemma~\ref{lem:generic-product-lower}, which the following subsections
+specialize.
+
+Throughout this subsection the reference pair is the constant pair, and
+$r\in[2,\infty]$ is fixed. Let $u$ and $v$ be bounded measurable functions on
+$[0,1]^d$ with
+\begin{equation}\label{eq:lr-lower-constraints}
+ \|u\|_r\le\varepsilon_m/2,\quad \|u\|_\infty\le c/4,
+ \qquad
+ \|v\|_r\le\varepsilon_g/2,\quad \|v\|_\infty\le c/8.
+\end{equation}
+Partition the cube into $N$ measurable cells $B_1,\ldots,B_N$ of equal
+probability, for example by equal intervals in the first coordinate. For a
+sign vector $\varsigma=(\varsigma_1,\ldots,\varsigma_N)\in\{-1,1\}^N$, put
+$\Delta_\varsigma(x)=\sum_{j=1}^N\varsigma_j\mathbf{1}\{x\in B_j\}$ and
+\begin{equation}\label{eq:cate-main-construction}
+\begin{split}
+ m_\varsigma&=\tfrac12+u\Delta_\varsigma,\\
+ g_\varsigma(0,\cdot)&=\tfrac12+(\tfrac12+u\Delta_\varsigma)v\Delta_\varsigma,\\
+ g_\varsigma(1,\cdot)&=\tfrac12+(\tfrac12-u\Delta_\varsigma)v\Delta_\varsigma.
+\end{split}
+\end{equation}
+Because $\Delta_\varsigma^2=1$, the CATE of this pair is
+$\theta_\varsigma=g_\varsigma(1,\cdot)-g_\varsigma(0,\cdot)=-2uv$, which does
+not depend on the signs. Let $P_\varsigma=P_{m_\varsigma,g_\varsigma}$, and
+let $P_\circ$ be the law of the constant reference pair. We draw the signs
+$\varsigma_1,\ldots,\varsigma_N$ independently and uniformly from
+$\{-1,1\}$, and write $\E_\varsigma$ for the expectation over them.
+
+\noindent\textit{Remark (notation).} $B_1,\ldots,B_N$ are measurable cells forming a partition of $[0,1]^d$, with $P_X(B_j)=1/N$ for $j=1,\ldots,N$. In Lemma~\ref{lem:generic-product-lower}: The proof chooses $N$ sufficiently large that $n(n-1)/(2N)\le(1-2\gamma)/2$; the partition is therefore allowed to depend on $n$ and $\gamma$. $\Delta_\varsigma(x)=\sum_{j=1}^N\varsigma_j\mathbf1\{x\in B_j\}$ equals the coordinate $\varsigma_j$ of the unique cell containing $x$, for $x\in[0,1]^d$ and $\varsigma\in\{-1,1\}^N$; in particular $\Delta_\varsigma(x)^2=1$. $m_\varsigma(x)=\tfrac12+u(x)\Delta_\varsigma(x)$ is the measurable population propensity indexed by $\varsigma$, taking values in $[\tfrac12-\tfrac c4,\tfrac12+\tfrac c4]\subset[c,1-c]$ on $[0,1]^d$. $g_\varsigma$ is the measurable two-arm population outcome regression indexed by $\varsigma$, with $g_\varsigma(a,x)\in[\tfrac12-\tfrac c4,\tfrac12+\tfrac c4]\subset[c,1-c]$ for $a\in\{0,1\}$ and $x\in[0,1]^d$. $P_\circ=P_{\bar m_\circ,\bar g_\circ}$ is the one-observation law of the constant reference pair $\bar m_\circ\equiv\tfrac12$ and $\bar g_\circ(0,\cdot)=\bar g_\circ(1,\cdot)\equiv\tfrac12$.
+
+
+The next three lemmas show that these laws belong to the local class, that
+averaging over the signs turns the conditional law of one observation into
+that of the reference, and that the mixture of the product laws is close to
+the product of the reference law.
+
+\begin{lemma}[Feasibility]\label{lemma:nuisance-radius-1}
+For every sign vector $\varsigma$, the
+pair~\eqref{eq:cate-main-construction} belongs to
+$\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m)$.
+\end{lemma}
+
+\begin{proof}
+The functions $m_\varsigma$ and $g_\varsigma(a,\cdot)$ are measurable,
+because $u$, $v$ and the indicators of the cells are. We check their range
+and their distance to the reference. Since $|\Delta_\varsigma|=1$,
+\[
+ |m_\varsigma-\tfrac12|\le\|u\|_\infty\le\frac c4,\qquad
+ |g_\varsigma(a,\cdot)-\tfrac12|\le\bigl(\tfrac12+\tfrac c4\bigr)|v|
+ \le\frac c4 .
+\]
+All three functions therefore take values in
+$[\tfrac12-\tfrac c4,\tfrac12+\tfrac c4]$, which is contained in $[c,1-c]$
+because $c<1/4$. The propensity differs from the reference by
+$u\Delta_\varsigma$, whose $L_r$ norm is $\|u\|_r\le\varepsilon_m$. Each
+outcome regression differs from the reference by a function whose $L_r$ norm
+is at most $(\tfrac12+\tfrac c4)\|v\|_r\le\varepsilon_g$.
+\end{proof}
+
+\begin{lemma}[Sign-averaged law of one observation]\label{prop:lambda-avg-1}
+For every $x$ and $a,y\in\{0,1\}$,
+\[
+ \E_\varsigma P_\varsigma(D=a,Y=y\mid X=x)=\tfrac14 .
+\]
+\end{lemma}
+
+\noindent\textit{Remark.} For every $x\in[0,1]^d$ and $a,y\in\{0,1\}$, $P_\varsigma(D=a,Y=y\mid X=x)=m_\varsigma(x)^a(1-m_\varsigma(x))^{1-a}g_\varsigma(a,x)^y(1-g_\varsigma(a,x))^{1-y}$.
+
+
+\begin{proof}
+Fix $x$ and write $\Delta=\Delta_\varsigma(x)$, $u=u(x)$ and $v=v(x)$. The
+sign $\Delta$ is uniform on $\{-1,1\}$, so $\E_\varsigma\Delta=0$ and
+$\Delta^2=1$. Multiplying out~\eqref{eq:cate-main-construction} gives
+\[
+\begin{aligned}
+ P_\varsigma(D=1,Y=1\mid X=x)&=m_\varsigma g_\varsigma(1,x)
+ =\tfrac14+\tfrac12u\Delta+(\tfrac14-u^2)v\Delta,\\
+ P_\varsigma(D=0,Y=1\mid X=x)&=(1-m_\varsigma)g_\varsigma(0,x)
+ =\tfrac14-\tfrac12u\Delta+(\tfrac14-u^2)v\Delta .
+\end{aligned}
+\]
+Both expressions have average $1/4$ over the signs. The propensity
+$m_\varsigma(x)$ has average $1/2$, so the two probabilities with $Y=0$ also
+have average $1/4$.
+\end{proof}
+
+\begin{lemma}[Mixture total variation]\label{lemma:ate-case1-hellinger-bound}
+Let $Q_n=\E_\varsigma P_\varsigma^{\otimes n}$. Then
+\begin{equation}\label{eq:collision-tv}
+ \operatorname{TV}(P_\circ^{\otimes n},Q_n)\le\frac{n(n-1)}{2N}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under both $P_\circ^{\otimes n}$ and $Q_n$, the covariates
+$X_1,\ldots,X_n$ are i.i.d.\ uniform on the cube. We condition on them and
+compare the conditional laws of $(D_i,Y_i)_{i\le n}$. Suppose first that the
+covariates lie in $n$ distinct cells. Under $P_\varsigma^{\otimes n}$ the
+pairs $(D_i,Y_i)$ are conditionally independent, and the law of the $i$th
+pair depends on $\varsigma$ only through the sign of the cell of $X_i$. These
+$n$ signs are independent, so the average over $\varsigma$ of the
+conditional product law is the product of the sign-averaged conditional
+laws. By Lemma~\ref{prop:lambda-avg-1}, each of these is uniform on
+$\{0,1\}^2$, which is the conditional law under $P_\circ$. The two
+conditional laws therefore coincide when the cells are distinct. Otherwise
+their total variation distance is at most one. Two given covariates share a
+cell with probability $1/N$, so some pair does with probability at most
+$n(n-1)/(2N)$.
+\end{proof}
+
+\begin{lemma}[General nuisance lower bound]\label{lem:generic-product-lower}
+Let $\gH$ be an RKHS ball $H_R$ or a linear class, and fix $r\in[2,\infty]$,
+$\gamma\in(0,1/2)$ and $n\ge1$. For all bounded measurable functions $u$ and
+$v$ that satisfy~\eqref{eq:lr-lower-constraints},
+\begin{equation}\label{eq:generic-product-lower}
+ \mathfrak M_{n,\gamma}(\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m))
+ \ge\frac14\,\|\Pi_\gH(2uv)\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{fano-method} to the reference law $P_\circ$ and the
+alternatives $P_\varsigma$, which belong to the local class by
+Lemma~\ref{lemma:nuisance-radius-1}. The class $\gH$ is convex and
+symmetric about zero, so $\Pi_\gH0=0$ and $\Pi_\gH(-f)=-\Pi_\gH f$. The
+target of $P_\circ$ is therefore $0$, every $P_\varsigma$ has the same
+target $-\Pi_\gH(2uv)$, and the two targets are at $L_2$ distance
+$\|\Pi_\gH(2uv)\|_2=:2\Delta_0$. Choose the number of cells $N$ so large that
+the right side of~\eqref{eq:collision-tv} is at most $(1-2\gamma)/2$. For an
+estimator $\hat\theta$, Lemma~\ref{fano-method} applied to
+$\hat T=\Pi_\gH\hat\theta$ shows that, under $P_\circ$ or under some
+$P_\varsigma$, the event $\{\dist_\gH(\hat\theta,\theta_0)\ge\Delta_0\}$ has
+probability at least
+\[
+ \frac{1-\operatorname{TV}(P_\circ^{\otimes n},Q_n)}2\ge\frac{1+2\gamma}4>\gamma .
+\]
+If a random variable $W$ satisfies $P(W\ge s)>\gamma$, then
+$\gQ_{P,1-\gamma}(W)\ge s$. The $(1-\gamma)$-quantile of the loss is
+therefore at least $\Delta_0$ under one of these laws, which
+implies~\eqref{eq:generic-product-lower}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:lr-rkhs-lower}}
+\label{subsec:lower-bound-construction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lr-rkhs-lower}]
+By Lemma~\ref{lem:generic-product-lower}, it suffices to exhibit in each case
+functions $u$ and $v$ that satisfy~\eqref{eq:lr-lower-constraints} and for
+which $\|\Pi_\gH(2uv)\|_2$ is of order $N_r$. All our choices are obtained
+from a single bounded function $h\ne0$ by a square-root factorization. Put
+$w=|h|^{1/2}$, so that $\|w\|_r^2=\|h\|_{r/2}$, and
+\begin{equation}\label{eq:sqrt-factorization}
+ u=\frac{\varepsilon_m}{2}\frac{w}{\|w\|_r},\qquad
+ v=\frac{\varepsilon_g}{2}\frac{\operatorname{sign}(h)w}{\|w\|_r},\qquad
+ 2uv=\frac{q}{2\|h\|_{r/2}}h .
+\end{equation}
+Then $\|u\|_r=\varepsilon_m/2$ and $\|v\|_r=\varepsilon_g/2$, and
+\[
+ \|u\|_\infty=\frac{\varepsilon_m}2\Bigl(\frac{\|h\|_\infty}{\|h\|_{r/2}}\Bigr)^{1/2},
+ \qquad
+ \|v\|_\infty=\frac{\varepsilon_g}2\Bigl(\frac{\|h\|_\infty}{\|h\|_{r/2}}\Bigr)^{1/2}.
+\]
+The $L_r$ constraints in~\eqref{eq:lr-lower-constraints} thus hold, and the
+sup-norm constraints hold when the ratio $\|h\|_\infty/\|h\|_{r/2}$ is not
+too large. If in addition $2uv\in H_R$, then $\Pi_\gH(2uv)=2uv$, and
+Lemma~\ref{lem:generic-product-lower} gives the lower bound
+$\|2uv\|_2/4=q\|h\|_2/(8\|h\|_{r/2})$. We therefore look for a function $h$
+that is localized, so that $\|h\|_2/\|h\|_{r/2}$ is large, but not so sharply
+that the sup-norm constraints or the constraint $2uv\in H_R$ fail. To
+evaluate $\|h\|_{r/2}$ we use two interpolation inequalities, valid for
+$1\le\vartheta\le2$:
+\begin{equation}\label{eq:Lt-sandwich}
+ \Bigl(\frac{\|h\|_2^2}{\|h\|_\infty^{2-\vartheta}}\Bigr)^{1/\vartheta}
+ \le\|h\|_\vartheta
+ \le\|h\|_1^{(2-\vartheta)/\vartheta}\|h\|_2^{2(\vartheta-1)/\vartheta}.
+\end{equation}
+The left one follows from
+$\|h\|_2^2\le\|h\|_\infty^{2-\vartheta}\|h\|_\vartheta^\vartheta$, and the
+right one from H\"older's inequality.
+
+\emph{Polynomial-spectrum case, $2\le r\le4$.} Let $h$ be a function of
+Assumption~\ref{asmp:localized-packet} at a scale $\tau\le\tau_0$ that we
+choose below. It satisfies $\|h\|_H\le1$, $\|h\|_2\asymp\tau$,
+$\|h\|_1\asymp\tau^{1+p}$ and $\|h\|_\infty\lesssim\tau^{1-p}$. With
+$\vartheta=r/2$, both sides of~\eqref{eq:Lt-sandwich} are of order
+$\tau^{1-p+2p/\vartheta}$, so
+\begin{equation}\label{eq:lr-packet-norm}
+ \|h\|_{r/2}\asymp\tau^{1-p+4p/r}=\tau^{1+p\alpha_r}.
+\end{equation}
+Inserting these orders into the formulas above gives
+\[
+ \|u\|_\infty\lesssim\varepsilon_m\tau^{-2p/r},\qquad
+ \|v\|_\infty\lesssim\varepsilon_g\tau^{-2p/r},\qquad
+ \|2uv\|_H\lesssim q\tau^{-(1+p\alpha_r)},\qquad
+ \|2uv\|_2\asymp q\tau^{-p\alpha_r}.
+\]
+The separation $\|2uv\|_2$ grows as $\tau$ decreases, while the other three
+quantities must stay bounded. We therefore take the smallest scale that the
+constraints allow,
+\[
+ \tau=A\max\bigl\{\varepsilon_+^{r/(2p)},\,(q/R)^{1/(1+p\alpha_r)}\bigr\},
+\]
+with a large fixed constant $A$. Then
+$\varepsilon_+\tau^{-2p/r}\le A^{-2p/r}$ and
+$q\tau^{-(1+p\alpha_r)}\le A^{-(1+p\alpha_r)}R$. For $A$ large enough, the
+sup-norm constraints in~\eqref{eq:lr-lower-constraints} hold and
+$2uv\in H_R$, and for small error radii $\tau\le\tau_0$. Since
+$r\alpha_r/2=2-r/2$ and $q=\varepsilon_-\varepsilon_+$,
+\[
+ \|2uv\|_2\asymp q\tau^{-p\alpha_r}
+ \asymp\min\Bigl\{q\varepsilon_+^{-(2-r/2)},\,q(q/R)^{-p\alpha_r/(1+p\alpha_r)}\Bigr\}
+ =N_{{\rm poly},r}.
+\]
+
+\emph{Gaussian case, $2\le r\le4$.} Let $h=F_m$ be the nonnegative function
+of Proposition~\ref{prop:gaussian-packet}, for an integer $m\ge2$ that we
+choose below. It satisfies $\|F_m\|_1\asymp m^{-2d}$,
+$\|F_m\|_2\asymp m^{-d}$, $\|F_m\|_\infty\asymp1$ and
+$\|F_m\|_{H_\sigma}\le e^{Cm\log(e+m)}$. By~\eqref{eq:Lt-sandwich},
+$\|F_m\|_{r/2}\asymp m^{-4d/r}$. Hence
+\[
+\begin{gathered}
+ \|u\|_\infty\lesssim\varepsilon_mm^{2d/r},\qquad
+ \|v\|_\infty\lesssim\varepsilon_gm^{2d/r},\\
+ \|2uv\|_{H_\sigma}\le Cqm^{2d}e^{Cm\log(e+m)},\qquad
+ \|2uv\|_2\asymp qm^{d\alpha_r}.
+\end{gathered}
+\]
+Here the separation grows with $m$, and we take $m$ as large as the
+constraints allow. For small fixed constants $a,b\in(0,1]$ put
+\[
+ m=\bigl\lfloor\min\{a\,\ell(R/q),\,b\,\varepsilon_+^{-r/(2d)}\}\bigr\rfloor .
+\]
+For small error radii the minimum is at least four, so that $m\ge2$ and
+$m\asymp\min\{\ell(R/q),\varepsilon_+^{-r/(2d)}\}$. The second entry of the
+minimum gives $\varepsilon_+m^{2d/r}\le b^{2d/r}$, so both sup-norm
+constraints hold when $b$ is small. For the constraint $2uv\in H_R$ put
+$z=R/q$. Since $m\le a\ell(z)$ and $a\le1$,
+Lemma~\ref{lem:ell-properties}(ii) gives
+\[
+ Cm\log(e+m)\le Ca\,\ell(z)\log(e+\ell(z))\le6Ca\log(e+z)\le8Ca\log z
+\]
+for large $z$, while $2d\log m\le2d\log\ell(z)\le\tfrac14\log z$ for large
+$z$. Choosing $a$ with $8Ca\le1/4$, we obtain
+$\log\{Cm^{2d}e^{Cm\log(e+m)}\}\le\log C+\tfrac12\log z$, and therefore
+$\|2uv\|_{H_\sigma}\le Cq(R/q)^{1/2}=CR(q/R)^{1/2}\le R$ for small $q$. Thus
+$2uv\in H_R$, and
+\[
+ \|2uv\|_2\asymp qm^{d\alpha_r}
+ \asymp\min\Bigl\{q\,\ell(R/q)^{d\alpha_r},\,q\varepsilon_+^{-r\alpha_r/2}\Bigr\}
+ =N_{{\rm gau},r},
+\]
+because $q\varepsilon_+^{-(2-r/2)}=\varepsilon_-\varepsilon_+^{r/2-1}$.
+
+\noindent\textit{Remark (notation).} For every integer $m\ge2$, $F_m(x)=w_\sigma(x)\prod_{k=1}^dq_m(x_k)$ for $x\in[0,1]^d$, using the polynomial $q_m$ constructed from the cosine coefficients of $\Phi_m$. In Theorem~\ref{thm:lr-rkhs-lower}: In the Gaussian construction for $2\le r\le4$, the family is evaluated at $m=\lfloor\min\{a\ell(R/q),b\varepsilon_+^{-r/(2d)}\}\rfloor$, in the stated small-error regime where $m\ge2$.
+
+
+\emph{Both cases, $4<r\le\infty$.} Here a fixed function suffices. In the
+polynomial-spectrum case let $h$ be a function of
+Assumption~\ref{asmp:localized-packet} at scale $\tau_0$, and in the Gaussian
+case let $h=F_2$. In~\eqref{eq:sqrt-factorization} the ratio
+$\|h\|_\infty/\|h\|_{r/2}$ is now a fixed number. The sup-norm constraints
+therefore hold for small error radii, and
+$\|2uv\|_H=q\|h\|_H/(2\|h\|_{r/2})\le R$ for small $q$. The separation
+$\|2uv\|_2=q\|h\|_2/(2\|h\|_{r/2})$ is a fixed multiple of $q$, and
+$N_{{\rm poly},r}=N_{{\rm gau},r}=q$ for $r\ge4$.
+
+\noindent\textit{Remark (notation).} $\tau_0>0$ is a fixed upper endpoint of the scales $\tau\in(0,\tau_0]$ covered by the applicable localization assumption, without a requirement that this endpoint be maximal. In Proposition~\ref{prop:tiled-packet}: The proof chooses $\tau_0=\min\{L,1\}^{\alpha}$, where $L$ is the side length used in the geometric construction.
+
+
+In every case Lemma~\ref{lem:generic-product-lower} gives
+$\mathfrak M_{n,\gamma}(\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m))\ge c_rN_r$.
+\end{proof}
+
+\subsection{Linear classes: proofs of Propositions~\ref{prop:lr-blp-nuisance-lb} and~\ref{prop:lr-blp-comparison} and Corollary~\ref{cor:lr-blp-product}}
+\label{subsec:lb-blp}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lr-blp-nuisance-lb}]
+For a linear class, the projection of $f\in L_2(P_X)$ has coefficient
+$\Sigma_\eta^{-1}\E[\eta f]$, so
+$\|\Pi_\gH f\|_2=\|\Sigma_\eta^{-1}\E[\eta f]\|_{\Sigma_\eta}=T_\eta(f)$.
+Let $(u,v)$ be feasible for the supremum that defines the right side
+of~\eqref{eq:lr-blp-lower}. Then $u$ and $v$
+satisfy~\eqref{eq:lr-lower-constraints}, and
+Lemma~\ref{lem:generic-product-lower} gives
+\[
+ \mathfrak M_{n,\gamma}(\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m))
+ \ge\frac14\|\Pi_\gH(2uv)\|_2=\frac12T_\eta(uv).
+\]
+Taking the supremum over feasible pairs proves~\eqref{eq:lr-blp-lower}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lr-blp-comparison}]
+Let $u$ and $v$ be feasible for
+$\mathfrak P_{\eta,r}(\varepsilon_m,\varepsilon_g;M_m,M_g)$. For every unit
+vector $a$, H\"older's inequality with exponents $r/(r-2)$, $r$ and $r$
+gives
+\[
+ |\E[(a^\top Z_\eta)uv]|\le\|a^\top Z_\eta\|_{r/(r-2)}\|u\|_r\|v\|_r
+ \le\varepsilon_m\varepsilon_g\|a^\top Z_\eta\|_{r/(r-2)},
+\]
+with exponents $1$, $\infty$ and $\infty$ at $r=\infty$. Since
+$T_\eta(uv)$ is the supremum of the left side over unit vectors $a$, taking
+suprema over $a$, $u$ and $v$ proves~\eqref{eq:lr-blp-holder}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lr-blp-product}]
+\emph{Upper bound.} Sub-Gaussianity bounds the factor
+in~\eqref{eq:lr-blp-holder} by $CK_2\sqrt{r/(r-2)}$ for every $r>2$ (and
+isotropy bounds it by one when $r\ge4$), while the case $r=2$ follows
+from~\eqref{eq:product-modulus-leverage-comparison}, because
+$\Lambda_{\rm BLP}$ is finite when the whitened features are bounded.
+
+\emph{Lower bound.} Choose $M\ge1$, depending only on $K_2$, with
+$\E[(e_1^\top Z_\eta)^2\mathbf 1\{|e_1^\top Z_\eta|>M\}]\le1/2$, and put
+$\psi=(e_1^\top Z_\eta)\mathbf 1\{|e_1^\top Z_\eta|\le M\}$. Then
+$\|\psi\|_\infty\le M$ and
+$\|\psi\|_{r/2}\ge\|\psi\|_1\ge\E[\psi\,e_1^\top Z_\eta]/M\ge1/(2M)$. The
+pair $u=(\varepsilon_m/2)|\psi|^{1/2}/\|\psi\|_{r/2}^{1/2}$,
+$v=(\varepsilon_g/2)\operatorname{sign}(\psi)|\psi|^{1/2}/\|\psi\|_{r/2}^{1/2}$
+has $\|u\|_r=\varepsilon_m/2$, $\|v\|_r=\varepsilon_g/2$,
+$\|u\|_\infty\le\varepsilon_mM/\sqrt2$, $\|v\|_\infty\le\varepsilon_gM/\sqrt2$,
+and product $uv=\varepsilon_g\varepsilon_m\psi/(4\|\psi\|_{r/2})$. Hence, for
+every $r\in[2,\infty]$ whenever $\max\{\varepsilon_g,\varepsilon_m\}\le c/(4\sqrt2M)$,
+\[
+ \mathfrak P^\circ_{\eta,r}\ge T_\eta(uv)
+ \ge\E[e_1^\top Z_\eta\,uv]
+ =\frac{\varepsilon_g\varepsilon_m\E[\psi\,e_1^\top Z_\eta]}{4\|\psi\|_{r/2}}
+ \ge\frac{\varepsilon_g\varepsilon_m}{8M},
+\]
+using $\|\psi\|_{r/2}\le M$.
+\end{proof}
+
+\subsection{Sampling lower bounds}\label{app:localized-rkhs-packing-pf}
+
+In this subsection, we prove the sampling lower bounds, first for RKHS balls
+and then for linear classes. For RKHS balls, we reduce the problem to
+nonparametric regression over a small RKHS ball whose elements are also small
+in $L_r$ and in supremum norm. The reduction has two parts.
+Lemma~\ref{lem:localized-rkhs-packing} identifies what a hypercube of test
+functions must satisfy, and Lemma~\ref{lem:sampling-families} supplies such
+hypercubes. The key requirement, which we call flatness, is that signed sums
+of the $J$ test functions have $L_r$ norm of the same order $\sqrt J$ as their
+$L_2$ norm. For linear classes, we prove the parametric lower bound of
+Proposition~\ref{prop:lr-blp-sampling-lb} directly.
+
+All submodels in this subsection, and in
+Appendix~\ref{subsec:matching-lower-proof}, change only the treated-arm
+regression. The next lemma bounds the Kullback--Leibler divergence between
+two such laws.
+
+\begin{lemma}[Divergence between laws that differ in the treated arm]
+\label{lem:bernoulli-kl}
+Let $(m,g)$ and $(m,g')$ be two pairs with values in $(0,1)$ that have the
+same propensity score and the same control-arm regression,
+$g(0,\cdot)=g'(0,\cdot)$. Then
+\[
+ \KL\bigl(P_{m,g}^{\otimes n},P_{m,g'}^{\otimes n}\bigr)
+ \le n\,\E\Bigl[m(X)\,
+ \frac{\{g(1,X)-g'(1,X)\}^2}{g'(1,X)\{1-g'(1,X)\}}\Bigr].
+\]
+\end{lemma}
+
+\noindent\textit{Remark.} The displayed divergence inequality is interpreted in $[0,+\infty]$, including the nonnegative expectation on its right-hand side.
+
+\noindent\textit{Remark (notation).} $g'$ is the second population outcome regression in a comparison of $(m,g)$ and $(m,g')$, with values in $(0,1)$ and $g'(0,\cdot)=g(0,\cdot)$. In Lemma~\ref{lem:confidence-two-point}: $g'(0,\cdot)=g'(1,\cdot)\equiv\tfrac12$ is the outcome regression of $P_\circ$.
+
+
+\begin{proof}
+The divergence between the product laws is $n$ times the divergence between
+the laws of one observation. The two laws give the same distribution to
+$(X,D)$, and the same conditional distribution to $Y$ when $D=0$. By the
+chain rule, their divergence is therefore
+$\E[m(X)\,\mathrm{kl}(g(1,X),g'(1,X))]$, where $\mathrm{kl}(p_1,p_2)$ denotes
+the Kullback--Leibler divergence between the Bernoulli laws with parameters
+$p_1$ and $p_2$. The inequality $\log t\le t-1$ gives
+\[
+ \mathrm{kl}(p_1,p_2)
+ \le p_1\Bigl(\frac{p_1}{p_2}-1\Bigr)+(1-p_1)\Bigl(\frac{1-p_1}{1-p_2}-1\Bigr)
+ =\frac{(p_1-p_2)^2}{p_2(1-p_2)},
+\]
+which proves the claim.
+\end{proof}
+
+\begin{lemma}[Sampling lower bound from a flat hypercube]
+\label{lem:localized-rkhs-packing}
+Fix $r\in[2,\infty]$ and $R_0,c_\infty>0$, and put
+$R_*=\min\{R_0,c_\infty/(1+\kappa)\}$. For $t>0$ let
+\[
+ \Theta_r(t)=\{f\in H:\ \|f\|_H\le R_0,\ \|f\|_r\le t,\
+ \|f\|_\infty\le c_\infty\},
+\]
+and let $P_f$, $f\in\Theta_r(t)$, be laws of one observation with
+$\KL(P_f^{\otimes n},P_{f'}^{\otimes n})\le C_{\rm KL}n\|f-f'\|_2^2$ for all
+$f,f'\in\Theta_r(t)$. Suppose that there are functions
+$\psi_1,\ldots,\psi_J\in H$, $J\ge1$, and positive constants
+$c_R,C_R,\Gamma,\Lambda$ such that, for all $b\in\R^J$ and
+$\omega\in\{-1,1\}^J$,
+\begin{equation}\label{eq:flat-family}
+ c_R\|b\|_2^2\le\Bigl\|\sum_kb_k\psi_k\Bigr\|_2^2\le C_R\|b\|_2^2,\qquad
+ \Bigl\|\sum_k\omega_k\psi_k\Bigr\|_r\le\Gamma\sqrt J,\qquad
+ \Bigl\|\sum_k\omega_k\psi_k\Bigr\|_H^2\le\Lambda J,
+\end{equation}
+and that $J\Lambda\le nR_*^2$. Then for each $\gamma\in(0,1/2)$ there is a
+constant $c_\gamma>0$, depending only on $\gamma,C_{\rm KL},c_R,C_R$, such
+that
+\[
+ \inf_{\hat f}\sup_{f\in\Theta_r(t)}
+ \gQ_{P_f^{\otimes n},1-\gamma}(\|\hat f-f\|_2)
+ \ge c_\gamma\min\{t/\Gamma,\sqrt{J/n}\}.
+\]
+\end{lemma}
+
+\noindent\textit{Remark.} The inequalities in~\eqref{eq:flat-family} hold for every $b\in\R^J$ and every $\omega\in\{-1,1\}^J$, with every sum ranging over $k=1,\ldots,J$.
+
+\noindent\textit{Remark (notation).} $R_0>0$ is the fixed deterministic RKHS-norm bound in $\Theta_r(t)$. In Proposition~\ref{prop:rkhs-sampling-lb}: The proof sets $R_0=\rho_H/2$. $c_\infty>0$ is the fixed deterministic supremum-norm bound in $\Theta_r(t)$. In Proposition~\ref{prop:rkhs-sampling-lb}: The proof sets $c_\infty=c/2$. For fixed $r\in[2,\infty]$ and fixed $R_0,c_\infty>0$, $\Theta_r$ is the deterministic family $\Theta_r(t)=\{f\in H:\|f\|_H\le R_0,\ \|f\|_r\le t,\ \|f\|_\infty\le c_\infty\}$ indexed by $t>0$, with the $L_r$ norm taken under $P_X$. In Proposition~\ref{prop:rkhs-sampling-lb}: The proof uses $\Theta_r(\varepsilon_g)$ with $R_0=\rho_H/2$ and $c_\infty=c/2$. $R_*>0$ is a fixed deterministic radius, held constant as the sample size $n$ varies. In Lemma~\ref{lem:localized-rkhs-packing}: $R_*=\min\{R_0,c_\infty/(1+\kappa)\}$. In Proposition~\ref{prop:rkhs-sampling-lb}: The proof uses $R_*=\min\{\rho_H/2,c/(2(1+\kappa))\}$. $P_f$, indexed by $f\in\Theta_r(t)$, is a law of one observation, and $P_f^{\otimes n}$ denotes the corresponding independent-sample law. In Lemma~\ref{lem:localized-rkhs-packing}: The family is otherwise arbitrary subject to $\KL(P_f^{\otimes n},P_{f'}^{\otimes n})\le C_{\rm KL}n\|f-f'\|_2^2$ for all $f,f'\in\Theta_r(t)$; no binary-observation representation is required. In Proposition~\ref{prop:rkhs-sampling-lb}: $t=\varepsilon_g$, $R_0=\rho_H/2$, and $c_\infty=c/2$. Here $P_f=P_{m_f,g_f}$ with $m_f=\bar m$, $g_f(0,\cdot)=\bar g(0,\cdot)$, and $g_f(1,\cdot)=\bar g(1,\cdot)+f$. $C_{\rm KL}$ is a single upper-bound constant uniform over both indices $f,f'\in\Theta_r(t)$ in the stated product-law divergence inequality. In Proposition~\ref{prop:rkhs-sampling-lb}: $C_{\rm KL}=1/\{c(1-c)\}$. $c_R$ bounds below the squared $L_2$ norm of every linear combination of the family relative to the squared Euclidean norm of its coefficients. In Lemma~\ref{lem:sampling-families}: $c_R$ is independent of $n$ and depends only on the fixed kernel and the constants of the applicable assumptions; case (a) takes $c_R=1$. In Proposition~\ref{prop:gauss-flat-family}: $c_R$ is uniform over integers $m\ge m_0$. $C_R$ bounds the squared $L_2$ norm of every linear combination of the family relative to the squared Euclidean norm of its coefficients. In Lemma~\ref{lem:sampling-families}: $C_R$ is independent of $n$ and depends only on the fixed kernel and the constants of the applicable assumptions; case (a) takes $C_R=1$. In Proposition~\ref{prop:gauss-flat-family}: $C_R$ is uniform over integers $m\ge m_0$. $\Gamma>0$ is an upper-bound constant satisfying $\|\sum_{k=1}^J\omega_k\psi_k\|_r\le\Gamma\sqrt J$ for every sign vector $\omega\in\{-1,1\}^J$, with the corresponding multi-index notation when the family has that indexing. In Lemma~\ref{lem:sampling-families}, Proposition~\ref{prop:rkhs-sampling-lb}: The family can be chosen with $\Gamma$ independent of $n$, depending only on the fixed kernel and the constants of the applicable assumptions; case (a) takes $\Gamma=1$. In Proposition~\ref{prop:gauss-flat-family}: The same $\Gamma$ works for every integer $m\ge m_0$, and bounds the signed sums in $L_\infty$.
+
+
+\begin{proof}
+We apply Lemma~\ref{lem:hypercube-prob} to the hypercube of functions
+\[
+ f_\omega=a\sum_k\omega_k\psi_k,\qquad\omega\in\{-1,1\}^J,\qquad
+ a=c_a\min\Bigl\{\frac1{\sqrt n},\frac t{\Gamma\sqrt J}\Bigr\},
+\]
+where the constant $c_a\in(0,1]$ is chosen below. We first check that these
+functions lie in $\Theta_r(t)$. By the third condition
+in~\eqref{eq:flat-family} and $J\Lambda\le nR_*^2$,
+$\|f_\omega\|_H^2\le a^2\Lambda J\le R_*^2$. Hence $\|f_\omega\|_H\le R_0$
+and $\|f_\omega\|_\infty\le\kappa R_*\le c_\infty$. By the second condition,
+$\|f_\omega\|_r\le a\Gamma\sqrt J\le t$.
+
+We next verify the two hypotheses of Lemma~\ref{lem:hypercube-prob}. The
+first condition in~\eqref{eq:flat-family} gives the separation
+\[
+ \|f_\omega-f_{\omega'}\|_2\ge2a\sqrt{c_R\operatorname{Ham}(\omega,\omega')}
+\]
+for all vertices, and $\|f_\omega-f_{\omega'}\|_2^2\le4C_Ra^2$ when
+$\omega$ and $\omega'$ differ in one coordinate. For such neighbors,
+\[
+ \KL(P_{f_\omega}^{\otimes n},P_{f_{\omega'}}^{\otimes n})
+ \le4C_{\rm KL}C_Rna^2\le4C_{\rm KL}C_Rc_a^2 .
+\]
+By Pinsker's inequality, the total variation distance between the two
+product laws is at most $c_a\sqrt{2C_{\rm KL}C_R}$, and we choose $c_a$ so
+that this is at most $\tau_\gamma$. Lemma~\ref{lem:hypercube-prob} with
+$b=2a\sqrt{c_R}$ then shows that, for every estimator $\hat f$, some vertex
+$\omega$ satisfies
+\[
+ P_{f_\omega}^{\otimes n}\bigl\{\|\hat f-f_\omega\|_2
+ \ge a\sqrt{c_Ra_\gamma J}\bigr\}\ge p_\gamma>\gamma .
+\]
+The $(1-\gamma)$-quantile of $\|\hat f-f_\omega\|_2$ is therefore at least
+$a\sqrt{c_Ra_\gamma J}=c_a\sqrt{c_Ra_\gamma}\min\{\sqrt{J/n},t/\Gamma\}$.
+\end{proof}
+
+At $r=2$, the flatness condition in~\eqref{eq:flat-family} follows from the
+upper bound in the first condition, with $\Gamma=\sqrt{C_R}$.
+
+\begin{lemma}[Flat hypercubes]
+\label{lem:sampling-families}
+Fix $R_*>0$ and put $n_*=nR_*^2$. In each of the following three cases there
+are constants $c_R,C_R,\Gamma,c_S>0$, depending only on the fixed kernel and
+on the constants of the assumptions cited, and a number $n_0$, depending also
+on $R_*$, with the following property. For every $n\ge n_0$ there are
+$J\ge1$, $\Lambda>0$ and functions $\psi_1,\ldots,\psi_J\in H$ that
+satisfy~\eqref{eq:flat-family}, with $J\Lambda\le n_*$ and with the stated
+lower bound on $\sqrt{J/n}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Assumption~\ref{asmp:capacity-two-sided} holds and $r=2$. Then
+$\sqrt{J/n}\ge c_SR_*^{p/(1+p)}n^{-1/(2(1+p))}$.
+\item Assumption~\ref{asmp:tiled-packet} holds and $r\in[2,\infty]$. Then
+$\sqrt{J/n}\ge c_SR_*^{p/(1+p)}n^{-1/(2(1+p))}$.
+\item $H$ is the RKHS of the Gaussian kernel on $[0,1]^d$ under uniform
+design, and $r\in[2,\infty]$. Then
+$\sqrt{J/n}\ge c_Sn^{-1/2}\ell(n_*)^{d/2}$.
+\end{enumerate}
+\end{lemma}
+
+\noindent\textit{Remark (notation).} $n_*=nR_*^2$ is a deterministic positive real quantity varying with the integer sample size $n$, with $R_*>0$ held fixed; it need not be an integer.
+
+
+\begin{proof}
+(a) We take the first $J$ Mercer eigenfunctions, $\psi_k=\phi_k$ for
+$k\le J$, with $J=\lfloor An_*^{p/(1+p)}\rfloor$ and a small fixed constant
+$A>0$. They are orthonormal in $L_2$, so the first two conditions
+in~\eqref{eq:flat-family} hold with $c_R=C_R=\Gamma=1$. Since the functions
+$\sqrt{\lambda_k}\phi_k$ are orthonormal in $H$,
+\[
+ \Bigl\|\sum_k\omega_k\phi_k\Bigr\|_H^2=\sum_{k\le J}\frac1{\lambda_k}
+ \le\frac J{\lambda_J},
+\]
+so the third condition holds with $\Lambda=1/\lambda_J$. The lower bound of
+Assumption~\ref{asmp:capacity-two-sided} gives
+$J\Lambda\le c_\lambda^{-1}J^{1+1/p}\le c_\lambda^{-1}A^{1+1/p}n_*$, which is
+at most $n_*$ when $A$ is small. For $n\ge n_0$ we have
+$J\ge\tfrac12An_*^{p/(1+p)}$, and therefore
+$J/n\ge\tfrac A2R_*^{2p/(1+p)}n^{-1/(1+p)}$.
+
+\noindent\textit{Remark (notation).} $\psi_k\in H$, $k\in\{1,\ldots,J\}$, is a member of the chosen flat family; sums over $k$ range over these $J$ functions. In Lemma~\ref{lem:sampling-families}: The family may vary with $n$. Case (a) takes $\psi_k=\phi_k$, the first $J$ Mercer eigenfunctions; case (b) takes $\psi_k=h_k/\tau$ from the tiled functions at scale $\tau$; case (c) uses the Gaussian family at $m=\lfloor A\ell(nR_*^2)\rfloor$, with its finite multi-index set enumerated by $k$.
+
+
+(b) Let $\tau=A_0n_*^{-1/(2(1+p))}$ with a large fixed constant $A_0$. For
+$n\ge n_0$ we have $\tau\le\tau_0$ and $c_N\tau^{-2p}\ge1$. Take
+$J=\lceil c_N\tau^{-2p}\rceil$ of the functions $h_k$ supplied by
+Assumption~\ref{asmp:tiled-packet} at scale $\tau$, and put
+$\psi_k=h_k/\tau$. We verify the three conditions
+in~\eqref{eq:flat-family}. Because the supports are disjoint,
+$\|\sum_kb_k\psi_k\|_2^2=\tau^{-2}\sum_kb_k^2\|h_k\|_2^2$, and
+$\|h_k\|_2\asymp\tau$ gives the first condition. For the second,
+\[
+ \Bigl\|\sum_k\omega_k\psi_k\Bigr\|_r
+ \le\Bigl\|\sum_k\omega_k\psi_k\Bigr\|_\infty
+ =\tau^{-1}\max_k\|h_k\|_\infty\le C\tau^{-p}\le Cc_N^{-1/2}\sqrt J .
+\]
+The $H$-norm bound of Assumption~\ref{asmp:tiled-packet} gives the third
+condition with $\Lambda=C_H\tau^{-2}$. Hence
+$J\Lambda\le2c_NC_H\tau^{-2(1+p)}=2c_NC_HA_0^{-2(1+p)}n_*$, which is at most
+$n_*$ when $A_0$ is large. Finally,
+$J/n\ge c_N\tau^{-2p}/n=c_NA_0^{-2p}R_*^{2p/(1+p)}n^{-1/(1+p)}$.
+
+\noindent\textit{Remark (notation).} $h_k$ denotes a member, indexed by $1\le k\le N$, of a family chosen at the current scale $\tau\in(0,\tau_0]$; the family and its cardinality may vary with $\tau$, while its norm-bound constants do not vary with $\tau$ or $k$. In Lemma~\ref{lem:sampling-families}: In case (b), the notation is restricted to $J=\lceil c_N\tau^{-2p}\rceil$ selected functions and $\psi_k=h_k/\tau$. In Proposition~\ref{prop:tiled-packet}: The construction takes $h_k=c_0\eps^{\alpha-d/2}\varphi_k$ and $\tau=\eps^\alpha$, with $\varphi_k(x)=\varphi((x-x_k)/\eps)$; the grid index $k\in\{0,\ldots,M-1\}^d$ enumerates $N=M^d$ functions. $c_N>0$ is a constant independent of $\tau$ such that at every $\tau\in(0,\tau_0]$ a family can be chosen with integer cardinality $N\ge c_N\tau^{-2p}$; it need not be the largest possible lower-bound constant. In Proposition~\ref{prop:tiled-packet}: For the construction inside the cube $Q=q_0+[0,L]^d$, one takes $c_N=(L/2)^d$. In Lemma~\ref{lem:sampling-families}: In case (b), $J=\lceil c_N\tau^{-2p}\rceil$ functions are selected from the supplied family, at scales for which $c_N\tau^{-2p}\ge1$. $C_H$ is a finite constant independent of $\tau$, $N$, and the coefficient vector $b$, bounding the squared RKHS norm of every linear combination of the supplied family by $C_H\sum_{k=1}^N b_k^2$. In Proposition~\ref{prop:tiled-packet}: The constructed functions satisfy the inequality with $C_H=1$.
+
+
+(c) Proposition~\ref{prop:gauss-flat-family} gives, for each integer
+$m\ge m_0$, a family that satisfies~\eqref{eq:flat-family} with fixed
+constants $c_R,C_R,\Gamma$, with $J\ge(m/(2A_1))^d$ and with
+$J\Lambda\le e^{Cm\log(e+m)}$. We take $m=\lfloor A\ell(n_*)\rfloor$ with a
+small fixed constant $A\in(0,1]$. By Lemma~\ref{lem:ell-properties}(ii),
+$m\log(e+m)\le6A\log(e+n_*)$. Choosing $A$ with $6CA\le1/4$ gives
+$J\Lambda\le(e+n_*)^{1/4}\le n_*$ for large $n$. For $n\ge n_0$ we also have
+$m\ge\max\{m_0,2\}$, and then $J\ge(A\ell(n_*)/(4A_1))^d$.
+\end{proof}
+
+\noindent\textit{Remark (notation).} $A_1\ge2$ is a constant depending only on the fixed Gaussian parameters $d$ and $\sigma$, chosen once for the flat-family construction and independent of $m$, $n$, and the nuisance error radii.
+
+
+\begin{proof}[Proof of Proposition~\ref{prop:rkhs-sampling-lb}]
+We construct a submodel in which only the treated-arm regression varies, and
+reduce the estimation of the CATE in this submodel to the regression problem
+of Lemma~\ref{lem:localized-rkhs-packing}.
+
+\emph{Step 1: The submodel.} Set $c_\infty=c/2$ and $R_0=\rho_H/2$, and
+define $\Theta_r(\varepsilon_g)$ as in
+Lemma~\ref{lem:localized-rkhs-packing}. For $f\in\Theta_r(\varepsilon_g)$ put
+$m_f=\bar m$, $g_f(0,\cdot)=\bar g(0,\cdot)$ and
+$g_f(1,\cdot)=\bar g(1,\cdot)+f$, and let $P_f$ be the corresponding law.
+By Assumption~\ref{asmp:estimator-bounded} and $\|f\|_\infty\le c/2$, all
+three functions take values in $[c,1-c]$. The treated-arm regression differs
+from the reference by $f$, with $\|f\|_r\le\varepsilon_g$, and the other two
+nuisances equal the reference. The submodel therefore lies in
+$\gF^{(r)}_{\bar g,\bar m}(\varepsilon_g,\varepsilon_m)$ for every
+$\varepsilon_m\ge0$. Its CATE is $\theta_f=\bar\theta+f$, and
+Assumption~\ref{asmp:projection-nondegenerate} gives
+$\|\theta_f\|_H\le R-\rho_H/2$, so that $\Pi_\gH\theta_f=\theta_f$.
+
+\emph{Step 2: Reduction to regression.} By Lemma~\ref{lem:bernoulli-kl},
+applied with $m=\bar m\le1$ and regressions in $[c,1-c]$,
+\[
+ \KL(P_f^{\otimes n},P_{f'}^{\otimes n})\le\frac{n\|f-f'\|_2^2}{c(1-c)}
+ \qquad\text{for all }f,f'\in\Theta_r(\varepsilon_g).
+\]
+For an estimator $\hat T$ of the CATE put $\hat f=\Pi_\gH\hat T-\bar\theta$.
+Then $\dist_\gH(\hat T,\theta_f)=\|\hat f-f\|_2$. The local risk is therefore
+at least the regression risk bounded in
+Lemma~\ref{lem:localized-rkhs-packing}, with $t=\varepsilon_g$ and
+$C_{\rm KL}=1/\{c(1-c)\}$.
+
+\noindent\textit{Remark (notation).} $\widehat f$ has the locally specified meaning of a Fourier transform, a periodic Fourier coefficient sequence, or a function-valued estimator. In Lemma~\ref{lem:localized-rkhs-packing}: $\hat f$ is an estimator of the regression function $f$ based on the observations; the infimum is over such estimators, not over Fourier transforms. In Proposition~\ref{prop:rkhs-sampling-lb}: In the regression reduction, $\hat f=\Pi_\gH\hat T-\bar\theta$ for an estimator $\hat T$ of the CATE, so $\dist_\gH(\hat T,\theta_f)=\|\hat f-f\|_2$. In Lemma~\ref{lem:ti-rkhs-norm}, Proposition~\ref{prop:TI-packet}, Proposition~\ref{prop:sobolev-as-propTI}, Proposition~\ref{prop:sobolev-cube}, Proposition~\ref{prop:tiled-packet}: For functions or distributions on $\R^d$, the Fourier convention is $\widehat f(\xi)=\int_{\R^d}e^{-ix\cdot\xi}f(x)\,\mathrm dx$, interpreted distributionally where necessary, with inverse normalization $(2\pi)^{-d}$. In Proposition~\ref{prop:periodic-sobolev}, Proposition~\ref{prop:tiled-packet}: For a $1$-periodic function, $\widehat f(k)=\int_{[0,1]^d}f(x)e^{-2\pi i k\cdot x}\,\mathrm dx$ for $k\in\mathbb Z^d$; Fourier transforms of whole-space bumps retain the whole-space convention. In Proposition~\ref{prop:sobolev-cube}: For a function on $\mathbb T_2^d$, the coefficients are $\widehat F(k)=2^{-d}\int_{(-1/2,3/2)^d}F(x)e^{-i\pi k\cdot x}\,\mathrm dx$, $k\in\mathbb Z^d$.
+
+
+\emph{Step 3: The hypercube.} We apply
+Lemma~\ref{lem:localized-rkhs-packing} to the hypercube of
+Lemma~\ref{lem:sampling-families}, with
+$R_*=\min\{\rho_H/2,c/(2(1+\kappa))\}$. We use case (a) or (b) of that lemma
+in the polynomial-spectrum case, and case (c) in the Gaussian case. This
+gives the lower bound $c_\gamma\min\{\varepsilon_g/\Gamma,\sqrt{J/n}\}$ for
+$n\ge n_0$. It remains to express the bound on $\sqrt{J/n}$ through
+$\rho_H$. Since $\rho_H\le R$, we have $b_*\rho_H\le R_*\le\rho_H/2$ with
+$b_*=\min\{1/2,c/(2(1+\kappa)R)\}$. In the polynomial-spectrum case this
+gives $R_*^{p/(1+p)}\ge b_*^{p/(1+p)}\rho_H^{p/(1+p)}$, which
+proves~\eqref{eq:rkhs-sampling-lb-poly}. In the Gaussian case,
+$\ell(nR_*^2)\ge\ell(nb_*^2\rho_H^2)\gtrsim\ell(n\rho_H^2)$ by
+Lemma~\ref{lem:ell-properties}(i), which
+proves~\eqref{eq:rkhs-sampling-lb-gauss}.
+\end{proof}
+
+For linear classes the sampling lower bound uses a parametric submodel. Its
+constants are expressed through
+\[
+ K_4:=\sup_{\|u\|_2=1}\E[(u^\top Z_\eta)^4],\qquad
+ \bar K_r:=d_\eta^{-1/2}\max_{\omega\in\{-1,1\}^{d_\eta}}\|\omega^\top Z_\eta\|_r,
+ \quad r\in[2,\infty].
+\]
+Isotropy gives $\bar K_r\ge1$. Under Assumption~\ref{asmp:eta-tails},
+$K_4\le CK_2^4$, and for $r<\infty$,
+\[
+ \bar K_r\le\sup_{\|u\|_2=1}\|u^\top Z_\eta\|_r\le C\sqrt r\,K_2,
+\]
+independently of $d_\eta$. At $r=\infty$, $\bar K_\infty$ is the constant
+assumed in Theorem~\ref{thm:lr-blp-minimax}.
+
+\noindent\textit{Remark (notation).} $K_4:=\sup_{u\in\R^{d_\eta},\,\|u\|_2=1}\E[(u^\top Z_\eta)^4]$, where $u$ ranges over Euclidean unit vectors.
+
+
+\begin{proof}[Proof of Proposition~\ref{prop:lr-blp-sampling-lb}]
+We apply Lemma~\ref{lem:hypercube-prob} to a hypercube of coefficient
+vectors in a parametric submodel.
+
+\emph{Step 1: The submodel.} Put
+$c_\star:=\tfrac12\min\{\tfrac14,\tfrac12-c\}$. For $\beta\in\R^{d_\eta}$
+let $P_\beta$ be the law with $m_\beta\equiv\tfrac12$,
+$g_\beta(0,\cdot)\equiv\tfrac12$ and
+$g_\beta(1,x)=\tfrac12+c_\star\tanh\{Z_\eta(x)^\top\beta\}$. All three
+functions take values in $[c,1-c]$. The propensity and the control-arm
+regression equal those of the constant reference pair, and $|\tanh y|\le|y|$
+gives
+$\|g_\beta(1,\cdot)-\tfrac12\|_r\le c_\star\|Z_\eta^\top\beta\|_r$. For
+$\beta=a\omega$ with $a>0$ and $\omega\in\{-1,1\}^{d_\eta}$, the law
+$P_\beta$ therefore lies in $\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m)$
+whenever $c_\star a\bar K_r\sqrt{d_\eta}\le\varepsilon_g$.
+
+\emph{Step 2: Separation of the targets.} The CATE of $P_\beta$ is
+$\theta_\beta=c_\star\tanh(Z_\eta^\top\beta)$, and the coefficient of its
+projection in the whitened features is
+$\mathcal A(\beta):=\E[Z_\eta\theta_\beta(X)]$. The loss between the targets
+of $P_\beta$ and $P_{\beta'}$ is
+$\|\mathcal A(\beta)-\mathcal A(\beta')\|_2$. The map $\mathcal A$ is
+differentiable, with
+$\nabla\mathcal A(\beta)=c_\star\E[Z_\eta Z_\eta^\top\mathrm{sech}^2(Z_\eta^\top\beta)]$,
+where differentiation under the expectation is justified by dominated
+convergence. For a unit vector $u$, the bound $1-\mathrm{sech}^2(t)\le t^2$
+and the Cauchy--Schwarz inequality give
+\[
+ u^\top\nabla\mathcal A(\beta)u
+ \ge c_\star\bigl\{1-\E[(u^\top Z_\eta)^2(Z_\eta^\top\beta)^2]\bigr\}
+ \ge c_\star\{1-K_4\|\beta\|_2^2\}.
+\]
+Hence $\lambda_{\min}\{\nabla\mathcal A(\beta)\}\ge c_\star/2$ on the ball
+$\|\beta\|_2\le b_0:=(2K_4)^{-1/2}$. Integrating along the segment between
+two points of this ball gives
+$\|\mathcal A(\beta)-\mathcal A(\beta')\|_2\ge(c_\star/2)\|\beta-\beta'\|_2$.
+
+\emph{Step 3: The hypercube.} Set $\beta_\omega=a\omega$ with
+\[
+ a=c_a\min\Bigl\{\frac1{\sqrt n},\,
+ \frac{\varepsilon_g}{c_\star\bar K_r\sqrt{d_\eta}},\,
+ \frac{b_0}{\sqrt{d_\eta}}\Bigr\}
+\]
+and a constant $c_a\in(0,1]$ chosen below. The second entry places the laws
+in the local class by Step~1, and the third places the vectors $\beta_\omega$
+in the ball of Step~2. The targets of $P_{\beta_\omega}$ and
+$P_{\beta_{\omega'}}$ are therefore separated by at least
+$c_\star a\sqrt{\operatorname{Ham}(\omega,\omega')}$. By
+Lemma~\ref{lem:bernoulli-kl} with $m\equiv\tfrac12$, the $1$-Lipschitz
+property of $\tanh$ and isotropy,
+\[
+ \KL(P_\beta^{\otimes n},P_{\beta'}^{\otimes n})
+ \le\frac{n}{2c(1-c)}\E\bigl[\{g_\beta(1,X)-g_{\beta'}(1,X)\}^2\bigr]
+ \le\frac{nc_\star^2}{2c(1-c)}\|\beta-\beta'\|_2^2 .
+\]
+For vertices that differ in one coordinate, the right side is at most
+$Cc_\star^2c_a^2$. We choose $c_a$ so small that, by Pinsker's inequality,
+the total variation distance between the two product laws is at most
+$\tau_\gamma$. Lemma~\ref{lem:hypercube-prob} with $b=c_\star a$ and
+$J=d_\eta$ then gives
+\[
+ \mathfrak M_{n,\gamma}(\gF^{(r)}_\circ(\varepsilon_g,\varepsilon_m))
+ \ge\frac{c_\star a}2\sqrt{a_\gamma d_\eta}
+ =\frac{c_ac_\star\sqrt{a_\gamma}}2
+ \min\Bigl\{\sqrt{\frac{d_\eta}n},\,
+ \frac{\varepsilon_g}{c_\star\bar K_r},\,b_0\Bigr\}.
+\]
+For $\varepsilon_g\le\varepsilon_0:=b_0c_\star\bar K_r$ and
+$n\ge d_\eta/b_0^2$, the third entry of the minimum is not smaller than the
+other two, and the bound is at least a constant multiple of
+$\min\{\varepsilon_g,\sqrt{d_\eta/n}\}$.
+\end{proof}
+
+\subsection{Proofs of the minimax theorems}\label{subsec:minimax-proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lr-minimax}]
+\emph{Upper bound.} Fix $(\bar g,\bar m)\in\mathcal C$ and $(m,g)$ in its
+local class. We first check the hypotheses of
+Theorem~\ref{thm:lr-rkhs-upper}. Every law in the class satisfies
+Assumptions~\ref{asmp:unconfoundedness} and~\ref{asmp:constant-overlap} with
+$c_o=c$, and has outcomes in $[0,1]$. Clipping leaves the reference pair
+unchanged, because it takes values in $[2c,1-2c]$. Hence
+Assumption~\ref{asmp:nuisance-error} holds with $L=1$,
+$\delta_{\rm nuis}=0$ and the given error radii.
+Theorem~\ref{thm:lr-rkhs-upper} with $\delta=\gamma$ therefore gives, with
+probability at least $1-\gamma$,
+\[
+ \dist_\gH(\hat\theta,\theta_0)
+ \le C\Bigl\{S_n+\sqrt{\frac{\log(8/\gamma)}n}+N_r\Bigr\},
+\]
+where $C$ and the smallest admissible $n$ are the same for all reference
+pairs and all laws. Since $S_n\ge\min\{1,R^{p/(1+p)}\}n^{-1/2}$ in the
+polynomial-spectrum case and $S_n\ge n^{-1/2}$ in the Gaussian case, the
+$(1-\gamma)$-quantile of the DR-learner's loss is at most $C'(S_n+N_r)$.
+
+We now consider the procedure of the theorem. If
+$\varepsilon_g\le S_n+N_r$, it returns $\theta_{\rm ref}$, whose loss is at
+most $2\varepsilon_g=2\min\{\varepsilon_g,S_n+N_r\}$
+by~\eqref{eq:reference-upper}. Otherwise it returns the DR-learner, whose
+quantile is at most $C'(S_n+N_r)=C'\min\{\varepsilon_g,S_n+N_r\}$. The
+procedure uses only the data, the reference pair and the known error radii.
+
+\emph{Lower bound.} The constant pair belongs to $\mathcal C$, so the global
+risk is at least the local risk at this pair. Theorem~\ref{thm:lr-rkhs-lower}
+bounds the local risk below by $c_rN_r$ for small error radii. This also
+holds when an error radius is zero, since then $N_r=0$. In the
+polynomial-spectrum case the hypothesis of that theorem holds because
+Assumption~\ref{asmp:tiled-packet} implies
+Assumption~\ref{asmp:localized-packet}. The constant pair satisfies
+Assumptions~\ref{asmp:estimator-bounded}
+and~\ref{asmp:projection-nondegenerate} with $\rho_H=R$, so
+Proposition~\ref{prop:rkhs-sampling-lb} bounds the same risk below by
+$c_1\min\{\varepsilon_g,S_n\}$ for $n\ge n_0$. Hence the global risk is at
+least
+\[
+ c''\max\{N_r,\min\{\varepsilon_g,S_n\}\}
+ \ge\frac{c''}2\min\{\varepsilon_g,S_n+N_r\},
+\]
+because $\min\{a,b+e\}\le\min\{a,b\}+e$ for $e\ge0$.
+
+\emph{The DR-learner alone.} For error radii at most one,
+$N_r\le\varepsilon_-\varepsilon_+^{\bar r/2-1}\le\varepsilon_g$. If
+$\varepsilon_g\ge c_0S_n$, then $S_n+N_r\le(1+1/c_0)\varepsilon_g$, so
+$\min\{\varepsilon_g,S_n+N_r\}\ge(S_n+N_r)/(1+1/c_0)$. The DR-learner's bound
+$C'(S_n+N_r)$ is therefore within a constant factor of the minimax rate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lr-blp-minimax}]
+\emph{Upper bound.} As in the proof of Theorem~\ref{thm:lr-minimax}, we apply
+Proposition~\ref{prop:lr-blp-upper} with the reference pair as nuisances,
+$L=1$, $\delta=\gamma$, $c_o=c$ and $M_Y=1$. The sample-size condition of the
+proposition holds for $n\ge C_\gamma d_\eta$, and
+$\sqrt{\log(8/\gamma)/n}\le C_\gamma\sqrt{d_\eta/n}$. The nuisance term of
+the proposition is
+$\mathfrak P_{\eta,r}(\varepsilon_m,2\varepsilon_g/c;1,2/c)$, and we compare
+it with $\mathfrak P^\circ_{\eta,r}$. If $u$ and $v$ are feasible for the
+former, then $u/K_u$ and $v/K_v$, with $K_u=\max\{2,4/c\}$ and
+$K_v=\max\{4/c,16/c^2\}$, are feasible for the latter. Since $T_\eta$ is
+positively homogeneous,
+\[
+ \mathfrak P_{\eta,r}(\varepsilon_m,2\varepsilon_g/c;1,2/c)
+ \le K_uK_v\,\mathfrak P^\circ_{\eta,r}.
+\]
+The selection rule of the theorem then gives the upper bound, by the argument
+used for Theorem~\ref{thm:lr-minimax}.
+
+\emph{Lower bound.} At the constant pair,
+Proposition~\ref{prop:lr-blp-nuisance-lb} gives the lower bound
+$\tfrac14\mathfrak P^\circ_{\eta,r}$, and
+Proposition~\ref{prop:lr-blp-sampling-lb} gives
+$c_\gamma\min\{\varepsilon_g,\sqrt{d_\eta/n}\}$. The constants $K_4$ and
+$\bar K_r$ that enter the second bound depend on $K_2$, $r$ and
+$\bar K_\infty$, but not on $d_\eta$. The larger of the two bounds is at
+least half their sum, and the lower bound follows as for
+Theorem~\ref{thm:lr-minimax}.
+
+\emph{The DR-learner alone.} Every pair $u,v$ that is feasible for
+$\mathfrak P^\circ_{\eta,r}$ satisfies
+\[
+ T_\eta(uv)=\|\Pi_\gH(uv)\|_2\le\|uv\|_2\le\|u\|_\infty\|v\|_2
+ \le\|u\|_\infty\|v\|_r\le\frac c4\cdot\frac{\varepsilon_g}2,
+\]
+so $\mathfrak P^\circ_{\eta,r}\le\varepsilon_g$. If
+$\varepsilon_g\ge c_0\sqrt{d_\eta/n}$, then
+$\sqrt{d_\eta/n}+\mathfrak P^\circ_{\eta,r}\le(1+1/c_0)\varepsilon_g$, so
+\[
+ \min\Bigl\{\varepsilon_g,\sqrt{\frac{d_\eta}n}+\mathfrak P^\circ_{\eta,r}\Bigr\}
+ \ge\frac1{1+1/c_0}\Bigl\{\sqrt{\frac{d_\eta}n}+\mathfrak P^\circ_{\eta,r}\Bigr\}.
+\]
+The DR-learner's bound
+$C\{\sqrt{d_\eta/n}+\mathfrak P^\circ_{\eta,r}\}$ from the upper-bound step
+is therefore within a constant factor of the minimax rate.
+\end{proof}
+
+\subsection{Proofs of Proposition~\ref{prop:rkhs-confidence-lb} and Theorem~\ref{thm:lr-rkhs-matching-lower}}
+\label{subsec:matching-lower-proof}
+
+For the confidence term we follow the high-probability two-point lemma of
+\citet[Corollary~6]{ma2024high}.
+
+\begin{lemma}[Confidence term]\label{lem:confidence-two-point}
+Fix $r\in[2,\infty]$ and a bounded $h_0\in H$ with $\|h_0\|_2=1$, and put
+$B_\infty=\|h_0\|_\infty$ and $B_H=\|h_0\|_H$. For all $n\ge1$,
+$\gamma\in(0,1/16]$, $\varepsilon_m\ge0$ and
+$0\le\varepsilon_g\le\min\{c/2,RB_\infty/B_H\}$,
+\[
+ \mathfrak M_{n,\gamma}\bigl(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)\bigr)
+ \ge\frac12\min\Bigl\{\frac{\varepsilon_g}{B_\infty},\,
+ \sqrt{\frac{\log(1/\gamma)}{8n}}\Bigr\}.
+\]
+\end{lemma}
+
+\noindent\textit{Remark (notation).} $h_0$ is a fixed bounded function in $H$ satisfying $\|h_0\|_2=1$, with the population norm taken under $P_X$. In Proposition~\ref{prop:rkhs-confidence-lb}: The proof chooses $h_0=\phi_1$, the first Mercer eigenfunction of Section~\ref{sec:rkhs}. $B_\infty=\|h_0\|_\infty$ is the fixed positive finite supremum norm of the chosen bounded direction $h_0\in H$ with $\|h_0\|_2=1$. In Proposition~\ref{prop:rkhs-confidence-lb}: The proof uses $B_\infty=\|\phi_1\|_\infty\le\kappa\|\phi_1\|_H$. $B_H=\|h_0\|_H$ is the fixed positive finite RKHS norm of the chosen bounded direction $h_0\in H$ with $\|h_0\|_2=1$. In Proposition~\ref{prop:rkhs-confidence-lb}: The proof uses $h_0=\phi_1$, so $B_H=\|\phi_1\|_H=\lambda_1^{-1/2}$.
+
+
+\begin{proof}
+We compare the reference law $P_\circ$ of the constant pair with a single
+alternative.
+
+\emph{Step 1: The alternative.} Put $x=4\gamma(1-\gamma)\in(0,1)$ and
+$s=\min\{\varepsilon_g/B_\infty,\tfrac12\sqrt{\log(1/x)/n}\}$. Let $P_1$ be
+the law with $m\equiv\tfrac12$, $g(0,\cdot)\equiv\tfrac12$ and
+$g(1,\cdot)=\tfrac12+f$, where $f=sh_0$. Since
+$\|f\|_r\le\|f\|_\infty=sB_\infty\le\varepsilon_g\le c/2$ and $c<1/4$, all
+three functions take values in $[c,1-c]$. The treated-arm regression differs
+from the reference by $f$, with $\|f\|_r\le\varepsilon_g$, and the other two
+nuisances equal the reference. Hence
+$P_1\in\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m)$. Its CATE is $f$, and
+$\|f\|_H=sB_H\le R$, so its target is $\Pi_\gH f=f$. The target of
+$P_\circ$ is $0$, and the two targets are at distance $\|f\|_2=s$.
+
+\emph{Step 2: Total variation.} By Lemma~\ref{lem:bernoulli-kl} with
+$m\equiv\tfrac12$ and $g'(1,\cdot)\equiv\tfrac12$,
+\[
+ \KL(P_1^{\otimes n},P_\circ^{\otimes n})\le2n\|f\|_2^2=2ns^2
+ \le\tfrac12\log(1/x).
+\]
+The Bretagnolle--Huber inequality \citep{bretagnolle1979estimation},
+$\operatorname{TV}(P,Q)\le\{1-e^{-\KL(P,Q)}\}^{1/2}$, then gives
+\[
+ \operatorname{TV}(P_1^{\otimes n},P_\circ^{\otimes n})\le(1-\sqrt x)^{1/2}
+ <(1-x)^{1/2}=1-2\gamma,
+\]
+because $x<\sqrt x$.
+
+\emph{Step 3: Conclusion.} We apply Lemma~\ref{fano-method} with the single
+alternative $P_1$ and $2\Delta_0=s$. For every estimator, the event
+$\{\dist_\gH(\hat\theta,\theta_0)\ge s/2\}$ has probability at least
+$(1-\operatorname{TV}(P_1^{\otimes n},P_\circ^{\otimes n}))/2>\gamma$ under
+$P_\circ$ or under $P_1$, so the local risk is at least $s/2$. Finally,
+$\gamma\le1/16$ gives
+\[
+ \log(1/x)\ge\log\frac1{4\gamma}\ge\frac12\log\frac1\gamma,
+ \qquad\text{and hence}\qquad
+ s\ge\min\Bigl\{\frac{\varepsilon_g}{B_\infty},
+ \sqrt{\frac{\log(1/\gamma)}{8n}}\Bigr\}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rkhs-confidence-lb}]
+We apply Lemma~\ref{lem:confidence-two-point} with $h_0=\phi_1$, the first
+eigenfunction of Section~\ref{sec:rkhs}. It satisfies $\|\phi_1\|_2=1$ and
+$B_H=\|\phi_1\|_H=\lambda_1^{-1/2}$, and it is bounded because
+$B_\infty=\|\phi_1\|_\infty\le\kappa\|\phi_1\|_H$. For
+$\varepsilon_g\le\min\{c/2,RB_\infty/B_H\}$ and $\gamma\le1/16$, the lemma
+gives
+\[
+ \mathfrak M_{n,\gamma}(\gF_\circ^{(r)}(\varepsilon_g,\varepsilon_m))
+ \ge c_3\min\Bigl\{\varepsilon_g,\sqrt{\frac{\log(1/\gamma)}n}\Bigr\},
+ \qquad c_3=\frac12\min\Bigl\{\frac1{B_\infty},\frac1{\sqrt8}\Bigr\}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lr-rkhs-matching-lower}]
+Write $\mathfrak M_{n,\gamma}$ for the local risk at the constant pair. We
+combine the lower bounds for the nuisance term, the sampling term and the
+confidence term. The first two are stated for a fixed confidence level, and
+we first make them uniform in $\gamma\le\gamma_1$.
+
+\emph{Step 1: Nuisance and sampling terms.} The quantile $\gQ_{P,1-\gamma}$
+is nonincreasing in $\gamma$, and so is $\mathfrak M_{n,\gamma}$. Let
+$\varepsilon_0$ be small enough for Theorem~\ref{thm:lr-rkhs-lower}. As in
+the lower-bound step of the proof of Theorem~\ref{thm:lr-minimax}, that
+theorem and Proposition~\ref{prop:rkhs-sampling-lb}, applied at level
+$\gamma_1$, give for all $\gamma\le\gamma_1$ and $n\ge n_0$
+\[
+ \mathfrak M_{n,\gamma}\ge c_2\max\{N_r,\min\{\varepsilon_g,S_n\}\},
+\]
+where $c_2$ and $n_0$ depend on $\gamma_1$ but not on $\gamma$.
+
+\emph{Step 2: Small confidence levels.} We decrease $\varepsilon_0$, if
+necessary, so that Proposition~\ref{prop:rkhs-confidence-lb} applies. If
+$\gamma\le1/16$, that proposition gives
+$\mathfrak M_{n,\gamma}\ge c_3\min\{\varepsilon_g,\sqrt{\log(1/\gamma)/n}\}$,
+with $c_3$ not depending on $\gamma$. The largest of the three bounds is at
+least a third of their sum, and
+$\min\{a,b\}+\min\{a,e\}\ge\min\{a,b+e\}$ for $a,b,e\ge0$. This
+gives~\eqref{eq:lr-matching-lower-min} with $c_1=\min\{c_2,c_3\}/3$.
+
+\emph{Step 3: Confidence levels above $1/16$.} If
+$1/16<\gamma\le\gamma_1$, the confidence term is dominated by the sampling
+term. Indeed, $S_n\ge\min\{1,R^{p/(1+p)}\}n^{-1/2}$ in the
+polynomial-spectrum case and $S_n\ge n^{-1/2}$ in the Gaussian case, so
+$\sqrt{\log(1/\gamma)/n}\le\sqrt{\log16}\,n^{-1/2}\le C_SS_n$. Hence
+\[
+ \min\Bigl\{\varepsilon_g,S_n+\sqrt{\frac{\log(1/\gamma)}n}\Bigr\}
+ \le(1+C_S)\min\{\varepsilon_g,S_n\},
+\]
+and Step~1 gives~\eqref{eq:lr-matching-lower-min} with
+$c_1=c_2/\{2(1+C_S)\}$. We take the smaller of the two values of $c_1$.
+
+\emph{Step 4: The second claim.} Under the condition on $\varepsilon_g$,
+\[
+ \min\Bigl\{\varepsilon_g,S_n+\sqrt{\frac{\log(1/\gamma)}n}\Bigr\}
+ \ge\min\{1,c_0\}\Bigl\{S_n+\sqrt{\frac{\log(1/\gamma)}n}\Bigr\},
+\]
+and $N_r\ge\min\{1,c_0\}N_r$. Inserting these
+into~\eqref{eq:lr-matching-lower-min} gives~\eqref{eq:lr-matching-lower}.
+\end{proof}

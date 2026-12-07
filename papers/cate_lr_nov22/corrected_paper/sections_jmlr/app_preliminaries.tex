@@ -1,0 +1,201 @@
+\section{Concentration and testing tools}\label{app:tools}
+
+This appendix collects four auxiliary lemmas. The upper-bound proofs of
+Section~\ref{sec:upper-bound} use the first three: a concentration inequality
+for sub-exponential vectors, and a bound on a local empirical process of
+bounded squared losses together with the measurability of its suprema. The
+lower bounds of Appendix~\ref{sec:proofs} use the fourth, a hypercube testing
+bound in probability.
+
+\begin{lemma}[Vector concentration]
+\label{cor:vector-bernstein-iid}
+Let $W_1,\ldots,W_N\in\mathbb R^k$ be independent and mean zero, and suppose
+that $\sup_i\sup_{\|u\|_2=1}\|u^\top W_i\|_{\psi_1}\le A$.
+For $0<\delta<1$, with probability at least $1-\delta$,
+\[
+ \left\|\frac1N\sum_{i=1}^N W_i\right\|_2
+ \le CA\left\{\sqrt{\frac{k+\log(2/\delta)}N}
+                 +\frac{k+\log(2/\delta)}N\right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+We first prove a tail bound in one fixed direction, and then make it uniform
+over directions with a net. Fix a unit vector $u$. Since
+$x^j/j!\le e^x$ for $x\ge0$, a variable $V$ with $\|V\|_{\psi_1}\le A$
+satisfies $\E|V|^j\le2\,j!\,A^j$ for every $j\ge1$. Expanding the moment
+generating function of the centered variable $u^\top W_i$ therefore gives
+$\E e^{tu^\top W_i}\le e^{CA^2t^2}$ for $|t|\le c/A$. Variables with this
+property satisfy Bernstein's inequality
+\citep[Chapter~2]{wainwright2019high}: for every $t>0$,
+\[
+ \Pr\!\left\{\left|\frac1N\sum_{i=1}^N u^\top W_i\right|
+ >CA\left(\sqrt{\frac tN}+\frac tN\right)\right\}\le2e^{-t}.
+\]
+Now let $\mathcal N$ be a $1/2$-net of the unit sphere with
+$|\mathcal N|\le5^k$ \citep[Chapter~5]{wainwright2019high}. Every
+$w\in\R^k$ satisfies $\|w\|_2\le2\max_{u\in\mathcal N}|u^\top w|$. We apply
+the tail bound to every $u\in\mathcal N$ with $t=k\log5+\log(2/\delta)$. By a
+union bound, it holds for all net points simultaneously with probability at
+least $1-\delta$, which gives the claim.
+\end{proof}
+
+\begin{lemma}[Localized loss increments]
+\label{lem:local-loss-process}
+Let $(X_i,\xi_i)_{i=1}^N$, $N\ge1$, be independent copies of $(X,\xi)$, with
+joint law $P$ and empirical measure $P_N$, and suppose that $|\xi|\le A$
+almost surely. Let $\mathcal V$ be a class of measurable functions of $X$
+that is star-shaped about zero and has envelope $B$, in the sense that,
+outside one $P_X$-null set, $|f(x)|\le B$ for every $f\in\mathcal V$. For
+$\rho>0$ write $\mathcal V_\rho=\{f\in\mathcal V:\|f\|_2\le\rho\}$, and let
+$\mathfrak R_N(\mathcal V_\rho)$ be the expected absolute Rademacher average
+of this class. Assume that the suprema over $f\in\mathcal V_\rho$ of the
+empirical processes and of the Rademacher averages indexed by $\pm f^2$ and
+$\pm\xi f$ are measurable. Then there are constants $c_{A,B},C_{A,B}>0$,
+depending only on $A$ and $B$, with the following property. If $0<\delta<1$,
+$\mathfrak R_N(\mathcal V_\rho)\le c_{A,B}\rho^2$ and
+$\rho^2\ge C_{A,B}\log(8/\delta)/N$, then with probability at least
+$1-\delta$, simultaneously for every $f\in\mathcal V$,
+\begin{equation}\label{eq:local-loss-process}
+ \left|(P-P_N)\{f^2+2\xi f\}\right|
+ \le\tfrac14\|f\|_2^2+C_{A,B}\rho^2.
+\end{equation}
+
+\emph{Additional condition.} The measurability assumption is understood for every supremum over $\mathcal V_\rho$ that the proof of the cited concentration inequality uses, on the product spaces carrying the sample, an independent copy of the sample, and the Rademacher signs: for each of the classes $\{f\}$, $\{f^2\}$, $\{\xi f\}$ with $f\in\mathcal V_\rho$, and their negatives, the suprema of the centered empirical process, of its leave-one-out versions (one observation removed), of the Rademacher average and of its absolute value, and of the two-sample differences $N^{-1}\sum_i\epsilon_i\{g(Z_i)-g(Z_i^\prime)\}$, with and without the signs $\epsilon_i$, are measurable.
+\end{lemma}
+
+\emph{Additional condition.} For a result cited in the proof of Lemma~\ref{lem:local-loss-process}: The measurability assumption is understood for every supremum over $\mathcal V_\rho$ that the proof of the cited concentration inequality uses, on the product spaces carrying the sample, an independent copy of the sample, and the Rademacher signs: for each of the classes $\{f\}$, $\{f^2\}$, $\{\xi f\}$ with $f\in\mathcal V_\rho$, and their negatives, the suprema of the centered empirical process, of its leave-one-out versions (one observation removed), of the Rademacher average and of its absolute value, and of the two-sample differences $N^{-1}\sum_i\epsilon_i\{g(Z_i)-g(Z_i^\prime)\}$, with and without the signs $\epsilon_i$, are measurable.
+
+\noindent\textit{Remark (notation).} $\xi_i$ is the scalar second coordinate of the observation pair $(X_i,\xi_i)$, for $1\le i\le N$, with $|\xi_i|\le A$ almost surely. $c_{A,B}>0$ is chosen sufficiently small depending only on $A$ and $B$, independently of $N$, $\rho$, $\delta$, and the particular law or class satisfying those bounds. $C_{A,B}>0$ depends only on the bounds $A$ and $B$, independently of $N$, $\rho$, $\delta$, and the particular law or class satisfying those bounds. In Lemma~\ref{lem:local-loss-process}: The proof chooses $C_{A,B}\ge1$ sufficiently large, using the same constant in the radius condition and the final remainder.
+
+
+\begin{proof}
+We first bound the two empirical processes over the localized class
+$\mathcal V_\rho$, and then extend the bound to all of $\mathcal V$ by
+rescaling. Discarding a null set, we may assume that $|f|\le B$ for every
+$f\in\mathcal V$ and $|\xi|\le A$ hold everywhere.
+
+\emph{Step 1: The localized class.} Consider the classes
+$\{f^2:f\in\mathcal V_\rho\}$ and $\{\xi f:f\in\mathcal V_\rho\}$. Their
+elements have variances at most $B^2\rho^2$ and $A^2\rho^2$, and are bounded
+by $B^2$ and $AB$. By symmetrization and the contraction principle, the
+expected suprema of their empirical processes are at most
+$CB\,\mathfrak R_N(\mathcal V_\rho)$ and $CA\,\mathfrak R_N(\mathcal V_\rho)$.
+We apply the concentration inequality for bounded classes of
+\citet[Theorem~2.1]{bartlett2005local} to the two classes and to their
+negatives, each with deviation parameter $x=\log(8/\delta)$. A union bound
+over these four applications shows that, with probability at least
+$1-\delta$,
+\[
+\begin{aligned}
+ \sup_{f\in\mathcal V_\rho}|(P-P_N)f^2|
+ &\le C\Bigl\{B\,\mathfrak R_N(\mathcal V_\rho)+B\rho\sqrt{\frac xN}
+   +\frac{B^2x}N\Bigr\},\\
+ \sup_{f\in\mathcal V_\rho}|(P-P_N)(\xi f)|
+ &\le C\Bigl\{A\,\mathfrak R_N(\mathcal V_\rho)+A\rho\sqrt{\frac xN}
+   +\frac{ABx}N\Bigr\}.
+\end{aligned}
+\]
+Under the two conditions of the lemma,
+$\mathfrak R_N(\mathcal V_\rho)\le c_{A,B}\rho^2$ and
+$x/N\le\rho^2/C_{A,B}$, so both right sides are multiples of $\rho^2$. We
+choose $c_{A,B}$ small enough and $C_{A,B}\ge1$ large enough, depending only
+on $A$ and $B$, that both are at most $\rho^2/8$.
+
+\emph{Step 2: Rescaling.} Work on the event of Step~1, and let
+$f\in\mathcal V$ with $t=\|f\|_2$. If $t\le\rho$, then $f\in\mathcal V_\rho$,
+and Step~1 gives $|(P-P_N)(f^2+2\xi f)|\le3\rho^2/8$. If $t>\rho$, then
+$(\rho/t)f\in\mathcal V_\rho$ because $\mathcal V$ is star-shaped. The first
+process is quadratic in $f$ and the second is linear, so Step~1 applied to
+$(\rho/t)f$ gives
+\[
+ |(P-P_N)f^2|\le\frac{t^2}8,\qquad
+ |(P-P_N)(\xi f)|\le\frac{t\rho}8\le\frac{t^2+\rho^2}{16}.
+\]
+In both cases the left side of~\eqref{eq:local-loss-process} is at most
+$\tfrac14t^2+\tfrac38\rho^2$, which proves the claim because $C_{A,B}\ge1$.
+\end{proof}
+
+\begin{lemma}[Measurability of the local suprema]\label{lem:measurability}
+Let $H$, $\kappa$ and $H_R$ be as in Section~\ref{sec:rkhs}, let
+$\theta_*\in H_R$, and let $\xi$ be a measurable function of the observation
+with $|\xi|\le A$. For every $\rho>0$, consider the suprema over
+$\mathcal V_\rho=\{f\in H_R-\theta_*:\|f\|_2\le\rho\}$ of the empirical and
+population processes indexed by $f^2$ and $\xi f$, and of the corresponding
+Rademacher averages. Each of them equals the supremum over a countable subset
+of $\mathcal V_\rho$, and is therefore measurable.
+\end{lemma}
+
+\begin{proof}
+Since $H$ is separable, there is a countable set
+$D_\rho\subset\mathcal V_\rho$ that is dense in $\mathcal V_\rho$ for the $H$
+norm. Fix $f\in\mathcal V_\rho$ and choose $f_j\in D_\rho$ with
+$\|f_j-f\|_H\to0$. The reproducing property gives
+$|f_j(x)-f(x)|\le\kappa\|f_j-f\|_H$, so $f_j\to f$ uniformly. Since all these
+functions are bounded by $2\kappa R$, also $f_j^2\to f^2$ uniformly. Hence
+every finite signed sample average of $f_j^2$ or of $\xi f_j$ converges to
+that of $f$. The population means converge as well, because
+$\E|\xi(f_j-f)|\le A\kappa\|f_j-f\|_H\to0$. Each supremum over
+$\mathcal V_\rho$ therefore equals the supremum over $D_\rho$.
+\end{proof}
+
+The last lemma is a version of Assouad's lemma
+\citep{yu1997assouad} that bounds the probability of a large error, where the
+classical statement bounds its expectation. For
+$\omega,\omega'\in\{-1,1\}^J$, let $\operatorname{Ham}(\omega,\omega')$ denote
+the Hamming distance, that is, the number of coordinates in which $\omega$
+and $\omega'$ differ.
+
+\begin{lemma}[Hypercube testing in probability]\label{lem:hypercube-prob}
+Let $J\ge1$ and $\gamma\in(0,1/2)$, and put
+\[
+ \tau_\gamma=\frac{1-2\gamma}4,\qquad a_\gamma=\frac{1-2\gamma}8,\qquad
+ p_\gamma=\frac{(1-\tau_\gamma)/2-a_\gamma}{1-a_\gamma}.
+\]
+Let $P_\omega$, $\omega\in\{-1,1\}^J$, be laws of the sample, with targets
+$t_\omega$ in a metric space with metric $\mathsf d$. Suppose that
+$\mathsf d(t_\omega,t_{\omega'})\ge b\sqrt{\operatorname{Ham}(\omega,\omega')}$
+for all $\omega,\omega'$ and some $b>0$, and that
+$\operatorname{TV}(P_\omega,P_{\omega'})\le\tau_\gamma$ whenever
+$\operatorname{Ham}(\omega,\omega')=1$. Then $p_\gamma>\gamma$, and every
+estimator $\hat t$ satisfies
+\[
+ \sup_\omega P_\omega\Bigl\{\mathsf d(\hat t,t_\omega)
+ \ge\frac b2\sqrt{a_\gamma J}\Bigr\}\ge p_\gamma .
+\]
+\end{lemma}
+
+\begin{proof}
+The inequality $p_\gamma>\gamma$ follows from the definitions by direct
+computation. For the main claim, fix an estimator $\hat t$, and let
+$\hat\omega$ be a vertex whose target $t_{\hat\omega}$ is nearest to
+$\hat t$. Let $\omega$ be drawn uniformly from the hypercube, and write
+$H=\operatorname{Ham}(\hat\omega,\omega)$.
+
+\emph{Step 1: Expected number of wrong coordinates.} Fix a coordinate $j$,
+and condition on the other coordinates of $\omega$. The two possible values
+of $\omega_j$ then correspond to two laws $P_\omega$ and $P_{\omega'}$ with
+$\operatorname{Ham}(\omega,\omega')=1$, and $\hat\omega_j$ is a test between
+them. The two error probabilities of any such test sum to at least
+$1-\operatorname{TV}(P_\omega,P_{\omega'})\ge1-\tau_\gamma$, so
+$\hat\omega_j\ne\omega_j$ with probability at least $(1-\tau_\gamma)/2$.
+Summing over the $J$ coordinates gives $\E H\ge J(1-\tau_\gamma)/2$.
+
+\emph{Step 2: From expectation to probability.} Since $0\le H\le J$,
+\[
+ \E H\le a_\gamma J+(1-a_\gamma)J\,\Pr(H\ge a_\gamma J).
+\]
+Together with Step~1, this gives $\Pr(H\ge a_\gamma J)\ge p_\gamma$, where
+the probability is over both $\omega$ and the sample.
+
+\emph{Step 3: From wrong coordinates to estimation error.} By the choice of
+$\hat\omega$ and the triangle inequality,
+\[
+ 2\,\mathsf d(\hat t,t_\omega)\ge\mathsf d(t_{\hat\omega},t_\omega)
+ \ge b\sqrt H .
+\]
+On the event $\{H\ge a_\gamma J\}$ we therefore have
+$\mathsf d(\hat t,t_\omega)\ge\tfrac b2\sqrt{a_\gamma J}$. This event has
+probability at least $p_\gamma$ on average over $\omega$, and hence also for
+some fixed $\omega$.
+\end{proof}

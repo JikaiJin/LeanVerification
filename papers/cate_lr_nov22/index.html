@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- The page of a shared paper, drawn read-only from its bundle's page/page.json by app.js (snapshot
+     mode). The registry's site build fills the fields in double braces; tools/scripts/sync_viewer.mjs copies
+     this file beside app.js. The elements of the live page's header that app.js wires are kept,
+     hidden. No inline script: the page's CSP allows scripts of the site only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Nuisance Norm Does Doubly Robust CATE Learning Need? Minimax Rates under L_r Error — PaperFormalizer</title>
+<link rel="stylesheet" href="../../viewer/katex/katex.min.css">
+<link rel="stylesheet" href="../../viewer/app.css">
+<meta name="description" content="Which Nuisance Norm Does Doubly Robust CATE Learning Need? Minimax Rates under L_r Error, by Jikai Jin, Vasilis Syrgkanis: the paper formalized in Lean 4 with PaperFormalizer, with its revisions and their proofs. 49 result(s) of the paper were examined. None was found wrong as printed. In Lean: 49 p…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which Nuisance Norm Does Doubly Robust CATE Learning Need? Minimax Rates under L_r Error — PaperFormalizer">
+<meta property="og:description" content="Which Nuisance Norm Does Doubly Robust CATE Learning Need? Minimax Rates under L_r Error, by Jikai Jin, Vasilis Syrgkanis: the paper formalized in Lean 4 with PaperFormalizer, with its revisions and their proofs. 49 result(s) of the paper were examined. None was found wrong as printed. In Lean: 49 p…">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="snapshot">
+<div style="background:#fbe3c4;color:#5a2b05;padding:10px 16px;font:14px/1.5 Georgia,serif;border-bottom:1px solid #e0c08f"><strong>Self-hosted copy.</strong> This page is hosted by the paper's authors and is drawn with the open viewer of <a href="https://github.com/Jiyuan-Tan/PaperFormalizer">PaperFormalizer</a>. It is not part of the official registry at paperformalizer.org and was not submitted to or reviewed by it. It shows the version of the paper verified in Lean on 25 November 2026 (85 pages), which carried the title shown below; the authors' current draft, now titled &ldquo;Structure-Agnostic Minimax Rates for CATE Estimation&rdquo;, contains later changes that this page does not cover.</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../"><span class="brand-mark">⊢</span><span class="txt">PaperFormalizer</span></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="../../">Home</a>
+      <a href="#/" data-nav="paper" id="nav-paper" hidden></a>
+    </nav>
+    <span class="grow"></span>
+    <span class="conn" id="conn" hidden></span>
+    <button class="linkbtn" id="notify-btn" type="button" hidden></button>
+    <div class="inbox-wrap" hidden>
+      <button class="inbox-btn" id="inbox-btn" type="button" aria-expanded="false"><span class="count" id="inbox-count">0</span></button>
+      <div class="inbox-pop" id="inbox-pop" hidden><div id="inbox-list"></div></div>
+    </div>
+  </div>
+</header>
+<main id="app" aria-live="polite"><style>.snap-summary{display:none}.snap-loading{max-width:46rem;margin:3rem auto;padding:0 1rem;color:#6b655d;font-style:italic}@media (scripting: none){.snap-summary{display:block}.snap-loading{display:none}}.snap-failed .snap-summary{display:block}.snap-failed .snap-loading{display:none}.snap-summary{max-width:46rem;margin:2rem auto;padding:0 1rem}.snap-summary .badges{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.snap-summary .badge{padding:2px 8px;border-radius:3px;background:#f1eee7;font-size:.8rem}.snap-summary .seal{font-family:monospace;font-size:.75rem;overflow-wrap:anywhere}</style>
+<p class="snap-loading">Loading the paper…</p>
+<div class="page snap-summary">
+  <p><a href="../../">Home</a></p>
+  <h1>Which Nuisance Norm Does Doubly Robust CATE Learning Need? Minimax Rates under L_r Error</h1>
+  <div class="authors">Jikai Jin, Vasilis Syrgkanis</div>
+  <div class="meta"></div>
+  <div class="badges"><span class="badge green"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg>53/53 proved in Lean</span><span class="badge grey">No revisions required</span><span class="badge blue">190 clarifications</span><span class="badge grey">Depends on 4 cited results</span><span class="badge grey" title="716,267,991 tokens in 924 model calls, as the run's own ledger counted them">716M tokens</span></div>
+  <p class="found"><strong>Summary.</strong> 49 result(s) of the paper were examined. None was found wrong as printed. In Lean: 49 proved, 0 taken from the literature as cited, 0 not certified, 0 not formalized.</p>
+  <ul class="links">
+    <li><a href="REPORT.md">REPORT.md</a> — the report: what was revised and what was proved</li>
+    <li><a href="corrected_paper/main_submission.pdf">Revised PDF</a> — the paper with its revisions</li>
+    <li><a href="lean/">lean/</a> — the Lean code</li>
+  </ul>
+  <p class="seal">seal 55253bc763f054802706da7564f9f08c2de522aad0915adaaec2d08843fa5ff0 — a checksum of the reviewers' verdicts and every file of the bundle. It shows the bundle is complete and unchanged; it does not show who ran the check.</p>
+  <noscript><p>The page with every finding beside the text and the Lean of each result needs JavaScript.</p></noscript>
+</div></main>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Result details">
+  <div class="dhead"><button class="x" id="drawer-x" type="button" aria-label="Close">✕</button><span class="pill b-neutral" id="d-kind"></span><span class="dtitle" id="d-title"></span><span class="dsub" id="d-sub"></span></div>
+  <div class="dbody" id="d-body"></div>
+</aside>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card"><h3 id="modal-title"></h3><div id="modal-body"></div><div class="modal-actions"><button class="btn btn-ghost" id="modal-cancel" type="button">Cancel</button><button class="btn btn-primary" id="modal-ok" type="button">OK</button></div></div>
+</div>
+<script src="../../viewer/purify.min.js"></script>
+<script src="../../viewer/katex/katex.min.js"></script>
+<script src="../../viewer/app.js" data-snapshot="page/page.json"></script>
+</body>
+</html>

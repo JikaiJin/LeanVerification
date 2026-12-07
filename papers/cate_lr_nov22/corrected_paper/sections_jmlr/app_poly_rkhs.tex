@@ -1,0 +1,655 @@
+\section{RKHSs with polynomial spectra}\label{app:poly-rkhs}
+
+This appendix verifies the assumptions of Section~\ref{sec:rkhs} for Sobolev
+and Mat\'ern spaces on the cube (Proposition~\ref{prop:sobolev-cube}) and for
+periodic Sobolev spaces (Proposition~\ref{prop:periodic-sobolev}). We first
+state the two localization assumptions used by the lower bounds. We then give
+a sufficient condition for the interpolation inequality of
+Assumption~\ref{asmp:l-infty}, which the periodic case uses. The remaining
+subsections construct localized functions for translation-invariant kernels
+on bounded domains, and treat the cube, periodic Sobolev spaces and disjoint
+localized functions in turn.
+
+In the two assumptions below, $H$ is the RKHS of Section~\ref{sec:rkhs}, and
+all $L_r$ norms are taken with respect to $P_X$.
+
+\begin{assumption}[Localized functions in the unit RKHS ball]
+\label{asmp:localized-packet}
+Let $p\in(0,1)$. There are constants $\tau_0>0$ and $0<c_h\le C_h<\infty$
+such that for every $\tau\in(0,\tau_0]$ there is a function $h\in H$ with
+\[
+ \|h\|_H\le1,\qquad c_h\tau\le\|h\|_2\le C_h\tau,\qquad
+ c_h\tau^{1+p}\le\|h\|_1\le C_h\tau^{1+p},\qquad
+ \|h\|_\infty\le C_h\tau^{1-p}.
+\]
+\end{assumption}
+
+\noindent\textit{Remark (notation).} $c_h$ is a single positive constant, with $c_h\le C_h$, valid for the selected witnesses at every $\tau\in(0,\tau_0]$; in a disjoint family the corresponding lower constant is also independent of $k$. $C_h$ is a single finite positive constant, with $c_h\le C_h$, valid for the selected witnesses at every $\tau\in(0,\tau_0]$; in a disjoint family the corresponding upper constant is also independent of $k$.
+
+
+\begin{assumption}[Disjoint localized functions]
+\label{asmp:tiled-packet}
+Let $p\in(0,1)$. There are constants $\tau_0,c_N>0$ and $C_H<\infty$ such
+that for every $\tau\in(0,\tau_0]$ there exist $N\ge c_N\tau^{-2p}$ functions
+$h_1,\ldots,h_N\in H$ with pairwise disjoint supports, each satisfying the
+bounds of Assumption~\ref{asmp:localized-packet} at scale $\tau$ with
+constants that do not depend on $\tau$ or $k$, and
+\[
+ \Bigl\|\sum_{k=1}^Nb_kh_k\Bigr\|_H^2\le C_H\sum_{k=1}^Nb_k^2
+ \qquad\text{for all }b\in\R^N.
+\]
+\end{assumption}
+
+Assumption~\ref{asmp:tiled-packet} is the stronger of the two, since it
+implies Assumption~\ref{asmp:localized-packet}. A single localized function,
+as required by Assumption~\ref{asmp:localized-packet}, is constructed in
+Propositions~\ref{prop:TI-packet} and~\ref{prop:sobolev-as-propTI} for
+translation-invariant kernels with polynomial spectra on bounded domains.
+Assumption~\ref{asmp:tiled-packet} requires in addition that disjoint
+translates of such a function be nearly orthogonal in $H$. This holds
+whenever the RKHS norm is equivalent to a Sobolev norm
+(Proposition~\ref{prop:tiled-packet}).
+
+\subsection{A sufficient condition for the interpolation inequality}
+
+We use the following lemma for periodic Sobolev spaces, whose eigenfunctions
+are uniformly bounded (Proposition~\ref{prop:periodic-sobolev}). For Sobolev
+spaces on the cube the eigenfunctions are not known to be bounded, and
+Proposition~\ref{prop:sobolev-cube} proves the interpolation inequality
+directly.
+
+\begin{lemma}[Bounded eigenfunctions]\label{lem:bounded-eigen-interp}
+Suppose Assumption~\ref{asmp:capacity-cond} holds and the Mercer
+eigenfunctions satisfy $B_\phi:=\sup_j\|\phi_j\|_\infty<\infty$. Then
+Assumption~\ref{asmp:l-infty} holds with a constant $C_\infty$ depending only
+on $B_\phi,C_\lambda,p$.
+\end{lemma}
+
+\begin{proof}
+The argument is that of \citet[Lemma~5.1]{mendelson2010regularization}. We
+split the eigenexpansion of $f$ at an index $N$, bound the two parts
+separately, and then choose $N$. Let $0\ne f=\sum_j\beta_j\phi_j\in H$ and
+put $z=\|f\|_H/\|f\|_2$. Since $\|f\|_2^2\le\lambda_1\|f\|_H^2$ and
+$\lambda_1\le C_\lambda$, we have $z\ge C_\lambda^{-1/2}$.
+
+\noindent\textit{Remark (notation).} $\beta_j$ denotes the coefficient of the locally specified expansion, rather than one coefficient sequence shared throughout the paper. In Proposition~\ref{prop:rkhs-confidence-lb}, Lemma~\ref{lem:crit-spectral}, Lemma~\ref{lem:localized-rkhs-packing}, Lemma~\ref{lem:bounded-eigen-interp}, Proposition~\ref{prop:gauss-spectrum}, Lemma~\ref{lem:measurability}, a result cited in the proof of Proposition~\ref{prop:sobolev-cube}: In the Mercer notation, $f=\sum_j\beta_j\phi_j$, $\|f\|_2^2=\sum_j\beta_j^2$, and $\|f\|_H^2=\sum_j\beta_j^2/\lambda_j$; the sequence depends on the function $f$ being expanded. In Lemma~\ref{lem:fejer-kernel}, Proposition~\ref{prop:gauss-flat-family}: For the chosen integer $m\ge2$, $\beta_j\ge0$ for $0\le j\le2m-2$, $\sum_{j=0}^{2m-2}\beta_j=1$, and $\Phi_m(t)=\sum_{j=0}^{2m-2}\beta_j\cos(jt)$; these coefficients depend on $m$.
+
+
+For $N\ge1$, the Cauchy--Schwarz inequality bounds the first part by
+$\|\sum_{j\le N}\beta_j\phi_j\|_\infty\le B_\phi\sqrt N\|f\|_2$. For the
+second part it gives
+\[
+ \Bigl\|\sum_{j>N}\beta_j\phi_j\Bigr\|_\infty
+ \le B_\phi\Bigl(\sum_j\frac{\beta_j^2}{\lambda_j}\Bigr)^{1/2}
+ \Bigl(\sum_{j>N}\lambda_j\Bigr)^{1/2}
+ \le B_\phi\Bigl(\frac{pC_\lambda}{1-p}\Bigr)^{1/2}\|f\|_HN^{-(1-p)/(2p)},
+\]
+where the last step uses
+$\sum_{j>N}j^{-1/p}\le\int_N^\infty t^{-1/p}\,\mathrm dt$. Now take
+$N=\lceil z^{2p}\rceil$, which satisfies $z^{2p}\le N\le(1+C_\lambda^p)z^{2p}$.
+Then $\sqrt N\|f\|_2\le(1+C_\lambda^p)^{1/2}z^p\|f\|_2$ and
+$\|f\|_HN^{-(1-p)/(2p)}\le\|f\|_Hz^{p-1}$. Both right sides are constant
+multiples of $\|f\|_H^p\|f\|_2^{1-p}$, and adding the two parts gives the
+inequality of Assumption~\ref{asmp:l-infty}.
+\end{proof}
+
+\subsection{Translation-invariant kernels on bounded domains}
+
+We now construct a single localized function for translation-invariant
+kernels whose spectral density decays polynomially, restricted to a bounded
+domain. This gives Assumption~\ref{asmp:localized-packet} for such kernels.
+
+We use the following conventions. The Fourier transform is
+$\widehat f(\xi)=\int_{\R^d}e^{-i x\cdot\xi}f(x)\,\mathrm dx$, and
+$\gS(\R^d)$ denotes the Schwartz space of rapidly decreasing smooth
+functions. A continuous real-valued kernel $K(x,y)=\Phi(x-y)$ on $\R^d$ has
+spectral density $\mu$ if $\mu:\R^d\to(0,\infty)$ is integrable and
+$\Phi(x)=(2\pi)^{-d}\int_{\R^d}e^{ix\cdot\xi}\mu(\xi)\,\mathrm d\xi$. We write
+$H(K)$ for the RKHS of $K$ on $\R^d$. For a set $\Omega\subset\R^d$, we write
+$H_\Omega$ for the RKHS of the restriction of $K$ to $\Omega$, and call it the
+restricted RKHS. Its elements are the restrictions to $\Omega$ of the
+functions in $H(K)$, and
+$\|f\|_{H_\Omega}=\inf\{\|F\|_{H(K)}:F\in H(K),\ F|_\Omega=f\}$.
+
+\noindent\textit{Remark (notation).} The notation $\Phi$ denotes the locally specified translation function or the explicitly substituted function $\Phi_m$. In Lemma~\ref{lem:ti-rkhs-norm}, Proposition~\ref{prop:TI-packet}, Proposition~\ref{prop:tiled-packet}: $\Phi:\R^d\to\R$ is the continuous translation function of $K$, with $\Phi(x)=(2\pi)^{-d}\int_{\R^d}e^{ix\cdot\xi}\mu(\xi)\,\mathrm d\xi$; integrability of $\Phi$ is not assumed. In Proposition~\ref{prop:gauss-flat-family}: In the proof, $\Phi=\Phi_m:\R\to[0,1]$ is the even, $2\pi$-periodic function $\Phi_m(t)=\{\sin(mt/2)/(m\sin(t/2))\}^4$, assigned value $1$ at $t\in2\pi\mathbb Z$, for the integer $m$ of the construction.
+
+
+The next lemma describes $H(K)$ through the spectral density. It is the
+classical description of the native space of $\Phi$, which
+\citet[Theorem~10.12]{wendland2005scattered} states for integrable $\Phi$. We
+include the short proof because we do not assume that $\Phi$ is integrable.
+
+\begin{lemma}[RKHS of a translation-invariant kernel]\label{lem:ti-rkhs-norm}
+Let $K(x,y)=\Phi(x-y)$ be a continuous real-valued kernel on $\R^d$ with
+spectral density $\mu$. Then $H(K)$ consists of the functions
+\[
+ f(x)=(2\pi)^{-d}\int_{\R^d}e^{ix\cdot\xi}g(\xi)\,\mathrm d\xi,
+\]
+where $g:\R^d\to\mathbb C$ satisfies $g(-\xi)=\overline{g(\xi)}$ and
+$\int_{\R^d}|g(\xi)|^2/\mu(\xi)\,\mathrm d\xi<\infty$, and
+\[
+ \|f\|_{H(K)}^2=(2\pi)^{-d}\int_{\R^d}\frac{|g(\xi)|^2}{\mu(\xi)}\,\mathrm d\xi .
+\]
+In particular, a real-valued $f\in\gS(\R^d)$ for which the integral
+$\int_{\R^d}|\widehat f(\xi)|^2/\mu(\xi)\,\mathrm d\xi$ is finite belongs to
+$H(K)$, and $\|f\|_{H(K)}^2$ equals $(2\pi)^{-d}$ times this integral.
+\end{lemma}
+
+\noindent\textit{Remark.} The Fourier-side space $\mathcal G$ consists of equivalence classes of $g$ modulo Lebesgue-almost-everywhere equality.
+
+
+\begin{proof}
+Let $\mathcal G$ be the set of functions $g$ in the statement, with the inner
+product
+\[
+ \langle g_1,g_2\rangle
+ =(2\pi)^{-d}\int_{\R^d}\frac{g_1(\xi)\overline{g_2(\xi)}}{\mu(\xi)}\,\mathrm d\xi .
+\]
+Since $\Phi$ is real-valued, $\mu$ is even, and this inner product is real.
+The set $\mathcal G$ is a closed real subspace of a weighted $L_2$ space, and
+hence a real Hilbert space. Since $\mu$ is integrable, the Cauchy--Schwarz
+inequality gives
+\[
+ \int|g|\,\mathrm d\xi\le\Bigl(\int\frac{|g|^2}\mu\,\mathrm d\xi\Bigr)^{1/2}
+ \Bigl(\int\mu\,\mathrm d\xi\Bigr)^{1/2}<\infty
+\]
+for every $g\in\mathcal G$. The function $f$ associated with $g$ is therefore
+well defined, continuous and real-valued, and it determines $g$ by the
+uniqueness of the Fourier transform. The functions $f$ thus form a Hilbert
+space of continuous functions on $\R^d$, with the norm of the statement.
+
+It remains to show that the reproducing kernel of this space is $K$. For
+$x\in\R^d$ put $g_x(\xi)=\mu(\xi)e^{-ix\cdot\xi}$. This function belongs to
+$\mathcal G$, and the function associated with it is
+$y\mapsto\Phi(y-x)=K(y,x)$. For every $g\in\mathcal G$ with associated
+function $f$,
+\[
+ \langle g,g_x\rangle
+ =(2\pi)^{-d}\int g(\xi)e^{ix\cdot\xi}\,\mathrm d\xi=f(x).
+\]
+Hence our space has reproducing kernel $K$, and it coincides with $H(K)$
+because a kernel determines its RKHS
+\citep[see also][Theorem~10.12]{wendland2005scattered}. The last claim
+follows by taking $g=\widehat f$, which satisfies the symmetry condition
+because $f$ is real-valued, and by Fourier inversion.
+\end{proof}
+
+\begin{proposition}[Localized functions for polynomial spectra]
+\label{prop:TI-packet}
+Let $K(x,y)=\Phi(x-y)$ be a continuous real-valued kernel on $\R^d$ whose
+spectral density $\mu$ satisfies, for some $\alpha>d/2$ and
+$0<c_-\le c_+<\infty$,
+\begin{equation}\label{eq:poly-spectral}
+c_-(1+\|\xi\|^2)^{-\alpha}\le\mu(\xi)\le c_+(1+\|\xi\|^2)^{-\alpha}
+\qquad\text{for all }\xi\in\R^d.
+\end{equation}
+Let $\Omega\subset\R^d$ be a bounded measurable set with nonempty interior
+and Lebesgue-null boundary, and let $P_X$ have a density $p_X$ on $\Omega$
+with $0<c_X\le p_X\le C_X<\infty$. Then there is a constant $\eps_0>0$,
+depending only on $K$, $\Omega$ and $p_X$, such that for every
+$\eps\in(0,\eps_0]$ there is a function $h_\eps\in H_\Omega$ with
+\begin{equation}\label{eq:TI-unit-H}
+\|h_\eps\|_{H_\Omega}\le 1,\qquad
+\|h_\eps\|_2\asymp\eps^{\alpha},\qquad
+\|h_\eps\|_1\asymp\eps^{\alpha+d/2},\qquad
+\|h_\eps\|_\infty\lesssim\eps^{\alpha-d/2},
+\end{equation}
+with constants that do not depend on $\eps$. In particular, $H_\Omega$
+satisfies Assumption~\ref{asmp:localized-packet} with $p=d/(2\alpha)$.
+\end{proposition}
+
+\noindent\textit{Remark (notation).} $c_-$ is the strictly positive lower comparison constant in the polynomial bound on the spectral density $\mu$, with $0<c_-\le c_+<\infty$. In Proposition~\ref{prop:TI-packet}: $c_-(1+\|\xi\|^2)^{-\alpha}\le\mu(\xi)$ for every $\xi\in\R^d$, with $\alpha>d/2$. In Proposition~\ref{prop:sobolev-as-propTI}, Proposition~\ref{prop:sobolev-cube}: $c_-(1+\|\xi\|^2)^{-s}\le\mu(\xi)$ for every $\xi\in\R^d$, with $s>d/2$. In Proposition~\ref{prop:tiled-packet}: In case (i), $c_-(1+\|\xi\|^2)^{-\alpha}\le\mu(\xi)$ for every $\xi\in\R^d$, with $\alpha>d/2$; the Sobolev and Mat\'ern specialization takes $\alpha=s$. In a result cited in the proof of Proposition~\ref{prop:sobolev-cube}: $c_-(1+\|\xi\|^2)^{-s}\le\mu(\xi)$ for every $\xi\in\R^d$, with $s>d/2$. $c_+$ is the finite positive upper comparison constant in the polynomial bound on the spectral density $\mu$, with $0<c_-\le c_+<\infty$. In Proposition~\ref{prop:TI-packet}: $\mu(\xi)\le c_+(1+\|\xi\|^2)^{-\alpha}$ for every $\xi\in\R^d$, with $\alpha>d/2$. In Proposition~\ref{prop:sobolev-as-propTI}, Proposition~\ref{prop:sobolev-cube}: $\mu(\xi)\le c_+(1+\|\xi\|^2)^{-s}$ for every $\xi\in\R^d$, with $s>d/2$. In Proposition~\ref{prop:tiled-packet}: In case (i), $\mu(\xi)\le c_+(1+\|\xi\|^2)^{-\alpha}$ for every $\xi\in\R^d$, with $\alpha>d/2$; the Sobolev and Mat\'ern specialization takes $\alpha=s$. $p_X$ is the density of $P_X$ with respect to Lebesgue measure on $\Omega$, with $0<c_X\le p_X\le C_X<\infty$ there. $\eps_0>0$ is a fixed sufficient threshold, depending only on $K$, $\Omega$ and $p_X$, for the construction at every $\eps\in(0,\eps_0]$; the proof chooses $\eps_0=\min\{r_0,1\}$ after fixing an interior point $x_0$ and its distance $r_0$ to the boundary. $h_\eps$ denotes a smooth localized function at spatial scale $\eps$, normalized to have norm at most one in the RKHS under consideration. In Proposition~\ref{prop:TI-packet}: $h_\eps=(a_\eps\varphi_\eps)|_\Omega$, where $a_\eps=1/\|\varphi_\eps\|_{H(K)}$ and $\varphi_\eps(x)=\varphi((x-x_0)/\eps)$; here $\varphi\in C_c^\infty(\R^d)$ is nonzero, nonnegative, and supported in $B(0,1/4)$, and $x_0$ is an interior point of $\Omega$. The extension $a_\eps\varphi_\eps$ has $H(K)$ norm one, while only $\|h_\eps\|_{H_\Omega}\le1$ is asserted. In Proposition~\ref{prop:periodic-sobolev}: $h_\eps(x)=a\eps^{s-d/2}\varphi((x-x_0)/\eps)$ for $x\in[0,1]^d$, with its smooth periodic extension understood; $x_0$ is the center of the cube, $\varphi\in C_c^\infty(\R^d)$ is nonzero, real-valued, and supported in $B(0,1)$, and $a>0$ is chosen independently of $\eps$ so that $\|h_\eps\|_{H^s_{\rm per}}\le1$.
+
+
+\begin{proof}
+The function $h_\eps$ is a smooth bump of width $\eps$ inside $\Omega$,
+normalized to have unit norm in $H(K)$. We first compute the RKHS norm of the
+bump, and then the $L_r$ norms of its normalized version.
+
+\emph{Step 1: The bump.} Choose a nonzero nonnegative
+$\varphi\in C_c^\infty(\R^d)$ supported in the ball $B(0,1/4)$. Fix an
+interior point $x_0$ of $\Omega$, let $r_0>0$ be the distance from $x_0$ to
+the boundary of $\Omega$, and put $\eps_0=\min\{r_0,1\}$. For
+$\eps\in(0,\eps_0]$ define $\varphi_\eps(x)=\varphi((x-x_0)/\eps)$. Its
+support lies in $B(x_0,\eps)\subset\Omega$, and its Fourier transform is
+$\widehat{\varphi_\eps}(\xi)=\eps^de^{-ix_0\cdot\xi}\widehat\varphi(\eps\xi)$.
+
+\emph{Step 2: RKHS norm of the bump.} We show that
+\begin{equation}\label{eq:HK-scaling}
+\|\varphi_\eps\|_{H(K)}\asymp\eps^{d/2-\alpha}.
+\end{equation}
+By Lemma~\ref{lem:ti-rkhs-norm}, the bounds~\eqref{eq:poly-spectral} and the
+change of variables $\zeta=\eps\xi$,
+\[
+\|\varphi_\eps\|_{H(K)}^2
+\asymp\eps^{2d}\int_{\R^d}(1+\|\xi\|^2)^{\alpha}
+ |\widehat{\varphi}(\eps\xi)|^2\,\mathrm d\xi
+=\eps^{d}\int_{\R^d}\Bigl(1+\frac{\|\zeta\|^2}{\eps^2}\Bigr)^{\alpha}
+ |\widehat{\varphi}(\zeta)|^2\,\mathrm d\zeta .
+\]
+For the upper bound, $\eps\le1$ gives
+$(1+\|\zeta\|^2/\eps^2)^\alpha\le\eps^{-2\alpha}(1+\|\zeta\|^2)^\alpha$, and
+$\int(1+\|\zeta\|^2)^\alpha|\widehat\varphi(\zeta)|^2\,\mathrm d\zeta$ is
+finite because $\widehat\varphi$ is a Schwartz function. For the lower bound
+we restrict the integral to the annulus $1/2\le\|\zeta\|\le1$, where
+$(1+\|\zeta\|^2/\eps^2)^\alpha\ge4^{-\alpha}\eps^{-2\alpha}$. The function
+$\widehat\varphi$ does not vanish on this annulus, because
+\[
+\operatorname{Re}\widehat\varphi(\zeta)
+=\int\varphi(x)\cos(x\cdot\zeta)\,\mathrm dx
+\ge\cos(1/4)\int\varphi(x)\,\mathrm dx>0
+\qquad\text{for }\|\zeta\|\le1 .
+\]
+Both bounds are of order $\eps^{d-2\alpha}$, which
+proves~\eqref{eq:HK-scaling}.
+
+\emph{Step 3: Normalization.} Put $a_\eps=1/\|\varphi_\eps\|_{H(K)}$, so that
+$a_\eps\asymp\eps^{\alpha-d/2}$ by~\eqref{eq:HK-scaling}, and let $h_\eps$
+be the restriction of $a_\eps\varphi_\eps$ to $\Omega$. By the definition of
+the norm of $H_\Omega$,
+$\|h_\eps\|_{H_\Omega}\le\|a_\eps\varphi_\eps\|_{H(K)}=1$.
+
+\emph{Step 4: $L_r$ norms.} Since $\varphi_\eps$ is supported in $\Omega$ and
+the density $p_X$ lies between $c_X$ and $C_X$, the norms of $h_\eps$ in
+$L_1(P_X)$ and $L_2(P_X)$ are comparable to the Lebesgue norms of
+$a_\eps\varphi_\eps$ on $\R^d$. A change of variables gives
+$\|\varphi_\eps\|_{L_1(\R^d)}=\eps^d\|\varphi\|_{L_1(\R^d)}$ and
+$\|\varphi_\eps\|_{L_2(\R^d)}=\eps^{d/2}\|\varphi\|_{L_2(\R^d)}$. Hence
+\[
+\|h_\eps\|_2\asymp\eps^{\alpha-d/2}\cdot\eps^{d/2}=\eps^{\alpha},
+\qquad
+\|h_\eps\|_1\asymp\eps^{\alpha-d/2}\cdot\eps^{d}=\eps^{\alpha+d/2},
+\]
+and $\|h_\eps\|_\infty\le a_\eps\|\varphi\|_\infty\lesssim\eps^{\alpha-d/2}$.
+This proves~\eqref{eq:TI-unit-H}. For the last claim, given a small $\tau$
+take $\eps=\tau^{1/\alpha}$. Then $\eps^\alpha=\tau$,
+$\eps^{\alpha+d/2}=\tau^{1+p}$ and $\eps^{\alpha-d/2}=\tau^{1-p}$ with
+$p=d/(2\alpha)$.
+\end{proof}
+
+We next specialize Proposition~\ref{prop:TI-packet} to Sobolev and Mat\'ern
+spaces on bounded domains. We first fix the definition of the Sobolev spaces.
+
+\begin{definition}[Sobolev spaces]
+\label{def:sobolev-bessel}
+For $s\ge0$, the Sobolev space $H^s(\R^d)$ consists of the real-valued
+tempered distributions $f$ on $\R^d$ whose Fourier transform is a function
+with
+\[
+\|f\|_{H^s(\R^d)}^2:=\int_{\R^d}(1+\|\xi\|^2)^s
+ |\widehat f(\xi)|^2\,\mathrm d\xi<\infty .
+\]
+For $s>d/2$ every element of $H^s(\R^d)$ has a continuous representative,
+with which we identify it. For $\Omega$ as in
+Proposition~\ref{prop:TI-packet}, the space $H^s(\Omega)$ consists of the
+restrictions to $\Omega$ of the functions in $H^s(\R^d)$, with the norm
+$\|f\|_{H^s(\Omega)}:=\inf\{\|F\|_{H^s(\R^d)}:F|_\Omega=f\}$.
+\end{definition}
+
+\noindent\textit{Remark (notation).} $H^s(\R^d)$ is defined for $s\ge0$ as the real tempered distributions with finite stated Fourier norm, and for $s>d/2$ its elements are identified with their continuous representatives. In Proposition~\ref{prop:sobolev-as-propTI}, Proposition~\ref{prop:sobolev-cube}: $s>d/2$. For $s\ge0$ and bounded measurable $\Omega\subset\R^d$ with nonempty interior and Lebesgue-null boundary, $H^s(\Omega)$ is the real Sobolev restriction space with norm $\inf\{\|F\|_{H^s(\R^d)}:F|_\Omega=f\}$, using continuous representatives when $s>d/2$. In Proposition~\ref{prop:sobolev-as-propTI}, Proposition~\ref{prop:sobolev-cube}: $s>d/2$. In Proposition~\ref{prop:sobolev-cube}: $\Omega=(0,1)^d$.
+
+
+Let $s>d/2$. We consider translation-invariant kernels whose spectral density
+satisfies, for some $0<c_-\le c_+<\infty$,
+\begin{equation}\label{eq:matern-spectrum}
+c_-(1+\|\xi\|^2)^{-s}\le\mu(\xi)\le c_+(1+\|\xi\|^2)^{-s}
+\qquad\text{for all }\xi\in\R^d.
+\end{equation}
+This is condition~\eqref{eq:poly-spectral} with $\alpha=s$. It holds for the
+Mat\'ern kernel whose smoothness parameter, in the usual parametrization, is
+$s-d/2$.
+
+\begin{proposition}[Sobolev and Mat\'ern spaces on bounded domains]
+\label{prop:sobolev-as-propTI}
+Let $s>d/2$, and let $K$ be a translation-invariant kernel whose spectral
+density satisfies~\eqref{eq:matern-spectrum}. Let $\Omega$ and $P_X$ satisfy
+the conditions of Proposition~\ref{prop:TI-packet}. Then $H(K)=H^s(\R^d)$ and
+$H_\Omega=H^s(\Omega)$ as sets of functions, and in both cases the two norms
+are equivalent:
+\begin{equation}\label{eq:equiv-norms}
+c_1\|f\|_{H^s(\Omega)}\le\|f\|_{H_\Omega}\le c_2\|f\|_{H^s(\Omega)}
+\qquad\text{for all }f\in H^s(\Omega),
+\end{equation}
+with constants $0<c_1\le c_2<\infty$. Consequently, $H_\Omega$ satisfies
+Assumption~\ref{asmp:localized-packet} with $p=d/(2s)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: The whole space.} By Lemma~\ref{lem:ti-rkhs-norm}, a
+real-valued continuous function $f$ belongs to $H(K)$ exactly when its
+Fourier transform $g=\widehat f$ is a function with
+$\int|g|^2/\mu\,\mathrm d\xi<\infty$. By~\eqref{eq:matern-spectrum}, this
+integral is finite exactly when
+$\int(1+\|\xi\|^2)^s|g|^2\,\mathrm d\xi$ is finite, that is, when
+$f\in H^s(\R^d)$. The two spaces therefore contain the same functions, and
+\[
+ \frac{(2\pi)^{-d}}{c_+}\|f\|_{H^s(\R^d)}^2\le\|f\|_{H(K)}^2
+ \le\frac{(2\pi)^{-d}}{c_-}\|f\|_{H^s(\R^d)}^2 .
+\]
+
+\emph{Step 2: Restriction to $\Omega$.} The norms of $H_\Omega$ and of
+$H^s(\Omega)$ are both defined as infima of the whole-space norms over the
+extensions $F$ with $F|_\Omega=f$. By Step~1 the two spaces admit the same
+extensions, with equivalent norms. Taking the infimum
+gives~\eqref{eq:equiv-norms}.
+
+\emph{Step 3: Localized functions.} Since~\eqref{eq:matern-spectrum}
+is~\eqref{eq:poly-spectral} with $\alpha=s$,
+Proposition~\ref{prop:TI-packet} gives
+Assumption~\ref{asmp:localized-packet} with $p=d/(2s)$.
+\end{proof}
+
+\subsection{Sobolev and Mat\'ern spaces on the cube}
+
+We next verify the spectral and interpolation assumptions for Sobolev and
+Mat\'ern spaces on the cube under the uniform design. The localization
+assumptions for these spaces follow from
+Propositions~\ref{prop:sobolev-as-propTI} and~\ref{prop:tiled-packet}. The
+eigenvalue bounds in this subsection and the next rest on the following
+count of lattice points.
+
+\begin{lemma}[Lattice points]\label{lem:lattice-count}
+Enumerate the points of $\mathbb Z^d$ as $k_1,k_2,\ldots$ in order of
+nondecreasing Euclidean norm. Then $(1+\|k_j\|^2)^{1/2}\asymp j^{1/d}$ for
+$j\ge1$, with constants depending only on $d$.
+\end{lemma}
+
+\begin{proof}
+Let $N(L)$ be the number of $k\in\mathbb Z^d$ with $\|k\|\le L$. The closed
+ball of radius $L$ contains the cube $[-L/\sqrt d,L/\sqrt d]^d$ and is
+contained in the cube $[-L,L]^d$. Counting the integer points of the two
+cubes gives $N(L)\asymp L^d$ for $L\ge1$. If $\|k_j\|\ge2$, then
+$N(\|k_j\|/2)<j\le N(\|k_j\|)$, and therefore $\|k_j\|\asymp j^{1/d}$. Only
+finitely many indices have $\|k_j\|<2$, and for these both sides of the claim
+are bounded above and below.
+\end{proof}
+
+\begin{proposition}[Spectrum and interpolation on the cube]
+\label{prop:sobolev-cube}
+Let $\Omega=(0,1)^d$, let $P_X$ be uniform on $[0,1]^d$, fix $s>d/2$, and let
+$H=H_\Omega$ be the restricted RKHS of a translation-invariant kernel whose
+spectral density satisfies~\eqref{eq:matern-spectrum}. Then
+Assumptions~\ref{asmp:capacity-cond}, \ref{asmp:l-infty},
+\ref{asmp:localized-packet} and~\ref{asmp:tiled-packet} hold with $p=d/(2s)$.
+\end{proposition}
+
+\begin{proof}
+The two localization assumptions follow from
+Propositions~\ref{prop:sobolev-as-propTI} and~\ref{prop:tiled-packet}. It
+remains to prove the eigenvalue bound $\lambda_j\le C_\lambda j^{-1/p}$ and
+the interpolation inequality of Assumption~\ref{asmp:l-infty}. By
+Proposition~\ref{prop:sobolev-as-propTI} the norm of $H$ is equivalent to
+that of $H^s(\Omega)$, so we may work with $H^s(\Omega)$. Both proofs extend a
+function on the cube to a function on $\R^d$ in a way that controls the
+Sobolev norm and the $L_2$ norm at the same time. Step~1 constructs this
+extension, Step~2 proves the interpolation inequality, and Step~3 the
+eigenvalue bound.
+
+Fix an integer $\bar s\ge s$ and put $\vartheta=s/\bar s$. Let
+$W^{\bar s,2}(\Omega)$ be the space of functions on $\Omega$ whose weak
+derivatives up to order $\bar s$ lie in $L_2(\Omega)$. We use an extension
+operator $E$, with $(Ef)|_\Omega=f$, that is bounded both from $L_2(\Omega)$
+to $L_2(\R^d)$ and from $W^{\bar s,2}(\Omega)$ to $H^{\bar s}(\R^d)$. Stein's
+extension operator for Lipschitz domains has these properties
+\citep[Chapter~VI]{stein1970singular}.
+
+\emph{Step 1: An extension that controls both norms.} Let
+$X_\vartheta=[L_2(\Omega),W^{\bar s,2}(\Omega)]_\vartheta$ be the complex
+interpolation space. Restriction to $\Omega$ is bounded from $L_2(\R^d)$ to
+$L_2(\Omega)$ and from $H^{\bar s}(\R^d)$ to $W^{\bar s,2}(\Omega)$. Moreover,
+$[L_2(\R^d),H^{\bar s}(\R^d)]_\vartheta=H^s(\R^d)$ with equivalent norms,
+because both are weighted $L_2$ spaces on the Fourier side
+\citep[Chapters~4--6]{bergh1976interpolation}. By the interpolation property,
+restriction is therefore bounded from $H^s(\R^d)$ to $X_\vartheta$. Applying
+it to an extension of $f\in H^s(\Omega)$ of nearly minimal norm gives
+$\|f\|_{X_\vartheta}\le C\|f\|_{H^s(\Omega)}$. By interpolation again, $E$ is
+bounded from $X_\vartheta$ to $H^s(\R^d)$. Hence $G=Ef$ satisfies
+\begin{equation}\label{eq:cube-extension}
+ G|_\Omega=f,\qquad
+ \|G\|_{H^s(\R^d)}\le C\|f\|_{H^s(\Omega)},\qquad
+ \|G\|_{L_2(\R^d)}\le C\|f\|_{L_2(\Omega)}.
+\end{equation}
+When $s$ is an integer we take $\bar s=s$, and no interpolation is needed.
+The functions $G$ and $f$ are continuous and agree almost everywhere on
+$\Omega$, so they agree everywhere on $\Omega$.
+
+\emph{Step 2: Interpolation inequality.} Let $f\ne0$ and $G=Ef$. For
+$T\ge1$, Fourier inversion and the Cauchy--Schwarz inequality, applied
+separately on $\{\|\xi\|\le T\}$ and on its complement, give
+\[
+\begin{aligned}
+ \|G\|_\infty
+ &\le(2\pi)^{-d}\int|\widehat G|\,\mathrm d\xi
+ \le C\Bigl\{T^{d/2}\|\widehat G\|_{L_2}
+ +\Bigl(\int_{\|\xi\|>T}(1+\|\xi\|^2)^{-s}\,\mathrm d\xi\Bigr)^{1/2}\|G\|_{H^s(\R^d)}\Bigr\}\\
+ &\le C\bigl\{T^{d/2}\|\widehat G\|_{L_2}+T^{d/2-s}\|G\|_{H^s(\R^d)}\bigr\},
+\end{aligned}
+\]
+where the last step uses $2s>d$. We choose
+$T=(\|G\|_{H^s(\R^d)}/\|\widehat G\|_{L_2})^{1/s}$, which is at least one
+because $\|G\|_{H^s(\R^d)}\ge\|\widehat G\|_{L_2}$. Both terms then equal a
+constant times $\|G\|_{H^s(\R^d)}^{p}\|\widehat G\|_{L_2}^{1-p}$. Plancherel's
+identity and~\eqref{eq:cube-extension} give
+\[
+ \|f\|_\infty\le\|G\|_\infty
+ \le C\|f\|_{H^s(\Omega)}^p\|f\|_{L_2(\Omega)}^{1-p},
+\]
+and $\|f\|_{L_2(\Omega)}=\|f\|_2$ under uniform design.
+
+\emph{Step 3: Eigenvalues.} For a compact operator $A$ between Hilbert
+spaces, let $a_j(A)$ denote its $j$th singular value. The eigenvalues of
+$T_K$ are the squares of the singular values of the embedding
+$I:H\to L_2(P_X)$, because $T_K=II^*$
+\citep[Theorems~4.26 and~4.27]{steinwart2008support}. We bound these singular values by
+factoring $I$ through a torus, where the embedding is diagonal in the Fourier
+basis.
+
+Let $\chi\in C_c^\infty((-\tfrac12,\tfrac32)^d)$ equal one on $[0,1]^d$, and
+for $G\in H^s(\R^d)$ let $\mathcal PG$ be the $2$-periodic extension of
+$\chi G$ from the cell $(-\tfrac12,\tfrac32)^d$. On the torus
+$\mathbb T_2^d=(\R/2\mathbb Z)^d$, define the Fourier coefficients and the
+Sobolev norm by
+\[
+ \widehat F(k)=2^{-d}\int_{(-1/2,3/2)^d}F(x)e^{-i\pi k\cdot x}\,\mathrm dx,
+ \qquad
+ \|F\|_{H^s_{\rm per}(\mathbb T_2^d)}^2
+ =\sum_{k\in\mathbb Z^d}(1+\pi^2\|k\|^2)^s|\widehat F(k)|^2 .
+\]
+For the integer orders $0$ and $\bar s$, the Leibniz rule and Parseval's
+identity on the torus give
+\[
+ \|\mathcal PG\|_{L_2(\mathbb T_2^d)}\le C\|G\|_{L_2(\R^d)},
+ \qquad
+ \|\mathcal PG\|_{H^{\bar s}_{\rm per}(\mathbb T_2^d)}
+ \le C\|G\|_{H^{\bar s}(\R^d)}.
+\]
+Interpolation of these weighted sequence spaces
+\citep[Chapter~5]{bergh1976interpolation} gives the same bound for the order
+$s$. Thus $A=\mathcal P\circ E$ is bounded from $H^s(\Omega)$ to
+$H^s_{\rm per}(\mathbb T_2^d)$, and $(Af)|_\Omega=f$.
+
+\noindent\textit{Remark (notation).} $H^s_{\rm per}$ denotes the real periodic Sobolev space for $s>d/2$, identified with continuous periodic representatives, with period specified by its torus argument and period $1$ when that argument is omitted. In Proposition~\ref{prop:sobolev-cube}: In the spectral factorization, $H^s_{\rm per}(\mathbb T_2^d)$ is the space on $\mathbb T_2^d=(\R/2\mathbb Z)^d$ with $\widehat F(k)=2^{-d}\int_{(-1/2,3/2)^d}F(x)e^{-i\pi k\cdot x}\,\mathrm dx$ and $\|F\|_{H^s_{\rm per}(\mathbb T_2^d)}^2=\sum_{k\in\mathbb Z^d}(1+\pi^2\|k\|^2)^s|\widehat F(k)|^2$.
+
+
+The embedding therefore factors as $I=\mathcal R\,\iota A$, where
+$\iota:H^s_{\rm per}(\mathbb T_2^d)\to L_2(\mathbb T_2^d)$ is the inclusion
+and $\mathcal R$ is the restriction to $\Omega$, whose norm is at most a
+constant. Singular values satisfy
+$a_j(\mathcal R\,\iota A)\le\|\mathcal R\|\,a_j(\iota)\,\|A\|$. The inclusion
+$\iota$ is diagonal in the Fourier basis, and its singular values are the
+numbers $(1+\pi^2\|k\|^2)^{-s/2}$, $k\in\mathbb Z^d$, in nonincreasing order.
+By Lemma~\ref{lem:lattice-count}, $a_j(\iota)\le Cj^{-s/d}$. Hence
+$\lambda_j=a_j(I)^2\le Cj^{-2s/d}=Cj^{-1/p}$.
+\end{proof}
+
+\subsection{Periodic Sobolev spaces}
+
+We now treat periodic Sobolev spaces. Their eigenfunctions are the Fourier
+basis and hence bounded, so Lemma~\ref{lem:bounded-eigen-interp} applies. For
+$s>d/2$, let $H^s_{\rm per}$ be the space of real-valued functions in
+$L_2([0,1]^d)$ with
+\[
+ \|f\|_{H^s_{\rm per}}^2
+ :=\sum_{k\in\mathbb Z^d}(1+4\pi^2\|k\|^2)^s|\widehat f(k)|^2<\infty,
+ \qquad
+ \widehat f(k)=\int_{[0,1]^d}f(x)e^{-2\pi i k\cdot x}\,\mathrm dx .
+\]
+Since $2s>d$, the Fourier series of such a function converges absolutely, and
+we identify the function with its continuous $1$-periodic representative.
+
+\begin{proposition}[Periodic Sobolev RKHS]\label{prop:periodic-sobolev}
+Let $d\ge1$ and $s>d/2$, and let $P_X$ be uniform on the cube. The space
+$H^s_{\rm per}$ is an RKHS, and it satisfies
+Assumptions~\ref{asmp:capacity-cond}, \ref{asmp:capacity-two-sided},
+\ref{asmp:l-infty} and~\ref{asmp:localized-packet} with $p=d/(2s)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Kernel and spectrum.} Put
+\[
+ K_s(x,y)=\sum_{k\in\mathbb Z^d}(1+4\pi^2\|k\|^2)^{-s}e^{2\pi i k\cdot(x-y)}.
+\]
+The series converges absolutely and uniformly because $2s>d$, so $K_s$ is
+continuous, and it is real-valued because the terms for $k$ and $-k$ are
+complex conjugates. A direct computation with Fourier coefficients shows that
+$\langle f,K_s(\cdot,y)\rangle_{H^s_{\rm per}}=f(y)$ for every
+$f\in H^s_{\rm per}$, so $H^s_{\rm per}$ is the RKHS of $K_s$. Under the
+uniform measure, each exponential $x\mapsto e^{2\pi ik\cdot x}$ is an
+eigenfunction of the integral operator of $K_s$, with eigenvalue
+$(1+4\pi^2\|k\|^2)^{-s}$. The eigenvalues in nonincreasing order are
+therefore $\lambda_j=(1+4\pi^2\|k_j\|^2)^{-s}$, with $k_j$ as in
+Lemma~\ref{lem:lattice-count}, and that lemma gives
+$\lambda_j\asymp j^{-2s/d}$. This is
+Assumption~\ref{asmp:capacity-two-sided} with $p=d/(2s)$, and
+Assumption~\ref{asmp:capacity-cond} follows.
+
+\emph{Step 2: Interpolation inequality.} A real orthonormal basis of
+eigenfunctions consists of the constant function and of the functions
+$\sqrt2\cos(2\pi k\cdot x)$ and $\sqrt2\sin(2\pi k\cdot x)$, where $k$ runs
+over one element of each pair $\{k,-k\}$ with $k\ne0$. These functions are
+bounded by $\sqrt2$, so Assumption~\ref{asmp:l-infty} follows from
+Lemma~\ref{lem:bounded-eigen-interp}.
+
+\emph{Step 3: Localized functions.} Choose a nonzero real-valued
+$\varphi\in C_c^\infty(\R^d)$ supported in the ball $B(0,1)$, and let $x_0$
+be the center of the cube. For $\eps\in(0,1/2]$ and a constant $a>0$ chosen
+below, put
+\[
+ h_\eps(x)=a\,\eps^{s-d/2}\varphi\bigl((x-x_0)/\eps\bigr),\qquad x\in[0,1]^d.
+\]
+The support of $h_\eps$ lies in the interior of the cube, so its periodic
+extension is smooth. Its Fourier coefficients are
+$\widehat{h_\eps}(k)=a\,\eps^{s+d/2}e^{-2\pi i k\cdot x_0}
+\widehat\varphi(2\pi\eps k)$, and therefore
+\[
+ \|h_\eps\|_{H^s_{\rm per}}^2
+ =a^2\eps^{2s+d}\sum_{k\in\mathbb Z^d}(1+4\pi^2\|k\|^2)^s
+ |\widehat\varphi(2\pi\eps k)|^2 .
+\]
+We claim that the sum is at most $C\eps^{-2s-d}$. Since $\widehat\varphi$ is
+a Schwartz function and $\eps\le1$, each summand is at most
+$C\eps^{-2s}(1+\eps\|k\|)^{-d-1}$. There are at most $C\eps^{-d}$ lattice
+points with $\|k\|\le\eps^{-1}$, and at most $C2^{jd}\eps^{-d}$ in the shell
+$2^j\eps^{-1}<\|k\|\le2^{j+1}\eps^{-1}$, for each $j\ge0$. Hence
+\[
+\sum_{k\in\mathbb Z^d}(1+\eps\|k\|)^{-d-1}
+\le C\eps^{-d}\Bigl(1+\sum_{j\ge0}2^{-j}\Bigr)
+\le C'\eps^{-d},
+\]
+which proves the claim. Thus $\|h_\eps\|_{H^s_{\rm per}}\le Ca$, and we
+choose $a$ so small that this norm is at most one. A change of variables
+gives $\|h_\eps\|_2\asymp\eps^s$, $\|h_\eps\|_1\asymp\eps^{s+d/2}$ and
+$\|h_\eps\|_\infty\asymp\eps^{s-d/2}$. Taking $\tau=\eps^s$ verifies
+Assumption~\ref{asmp:localized-packet} with $p=d/(2s)$.
+\end{proof}
+
+\subsection{Disjoint localized functions}
+
+Lastly, we verify Assumption~\ref{asmp:tiled-packet} for the spaces
+considered above.
+
+\begin{proposition}[Disjoint localized functions for Sobolev spaces]
+\label{prop:tiled-packet}
+In each of the following cases, Assumption~\ref{asmp:tiled-packet} holds
+with $p=d/(2\alpha)$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $H=H_\Omega$ for a translation-invariant kernel whose spectral density
+satisfies~\eqref{eq:poly-spectral}, with $\Omega$ and $P_X$ as in
+Proposition~\ref{prop:TI-packet}.
+\item $H$ is the periodic Sobolev space of
+Proposition~\ref{prop:periodic-sobolev} under uniform design, with
+$\alpha=s$.
+\end{enumerate}
+\end{proposition}
+
+Case (i) includes the Sobolev and Mat\'ern spaces of
+Proposition~\ref{prop:sobolev-as-propTI}, with $\alpha=s$.
+
+\begin{proof}
+We place rescaled copies of one smooth bump on a grid, and show that their
+linear combinations have Sobolev norm of the same order as if the copies
+were orthogonal.
+
+\emph{Step 1: The functions.} Fix a nonzero nonnegative
+$\varphi\in C_c^\infty(\R^d)$ supported in $B(0,1/4)$, and a cube
+$Q=q_0+[0,L]^d$ contained in the interior of $\Omega$. In case (ii) we take
+$Q=[1/4,3/4]^d$. For $\eps\in(0,\min\{L,1\}]$ let
+$M=\lfloor L/\eps\rfloor\ge L/(2\eps)$, and for
+$k\in\{0,\ldots,M-1\}^d$ put $x_k=q_0+\eps(k+\tfrac12\mathbf 1)$ and
+$\varphi_k(x)=\varphi((x-x_k)/\eps)$. Each $\varphi_k$ is supported in
+$B(x_k,\eps/4)\subset Q$. These balls are pairwise disjoint, because distinct
+centers are at distance at least $\eps$.
+
+\emph{Step 2: Sobolev norm of a linear combination.} We show that
+$F_b=\sum_kb_k\varphi_k$ satisfies
+\begin{equation}\label{eq:tiled-sobolev}
+ \int_{\R^d}(1+\|\xi\|^2)^\alpha|\widehat{F_b}(\xi)|^2\,\mathrm d\xi
+ \le C\eps^{d-2\alpha}\sum_kb_k^2,
+\end{equation}
+with $C$ depending only on $\varphi,\alpha,d$. Consider first an integer
+exponent $j\ge0$ in place of $\alpha$. The multinomial expansion gives
+$(1+\|\xi\|^2)^j=\sum_{|\beta|\le j}c_{j,\beta}\xi^{2\beta}$ with
+$c_{j,\beta}=j!/\{(j-|\beta|)!\,\beta!\}$, and Plancherel's identity gives
+$\int\xi^{2\beta}|\widehat F(\xi)|^2\,\mathrm d\xi
+=(2\pi)^d\|\partial^\beta F\|_{L_2(\R^d)}^2$. The derivatives
+$\partial^\beta\varphi_k$ have disjoint supports, so
+\[
+ \|\partial^\beta F_b\|_{L_2(\R^d)}^2
+ =\sum_kb_k^2\|\partial^\beta\varphi_k\|_{L_2(\R^d)}^2
+ =\eps^{d-2|\beta|}\|\partial^\beta\varphi\|_{L_2(\R^d)}^2\sum_kb_k^2 .
+\]
+Since $\eps\le1$, the integral in~\eqref{eq:tiled-sobolev} with exponent $j$
+is therefore at most $C_j\eps^{d-2j}\sum_kb_k^2$. For integer $\alpha$ this
+is~\eqref{eq:tiled-sobolev}. Otherwise write
+$\alpha=(1-\vartheta)j+\vartheta(j+1)$ with $j=\lfloor\alpha\rfloor$ and
+$\vartheta\in(0,1)$. H\"older's inequality with exponents $1/(1-\vartheta)$
+and $1/\vartheta$ bounds the left side of~\eqref{eq:tiled-sobolev} by the
+product of the integrals with exponents $j$ and $j+1$, raised to the powers
+$1-\vartheta$ and $\vartheta$. This gives~\eqref{eq:tiled-sobolev}.
+
+\emph{Step 3: RKHS norm.} In case (i), $F_b$ is a Schwartz function, so
+Lemma~\ref{lem:ti-rkhs-norm} and~\eqref{eq:poly-spectral} give
+$\|F_b\|_{H(K)}^2\le C'\eps^{d-2\alpha}\sum_kb_k^2$, and restriction to
+$\Omega$ does not increase the norm. In case (ii), $F_b$ is supported in the
+interior of the cube. Its periodic extension has Fourier coefficients
+$\widehat{F_b}(l)$, $l\in\mathbb Z^d$, with
+$\sum_l(2\pi l)^{2\beta}|\widehat{F_b}(l)|^2
+=\|\partial^\beta F_b\|_{L_2(\R^d)}^2$ by Parseval's identity. The argument
+of Step~2, applied to the sum over $l\in\mathbb Z^d$, gives
+$\|F_b\|_{H^s_{\rm per}}^2\le C'\eps^{d-2s}\sum_kb_k^2$.
+
+\emph{Step 4: Verification of the assumption.} Set
+$h_k=c_0\eps^{\alpha-d/2}\varphi_k$ with $c_0^2C'\le1$, and
+$\tau=\eps^\alpha$. By Step~3, $\|\sum_kb_kh_k\|_H^2\le\sum_kb_k^2$, and in
+particular $\|h_k\|_H\le1$. Since $P_X$ has a density bounded above and below
+on $\Omega$, a change of variables gives, uniformly in $k$,
+\[
+ \|h_k\|_2\asymp\eps^\alpha=\tau,\qquad
+ \|h_k\|_1\asymp\eps^{\alpha+d/2}=\tau^{1+p},\qquad
+ \|h_k\|_\infty\le c_0\|\varphi\|_\infty\eps^{\alpha-d/2}
+ =c_0\|\varphi\|_\infty\tau^{1-p}.
+\]
+There are $M^d\ge(L/2)^d\eps^{-d}=(L/2)^d\tau^{-2p}$ of these functions. This
+verifies Assumption~\ref{asmp:tiled-packet} with
+$\tau_0=\min\{L,1\}^\alpha$, $c_N=(L/2)^d$ and $C_H=1$.
+\end{proof}

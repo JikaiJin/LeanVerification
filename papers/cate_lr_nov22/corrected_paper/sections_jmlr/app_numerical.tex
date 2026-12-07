@@ -1,0 +1,209 @@
+\section{Numerical illustrations}
+\label{app:additional-experiments}
+\suppressfloats[t]
+
+In this appendix, we illustrate the $L_2$ results of
+Section~\ref{subsec:l2-control} numerically. All experiments are in dimension
+$d=1$ with $P_X$ uniform on $[0,1]$, and the target class is a ball in the
+periodic Sobolev space $H^s_{\rm per}$ of
+Proposition~\ref{prop:periodic-sobolev}, whose spectrum decays with
+$p=1/(2s)$. We consider two questions. The first, treated in
+Appendix~\ref{subsec:numerical-evidence}, is whether the lower-bound
+construction of Appendix~\ref{subsec:lower-bound-construction} shows the three
+regimes of Corollary~\ref{cor:l2-nuisance-lb}. The second, treated in
+Appendix~\ref{app:finite-sample}, is whether the DR-learner on simulated data
+shows the corresponding rates: the product rate when the nuisance errors are
+spread out or small in $L_4$, and a slower rate when they are localized and
+small only in $L_2$. All
+population quantities are computed from Fourier series and quadrature with
+relative error below $10^{-7}$, and every reported slope is a least-squares
+fit on a $\log_{10}$ grid.
+
+\subsection{The lower-bound construction under \texorpdfstring{$L_2$}{L2} nuisance control}
+\label{subsec:numerical-evidence}
+
+Let $\phi(y)=\exp\{-1/(1-4y^2)\}$ for $|y|<1/2$ and $\phi(y)=0$ otherwise,
+and for a width $w\in(0,1/2]$ let $h_w(x)=\phi((x-1/2)/w)$,
+a smooth nonnegative bump supported in $[0,1]$. Take $u$ and $v$
+from~\eqref{eq:sqrt-factorization} with $r=2$ and $h=h_w$, allowing
+error radii $\varepsilon_m'\le\varepsilon_m$ and $\varepsilon_g'\le\varepsilon_g$ in
+place of $\varepsilon_m$ and $\varepsilon_g$. Then
+$2uv=\varepsilon_m'\varepsilon_g'h_w/(2\|h_w\|_1)$, and we compute
+\[
+ B(\varepsilon_m,\varepsilon_g)=\max\|2uv\|_2
+ \quad\text{subject to}\quad
+ \|u\|_\infty\le\frac c4,\quad\|v\|_\infty\le\frac c8,\quad
+ \|2uv\|_{H^s_{\rm per}}\le R,
+\]
+the maximum being over $w$, $\varepsilon_m'$ and $\varepsilon_g'$, with
+$R=1$ and $c=0.2$. Every such pair satisfies~\eqref{eq:lr-lower-constraints},
+and $2uv$ lies in the ball, so by~\eqref{eq:generic-product-lower} the
+minimax risk at $r=2$ is at least $B/4$. The maximum over $w$ is found
+by a grid search over $1200$ log-spaced widths in $[10^{-13},1/2]$, refined by
+golden-section search. The three constraints in the display give the three
+regimes of Corollary~\ref{cor:l2-nuisance-lb} (Section~\ref{subsec:l2-control}).
+
+\emph{Equal error radii.} Figure~\ref{fig:diagonal-slopes} shows
+$B(\varepsilon,\varepsilon)$ for $s=1,2,3$. The fitted slopes on
+$[10^{-8},10^{-5}]$ are $1.333$, $1.600$ and $1.714$, equal to the predicted
+exponent $2/(1+p)=4/3$, $8/5$, $12/7$ to three decimals, and the local slope
+equals $2/(1+p)$ wherever the ball radius sets $B$: for
+$\varepsilon\le1.2\times10^{-4}$ when $s=1$, $\varepsilon\le0.012$ when $s=2$
+and $\varepsilon\le0.011$ when $s=3$. Above these values the slope changes, for
+two reasons that lie outside the small-error-radius regime of the theory.
+First, for $s=1$ and $s=2$ the sup-norm bound on $v$ is the limiting
+constraint up to $\varepsilon\approx0.054$, and $B$ grows linearly. Second, beyond $\varepsilon\approx0.054$
+($s=1,2$) or $0.011$ ($s=3$) the bump has reached the largest width $1/2$ that
+fits in the unit interval, and $B$ stops growing.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/v2_diagonal_slopes.pdf}
+  \caption{Separation $B(\varepsilon,\varepsilon)$ of the lower-bound construction under $L_2$
+    nuisance control in $H^s_{\rm per}[0,1]$, $s=1,2,3$ ($p=1/(2s)$), with $R=1$ and
+    sup-norm bounds $c/4=0.05$ on $u$ and $c/8=0.025$ on $v$.
+    \textbf{(a)}~$B$ against $\varepsilon$, with dotted reference lines of
+    slope $2/(1+p)$ and a dashed line of slope $2$ (the product rate).
+    \textbf{(b)}~Local slope $\mathrm d\log B/\mathrm d\log\varepsilon$.
+    \textbf{(c)}~Constraint that sets $B$: the ball radius (slope
+    $2/(1+p)$), the sup-norm bound on $v$ (slope $1$), or the largest admissible width
+    $1/2$ (flat).}
+  \label{fig:diagonal-slopes}
+\end{figure}
+
+\emph{Unequal error radii.} Figure~\ref{fig:imbalanced-slices} fixes $s=1$ and
+one of the propensity error radii
+$\varepsilon_m\in\{10^{-4},10^{-4.5},10^{-5}\}$, and varies
+$\varepsilon_g\in[10^{-8},10^{-1}]$. Each slice passes through the three
+regimes in order. The slope in $\varepsilon_g$ is first $1$ while the limiting constraint is
+the sup-norm bound on $u$, where $B=0.0451\,\varepsilon_g$. It is then $2/3$
+while the limiting constraint is the ball radius, on
+$[10^{-4.97},10^{-3.97}]$, $[10^{-5.97},10^{-4.22}]$ and
+$[10^{-6.97},10^{-4.47}]$ respectively. Lastly, it is $0$ once the limiting constraint is the sup-norm
+bound on $v$, where $B=0.0226\,\varepsilon_m$. Over the grid $[10^{-8},10^{-1}]^2$ the same three slopes occur in the regions
+shown in Figure~\ref{fig:phase-diagram} of Section~\ref{subsec:l2-control}.
+The region of slope $2/3$ is a wedge, and its two edges are the dotted lines
+in Figure~\ref{fig:phase-diagram}(b). We fitted the edges over
+$\log_{10}\varepsilon_m\in[-5.43,-3.57]$, where the wedge is wider than two
+grid steps. Their
+slopes are $2$ and $1/2$ because
+$(\varepsilon_g\varepsilon_m)^{2/3}$ is the smallest of the three terms
+exactly when $\varepsilon_m^2\lesssim\varepsilon_g\lesssim\varepsilon_m^{1/2}$.
+The two edges meet at $\varepsilon_m\approx4.8\times10^{-4}$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figures/v2_imbalanced_slices.pdf}
+  \caption{Separation of the lower-bound construction for $s=1$ with fixed
+    $\varepsilon_m$ and varying $\varepsilon_g$.
+    \textbf{(a)}~$B/\min\{\varepsilon_m,\varepsilon_g\}$. Vertical dotted
+    lines mark $\varepsilon_g=\varepsilon_m$.
+    \textbf{(b)}~Local slope $\mathrm d\log B/\mathrm d\log\varepsilon_g$,
+    which takes the three values $1$, $2/3$ and $0$ predicted by
+    $\min\{\varepsilon_g,\varepsilon_m,(\varepsilon_g\varepsilon_m)^{2/3}\}$.}
+  \label{fig:imbalanced-slices}
+\end{figure}
+
+\emph{Maximizing instances.} Figure~\ref{fig:hard-instances} shows one maximizing
+instance per regime, all with $\varepsilon_m\varepsilon_g=10^{-12}$. At
+$(\varepsilon_m,\varepsilon_g)=(10^{-6},10^{-6})$ the limiting constraint is
+the ball radius, at a unique width $w=1.61\times10^{-8}$, with $u=v$ well below
+both sup-norm bounds and $B=4.58\times10^{-9}$. At $(10^{-8},10^{-4})$ the
+limiting constraint is the sup-norm bound on $v$ and $B=2.26\times10^{-10}$,
+while at $(10^{-4},10^{-8})$ it is the sup-norm bound on $u$ and
+$B=4.51\times10^{-10}$. In these two cases every width in an interval attains
+the maximum, and the figure uses the smallest, at which the ball-radius
+constraint also holds with equality. At the same product of error radii, the balanced instance has $10$ to
+$20$ times the separation of the unbalanced ones.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/v2_hard_instances.pdf}
+  \caption{Maximizing lower-bound constructions for $s=1$ at three pairs
+    $(\varepsilon_m,\varepsilon_g)$ with $\varepsilon_m\varepsilon_g=10^{-12}$,
+    each plotted on the support of the bump. Top: the normalized bump
+    $h_w/\|h_w\|_\infty$, which is also the shape of the CATE shift
+    $2uv$. Bottom: the propensity perturbation $u$, the outcome perturbation
+    $v$ and the sup-norm bounds $c/4$ and $c/8$ when they are within the plotted range.
+    Left: the limiting constraint is the sup-norm bound on $v$. Middle: it is
+    the ball radius, and $u=v$. Right: it is the sup-norm bound on $u$.}
+  \label{fig:hard-instances}
+\end{figure}
+
+\subsection{Finite-sample DR-learner}
+\label{app:finite-sample}
+
+We simulate $X\sim{\rm Uniform}[0,1]$, $D\sim{\rm Bernoulli}(1/2)$
+independent of $X$, and $Y\in\{0,1\}$ with
+$g_0(a,x)=1/2+(2a-1)\theta_0(x)/2$, where $\theta_0(x)=0.3\sin(2\pi x)$. The
+target class is the ball of radius $2$ in $H^1_{\rm per}$. Since
+$\|\theta_0\|_{H^1_{\rm per}}=1.35$, $\theta_0^\gH=\theta_0$. Following the
+structure-agnostic model, the nuisance predictions are fixed functions
+supplied to the learner, $\hat m=1/2+u$ and $\hat g(a,\cdot)=g_0(a,\cdot)+v$
+for both arms, so no cross-fitting is needed. By~\eqref{eq:exact-bias} the
+pseudo-outcome then has conditional mean $\theta_0+b$ with
+$b=uv/\{(1/2+u)(1/2-u)\}$. We compare three shapes of the nuisance errors,
+each of size $\varepsilon$.
+\begin{itemize}
+\item \emph{Spread errors.} $u=\sqrt2\,\varepsilon\cos(6\pi x)$ and
+ $v=\sqrt2\,\varepsilon\cos(10\pi x)$, so that
+ $\|u\|_2=\|v\|_2=\varepsilon$ and $\|u\|_\infty/\|u\|_2$ is bounded.
+\item \emph{Localized errors of $L_2$ size $\varepsilon$.} $u=v$ is
+ proportional to $h_w^{1/2}$, with $\|u\|_2=\varepsilon$.
+\item \emph{Localized errors of $L_4$ size $\varepsilon$.} $u=v$ is
+ proportional to $h_w^{1/2}$, with $\|u\|_4=\varepsilon$.
+\end{itemize}
+For the localized errors, the width $w$ maximizes $\|b\|_2$ subject to
+$|u|\le0.1$ and $\|b\|_{H^1_{\rm per}}\le1$. A bump of width at most $1/2$
+has $\|u\|_\infty\ge1.82\|u\|_2$ and $\|u\|_\infty\ge1.42\|u\|_4$, so
+the bound $|u|\le0.1$ admits the localized errors only up to
+$\varepsilon=10^{-1.3}$ ($L_2$ size) and $\varepsilon=10^{-1.2}$ ($L_4$ size)
+on our grid.
+
+The DR-learner is least squares of the pseudo-outcome over the radius-$2$
+ball, restricted to trigonometric polynomials of degree at most $64$. Raising
+the degree to $96$ changes the mean errors by at most $2.2\%$. Because the
+pseudo-outcome has conditional mean $\theta_0+b$, the error of this
+least-squares fit tends, as $n\to\infty$, to
+$\|\Pi(\theta_0+b)-\theta_0\|_2$, where $\Pi$ is the $L_2(P_X)$ projection
+onto the ball. Figure~\ref{fig:finite-sample}(a) shows the convergence of the
+finite-sample error to this population limit, and
+Figure~\ref{fig:finite-sample}(b) shows how the limit scales with
+$\varepsilon$.
+
+Figure~\ref{fig:finite-sample}(a) fixes $\varepsilon=10^{-1.3}\approx0.050$,
+the largest grid value at which all three shapes are feasible, and varies
+$n$ from $500$ to $256{,}000$ with $20$ replications. The population limits
+are $0.0102$ (spread), $0.0187$ (localized, $L_2$ size) and $0.0104$
+(localized, $L_4$ size). For $n\ge64{,}000$ the localized errors of $L_2$
+size give the largest error, beyond the $95\%$ intervals of the other two. At
+$n=256{,}000$ the mean errors are $0.0161$, $0.0228$ and $0.0164$, still $1.2$
+to $1.6$ times their limits and still decreasing. At this $\varepsilon$ the
+width of the localized errors of $L_2$ size is set by the sup-norm bound.
+This panel therefore compares the three shapes at one value of
+$\varepsilon$, and does not show the exponent.
+
+In Figure~\ref{fig:finite-sample}(b), the spread errors give fitted slope
+$2.01$ in $\varepsilon$ on $[10^{-2.5},10^{-1.05}]$, where $\theta_0+b$ lies
+in the ball, and the localized errors of $L_4$ size give slope $2.01$ on
+$[10^{-2.5},10^{-1.2}]$. Both follow the product rate. For the localized
+errors of $L_2$ size the slope is $1.34$ on $[10^{-2.5},10^{-2.15}]$, where
+the limiting constraint is $\|b\|_{H^1_{\rm per}}\le1$. This is close to
+the exponent $2/(1+p)=4/3$ of Corollary~\ref{cor:l2-nuisance-lb}. On
+$[10^{-2.1},10^{-1.3}]$, where the limiting constraint is the sup-norm bound,
+the slope is $1.00$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/v2_finite_sample.pdf}
+  \caption{DR-learner in the $H^1_{\rm per}$ ball of radius $2$ with supplied
+    nuisance errors of three shapes.
+    \textbf{(a)}~Error $\|\hat\theta-\theta_0\|_2$ at
+    $\varepsilon=10^{-1.3}$ against $n$: mean over $20$ replications with
+    $95\%$ intervals. Dotted lines are the population limits.
+    \textbf{(b)}~Population limit $\|\Pi(\theta_0+b)-\theta_0\|_2$ against
+    $\varepsilon$, with fitted slopes. Open markers indicate that the
+    constraint $\|b\|_{H^1_{\rm per}}\le1$ sets the width of the localized
+    errors, filled markers that the sup-norm bound $|u|\le0.1$ sets it.}
+  \label{fig:finite-sample}
+\end{figure}
